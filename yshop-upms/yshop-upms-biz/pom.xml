@@ -90,14 +90,6 @@
             <artifactId>yshop-upms-common</artifactId>
         </dependency>
 
-
-
-        <!-- yshop Common Datascope -->
-        <dependency>
-            <groupId>co.yixiang</groupId>
-            <artifactId>yshop-common-datascope</artifactId>
-        </dependency>
-
         <!-- yshop Common Log -->
         <dependency>
             <groupId>co.yixiang</groupId>
