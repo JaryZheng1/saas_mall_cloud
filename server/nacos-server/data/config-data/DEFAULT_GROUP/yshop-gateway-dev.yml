@@ -30,7 +30,7 @@ spring:
                 blacklistUrl:
                   - /user/info/*
             - StripPrefix=1
-       # 系统模块
+       # 代码生成模块
         - id: yshop-gen
           uri: lb://yshop-gen
           predicates:
@@ -41,7 +41,7 @@ spring:
                 blacklistUrl:
                   - /user/info/*
             - StripPrefix=1
-         # 系统模块
+         # 商城模块
         - id: yshop-mall
           uri: lb://yshop-mall
           predicates:
@@ -52,7 +52,7 @@ spring:
                 blacklistUrl:
                   - /user/info/*
             - StripPrefix=1
-           # 系统模块
+           # 微信模块
         - id: yshop-weixin
           uri: lb://yshop-weixin
           predicates:

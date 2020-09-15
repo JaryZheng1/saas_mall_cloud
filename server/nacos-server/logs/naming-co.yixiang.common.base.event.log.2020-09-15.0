@@ -1,0 +1,30 @@
+2020-09-15 20:55:46,217 INFO DEFAULT_GROUP@@yshop-upms {SYNC} {IP-NEW} cluster: DEFAULT, new ips size: 1, content: [192.168.31.223:9201:unknown:DEFAULT_1.0_true_false_DEFAULT]
+
+2020-09-15 20:55:46,218 INFO [IP-UPDATED] namespace: public, service: DEFAULT_GROUP@@yshop-upms, ips: 192.168.31.223:9201_true,
+
+2020-09-15 20:58:16,828 INFO DEFAULT_GROUP@@yshop-gateway {SYNC} {IP-NEW} cluster: DEFAULT, new ips size: 1, content: [192.168.31.223:8080:unknown:DEFAULT_1.0_true_false_DEFAULT]
+
+2020-09-15 20:58:16,828 INFO [IP-UPDATED] namespace: public, service: DEFAULT_GROUP@@yshop-gateway, ips: 192.168.31.223:8080_true,
+
+2020-09-15 20:59:26,973 INFO DEFAULT_GROUP@@yshop-auth {SYNC} {IP-NEW} cluster: DEFAULT, new ips size: 1, content: [192.168.31.223:9200:unknown:DEFAULT_1.0_true_false_DEFAULT]
+
+2020-09-15 20:59:26,973 INFO [IP-UPDATED] namespace: public, service: DEFAULT_GROUP@@yshop-auth, ips: 192.168.31.223:9200_true,
+
+2020-09-15 22:18:53,964 INFO {POS} {IP-DISABLED} valid: 192.168.31.223:9201@DEFAULT@DEFAULT_GROUP@@yshop-upms, region: unknown, msg: client timeout after 15000, last beat: 1600179515483
+
+2020-09-15 22:18:59,645 INFO {POS} {IP-DISABLED} valid: 192.168.31.223:9200@DEFAULT@DEFAULT_GROUP@@yshop-auth, region: unknown, msg: client timeout after 15000, last beat: 1600179521160
+
+2020-09-15 22:18:59,645 INFO {POS} {IP-DISABLED} valid: 192.168.31.223:8080@DEFAULT@DEFAULT_GROUP@@yshop-gateway, region: unknown, msg: client timeout after 15000, last beat: 1600179520418
+
+2020-09-15 22:19:09,095 INFO DEFAULT_GROUP@@yshop-upms {SYNC} {IP-DEAD} cluster: DEFAULT, dead ips size: 1, content: [192.168.31.223:9201:unknown:DEFAULT_1.0_false_false_DEFAULT]
+
+2020-09-15 22:19:09,095 INFO [IP-UPDATED] namespace: public, service: DEFAULT_GROUP@@yshop-upms, ips: 
+
+2020-09-15 22:19:14,666 INFO DEFAULT_GROUP@@yshop-auth {SYNC} {IP-DEAD} cluster: DEFAULT, dead ips size: 1, content: [192.168.31.223:9200:unknown:DEFAULT_1.0_false_false_DEFAULT]
+
+2020-09-15 22:19:14,666 INFO [IP-UPDATED] namespace: public, service: DEFAULT_GROUP@@yshop-auth, ips: 
+
+2020-09-15 22:19:14,666 INFO DEFAULT_GROUP@@yshop-gateway {SYNC} {IP-DEAD} cluster: DEFAULT, dead ips size: 1, content: [192.168.31.223:8080:unknown:DEFAULT_1.0_false_false_DEFAULT]
+
+2020-09-15 22:19:14,666 INFO [IP-UPDATED] namespace: public, service: DEFAULT_GROUP@@yshop-gateway, ips: 
+

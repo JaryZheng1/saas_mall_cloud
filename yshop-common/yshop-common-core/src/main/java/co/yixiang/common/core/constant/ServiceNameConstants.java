@@ -2,7 +2,7 @@ package co.yixiang.common.core.constant;
 
 /**
  * 服务名称
- * 
+ *
  * @author yshop
  */
 public class ServiceNameConstants
@@ -16,4 +16,9 @@ public class ServiceNameConstants
      * 系统模块的serviceid
      */
     public static final String SYSTEM_SERVICE = "yshop-upms";
+
+    /**
+     * 系统模块的serviceid
+     */
+    public static final String MALL_SERVICE = "yshop-mall";
 }

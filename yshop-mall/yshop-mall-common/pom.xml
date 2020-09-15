@@ -18,6 +18,10 @@
             <groupId>co.yixiang</groupId>
             <artifactId>yshop-common-core</artifactId>
         </dependency>
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-common-redis</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

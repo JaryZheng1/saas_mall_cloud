@@ -1,0 +1,26 @@
+2020-09-15 20:55:47,229 INFO DEFAULT_GROUP@@yshop-upms is changed, add it to push queue.
+
+2020-09-15 20:58:15,497 WARN client: 192.168.31.223:53251 already associated with key serviceName: DEFAULT_GROUP@@yshop-upms, clusters: , address: /192.168.31.223:53251, agent: Nacos-Java-Client:v1.3.0
+
+2020-09-15 20:58:17,832 INFO DEFAULT_GROUP@@yshop-gateway is changed, add it to push queue.
+
+2020-09-15 20:58:17,841 INFO serviceName: DEFAULT_GROUP@@yshop-gateway changed, schedule push for: 192.168.31.223:53251, agent: Nacos-Java-Client:v1.3.0, key: 192.168.31.223,53251,397499287017100
+
+2020-09-15 20:58:17,841 INFO send udp packet: 192.168.31.223,53251,397499287017100
+
+2020-09-15 20:58:17,845 INFO received ack: {"type": "push-ack", "lastRefTime":"397499287017100", "data":""} from: 192.168.31.223:53251, cost: 4 ms, unacked: 0, total push: 1
+
+2020-09-15 20:59:27,979 INFO DEFAULT_GROUP@@yshop-auth is changed, add it to push queue.
+
+2020-09-15 22:18:54,980 INFO DEFAULT_GROUP@@yshop-upms is changed, add it to push queue.
+
+2020-09-15 22:19:00,651 INFO DEFAULT_GROUP@@yshop-auth is changed, add it to push queue.
+
+2020-09-15 22:19:00,651 INFO DEFAULT_GROUP@@yshop-gateway is changed, add it to push queue.
+
+2020-09-15 22:19:10,098 INFO DEFAULT_GROUP@@yshop-upms is changed, add it to push queue.
+
+2020-09-15 22:19:15,681 INFO DEFAULT_GROUP@@yshop-auth is changed, add it to push queue.
+
+2020-09-15 22:19:15,681 INFO DEFAULT_GROUP@@yshop-gateway is changed, add it to push queue.
+

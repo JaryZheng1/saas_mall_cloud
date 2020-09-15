@@ -19,5 +19,15 @@
         <module>yshop-mall-common</module>
     </modules>
 
+    <dependencies>
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-common-mproot</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-common-core</artifactId>
+        </dependency>
+    </dependencies>
 
 </project>

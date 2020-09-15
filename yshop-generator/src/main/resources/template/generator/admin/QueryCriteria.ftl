@@ -19,7 +19,7 @@ import java.math.BigDecimal;
 import java.util.List;
 </#if>
 <#if queryColumns??>
-import co.yixiang.annotation.Query;
+import co.yixiang.common.mproot.annotation.Query;
 </#if>
 
 /**
