@@ -1,0 +1,5 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  co.yixiang.common.core.utils.SpringUtils,\
+  co.yixiang.common.core.component.RestTemplateAutoConfiguration
+
+  
