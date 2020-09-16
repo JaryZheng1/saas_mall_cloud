@@ -38,7 +38,7 @@ public class UserBillController {
     //@Log("查询")
     @ApiOperation(value = "查询")
     @GetMapping(value = "/yxUserBill")
-    @PreAuthorize("hasAnyRole('admin','YXUSERBILL_ALL','YXUSERBILL_SELECT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXUSERBILL_ALL','YXUSERBILL_SELECT')")
     public ResponseEntity getYxUserBills(YxUserBillQueryCriteria criteria, Pageable pageable){
         return new ResponseEntity<>(yxUserBillService.queryAll(criteria,pageable),HttpStatus.OK);
     }

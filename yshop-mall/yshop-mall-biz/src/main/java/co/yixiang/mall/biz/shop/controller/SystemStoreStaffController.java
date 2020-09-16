@@ -37,7 +37,7 @@ import java.util.Arrays;
 */
 @Api(tags = "门店店员管理")
 @RestController
-@RequestMapping("/api/yxSystemStoreStaff")
+@RequestMapping("/yxSystemStoreStaff")
 public class SystemStoreStaffController {
 
     private final YxSystemStoreStaffService yxSystemStoreStaffService;

@@ -2,7 +2,6 @@ package co.yixiang.weixin.biz;
 
 import co.yixiang.common.security.annotation.EnableYxResourceServer;
 import co.yixiang.common.security.annotation.EnableCustomConfig;
-import co.yixiang.common.security.annotation.EnableYxFeignClients;
 //import co.yixiang.common.swagger.annotation.EnableCustomSwagger2;
 import org.springframework.boot.SpringApplication;
 import org.springframework.cloud.client.SpringCloudApplication;

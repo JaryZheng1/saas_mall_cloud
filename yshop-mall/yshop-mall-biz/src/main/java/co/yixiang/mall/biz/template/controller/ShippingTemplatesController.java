@@ -44,7 +44,7 @@ import java.util.List;
 @AllArgsConstructor
 @Api(tags = "运费模板管理")
 @RestController
-@RequestMapping("/api/yxShippingTemplates")
+@RequestMapping("/yxShippingTemplates")
 public class ShippingTemplatesController {
 
     private final YxShippingTemplatesService yxShippingTemplatesService;
@@ -73,7 +73,7 @@ public class ShippingTemplatesController {
     @PostMapping("/save/{id}")
     //@Log("新增/保存运费模板")
     @ApiOperation("新增/保存运费模板")
-    @PreAuthorize("hasAnyRole('admin','yxShippingTemplates:add','yxShippingTemplates:edit')")
+    @PreAuthorize("hasAnyAuthority('admin','yxShippingTemplates:add','yxShippingTemplates:edit')")
     public ResponseEntity<Object> create(@PathVariable Integer id,
                                          @Validated @RequestBody ShippingTemplatesDto shippingTemplatesDto){
         yxShippingTemplatesService.addAndUpdate(id,shippingTemplatesDto);

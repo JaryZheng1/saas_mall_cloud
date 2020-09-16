@@ -29,7 +29,7 @@ import java.util.Arrays;
 */
 @Api(tags = "充值管理管理")
 @RestController
-@RequestMapping("/api/yxUserRecharge")
+@RequestMapping("/yxUserRecharge")
 public class UserRechargeController {
 
     private final YxUserRechargeService yxUserRechargeService;

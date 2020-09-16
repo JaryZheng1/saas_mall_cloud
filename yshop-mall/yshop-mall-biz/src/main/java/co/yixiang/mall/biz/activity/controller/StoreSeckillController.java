@@ -70,7 +70,7 @@ public class StoreSeckillController {
     //@Log("列表")
     @ApiOperation(value = "列表")
     @GetMapping(value = "/yxStoreSeckill")
-    @PreAuthorize("hasAnyRole('admin','YXSTORESECKILL_ALL','YXSTORESECKILL_SELECT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTORESECKILL_ALL','YXSTORESECKILL_SELECT')")
     public ResponseEntity getYxStoreSeckills(YxStoreSeckillQueryCriteria criteria, Pageable pageable){
         return new ResponseEntity<>(yxStoreSeckillService.queryAll(criteria,pageable),HttpStatus.OK);
     }
@@ -80,7 +80,7 @@ public class StoreSeckillController {
     //@Log("发布")
     @ApiOperation(value = "发布")
     @PutMapping(value = "/yxStoreSeckill")
-    @PreAuthorize("hasAnyRole('admin','YXSTORESECKILL_ALL','YXSTORESECKILL_EDIT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTORESECKILL_ALL','YXSTORESECKILL_EDIT')")
     public ResponseEntity update(@Validated @RequestBody YxStoreSeckill resources){
         if(ObjectUtil.isNull(resources.getId())){
             return new ResponseEntity<>(yxStoreSeckillService.save(resources),HttpStatus.CREATED);
@@ -94,7 +94,7 @@ public class StoreSeckillController {
     //@Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreSeckill/{id}")
-    @PreAuthorize("hasAnyRole('admin','YXSTORESECKILL_ALL','YXSTORESECKILL_DELETE')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTORESECKILL_ALL','YXSTORESECKILL_DELETE')")
     public ResponseEntity delete(@PathVariable Integer id){
         yxStoreSeckillService.removeById(id);
         return new ResponseEntity(HttpStatus.OK);
@@ -103,7 +103,7 @@ public class StoreSeckillController {
     //@Log("新增秒杀")
     @ApiOperation(value = "新增秒杀")
     @PostMapping(value = "/yxStoreSeckill")
-    @PreAuthorize("hasAnyRole('admin','YXSTORESECKILL_ALL','YXSTORESECKILL_EDIT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTORESECKILL_ALL','YXSTORESECKILL_EDIT')")
     public ResponseEntity add(@Validated @RequestBody YxStoreSeckillDto resources){
         return new ResponseEntity<>(yxStoreSeckillService.saveSeckill(resources),HttpStatus.CREATED);
     }

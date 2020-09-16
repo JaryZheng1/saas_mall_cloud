@@ -86,7 +86,7 @@ public class JwtUser implements UserDetails {
         return enabled;
     }
 
-    public Collection getRoles() {
+    public Collection<String> getRoles() {
         return authorities.stream().map(GrantedAuthority::getAuthority).collect(Collectors.toSet());
     }
 }

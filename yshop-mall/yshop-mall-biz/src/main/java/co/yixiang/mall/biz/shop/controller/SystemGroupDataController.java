@@ -44,7 +44,7 @@ public class SystemGroupDataController {
     //@Log("查询数据配置")
     @ApiOperation(value = "查询数据配置")
     @GetMapping(value = "/yxSystemGroupData")
-    @PreAuthorize("hasAnyRole('admin','YXSYSTEMGROUPDATA_ALL','YXSYSTEMGROUPDATA_SELECT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMGROUPDATA_ALL','YXSYSTEMGROUPDATA_SELECT')")
     public ResponseEntity getYxSystemGroupDatas(YxSystemGroupDataQueryCriteria criteria,
                                                 Pageable pageable){
         Sort sort =  Sort.by(Sort.Direction.DESC, "sort");
@@ -59,7 +59,7 @@ public class SystemGroupDataController {
     @ApiOperation(value = "新增数据配置")
     @PostMapping(value = "/yxSystemGroupData")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
-    @PreAuthorize("hasAnyRole('admin','YXSYSTEMGROUPDATA_ALL','YXSYSTEMGROUPDATA_CREATE')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMGROUPDATA_ALL','YXSYSTEMGROUPDATA_CREATE')")
     public ResponseEntity create(@RequestBody String jsonStr){
         JSONObject jsonObject = JSON.parseObject(jsonStr);
         this.checkParam(jsonObject);
@@ -80,7 +80,7 @@ public class SystemGroupDataController {
     @ApiOperation(value = "修改数据配置")
     @PutMapping(value = "/yxSystemGroupData")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
-    @PreAuthorize("hasAnyRole('admin','YXSYSTEMGROUPDATA_ALL','YXSYSTEMGROUPDATA_EDIT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMGROUPDATA_ALL','YXSYSTEMGROUPDATA_EDIT')")
     public ResponseEntity update(@RequestBody String jsonStr){
         JSONObject jsonObject = JSON.parseObject(jsonStr);
         this.checkParam(jsonObject);
@@ -112,7 +112,7 @@ public class SystemGroupDataController {
     //@Log("删除数据配置")
     @ApiOperation(value = "删除数据配置")
     @DeleteMapping(value = "/yxSystemGroupData/{id}")
-    @PreAuthorize("hasAnyRole('admin','YXSYSTEMGROUPDATA_ALL','YXSYSTEMGROUPDATA_DELETE')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMGROUPDATA_ALL','YXSYSTEMGROUPDATA_DELETE')")
     public ResponseEntity delete(@PathVariable Integer id){
         yxSystemGroupDataService.removeById(id);
         return new ResponseEntity(HttpStatus.OK);

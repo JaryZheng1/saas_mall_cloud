@@ -36,7 +36,7 @@ import java.util.Arrays;
 @AllArgsConstructor
 @Api(tags = "sku规则管理")
 @RestController
-@RequestMapping("/api/yxStoreProductRule")
+@RequestMapping("/yxStoreProductRule")
 public class StoreProductRuleController {
 
     private final YxStoreProductRuleService yxStoreProductRuleService;
@@ -63,7 +63,7 @@ public class StoreProductRuleController {
     @PostMapping("/save/{id}")
     //@Log("新增/修改sku规则")
     @ApiOperation("新增/修改sku规则")
-    @PreAuthorize("hasAnyRole('admin','yxStoreProductRule:add','yxStoreProductRule:edit')")
+    @PreAuthorize("hasAnyAuthority('admin','yxStoreProductRule:add','yxStoreProductRule:edit')")
     public ResponseEntity<Object> create(@Validated @RequestBody YxStoreProductRule resources, @PathVariable Integer id){
         if(id != null && id > 0){
             resources.setId(id);

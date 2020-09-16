@@ -35,7 +35,7 @@ import java.util.Arrays;
 @AllArgsConstructor
 @Api(tags = "ProductRelation管理")
 @RestController
-@RequestMapping("/api/yxStoreProductRelation")
+@RequestMapping("/yxStoreProductRelation")
 public class YxStoreProductRelationController {
 
     private final YxStoreProductRelationService yxStoreProductRelationService;

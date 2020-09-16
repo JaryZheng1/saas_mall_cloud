@@ -102,7 +102,7 @@ public class StoreOrderController {
 
     @ApiOperation(value = "查询订单")
     @GetMapping(value = "/yxStoreOrder")
-    @PreAuthorize("hasAnyRole('admin','YXSTOREORDER_ALL','YXSTOREORDER_SELECT','YXEXPRESS_SELECT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_SELECT','YXEXPRESS_SELECT')")
     public ResponseEntity getYxStoreOrders(YxStoreOrderQueryCriteria criteria,
                                            Pageable pageable,
                                            @RequestParam(name = "orderStatus") String orderStatus,
@@ -115,7 +115,7 @@ public class StoreOrderController {
 
     @ApiOperation(value = "根据订单id获取订单详情")
     @GetMapping(value = "/getStoreOrderDetail/{id}")
-    @PreAuthorize("hasAnyRole('admin','YXSTOREORDER_ALL','YXSTOREORDER_SELECT','YXEXPRESS_SELECT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_SELECT','YXEXPRESS_SELECT')")
     public ResponseEntity getYxStoreOrders(@PathVariable Long id) {
         return new ResponseEntity<>(yxStoreOrderService.getOrderDetail(id), HttpStatus.OK);
     }
@@ -123,7 +123,7 @@ public class StoreOrderController {
 
     @ApiOperation(value = "发货")
     @PutMapping(value = "/yxStoreOrder")
-    @PreAuthorize("hasAnyRole('admin','YXSTOREORDER_ALL','YXSTOREORDER_EDIT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_EDIT')")
     public ResponseEntity update(@Validated @RequestBody YxStoreOrder resources) {
         if (StrUtil.isBlank(resources.getDeliveryName())) {
             throw new BadRequestException("请选择快递公司");
@@ -139,7 +139,7 @@ public class StoreOrderController {
 
     @ApiOperation(value = "订单核销")
     @PutMapping(value = "/yxStoreOrder/check")
-    @PreAuthorize("hasAnyRole('admin','YXSTOREORDER_ALL','YXSTOREORDER_EDIT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_EDIT')")
     public ResponseEntity check(@Validated @RequestBody YxStoreOrder resources) {
         if (StrUtil.isBlank(resources.getVerifyCode())) {
             throw new BadRequestException("核销码不能为空");
@@ -161,7 +161,7 @@ public class StoreOrderController {
 
     @ApiOperation(value = "退款")
     @PostMapping(value = "/yxStoreOrder/refund")
-    @PreAuthorize("hasAnyRole('admin','YXSTOREORDER_ALL','YXSTOREORDER_EDIT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_EDIT')")
     public ResponseEntity refund(@Validated @RequestBody YxStoreOrder resources) {
         yxStoreOrderService.orderRefund(resources.getOrderId(),resources.getPayPrice(),
                 ShopCommonEnum.AGREE_1.getValue());
@@ -173,7 +173,7 @@ public class StoreOrderController {
     //@Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreOrder/{id}")
-    @PreAuthorize("hasAnyRole('admin','YXSTOREORDER_ALL','YXSTOREORDER_DELETE')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_DELETE')")
     public ResponseEntity delete(@PathVariable Integer id) {
         yxStoreOrderService.removeById(id);
         return new ResponseEntity(HttpStatus.OK);
@@ -183,7 +183,7 @@ public class StoreOrderController {
     //@Log("修改订单")
     @ApiOperation(value = "修改订单")
     @PostMapping(value = "/yxStoreOrder/edit")
-    @PreAuthorize("hasAnyRole('admin','YXSTOREORDER_ALL','YXSTOREORDER_EDIT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_EDIT')")
     public ResponseEntity editOrder(@RequestBody YxStoreOrder resources) {
         if (ObjectUtil.isNull(resources.getPayPrice())) {
             throw new BadRequestException("请输入支付金额");
@@ -210,7 +210,7 @@ public class StoreOrderController {
     //@Log("修改订单备注")
     @ApiOperation(value = "修改订单备注")
     @PostMapping(value = "/yxStoreOrder/remark")
-    @PreAuthorize("hasAnyRole('admin','YXSTOREORDER_ALL','YXSTOREORDER_EDIT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_EDIT')")
     public ResponseEntity editOrderRemark(@RequestBody YxStoreOrder resources) {
         if (StrUtil.isBlank(resources.getRemark())) {
             throw new BadRequestException("请输入备注");
@@ -238,7 +238,7 @@ public class StoreOrderController {
     //@Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/yxStoreOrder/download")
-    @PreAuthorize("hasAnyRole('admin','YXSTOREORDER_SELECT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_SELECT')")
     public void download(HttpServletResponse response,
                          YxStoreOrderQueryCriteria criteria,
                          Pageable pageable,

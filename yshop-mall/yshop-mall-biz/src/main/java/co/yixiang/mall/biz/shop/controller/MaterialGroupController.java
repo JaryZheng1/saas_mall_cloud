@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.*;
 */
 @Api(tags = "商城:素材分组管理")
 @RestController
-@RequestMapping("/api/materialgroup")
+@RequestMapping("/materialgroup")
 public class MaterialGroupController {
 
     private final YxMaterialGroupService yxMaterialGroupService;
