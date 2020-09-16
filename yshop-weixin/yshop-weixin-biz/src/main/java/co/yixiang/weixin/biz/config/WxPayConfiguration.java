@@ -5,10 +5,10 @@
  */
 package co.yixiang.weixin.biz.config;
 
-import co.yixiang.enums.PayMethodEnum;
-import co.yixiang.utils.RedisUtil;
-import co.yixiang.utils.RedisUtils;
-import co.yixiang.utils.ShopKeyUtils;
+import co.yixiang.common.core.enums.PayMethodEnum;
+import co.yixiang.common.core.utils.ShopKeyUtils;
+import co.yixiang.common.redis.utils.RedisUtil;
+import co.yixiang.common.redis.utils.RedisUtils;
 import com.github.binarywang.wxpay.config.WxPayConfig;
 import com.github.binarywang.wxpay.service.WxPayService;
 import com.github.binarywang.wxpay.service.impl.WxPayServiceImpl;
