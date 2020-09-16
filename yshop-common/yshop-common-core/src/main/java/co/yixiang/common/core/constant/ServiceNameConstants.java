@@ -18,7 +18,11 @@ public class ServiceNameConstants
     public static final String SYSTEM_SERVICE = "yshop-upms";
 
     /**
-     * 系统模块的serviceid
+     * 商城模块的serviceid
      */
     public static final String MALL_SERVICE = "yshop-mall";
+    /**
+     * 微信模块的serviceid
+     */
+    public static final String WEIXIN_SERVICE = "yshop-weixin";
 }

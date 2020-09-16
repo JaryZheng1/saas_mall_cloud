@@ -37,6 +37,7 @@
         <mybatis-plus.version>3.3.1</mybatis-plus.version>
         <mybatis-plus-boot-starter.version>3.2.0</mybatis-plus-boot-starter.version>
         <hutool.version>5.2.5</hutool.version>
+        <weixin-java.version>3.9.0</weixin-java.version>
     </properties>
 
     <!-- 依赖声明 -->

@@ -2,15 +2,12 @@ package co.yixiang.upms.common.system.hystrix;
 
 
 import co.yixiang.common.core.domain.R;
-import co.yixiang.upms.common.system.dto.UserDto;
 import co.yixiang.upms.common.system.feign.RemoteUserService;
 import co.yixiang.upms.common.system.vo.UserInfo;
 import feign.hystrix.FallbackFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
-
-import java.util.Map;
 
 /**
  * 用户服务降级处理

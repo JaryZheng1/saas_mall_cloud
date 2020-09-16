@@ -21,7 +21,7 @@
         </dependency>
         <dependency>
             <groupId>co.yixiang</groupId>
-            <artifactId>yshop-common-core</artifactId>
+            <artifactId>yshop-common-redis</artifactId>
         </dependency>
     </dependencies>
 
