@@ -3,16 +3,16 @@ package co.yixiang.common.security.utils;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.utils.SpringContextHolder;
 import co.yixiang.common.security.domain.JwtUser;
+import co.yixiang.common.security.service.MyUserDetailsService;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 /**
  * 权限获取工具类
- * 
+ *
  * @author yshop
  */
 public class SecurityUtils
@@ -24,7 +24,7 @@ public class SecurityUtils
         }
         if (authentication.getPrincipal() instanceof UserDetails) {
             UserDetails userDetails = (UserDetails) authentication.getPrincipal();
-            UserDetailsService userDetailsService = SpringContextHolder.getBean(UserDetailsService.class);
+            MyUserDetailsService userDetailsService = SpringContextHolder.getBean(MyUserDetailsService.class);
             return userDetailsService.loadUserByUsername(userDetails.getUsername());
         }
         throw new BadRequestException(HttpStatus.UNAUTHORIZED, "找不到当前登录的信息");
@@ -99,7 +99,7 @@ public class SecurityUtils
 
     /**
      * 是否为管理员
-     * 
+     *
      * @param userId 用户ID
      * @return 结果
      */

@@ -1,18 +1,17 @@
 package co.yixiang.auth.config;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import javax.sql.DataSource;
-
 import co.yixiang.auth.exception.CustomWebResponseExceptionTranslator;
+import co.yixiang.common.core.constant.CacheConstants;
+import co.yixiang.common.core.constant.SecurityConstants;
 import co.yixiang.common.security.domain.JwtUser;
+import co.yixiang.common.security.service.MyUserDetailsService;
+import co.yixiang.common.security.service.RedisClientDetailsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.oauth2.common.DefaultOAuth2AccessToken;
 import org.springframework.security.oauth2.config.annotation.configurers.ClientDetailsServiceConfigurer;
 import org.springframework.security.oauth2.config.annotation.web.configuration.AuthorizationServerConfigurerAdapter;
@@ -22,13 +21,14 @@ import org.springframework.security.oauth2.config.annotation.web.configurers.Aut
 import org.springframework.security.oauth2.provider.token.TokenEnhancer;
 import org.springframework.security.oauth2.provider.token.TokenStore;
 import org.springframework.security.oauth2.provider.token.store.redis.RedisTokenStore;
-import co.yixiang.common.core.constant.CacheConstants;
-import co.yixiang.common.core.constant.SecurityConstants;
-import co.yixiang.common.security.service.RedisClientDetailsService;
+
+import javax.sql.DataSource;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * OAuth2 认证服务配置
- * 
+ *
  * @author yshop
  */
 @Configuration
@@ -45,7 +45,7 @@ public class AuthServerConfig extends AuthorizationServerConfigurerAdapter
     private RedisConnectionFactory redisConnectionFactory;
 
     @Autowired
-    private UserDetailsService userDetailsService;
+    private MyUserDetailsService userDetailsService;
 
     @Autowired
     private TokenEnhancer tokenEnhancer;

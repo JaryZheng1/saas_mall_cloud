@@ -2,7 +2,7 @@ package co.yixiang.common.core.constant;
 
 /**
  * 权限相关通用常量
- * 
+ *
  * @author yshop
  */
 public class SecurityConstants
@@ -21,6 +21,11 @@ public class SecurityConstants
      * 注销token url
      */
     public static final String TOKEN_LOGOUT = "/token/logout";
+
+    /**
+     * 自定义登录URL
+     */
+    public static final String MOBILE_TOKEN_URL = "/app/token/*";
 
     /**
      * 用户ID字段

@@ -6,26 +6,24 @@
  * 购买后可获得全部源代码（禁止转卖、分享、上传到码云、github等开源平台）
  * 一经发现盗用、分享等行为，将追究法律责任，后果自负
  */
-package co.yixiang.common.security.service;
+package co.yixiang.common.security.service.impl;
 
 import co.yixiang.common.core.domain.R;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.security.domain.JwtUser;
+import co.yixiang.common.security.service.MyUserDetailsService;
 import co.yixiang.upms.common.system.dto.DeptSmallDto;
 import co.yixiang.upms.common.system.dto.JobSmallDto;
 import co.yixiang.upms.common.system.dto.UserDto;
 import co.yixiang.upms.common.system.feign.RemoteUserService;
 import co.yixiang.upms.common.system.vo.UserInfo;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.AllArgsConstructor;
+import org.springframework.cache.CacheManager;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Propagation;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -34,13 +32,14 @@ import java.util.stream.Collectors;
  * @author hupeng
  * @date 2018-11-22
  */
-@Service("userDetailsService")
-public class UserDetailsServiceImpl implements UserDetailsService {
+@Service
+@AllArgsConstructor
+public class MyUserDetailsServiceImpl implements MyUserDetailsService {
 
 
-    @Autowired
-    private RemoteUserService remoteUserService;
+    private final RemoteUserService remoteUserService;
 
+    private final CacheManager cacheManager;
     @Override
     public UserDetails loadUserByUsername(String username){
         R<UserInfo> userInfo = remoteUserService.getUserInfo(username);
@@ -79,4 +78,11 @@ public class UserDetailsServiceImpl implements UserDetailsService {
                 user.getLastPasswordResetTime()
         );
     }
+
+    @Override
+    public UserDetails loadUserByApp(String code) {
+        return null;
+    }
+
+
 }
