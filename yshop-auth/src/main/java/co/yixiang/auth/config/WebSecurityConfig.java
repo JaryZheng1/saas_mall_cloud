@@ -1,16 +1,12 @@
 package co.yixiang.auth.config;
 
 import co.yixiang.auth.handler.AppLoginSuccessHandler;
-import co.yixiang.common.security.app.AppAuthenticationProvider;
 import co.yixiang.common.security.app.AppSecurityConfigurer;
-import co.yixiang.common.security.service.MyUserDetailsService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.SneakyThrows;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.AuthenticationProvider;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -32,8 +28,6 @@ import org.springframework.security.web.authentication.AuthenticationSuccessHand
 @EnableGlobalMethodSecurity(prePostEnabled = true, securedEnabled = true, jsr250Enabled = true)
 public class WebSecurityConfig extends WebSecurityConfigurerAdapter
 {
-    @Autowired
-    private MyUserDetailsService userDetailsService;
 
     @Bean
     public PasswordEncoder passwordEncoder()
@@ -41,12 +35,14 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter
         return new BCryptPasswordEncoder();
     }
 
+
     @Bean
     @Override
-    public AuthenticationManager authenticationManagerBean() throws Exception
-    {
+    @SneakyThrows
+    public AuthenticationManager authenticationManagerBean() {
         return super.authenticationManagerBean();
     }
+
 
     @Bean
     public AuthenticationSuccessHandler appLoginSuccessHandler() {
@@ -58,22 +54,6 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter
         return new GrantedAuthorityDefaults("");
     }
 
-    @Override
-    protected void configure(AuthenticationManagerBuilder auth) throws Exception
-    {
-        auth.userDetailsService(userDetailsService).passwordEncoder(passwordEncoder()).and()
-                //添加自定义的认证管理类
-                .authenticationProvider(authenticationProvider());
-    }
-    /**
-     * @Description Spring security认证Bean
-     * @Version  1.0
-     */
-    @Bean
-    public AuthenticationProvider authenticationProvider(){
-        AuthenticationProvider authenticationProvider = new AppAuthenticationProvider();
-        return authenticationProvider;
-    }
 
     @Override
     protected void configure(HttpSecurity http) throws Exception
