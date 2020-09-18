@@ -38,6 +38,10 @@
         <mybatis-plus-boot-starter.version>3.2.0</mybatis-plus-boot-starter.version>
         <hutool.version>5.2.5</hutool.version>
         <weixin-java.version>3.9.0</weixin-java.version>
+        <druid.version>1.1.10</druid.version>
+        <jedis.version>2.9.1</jedis.version>
+        <aliyun.java.sdk.core.version>4.0.3</aliyun.java.sdk.core.version>
+
     </properties>
 
     <!-- 依赖声明 -->
@@ -105,6 +109,11 @@
                 <version>${kaptcha.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>redis.clients</groupId>
+                <artifactId>jedis</artifactId>
+                <version>${jedis.version}</version>
+            </dependency>
             <!-- pagehelper 分页插件 -->
             <dependency>
                 <groupId>com.github.pagehelper</groupId>
@@ -154,7 +163,21 @@
                 <version>${common-pool.version}</version>
             </dependency>
 
-
+            <dependency>
+                <groupId>com.github.binarywang</groupId>
+                <artifactId>weixin-java-mp</artifactId>
+                <version>${weixin-java.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.binarywang</groupId>
+                <artifactId>weixin-java-pay</artifactId>
+                <version>${weixin-java.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.binarywang</groupId>
+                <artifactId>wx-java-miniapp-spring-boot-starter</artifactId>
+                <version>${weixin-java.version}</version>
+            </dependency>
             <!--hutool-->
             <dependency>
                 <groupId>cn.hutool</groupId>
@@ -167,6 +190,13 @@
                 <artifactId>mybatis-plus-extension</artifactId>
                 <version>${mybatis-plus.version}</version>
             </dependency>
+            <!-- druid数据源驱动 -->
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>druid-spring-boot-starter</artifactId>
+                <version>${druid.version}</version>
+            </dependency>
+
 
             <!--mybatis-->
             <dependency>
@@ -233,7 +263,12 @@
                 <artifactId>yshop-weixin-common</artifactId>
                 <version>${yshop.version}</version>
             </dependency>
-
+            <!--商城依赖模块-->
+            <dependency>
+                <groupId>co.yixiang</groupId>
+                <artifactId>yshop-mall-biz</artifactId>
+                <version>${yshop.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -245,6 +280,7 @@
         <module>yshop-mall</module>
         <module>yshop-weixin</module>
         <module>yshop-generator</module>
+        <module>yshop-web</module>
     </modules>
     <packaging>pom</packaging>
 

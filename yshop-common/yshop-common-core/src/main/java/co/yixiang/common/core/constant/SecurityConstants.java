@@ -25,7 +25,7 @@ public class SecurityConstants
     /**
      * 自定义登录URL
      */
-    public static final String MOBILE_TOKEN_URL = "/app/token/*";
+    public static final String MOBILE_TOKEN_URL = "/app/token/login";
 
     /**
      * 用户ID字段

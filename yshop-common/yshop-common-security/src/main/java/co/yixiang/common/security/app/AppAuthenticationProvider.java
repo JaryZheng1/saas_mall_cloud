@@ -1,7 +1,6 @@
 package co.yixiang.common.security.app;
 
 import co.yixiang.common.security.service.MyUserDetailsService;
-import co.yixiang.common.security.utils.PreAuthenticationChecks;
 import co.yixiang.common.security.utils.SecurityMessageSourceUtil;
 import lombok.Getter;
 import lombok.Setter;

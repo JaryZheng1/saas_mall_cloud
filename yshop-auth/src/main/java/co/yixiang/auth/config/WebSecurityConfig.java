@@ -62,6 +62,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter
         .authorizeRequests()
         .antMatchers(
             "/actuator/**",
+            "/app/token/**",
             "/oauth/*",
             "/token/**").permitAll()
         .anyRequest().authenticated()
