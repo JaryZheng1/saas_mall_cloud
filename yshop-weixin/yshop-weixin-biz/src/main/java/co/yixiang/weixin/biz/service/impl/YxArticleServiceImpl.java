@@ -48,8 +48,6 @@ public class YxArticleServiceImpl extends BaseServiceImpl<ArticleMapper, YxArtic
 
     private final IGenerator generator;
     private final ArticleMapper articleMapper;
-    @Value("${file.path}")
-    private String uploadDirStr;
 
     public YxArticleServiceImpl(IGenerator generator,ArticleMapper articleMapper) {
         this.generator = generator;

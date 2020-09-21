@@ -12,6 +12,8 @@ import co.yixiang.common.core.domain.R;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.security.domain.JwtUser;
 import co.yixiang.common.security.service.MyUserDetailsService;
+import co.yixiang.mall.common.system.feign.RemoteAppUserService;
+import co.yixiang.mall.common.system.vo.LoginParam;
 import co.yixiang.upms.common.system.dto.DeptSmallDto;
 import co.yixiang.upms.common.system.dto.JobSmallDto;
 import co.yixiang.upms.common.system.dto.UserDto;
@@ -38,6 +40,8 @@ public class MyUserDetailsServiceImpl implements MyUserDetailsService {
 
 
     private final RemoteUserService remoteUserService;
+
+    private final RemoteAppUserService remoteAppUserService;
 
     private final CacheManager cacheManager;
     @Override
@@ -81,6 +85,8 @@ public class MyUserDetailsServiceImpl implements MyUserDetailsService {
 
     @Override
     public UserDetails loadUserByApp(String code) {
+        LoginParam loginParam =new LoginParam();
+        remoteAppUserService.wxappAuth(loginParam);
         return null;
     }
 

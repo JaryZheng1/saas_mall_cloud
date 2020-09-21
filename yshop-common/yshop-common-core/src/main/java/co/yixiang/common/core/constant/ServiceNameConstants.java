@@ -20,7 +20,12 @@ public class ServiceNameConstants
     /**
      * 商城模块的serviceid
      */
-    public static final String MALL_SERVICE = "yshop-mall";
+    public static final String SHOP_SERVICE = "yshop-shop";
+
+    /**
+     * 商城APP模块的serviceid
+     */
+    public static final String APP_SERVICE = "yshop-app";
     /**
      * 微信模块的serviceid
      */
