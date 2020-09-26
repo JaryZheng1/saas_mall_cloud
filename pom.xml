@@ -280,7 +280,6 @@
         <module>yshop-mall</module>
         <module>yshop-weixin</module>
         <module>yshop-generator</module>
-        <module>yshop-web</module>
     </modules>
     <packaging>pom</packaging>
 

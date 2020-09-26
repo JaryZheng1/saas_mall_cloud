@@ -44,5 +44,6 @@ security:
         - /v2/api-docs
         - /actuator/**
         - /user/info/*
+        - /api/auth/**
         - /operlog
         - /logininfor

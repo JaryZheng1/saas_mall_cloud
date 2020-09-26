@@ -1,6 +1,0 @@
-2020-09-15 20:32:30,072 INFO Current addressing mode selection : StandaloneMemberLookup
-
-2020-09-15 20:32:30,076 WARN [serverlist] updated to : [Member{ip='192.168.31.223', port=8848, state=UP, extendInfo={adWeight=0, raftPort=7848, site=unknow, weight=1}}]
-
-2020-09-15 20:32:32,585 INFO This node is ready to provide external services
-

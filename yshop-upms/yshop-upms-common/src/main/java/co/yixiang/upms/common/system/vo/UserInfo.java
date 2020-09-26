@@ -6,6 +6,7 @@ package co.yixiang.upms.common.system.vo;
 import co.yixiang.upms.common.system.dto.UserDto;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 import java.io.Serializable;
 import java.util.Set;
@@ -17,6 +18,7 @@ import java.util.Set;
  */
 @Getter
 @Setter
+@ToString
 public class UserInfo implements Serializable {
     private static final long serialVersionUID = 1L;
 

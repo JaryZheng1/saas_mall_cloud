@@ -4,14 +4,11 @@ package co.yixiang.upms.common.system.feign;
 
 import co.yixiang.common.core.constant.ServiceNameConstants;
 import co.yixiang.common.core.domain.R;
-import co.yixiang.upms.common.system.dto.UserDto;
 import co.yixiang.upms.common.system.hystrix.RemoteUserFallbackFactory;
 import co.yixiang.upms.common.system.vo.UserInfo;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-
-import java.util.Map;
 
 /**
  * 用户服务

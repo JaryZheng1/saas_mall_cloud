@@ -1,9 +1,11 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-  co.yixiang.common.security.service.impl.MyUserDetailsServiceImpl,\
+  co.yixiang.common.security.service.UsernameUserDetailService,\
+  co.yixiang.common.security.service.PhoneUserDetailService,\
   co.yixiang.common.security.service.ElPermissionService,\
   co.yixiang.common.security.config.MethodSecurityConfig,\
   co.yixiang.common.security.handler.CustomAccessDeniedHandler,\
   co.yixiang.common.security.handler.GlobalExceptionHandler,\
-  co.yixiang.common.security.config.AuthIgnoreConfig
+  co.yixiang.common.security.config.AuthIgnoreConfig,\
+  co.yixiang.common.security.service.RedisClientDetailsService
 
 

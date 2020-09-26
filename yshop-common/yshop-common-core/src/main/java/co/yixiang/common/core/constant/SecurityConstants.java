@@ -38,25 +38,25 @@ public class SecurityConstants
     public static final String DETAILS_USERNAME = "username";
 
     /**
-     * sys_oauth_client_details 表的字段，不包括client_id、client_secret
+     * 认证类型参数 key
      */
-    public static final String CLIENT_FIELDS = "client_id, client_secret, resource_ids, scope, "
-            + "authorized_grant_types, web_server_redirect_uri, authorities, access_token_validity, "
-            + "refresh_token_validity, additional_information, autoapprove";
+    public static final String  GRANT_TYPE = "grant_type";
+
+
 
     /**
-     * JdbcClientDetailsService 查询语句
+     * 密码模式
      */
-    public static final String BASE_FIND_STATEMENT = "select " + CLIENT_FIELDS + " from sys_oauth_client_details";
+    public static final String PASSWORD = "password";
 
     /**
-     * 按条件client_id 查询
+     * 登录类型
      */
-    public static final String DEFAULT_SELECT_STATEMENT = BASE_FIND_STATEMENT + " where client_id = ?";
+    public static final String LOGIN_TYPE = "login_type";
 
-    /**
-     * 默认的查询语句
-     */
-    public static final String DEFAULT_FIND_STATEMENT = BASE_FIND_STATEMENT + " order by client_id";
+    public static final String APP_LOGIN = "app_login";
+
+
+
 
 }

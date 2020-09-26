@@ -12,8 +12,6 @@ import org.springframework.stereotype.Component;
  * 
  * @author yshop
  **/
-//.@Component
-//@Configurable
 @Configuration
 @ConfigurationProperties(prefix = "security.oauth2.ignore")
 public class AuthIgnoreConfig

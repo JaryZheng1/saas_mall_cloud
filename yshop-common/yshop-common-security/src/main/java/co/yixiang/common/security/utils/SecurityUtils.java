@@ -3,7 +3,8 @@ package co.yixiang.common.security.utils;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.utils.SpringContextHolder;
 import co.yixiang.common.security.domain.JwtUser;
-import co.yixiang.common.security.service.MyUserDetailsService;
+//import co.yixiang.common.security.service.MyUserDetailsService;
+import co.yixiang.common.security.service.BaseUserDetailService;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -24,7 +25,7 @@ public class SecurityUtils
         }
         if (authentication.getPrincipal() instanceof UserDetails) {
             UserDetails userDetails = (UserDetails) authentication.getPrincipal();
-            MyUserDetailsService userDetailsService = SpringContextHolder.getBean(MyUserDetailsService.class);
+            BaseUserDetailService userDetailsService = SpringContextHolder.getBean(BaseUserDetailService.class);
             return userDetailsService.loadUserByUsername(userDetails.getUsername());
         }
         throw new BadRequestException(HttpStatus.UNAUTHORIZED, "找不到当前登录的信息");

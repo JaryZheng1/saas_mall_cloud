@@ -18,12 +18,7 @@ mybatis-plus:
       id-type: auto
       logic-delete-value: 1
       logic-not-delete-value: 0
-file:
-  path: D:\yshop\file\
-  avatar: D:\yshop\avatar\
-  # 文件大小 /M
-  maxSize: 100
-  avatarMaxSize: 5
+
 # swagger 配置
 swagger:
   title: 系统模块接口文档

@@ -4,11 +4,12 @@ import co.yixiang.auth.exception.CustomWebResponseExceptionTranslator;
 import co.yixiang.common.core.constant.CacheConstants;
 import co.yixiang.common.core.constant.SecurityConstants;
 import co.yixiang.common.security.domain.JwtUser;
-import co.yixiang.common.security.service.MyUserDetailsService;
 import co.yixiang.common.security.service.RedisClientDetailsService;
+import co.yixiang.common.security.service.UsernameUserDetailService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -18,13 +19,17 @@ import org.springframework.security.oauth2.config.annotation.web.configuration.A
 import org.springframework.security.oauth2.config.annotation.web.configuration.EnableAuthorizationServer;
 import org.springframework.security.oauth2.config.annotation.web.configurers.AuthorizationServerEndpointsConfigurer;
 import org.springframework.security.oauth2.config.annotation.web.configurers.AuthorizationServerSecurityConfigurer;
+import org.springframework.security.oauth2.provider.OAuth2RequestFactory;
+import org.springframework.security.oauth2.provider.password.ResourceOwnerPasswordTokenGranter;
+import org.springframework.security.oauth2.provider.request.DefaultOAuth2RequestFactory;
+import org.springframework.security.oauth2.provider.token.DefaultTokenServices;
 import org.springframework.security.oauth2.provider.token.TokenEnhancer;
 import org.springframework.security.oauth2.provider.token.TokenStore;
 import org.springframework.security.oauth2.provider.token.store.redis.RedisTokenStore;
 
-import javax.sql.DataSource;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * OAuth2 认证服务配置
@@ -38,17 +43,18 @@ public class AuthServerConfig extends AuthorizationServerConfigurerAdapter
     @Autowired
     private AuthenticationManager authenticationManager;
 
-    @Autowired
-    private DataSource dataSource;
 
     @Autowired
     private RedisConnectionFactory redisConnectionFactory;
 
     @Autowired
-    private MyUserDetailsService userDetailsService;
+    private UsernameUserDetailService userDetailsService;
 
     @Autowired
     private TokenEnhancer tokenEnhancer;
+
+    @Autowired
+    private RedisClientDetailsService redisClientDetailsService;
 
     /**
      * 定义授权和令牌端点以及令牌服务
@@ -82,14 +88,7 @@ public class AuthServerConfig extends AuthorizationServerConfigurerAdapter
         oauthServer.allowFormAuthenticationForClients().checkTokenAccess("permitAll()");
     }
 
-    /**
-     * 声明 ClientDetails实现
-     */
-    public RedisClientDetailsService clientDetailsService()
-    {
-        RedisClientDetailsService clientDetailsService = new RedisClientDetailsService(dataSource);
-        return clientDetailsService;
-    }
+
 
     /**
      * 配置客户端详情
@@ -97,7 +96,7 @@ public class AuthServerConfig extends AuthorizationServerConfigurerAdapter
     @Override
     public void configure(ClientDetailsServiceConfigurer clients) throws Exception
     {
-        clients.withClientDetails(clientDetailsService());
+        clients.withClientDetails(redisClientDetailsService);
     }
 
     /**
@@ -108,6 +107,8 @@ public class AuthServerConfig extends AuthorizationServerConfigurerAdapter
     {
         RedisTokenStore tokenStore = new RedisTokenStore(redisConnectionFactory);
         tokenStore.setPrefix(CacheConstants.OAUTH_ACCESS);
+        // 解决每次生成的 token都一样的问题
+        tokenStore.setAuthenticationKeyGenerator(oAuth2Authentication -> UUID.randomUUID().toString());
         return tokenStore;
     }
 
@@ -129,4 +130,30 @@ public class AuthServerConfig extends AuthorizationServerConfigurerAdapter
             return accessToken;
         };
     }
+
+
+    @Bean
+    @Primary
+    public DefaultTokenServices defaultTokenServices() {
+        DefaultTokenServices tokenServices = new DefaultTokenServices();
+
+        tokenServices.setTokenStore(tokenStore());
+        tokenServices.setSupportRefreshToken(true);
+        tokenServices.setClientDetailsService(redisClientDetailsService);
+        return tokenServices;
+    }
+
+
+    @Bean
+    public ResourceOwnerPasswordTokenGranter resourceOwnerPasswordTokenGranter(AuthenticationManager authenticationManager, OAuth2RequestFactory oAuth2RequestFactory) {
+        DefaultTokenServices defaultTokenServices = defaultTokenServices();
+        return new ResourceOwnerPasswordTokenGranter(authenticationManager, defaultTokenServices, redisClientDetailsService, oAuth2RequestFactory);
+    }
+
+    @Bean
+    public DefaultOAuth2RequestFactory oAuth2RequestFactory() {
+        return new DefaultOAuth2RequestFactory(redisClientDetailsService);
+    }
+
+
 }

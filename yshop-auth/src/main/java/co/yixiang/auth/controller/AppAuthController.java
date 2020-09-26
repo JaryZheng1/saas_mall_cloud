@@ -1,0 +1,106 @@
+package co.yixiang.auth.controller;
+
+import co.yixiang.common.core.api.ApiResult;
+import co.yixiang.common.core.api.YshopException;
+import co.yixiang.common.core.constant.SecurityConstants;
+import co.yixiang.common.core.utils.ServletUtils;
+import co.yixiang.common.security.service.RedisClientDetailsService;
+import co.yixiang.mall.common.order.domain.YxExpress;
+import co.yixiang.mall.common.user.domain.YxUser;
+import co.yixiang.mall.common.user.feign.RemoteMemberUserService;
+import co.yixiang.mall.common.user.param.HLoginParam;
+import co.yixiang.mall.common.user.param.LoginParam;
+import co.yixiang.upms.common.system.feign.RemoteUserService;
+import com.sun.javafx.binding.StringConstant;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.oauth2.common.OAuth2AccessToken;
+import org.springframework.security.oauth2.provider.ClientDetails;
+import org.springframework.security.oauth2.provider.TokenRequest;
+import org.springframework.security.oauth2.provider.password.ResourceOwnerPasswordTokenGranter;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.servlet.http.HttpServletRequest;
+import java.security.Principal;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * 身份信息获取
+ * 
+ * @author yshop
+ */
+@RestController
+@RequestMapping("/oauth")
+public class AppAuthController
+{
+    private static final String USERNAME = "username";
+    private static final String PASSWORD = "password";
+
+    @Autowired
+    private RemoteMemberUserService remoteMemberUserService;
+    @Autowired
+    private RedisClientDetailsService redisClientDetailsService;
+    @Autowired
+    private ResourceOwnerPasswordTokenGranter granter;
+
+    /**
+     * H5登陆
+     * @param loginParam
+     * @return
+     */
+    @PostMapping(value = "/login")
+    public ApiResult<OAuth2AccessToken> login(@Validated @RequestBody HLoginParam loginParam){
+
+
+        //去请求原有的逻辑获取用户信息
+        ApiResult<YxUser> yxUserApiResult = remoteMemberUserService.HLogin(loginParam);
+
+        if(yxUserApiResult.getStatus() != 200){
+            throw new YshopException(yxUserApiResult.getMsg());
+        }
+
+        //然后根据移动端用户信息账号密码去手动发起oauth2
+        OAuth2AccessToken auth2AccessToken = this.getOauth2AccessToken(loginParam.getUsername(),loginParam.getPassword());
+
+        return ApiResult.ok(auth2AccessToken).setMsg("登陆成功");
+
+    }
+
+
+    /**
+     * 手动创建token
+     * @param username
+     * @param password
+     * @return
+     */
+    private OAuth2AccessToken getOauth2AccessToken(String username,String password){
+        final HttpServletRequest httpServletRequest = ServletUtils.getRequest();
+        httpServletRequest.setAttribute(SecurityConstants.LOGIN_TYPE, SecurityConstants.APP_LOGIN);
+        String loginClientId = "yshop";
+        ClientDetails clientDetails = null;
+        try {
+            clientDetails = redisClientDetailsService.loadClientByClientId(loginClientId);
+        } catch (Exception e) {
+            throw new YshopException("获取移动端登录可用的Client失败");
+        }
+        if (clientDetails == null) {
+            throw new YshopException("未找到移动端登录可用的Client");
+        }
+        Map<String, String> requestParameters = new HashMap<>(5);
+        requestParameters.put(SecurityConstants.GRANT_TYPE, SecurityConstants.PASSWORD);
+        requestParameters.put(USERNAME, username);
+        requestParameters.put(PASSWORD, password);
+
+        String grantTypes = String.join(",", clientDetails.getAuthorizedGrantTypes());
+        TokenRequest tokenRequest = new TokenRequest(requestParameters, clientDetails.getClientId(),
+                clientDetails.getScope(),
+                grantTypes);
+        return granter.grant(SecurityConstants.PASSWORD, tokenRequest);
+    }
+
+}
