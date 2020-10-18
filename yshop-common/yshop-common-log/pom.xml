@@ -8,20 +8,23 @@
         <version>1.0.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
-    
+
     <artifactId>yshop-common-log</artifactId>
-	
+
     <description>
         yshop-common-log日志记录
     </description>
 
     <dependencies>
-		
+
         <!-- yshop Common Security -->
         <dependency>
             <groupId>co.yixiang</groupId>
             <artifactId>yshop-common-security</artifactId>
         </dependency>
-        
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-upms-common</artifactId>
+        </dependency>
     </dependencies>
 </project>

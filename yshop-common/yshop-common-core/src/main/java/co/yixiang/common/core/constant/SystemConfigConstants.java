@@ -48,7 +48,7 @@ public class SystemConfigConstants {
     public final static String WXPAY_MCHKEY="wxpay_mchKey";
     public final static String WX_NATIVE_APP_APPID="wx_native_app_appId";
     public final static String EXP_APPID = "exp_appId";
-
+    public final static String UNI_SITE_URL="uni_site_url";
 
     //播放状态变化事件，detail = {code}
     public static final String BINDSTATECHANGE = "bindstatechange";

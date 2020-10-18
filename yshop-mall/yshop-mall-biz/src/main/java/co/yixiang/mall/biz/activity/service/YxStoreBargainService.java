@@ -17,7 +17,6 @@ import co.yixiang.mall.common.activity.vo.BargainCountVo;
 import co.yixiang.mall.common.activity.vo.BargainVo;
 import co.yixiang.mall.common.activity.vo.TopCountVo;
 import co.yixiang.mall.common.activity.vo.YxStoreBargainQueryVo;
-import co.yixiang.mall.common.user.domain.YxUser;
 import org.springframework.data.domain.Pageable;
 
 import javax.servlet.http.HttpServletResponse;
@@ -80,10 +79,10 @@ public interface YxStoreBargainService  extends BaseService<YxStoreBargain> {
     /**
      * 砍价详情
      * @param id 砍价id
-     * @param yxUser 用户
+     * @param uid 用户
      * @return BargainVo
      */
-    BargainVo getDetail(Long id, YxUser yxUser);
+    BargainVo getDetail(Long id, Long uid);
 
 
     /**

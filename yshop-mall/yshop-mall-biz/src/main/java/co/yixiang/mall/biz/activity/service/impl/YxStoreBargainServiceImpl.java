@@ -22,6 +22,7 @@ import co.yixiang.mall.biz.activity.service.YxStoreBargainService;
 import co.yixiang.mall.biz.activity.service.YxStoreBargainUserHelpService;
 import co.yixiang.mall.biz.activity.service.YxStoreBargainUserService;
 import co.yixiang.mall.biz.order.service.YxStoreOrderService;
+import co.yixiang.mall.biz.user.service.YxUserService;
 import co.yixiang.mall.common.activity.domain.YxStoreBargain;
 import co.yixiang.mall.common.activity.domain.YxStoreBargainUser;
 import co.yixiang.mall.common.activity.domain.YxStoreBargainUserHelp;
@@ -72,7 +73,8 @@ public class YxStoreBargainServiceImpl extends BaseServiceImpl<YxStoreBargainMap
     @Autowired
     private YxStoreBargainUserHelpService storeBargainUserHelpService;
 
-
+    @Autowired
+    private YxUserService yxUserService;
 
     /**
      * 退回库存销量
@@ -261,11 +263,11 @@ public class YxStoreBargainServiceImpl extends BaseServiceImpl<YxStoreBargainMap
     /**
      * 砍价详情
      * @param id 砍价id
-     * @param yxUser 用户
+     * @param uid 用户
      * @return BargainVo
      */
     @Override
-    public BargainVo getDetail(Long id, YxUser yxUser) {
+    public BargainVo getDetail(Long id, Long uid) {
 
         Date now = new Date();
         YxStoreBargain storeBargain = this.lambdaQuery().eq(YxStoreBargain::getId,id)
@@ -282,7 +284,7 @@ public class YxStoreBargainServiceImpl extends BaseServiceImpl<YxStoreBargainMap
 
         YxStoreBargainQueryVo storeBargainQueryVo = generator.convert(storeBargain,
                 YxStoreBargainQueryVo.class);
-
+        YxUser yxUser = yxUserService.getById(uid);
         return  BargainVo
                 .builder()
                 .bargain(storeBargainQueryVo)
