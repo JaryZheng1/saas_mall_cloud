@@ -130,7 +130,9 @@ public class AuthController {
         //.eq(YxUser::getPassword, SecurityUtils.encryptPassword(loginDTO.getPassword())),false);
 
 
-        if (yxUser == null) throw new YshopException("账号或者密码不正确");
+        if (yxUser == null) {
+            throw new YshopException("账号或者密码不正确");
+        }
 
 //        String token =  JwtToken.makeToken(yxUser.getUid());
 //        String expiresTimeStr = JwtToken.getExpireTime(token);

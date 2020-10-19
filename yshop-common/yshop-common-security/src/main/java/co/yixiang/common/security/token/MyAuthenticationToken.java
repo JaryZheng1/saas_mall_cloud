@@ -56,6 +56,7 @@ public class MyAuthenticationToken extends AbstractAuthenticationToken {
     }
 
 
+    @Override
     public void setAuthenticated(boolean isAuthenticated) throws IllegalArgumentException {
         if(isAuthenticated) {
             throw new IllegalArgumentException("Cannot set this token to trusted - use constructor which takes a GrantedAuthority list instead");
@@ -64,6 +65,7 @@ public class MyAuthenticationToken extends AbstractAuthenticationToken {
         }
     }
 
+    @Override
     public void eraseCredentials() {
         super.eraseCredentials();
         this.credentials = null;

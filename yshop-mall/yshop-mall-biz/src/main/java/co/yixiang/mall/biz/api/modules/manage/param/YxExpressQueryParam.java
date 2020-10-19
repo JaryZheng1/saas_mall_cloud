@@ -1,6 +1,6 @@
 package co.yixiang.mall.biz.api.modules.manage.param;
 
-co.yixiang.common.mproot.common.web.param.QueryParam;
+import co.yixiang.common.mproot.common.web.param.QueryParam;
 import io.swagger.annotations.ApiModel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

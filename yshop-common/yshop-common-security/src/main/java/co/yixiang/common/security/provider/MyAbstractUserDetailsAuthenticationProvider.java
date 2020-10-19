@@ -37,12 +37,14 @@ public abstract class MyAbstractUserDetailsAuthenticationProvider implements Aut
 
     protected abstract void additionalAuthenticationChecks(UserDetails var1, Authentication var2) throws AuthenticationException;
 
+    @Override
     public final void afterPropertiesSet() throws Exception {
         Assert.notNull(this.userCache, "A user cache must be set");
         Assert.notNull(this.messages, "A message source must be set");
         this.doAfterPropertiesSet();
     }
 
+    @Override
     public Authentication authenticate(Authentication authentication) throws AuthenticationException {
         String username = authentication.getPrincipal() == null?"NONE_PROVIDED":authentication.getName();
         boolean cacheWasUsed = true;
@@ -118,6 +120,7 @@ public abstract class MyAbstractUserDetailsAuthenticationProvider implements Aut
         this.hideUserNotFoundExceptions = hideUserNotFoundExceptions;
     }
 
+    @Override
     public void setMessageSource(MessageSource messageSource) {
         this.messages = new MessageSourceAccessor(messageSource);
     }
@@ -151,6 +154,7 @@ public abstract class MyAbstractUserDetailsAuthenticationProvider implements Aut
         private DefaultPostAuthenticationChecks() {
         }
 
+        @Override
         public void check(UserDetails user) {
             if(!user.isCredentialsNonExpired()) {
                 MyAbstractUserDetailsAuthenticationProvider.this.logger.debug("User account credentials have expired");
@@ -163,6 +167,7 @@ public abstract class MyAbstractUserDetailsAuthenticationProvider implements Aut
         private DefaultPreAuthenticationChecks() {
         }
 
+        @Override
         public void check(UserDetails user) {
             if(!user.isAccountNonLocked()) {
                 MyAbstractUserDetailsAuthenticationProvider.this.logger.debug("User account is locked");
