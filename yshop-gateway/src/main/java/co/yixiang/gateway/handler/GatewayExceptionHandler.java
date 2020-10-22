@@ -1,5 +1,6 @@
 package co.yixiang.gateway.handler;
 
+import co.yixiang.common.core.api.ApiResult;
 import org.springframework.cloud.gateway.support.NotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,7 +14,6 @@ import org.springframework.http.server.reactive.ServerHttpResponse;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.server.ServerWebExchange;
 import com.alibaba.fastjson.JSON;
-import co.yixiang.common.core.domain.R;
 import reactor.core.publisher.Mono;
 
 /**
@@ -60,7 +60,7 @@ public class GatewayExceptionHandler implements ErrorWebExceptionHandler
 
         return response.writeWith(Mono.fromSupplier(() -> {
             DataBufferFactory bufferFactory = response.bufferFactory();
-            return bufferFactory.wrap(JSON.toJSONBytes(R.fail(msg)));
+            return bufferFactory.wrap(JSON.toJSONBytes(ApiResult.fail(msg)));
         }));
     }
 }

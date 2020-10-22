@@ -57,7 +57,7 @@ public class MenuController {
         this.generator = generator;
     }
 
-    //@ForbidSubmit
+
     //@Log("导出菜单数据")
     @ApiOperation("导出菜单数据")
     @GetMapping(value = "/download")
@@ -91,7 +91,7 @@ public class MenuController {
         return new ResponseEntity<>(menuService.buildTree(menuDtoList), HttpStatus.OK);
     }
 
-    //@ForbidSubmit
+
     //@Log("新增菜单")
     @ApiOperation("新增菜单")
     @PostMapping
@@ -104,7 +104,7 @@ public class MenuController {
         return new ResponseEntity<>(menuService.create(resources), HttpStatus.CREATED);
     }
 
-    //@ForbidSubmit
+
     //@Log("修改菜单")
     @ApiOperation("修改菜单")
     @PutMapping
@@ -114,7 +114,7 @@ public class MenuController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    //@ForbidSubmit
+
     //@Log("删除菜单")
     @ApiOperation("删除菜单")
     @DeleteMapping

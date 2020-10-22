@@ -1,6 +1,6 @@
 package co.yixiang.auth.controller;
 
-import co.yixiang.common.core.domain.R;
+import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
@@ -29,18 +29,18 @@ public class TokenController
 
 
     @DeleteMapping("/logout")
-    public R<?> logout(@RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authHeader)
+    public ApiResult<?> logout(@RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authHeader)
     {
         if (StringUtils.isEmpty(authHeader))
         {
-            return R.ok();
+            return ApiResult.ok();
         }
 
         String tokenValue = authHeader.replace(OAuth2AccessToken.BEARER_TYPE, StringUtils.EMPTY).trim();
         OAuth2AccessToken accessToken = tokenStore.readAccessToken(tokenValue);
         if (accessToken == null || StringUtils.isEmpty(accessToken.getValue()))
         {
-            return R.ok();
+            return ApiResult.ok();
         }
 
         // 清空 access token
@@ -49,6 +49,6 @@ public class TokenController
         // 清空 refresh token
         OAuth2RefreshToken refreshToken = accessToken.getRefreshToken();
         tokenStore.removeRefreshToken(refreshToken);
-        return R.ok();
+        return ApiResult.ok();
     }
 }

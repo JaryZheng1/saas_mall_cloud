@@ -76,7 +76,7 @@ public class StoreProductRuleController {
     }
 
 
-    @ForbidSubmit
+
     //@Log("删除sku规则")
     @ApiOperation("删除sku规则")
     @PreAuthorize("@el.check('admin','yxStoreProductRule:del')")

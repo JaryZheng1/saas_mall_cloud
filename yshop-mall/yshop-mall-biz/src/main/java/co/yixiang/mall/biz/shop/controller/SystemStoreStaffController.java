@@ -90,7 +90,7 @@ public class SystemStoreStaffController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    @ForbidSubmit
+
     //@Log("删除门店店员")
     @ApiOperation("删除门店店员")
     @PreAuthorize("@el.check('yxSystemStoreStaff:del')")

@@ -70,7 +70,7 @@ public class StoreCategoryController {
         return new ResponseEntity<>(yxStoreCategoryService.buildTree(categoryDTOList),HttpStatus.OK);
     }
 
-    @ForbidSubmit
+
     //@Log("新增商品分类")
     @ApiOperation(value = "新增商品分类")
     @PostMapping(value = "/yxStoreCategory")
@@ -89,7 +89,7 @@ public class StoreCategoryController {
         return new ResponseEntity<>(yxStoreCategoryService.save(resources),HttpStatus.CREATED);
     }
 
-    @ForbidSubmit
+
     //@Log("修改商品分类")
     @ApiOperation(value = "修改商品分类")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
@@ -114,7 +114,7 @@ public class StoreCategoryController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
-    @ForbidSubmit
+
     //@Log("删除商品分类")
     @ApiOperation(value = "删除商品分类")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)

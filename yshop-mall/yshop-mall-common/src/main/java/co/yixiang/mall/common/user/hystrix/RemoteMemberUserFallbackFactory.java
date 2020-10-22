@@ -2,7 +2,6 @@ package co.yixiang.mall.common.user.hystrix;
 
 
 import co.yixiang.common.core.api.ApiResult;
-import co.yixiang.common.core.domain.R;
 import co.yixiang.mall.common.user.domain.YxUser;
 import co.yixiang.mall.common.user.dto.YxUserDto;
 import co.yixiang.mall.common.user.feign.RemoteMemberUserService;

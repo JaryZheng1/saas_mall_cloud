@@ -3,7 +3,6 @@ package co.yixiang.common.security.service;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.SecurityConstants;
-import co.yixiang.common.core.domain.R;
 import co.yixiang.common.core.utils.ServletUtils;
 import co.yixiang.mall.common.user.domain.YxUser;
 import co.yixiang.upms.common.system.dto.UserDto;
@@ -52,7 +51,7 @@ public class UsernameUserDetailService extends BaseUserDetailService {
             return myUserInfo;
 
         }
-        R<UserInfo> userInfo = remoteUserService.getUserInfo(username);
+        ApiResult<UserInfo> userInfo = remoteUserService.getUserInfo(username);
 
         UserDto user = userInfo.getData().getUserDto();
         //UserDto user = null;

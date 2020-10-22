@@ -1,9 +1,7 @@
 package co.yixiang.upms.common.system.feign;
 
-
-
+import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.constant.ServiceNameConstants;
-import co.yixiang.common.core.domain.R;
 import co.yixiang.upms.common.system.hystrix.RemoteUserFallbackFactory;
 import co.yixiang.upms.common.system.vo.UserInfo;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -25,5 +23,5 @@ public interface RemoteUserService
      * @return 结果
      */
     @GetMapping(value = "/user/info/{username}",consumes="application/json", headers = {"Accept=application/json", "Content-Type=application/json"})
-    public R<UserInfo> getUserInfo(@PathVariable("username") String username);
+    public ApiResult<UserInfo> getUserInfo(@PathVariable("username") String username);
 }

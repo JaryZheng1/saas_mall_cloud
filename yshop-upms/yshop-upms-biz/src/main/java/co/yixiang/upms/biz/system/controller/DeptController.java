@@ -98,7 +98,7 @@ public class DeptController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    //@ForbidSubmit
+
    // @Log("删除部门")
     @ApiOperation("删除部门")
     @DeleteMapping

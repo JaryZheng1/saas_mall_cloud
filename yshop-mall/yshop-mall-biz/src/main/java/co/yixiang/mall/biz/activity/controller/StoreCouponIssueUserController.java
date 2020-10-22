@@ -44,7 +44,7 @@ public class StoreCouponIssueUserController {
     }
 
 
-    @ForbidSubmit
+
     //@Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreCouponIssueUser/{id}")

@@ -51,7 +51,7 @@ public class SystemConfigController {
         return new ResponseEntity<>(yxSystemConfigService.queryAll(criteria,pageable),HttpStatus.OK);
     }
 
-    @ForbidSubmit
+
     //@Log("新增或修改")
     @ApiOperation(value = "新增或修改")
     @PostMapping(value = "/yxSystemConfig")

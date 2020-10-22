@@ -72,7 +72,7 @@ public class UserController {
     /**
      * 用户资料
      */
-    //@AuthCheck
+
     @GetMapping("/userinfo")
     @ApiOperation(value = "获取用户信息",notes = "获取用户信息",response = YxUserQueryVo.class)
     public ApiResult<Object> userInfo(){
@@ -98,7 +98,7 @@ public class UserController {
      * 订单统计数据
      */
     @AppLog(value = "查看订单统计数据", type = 1)
-    //@AuthCheck
+
     @GetMapping("/order/data")
     @ApiOperation(value = "订单统计数据",notes = "订单统计数据")
     public ApiResult<UserOrderCountVo> orderData(){
@@ -109,7 +109,7 @@ public class UserController {
     /**
      * 获取收藏产品
      */
-    //@AuthCheck
+
     @GetMapping("/collect/user")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", value = "页码,默认为1", paramType = "query", dataType = "int"),
@@ -128,7 +128,7 @@ public class UserController {
      * 用户资金统计
      */
     @AppLog(value = "查看用户资金统计", type = 1)
-    //@AuthCheck
+
     @GetMapping("/user/balance")
     @ApiOperation(value = "用户资金统计",notes = "用户资金统计")
     public ApiResult<Object> userBalance(){
@@ -148,7 +148,7 @@ public class UserController {
      * 签到用户信息
      */
     @AppLog(value = "签到用户信息", type = 1)
-    //@AuthCheck
+
     @PostMapping("/sign/user")
     @ApiOperation(value = "签到用户信息",notes = "签到用户信息")
     public ApiResult<YxUserQueryVo> sign(){
@@ -170,7 +170,7 @@ public class UserController {
      * 签到列表
      */
     @AppLog(value = "查看签到列表", type = 1)
-    //@AuthCheck
+
     @GetMapping("/sign/list")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", value = "页码,默认为1", paramType = "query", dataType = "int"),
@@ -187,7 +187,7 @@ public class UserController {
      * 签到列表（年月）
      */
 
-    //@AuthCheck
+
     @GetMapping("/sign/month")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", value = "页码,默认为1", paramType = "query", dataType = "int"),
@@ -205,7 +205,7 @@ public class UserController {
      */
     @AppLog(value = "开始签到", type = 1)
     @NoRepeatSubmit
-    //@AuthCheck
+
     @PostMapping("/sign/integral")
     @ApiOperation(value = "开始签到",notes = "开始签到")
     public ApiResult<Object> signIntegral(){
@@ -219,7 +219,7 @@ public class UserController {
     }
 
     @AppLog(value = "用户修改信息", type = 1)
-    //@AuthCheck
+
     @PostMapping("/user/edit")
     @ApiOperation(value = "用户修改信息",notes = "用修改信息")
     public ApiResult<Object> edit(@Validated @RequestBody UserEditParam param){

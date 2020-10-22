@@ -52,7 +52,7 @@ public class CouponController {
     /**
      * 可领取优惠券列表
      */
-    //@AuthCheck
+
     @GetMapping("/coupons")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", value = "页码,默认为1", paramType = "query", dataType = "int"),
@@ -73,8 +73,6 @@ public class CouponController {
      * 领取优惠券
      */
     @AppLog(value = "领取优惠券", type = 1)
-    @NoRepeatSubmit
-    //@AuthCheck
     @PostMapping("/coupon/receive")
     @ApiOperation(value = "领取优惠券",notes = "领取优惠券")
     public ApiResult<Boolean> receive(@Validated @RequestBody YxStoreCouponQueryParam param){
@@ -91,7 +89,6 @@ public class CouponController {
      * 用户已领取优惠券
      */
     @AppLog(value = "查看已领取优惠券", type = 1)
-    //@AuthCheck
     @GetMapping("/coupons/user/{type}")
     @ApiOperation(value = "用户已领取优惠券",notes = "用户已领取优惠券")
     public ApiResult<List<YxStoreCouponUserQueryVo>> getUserList(){
@@ -103,7 +100,7 @@ public class CouponController {
     /**
      * 优惠券 订单获取
      */
-    //@AuthCheck
+
     @GetMapping("/coupons/order/{cartIds}")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "cartIds", value = "购物车ID,多个用,分割", paramType = "query", dataType = "int")

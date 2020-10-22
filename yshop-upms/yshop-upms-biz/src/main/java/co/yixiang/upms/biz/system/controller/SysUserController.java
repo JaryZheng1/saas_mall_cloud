@@ -7,7 +7,7 @@ package co.yixiang.upms.biz.system.controller;
 
 import cn.hutool.crypto.asymmetric.KeyType;
 import cn.hutool.crypto.asymmetric.RSA;
-import co.yixiang.common.core.domain.R;
+import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.utils.PageUtil;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
@@ -23,6 +23,7 @@ import co.yixiang.upms.common.system.dto.UserDto;
 import co.yixiang.upms.common.system.dto.UserQueryCriteria;
 import co.yixiang.upms.common.system.vo.UserInfo;
 import co.yixiang.upms.common.system.vo.UserPassVo;
+import com.baomidou.mybatisplus.extension.api.R;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Value;
@@ -136,7 +137,7 @@ public class SysUserController {
      * 获取当前用户信息
      */
     @GetMapping("/info/{username}")
-    public R<UserInfo> info(@PathVariable("username") String username)
+    public ApiResult<UserInfo> info(@PathVariable("username") String username)
     {
         UserDto userDto = userService.findByName(username);
         Set<String> permissions = roleService.getPermissions(userDto);
@@ -144,7 +145,7 @@ public class SysUserController {
         UserInfo userInfo = new UserInfo();
         userInfo.setUserDto(userDto);
         userInfo.setPermissions(permissions);
-        return R.ok(userInfo);
+        return ApiResult.ok(userInfo);
     }
 
    // @ForbidSubmit
@@ -159,7 +160,6 @@ public class SysUserController {
         return new ResponseEntity<>(userService.create(resources), HttpStatus.CREATED);
     }
 
-    //@ForbidSubmit
     //@Log("修改用户")
     @ApiOperation("修改用户")
     @PutMapping
@@ -170,7 +170,6 @@ public class SysUserController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    //@ForbidSubmit
     //@Log("修改用户：个人中心")
     @ApiOperation("修改用户：个人中心")
     @PutMapping(value = "center")
@@ -183,7 +182,6 @@ public class SysUserController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    //@ForbidSubmit
     //@Log("删除用户")
     @ApiOperation("删除用户")
     @DeleteMapping
@@ -201,7 +199,6 @@ public class SysUserController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    //@ForbidSubmit
     @ApiOperation("修改密码")
     @PostMapping(value = "/updatePass")
     public ResponseEntity<Object> updatePass(@RequestBody UserPassVo passVo){
@@ -220,7 +217,7 @@ public class SysUserController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    //@ForbidSubmit
+
     @ApiOperation("修改头像")
     @PostMapping(value = "/updateAvatar")
     public ResponseEntity<Object> updateAvatar(@RequestParam MultipartFile file){
@@ -228,7 +225,6 @@ public class SysUserController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    //@ForbidSubmit
     //@Log("修改邮箱")
 //    @ApiOperation("修改邮箱")
 //    @PostMapping(value = "/updateEmail/{code}")

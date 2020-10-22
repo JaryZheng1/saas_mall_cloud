@@ -67,7 +67,7 @@ public class StoreBargainController {
         }
     }
 
-    @ForbidSubmit
+
     //@Log("删除砍价")
     @ApiOperation(value = "删除砍价")
     @DeleteMapping(value = "/yxStoreBargain/{id}")

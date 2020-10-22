@@ -79,7 +79,7 @@ public class JobController {
         return new ResponseEntity<>(jobService.save(resources), HttpStatus.CREATED);
     }
 
-    //@ForbidSubmit
+
    // @Log("修改岗位")
     @ApiOperation("修改岗位")
     @PutMapping
@@ -90,7 +90,7 @@ public class JobController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    //@ForbidSubmit
+
     //@Log("删除岗位")
     @ApiOperation("删除岗位")
     @DeleteMapping

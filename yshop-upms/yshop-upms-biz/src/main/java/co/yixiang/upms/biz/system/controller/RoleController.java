@@ -92,7 +92,7 @@ public class RoleController {
         return new ResponseEntity<>(Dict.create().set("level", getLevels(null)), HttpStatus.OK);
     }
 
-    //@ForbidSubmit
+
     //@Log("新增角色")
     @ApiOperation("新增角色")
     @PostMapping
@@ -105,7 +105,7 @@ public class RoleController {
         return new ResponseEntity<>(roleService.create(resources), HttpStatus.CREATED);
     }
 
-    //@ForbidSubmit
+
     //@Log("修改角色")
     @ApiOperation("修改角色")
     @PutMapping
@@ -116,7 +116,7 @@ public class RoleController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    //@ForbidSubmit
+
     //@Log("修改角色菜单")
     @ApiOperation("修改角色菜单")
     @PutMapping(value = "/menu")
@@ -128,7 +128,7 @@ public class RoleController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    //@ForbidSubmit
+
     //@Log("删除角色")
     @ApiOperation("删除角色")
     @DeleteMapping

@@ -1,16 +1,11 @@
 package co.yixiang.mall.common.user.feign;
 
 
-
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.constant.ServiceNameConstants;
-import co.yixiang.common.core.domain.R;
 import co.yixiang.mall.common.user.domain.YxUser;
-import co.yixiang.mall.common.user.dto.YxUserDto;
 import co.yixiang.mall.common.user.hystrix.RemoteMemberUserFallbackFactory;
 import co.yixiang.mall.common.user.param.HLoginParam;
-import co.yixiang.mall.common.user.param.LoginParam;
-import co.yixiang.mall.common.user.param.RegParam;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

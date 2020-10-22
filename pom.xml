@@ -41,7 +41,7 @@
         <druid.version>1.1.10</druid.version>
         <jedis.version>2.9.1</jedis.version>
         <aliyun.java.sdk.core.version>4.0.3</aliyun.java.sdk.core.version>
-
+        <codingapi.txlcn.version>5.0.2.RELEASE</codingapi.txlcn.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -274,6 +274,21 @@
                 <artifactId>yshop-mall-biz</artifactId>
                 <version>${yshop.version}</version>
             </dependency>
+            <dependency>
+                <groupId>com.codingapi.txlcn</groupId>
+                <artifactId>txlcn-tc</artifactId>
+                <version>${codingapi.txlcn.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.codingapi.txlcn</groupId>
+                <artifactId>txlcn-tm</artifactId>
+                <version>${codingapi.txlcn.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.codingapi.txlcn</groupId>
+                <artifactId>txlcn-txmsg-netty</artifactId>
+                <version>${codingapi.txlcn.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -285,6 +300,7 @@
         <module>yshop-mall</module>
         <module>yshop-weixin</module>
         <module>yshop-generator</module>
+        <module>yshop-tx-manage</module>
     </modules>
     <packaging>pom</packaging>
 

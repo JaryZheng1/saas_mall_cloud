@@ -45,7 +45,7 @@ public class ExpressController {
         return new ResponseEntity<>(yxExpressService.queryAll(criteria,pageable),HttpStatus.OK);
     }
 
-    @ForbidSubmit
+
     //@Log("新增快递")
     @ApiOperation(value = "新增快递")
     @PostMapping(value = "/yxExpress")
@@ -54,7 +54,7 @@ public class ExpressController {
         return new ResponseEntity<>(yxExpressService.save(resources),HttpStatus.CREATED);
     }
 
-    @ForbidSubmit
+
     //@Log("修改快递")
     @ApiOperation(value = "修改快递")
     @PutMapping(value = "/yxExpress")
@@ -64,7 +64,7 @@ public class ExpressController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
-    @ForbidSubmit
+
     //@Log("删除快递")
     @ApiOperation(value = "删除快递")
     @DeleteMapping(value = "/yxExpress/{id}")

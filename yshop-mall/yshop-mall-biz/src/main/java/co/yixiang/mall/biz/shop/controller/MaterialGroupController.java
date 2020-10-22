@@ -52,7 +52,7 @@ public class MaterialGroupController {
         return new ResponseEntity<>(yxMaterialGroupService.save(resources),HttpStatus.CREATED);
     }
 
-    @ForbidSubmit
+
     @PutMapping
     //@Log("修改素材分组")
     @ApiOperation("修改素材分组")
@@ -61,7 +61,7 @@ public class MaterialGroupController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    @ForbidSubmit
+
     //@Log("删除素材分组")
     @ApiOperation("删除素材分组")
     @DeleteMapping(value = "/{id}")

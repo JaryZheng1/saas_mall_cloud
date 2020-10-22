@@ -170,7 +170,7 @@ public class StoreCombinationController {
 
     }
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
-    @ForbidSubmit
+
     @ApiOperation(value = "开启关闭")
     @PostMapping(value = "/yxStoreCombination/onsale/{id}")
     public ResponseEntity onSale(@PathVariable Long id,@RequestBody String jsonStr){
@@ -180,7 +180,7 @@ public class StoreCombinationController {
         return new ResponseEntity(HttpStatus.OK);
     }
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
-    @ForbidSubmit
+
     //@Log("删除拼团")
     @ApiOperation(value = "删除拼团")
     @DeleteMapping(value = "/yxStoreCombination/{id}")

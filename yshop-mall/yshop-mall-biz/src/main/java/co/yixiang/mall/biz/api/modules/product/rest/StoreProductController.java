@@ -126,7 +126,6 @@ public class StoreProductController {
      * 商品详情海报
      */
     @AppLog(value = "商品详情海报", type = 1)
-    //@AuthCheck
     @GetMapping("/product/poster/{id}")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "id", value = "商品ID", paramType = "query", dataType = "int")
@@ -194,7 +193,6 @@ public class StoreProductController {
      * 普通商品详情
      */
     @AppLog(value = "普通商品详情", type = 1)
-    //@AuthCheck
     @GetMapping("/product/detail/{id}")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "id", value = "商品ID", paramType = "query", dataType = "long",required = true),
@@ -217,8 +215,6 @@ public class StoreProductController {
      * 添加收藏
      */
     @AppLog(value = "添加收藏", type = 1)
-    @NoRepeatSubmit
-    //@AuthCheck
     @PostMapping("/collect/add")
     @ApiOperation(value = "添加收藏",notes = "添加收藏")
     public ApiResult<Boolean> collectAdd(@Validated @RequestBody YxStoreProductRelationQueryParam param){
@@ -235,7 +231,7 @@ public class StoreProductController {
      */
     @AppLog(value = "取消收藏", type = 1)
     @NoRepeatSubmit
-    //@AuthCheck
+
     @PostMapping("/collect/del")
     @ApiOperation(value = "取消收藏",notes = "取消收藏")
     public ApiResult<Boolean> collectDel(@Validated @RequestBody YxStoreProductRelationQueryParam param){

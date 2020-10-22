@@ -58,7 +58,7 @@ public class UserRechargeController {
 
 
 
-    @ForbidSubmit
+
     //@Log("删除充值管理")
     @ApiOperation("删除充值管理")
     @PreAuthorize("@el.check('yxUserRecharge:del')")

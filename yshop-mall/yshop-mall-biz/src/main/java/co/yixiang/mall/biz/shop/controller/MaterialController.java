@@ -62,7 +62,7 @@ public class MaterialController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    @ForbidSubmit
+
     //@Log("删除素材管理")
     @ApiOperation("删除素材管理")
     @DeleteMapping(value = "/{id}")

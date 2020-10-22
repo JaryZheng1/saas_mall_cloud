@@ -91,7 +91,6 @@ public class StoreBargainController {
     * 砍价详情
     */
     @AppLog(value = "查看砍价产品", type = 1)
-    //@AuthCheck
     @GetMapping("/bargain/detail/{id}")
     @ApiOperation(value = "砍价详情",notes = "砍价详情",response = YxStoreBargainQueryVo.class)
     public ApiResult<BargainVo> getYxStoreBargain(@PathVariable Long id){
@@ -106,7 +105,6 @@ public class StoreBargainController {
      * 砍价详情统计
      */
     @AppLog(value = "砍价详情统计", type = 1)
-    //@AuthCheck
     @PostMapping("/bargain/help/count")
     @ApiOperation(value = "砍价详情统计",notes = "砍价详情统计")
     public ApiResult<BargainCountVo> helpCount(@Validated @RequestBody YxStoreBargainUserHelpQueryParam param){
@@ -133,8 +131,6 @@ public class StoreBargainController {
      * 参与砍价
      */
     @AppLog(value = "参与砍价", type = 1)
-    @NoRepeatSubmit
-    //@AuthCheck
     @PostMapping("/bargain/start")
     @ApiOperation(value = "参与砍价",notes = "参与砍价")
     public ApiResult<Boolean> start(@Validated @RequestBody BargainShareParam param){
@@ -151,8 +147,6 @@ public class StoreBargainController {
      * 帮助好友砍价
      */
     @AppLog(value = "帮助好友砍价", type = 1)
-    @NoRepeatSubmit
-    //@AuthCheck
     @PostMapping("/bargain/help")
     @ApiOperation(value = "帮助好友砍价",notes = "帮助好友砍价")
     public ApiResult<Map<String,Object>> help(@Validated @RequestBody YxStoreBargainUserHelpQueryParam param){
@@ -175,7 +169,7 @@ public class StoreBargainController {
     /**
      *  获取砍掉金额
      */
-    //@AuthCheck
+
     @PostMapping("/bargain/help/price")
     @ApiOperation(value = "获取砍掉金额",notes = "获取砍掉金额")
     public ApiResult<Map<String,Object>> price(@Validated @RequestBody YxStoreBargainUserHelpQueryParam param){
@@ -227,7 +221,7 @@ public class StoreBargainController {
     /**
      * 砍价海报
      */
-    //@AuthCheck
+
     @PostMapping("/bargain/poster")
     @ApiOperation(value = "砍价海报",notes = "砍价海报")
     public ApiResult<Map<String,Object>> poster(@Validated @RequestBody BargainShareParam param){
@@ -251,7 +245,7 @@ public class StoreBargainController {
     /**
      * 砍价列表(已参与)
      */
-    //@AuthCheck
+
     @GetMapping("/bargain/user/list")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", value = "页码,默认为1", paramType = "query", dataType = "int"),
@@ -274,7 +268,6 @@ public class StoreBargainController {
      * 砍价取消
      */
     @AppLog(value = "取消砍价", type = 1)
-    //@AuthCheck
     @PostMapping("/bargain/user/cancel")
     @ApiOperation(value = "砍价取消",notes = "砍价取消")
     public ApiResult<Boolean> bargainCancel(@Validated @RequestBody BargainShareParam param){

@@ -1,7 +1,7 @@
 package co.yixiang.upms.common.system.hystrix;
 
 
-import co.yixiang.common.core.domain.R;
+import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.upms.common.system.feign.RemoteUserService;
 import co.yixiang.upms.common.system.vo.UserInfo;
 import feign.hystrix.FallbackFactory;
@@ -25,7 +25,7 @@ public class RemoteUserFallbackFactory implements FallbackFactory<RemoteUserServ
         return new RemoteUserService()
         {
             @Override
-            public R<UserInfo> getUserInfo(String username)
+            public ApiResult<UserInfo> getUserInfo(String username)
             {
                 return null;
             }

@@ -85,7 +85,7 @@ public class SystemStoreController {
         return new ResponseEntity<>(locationVO, HttpStatus.CREATED);
     }
 
-    @ForbidSubmit
+
     @PostMapping
     //@Log("新增门店")
     @ApiOperation("新增门店")
@@ -94,7 +94,7 @@ public class SystemStoreController {
         return new ResponseEntity<>(yxSystemStoreService.save(resources),HttpStatus.CREATED);
     }
 
-    @ForbidSubmit
+
     @PutMapping
     //@Log("修改门店")
     @ApiOperation("修改门店")
@@ -104,7 +104,7 @@ public class SystemStoreController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    @ForbidSubmit
+
     //@Log("删除门店")
     @ApiOperation("删除门店")
     @PreAuthorize("@el.check('yxSystemStore:del')")

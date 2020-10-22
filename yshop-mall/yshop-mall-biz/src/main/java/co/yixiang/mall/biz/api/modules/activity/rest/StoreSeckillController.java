@@ -79,7 +79,6 @@ public class StoreSeckillController {
      * 根据id获取商品秒杀产品详情
      */
     @AppLog(value = "根据id获取商品秒杀产品详情", type = 1)
-    //@AuthCheck
     @GetMapping("/seckill/detail/{id}")
     @ApiOperation(value = "秒杀产品详情", notes = "秒杀产品详情")
     public ApiResult<StoreSeckillVo> getYxStoreSeckill(@PathVariable Long id){

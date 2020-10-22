@@ -79,7 +79,6 @@ public class StoreOrderController {
      * 订单确认
      */
     @AppLog(value = "订单确认", type = 1)
-    //@AuthCheck
     @PostMapping("/order/confirm")
     @ApiOperation(value = "订单确认",notes = "订单确认")
     public ApiResult<ConfirmOrderVo> confirm(@Validated @RequestBody ConfirmOrderParam param){
@@ -92,7 +91,7 @@ public class StoreOrderController {
     /**
      * 计算订单金额
      */
-    //@AuthCheck
+
     @PostMapping("/order/computed/{key}")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "key", value = "唯一的key", paramType = "query", dataType = "string")
@@ -124,8 +123,6 @@ public class StoreOrderController {
      * 订单创建
      */
     @AppLog(value = "订单创建", type = 1)
-    //@AuthCheck
-    @NoRepeatSubmit
     @PostMapping("/order/create/{key}")
     @ApiOperation(value = "订单创建",notes = "订单创建")
     public ApiResult<Map<String,Object>> create(@Valid @RequestBody OrderParam param,
@@ -175,7 +172,6 @@ public class StoreOrderController {
      *  订单支付
      */
     @AppLog(value = "订单支付", type = 1)
-    //@AuthCheck
     @PostMapping("/order/pay")
     @ApiOperation(value = "订单支付",notes = "订单支付")
     public ApiResult<Map<String,Object>> pay(@Valid @RequestBody PayParam param){
@@ -220,7 +216,6 @@ public class StoreOrderController {
      * 订单列表
      */
     @AppLog(value = "查看订单列表", type = 1)
-    //@AuthCheck
     @GetMapping("/order/list")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "type", value = "商品状态,默认为0未支付 1待发货 2待收货 3待评价 4已完成 5退款中 6已退款 7退款", paramType = "query", dataType = "int"),
@@ -240,7 +235,6 @@ public class StoreOrderController {
      * 订单详情
      */
     @AppLog(value = "查看订单详情", type = 1)
-    //@AuthCheck
     @GetMapping("/order/detail/{key}")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "key", value = "唯一的key", paramType = "query", dataType = "string")
@@ -267,7 +261,6 @@ public class StoreOrderController {
      * 订单收货
      */
     @AppLog(value = "订单收货", type = 1)
-    //@AuthCheck
     @PostMapping("/order/take")
     @ApiOperation(value = "订单收货",notes = "订单收货")
     public ApiResult<Boolean> orderTake(@Validated @RequestBody DoOrderParam param){
@@ -289,8 +282,6 @@ public class StoreOrderController {
      * 订单评价
      */
     @AppLog(value = "订单评价", type = 1)
-    //@AuthCheck
-    @NoRepeatSubmit
     @PostMapping("/order/comment")
     @ApiOperation(value = "订单评价",notes = "订单评价")
     public ApiResult<Boolean> comment(@Valid @RequestBody ProductReplyParam param){
@@ -307,7 +298,6 @@ public class StoreOrderController {
      * 订单删除
      */
     @AppLog(value = "订单删除", type = 1)
-    //@AuthCheck
     @PostMapping("/order/del")
     @ApiOperation(value = "订单删除",notes = "订单删除")
     public ApiResult<Boolean> orderDel(@Validated @RequestBody DoOrderParam param){
@@ -337,8 +327,6 @@ public class StoreOrderController {
      * 订单退款审核
      */
     @AppLog(value = "订单退款审核", type = 1)
-    @NoRepeatSubmit
-    //@AuthCheck
     @PostMapping("/order/refund/verify")
     @ApiOperation(value = "订单退款审核",notes = "订单退款审核")
     public ApiResult<Boolean> refundVerify(@RequestBody RefundParam param){
@@ -354,8 +342,6 @@ public class StoreOrderController {
      * 订单取消   未支付的订单回退积分,回退优惠券,回退库存
      */
     @AppLog(value = "订单取消", type = 1)
-    @NoRepeatSubmit
-    //@AuthCheck
     @PostMapping("/order/cancel")
     @ApiOperation(value = "订单取消",notes = "订单取消")
     public ApiResult<Boolean> cancelOrder(@Validated @RequestBody HandleOrderParam param){
@@ -384,8 +370,6 @@ public class StoreOrderController {
      * 订单核销
      */
     @AppLog(value = "订单核销", type = 1)
-    @NoRepeatSubmit
-    //@AuthCheck
     @PostMapping("/order/order_verific")
     @ApiOperation(value = "订单核销",notes = "订单核销")
     public ApiResult<Object> orderVerify( @RequestBody OrderVerifyParam param){

@@ -1,7 +1,8 @@
 package co.yixiang.common.security.utils;
 
 import cn.hutool.http.HttpStatus;
-import co.yixiang.common.core.domain.R;
+import co.yixiang.common.core.api.ApiResult;
+import com.baomidou.mybatisplus.extension.api.R;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.AllArgsConstructor;
 import lombok.SneakyThrows;
@@ -36,10 +37,10 @@ public class CommenceAuthExceptionEntryPoint implements AuthenticationEntryPoint
 			AuthenticationException authException) {
 		response.setCharacterEncoding("UTF-8");
 		response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-		R<String> result = new R<>();
+		ApiResult<String> result = new ApiResult<>();
 		result.setMsg(authException.getMessage());
 		result.setData(authException.getMessage());
-		result.setCode(1);
+		result.setStatus(1);
 
 		if (authException instanceof CredentialsExpiredException
 				|| authException instanceof InsufficientAuthenticationException) {

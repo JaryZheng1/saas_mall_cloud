@@ -54,7 +54,7 @@ public class SystemGroupDataController {
         return new ResponseEntity<>(yxSystemGroupDataService.queryAll(criteria,pageableT),HttpStatus.OK);
     }
 
-    @ForbidSubmit
+
     //@Log("新增数据配置")
     @ApiOperation(value = "新增数据配置")
     @PostMapping(value = "/yxSystemGroupData")
@@ -75,7 +75,7 @@ public class SystemGroupDataController {
         return new ResponseEntity<>(yxSystemGroupDataService.save(yxSystemGroupData),HttpStatus.CREATED);
     }
 
-    @ForbidSubmit
+
     //@Log("修改数据配置")
     @ApiOperation(value = "修改数据配置")
     @PutMapping(value = "/yxSystemGroupData")
@@ -108,7 +108,7 @@ public class SystemGroupDataController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
-    @ForbidSubmit
+
     //@Log("删除数据配置")
     @ApiOperation(value = "删除数据配置")
     @DeleteMapping(value = "/yxSystemGroupData/{id}")

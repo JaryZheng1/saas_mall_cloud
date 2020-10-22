@@ -50,7 +50,7 @@ public class StoreCartController {
     /**
      * 购物车 获取数量
      */
-    //@AuthCheck
+
     @GetMapping("/cart/count")
     @ApiOperation(value = "获取数量",notes = "获取数量")
     public ApiResult<Map<String,Object>> count(){
@@ -64,11 +64,8 @@ public class StoreCartController {
      * 购物车 添加
      */
     @AppLog(value = "购物车 添加", type = 1)
-    @NoRepeatSubmit
-    //@AuthCheck
     @PostMapping("/cart/add")
     @ApiOperation(value = "添加购物车",notes = "添加购物车")
-    @Limit(key = "cart_limit", period = 60, count = 30, name = "cartLimit", prefix = "yshop")
     public ApiResult<Map<String,Object>> add(@Validated @RequestBody CartParam cartParam){
         Map<String,Object> map = new LinkedHashMap<>();
         Long uid = SecurityUtils.getLoginUser().getId();
@@ -83,7 +80,6 @@ public class StoreCartController {
      * 购物车列表
      */
     @AppLog(value = "查看购物车列表", type = 1)
-    //@AuthCheck
     @GetMapping("/cart/list")
     @ApiOperation(value = "购物车列表",notes = "购物车列表")
     public ApiResult<Map<String,Object>> getList(){
@@ -95,7 +91,6 @@ public class StoreCartController {
      * 修改产品数量
      */
     @AppLog(value = "修改购物车产品数量", type = 1)
-    //@AuthCheck
     @PostMapping("/cart/num")
     @ApiOperation(value = "修改产品数量",notes = "修改产品数量")
     public ApiResult<Boolean> cartNum(@Validated @RequestBody CartNumParam param){
@@ -108,8 +103,6 @@ public class StoreCartController {
      * 购物车删除产品
      */
     @AppLog(value = "购物车删除产品", type = 1)
-    @NoRepeatSubmit
-    //@AuthCheck
     @PostMapping("/cart/del")
     @ApiOperation(value = "购物车删除产品",notes = "购物车删除产品")
     public ApiResult<Boolean> cartDel(@Validated @RequestBody CartIdsParm parm){

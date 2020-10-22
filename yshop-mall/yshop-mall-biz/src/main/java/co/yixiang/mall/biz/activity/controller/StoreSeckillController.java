@@ -90,7 +90,7 @@ public class StoreSeckillController {
         }
     }
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
-    @ForbidSubmit
+
     //@Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreSeckill/{id}")

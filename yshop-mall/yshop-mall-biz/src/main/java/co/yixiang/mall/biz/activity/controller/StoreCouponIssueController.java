@@ -61,7 +61,7 @@ public class StoreCouponIssueController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
-    @ForbidSubmit
+
     //@Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreCouponIssue/{id}")

@@ -41,7 +41,7 @@ public class SystemUserLevelController {
         return new ResponseEntity<>(yxSystemUserLevelService.queryAll(criteria,pageable),HttpStatus.OK);
     }
 
-    @ForbidSubmit
+
     //@Log("新增")
     @ApiOperation(value = "新增")
     @PostMapping(value = "/yxSystemUserLevel")
@@ -50,7 +50,7 @@ public class SystemUserLevelController {
         return new ResponseEntity<>(yxSystemUserLevelService.save(resources),HttpStatus.CREATED);
     }
 
-    @ForbidSubmit
+
     //@Log("修改")
     @ApiOperation(value = "修改")
     @PutMapping(value = "/yxSystemUserLevel")
@@ -60,7 +60,7 @@ public class SystemUserLevelController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
-    @ForbidSubmit
+
     //@Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxSystemUserLevel/{id}")

@@ -81,7 +81,6 @@ public class StoreCombinationController {
      * 拼团产品详情
      */
     @AppLog(value = "查看拼团产品详情", type = 1)
-    //@AuthCheck
     @GetMapping("/combination/detail/{id}")
     @ApiOperation(value = "拼团产品详情",notes = "拼团产品详情")
     public ApiResult<StoreCombinationVo> detail(@PathVariable Long id){
@@ -99,7 +98,6 @@ public class StoreCombinationController {
      * 拼团明细
      */
     @AppLog(value = "查看拼团明细", type = 1)
-    //@AuthCheck
     @GetMapping("/combination/pink/{id}")
     @ApiOperation(value = "拼团明细",notes = "拼团明细")
     public ApiResult<PinkInfoVo> pink(@PathVariable Long id){
@@ -114,7 +112,6 @@ public class StoreCombinationController {
      * 拼团海报
      */
     @AppLog(value = "生成拼团海报", type = 1)
-    //@AuthCheck
     @PostMapping("/combination/poster")
     @ApiOperation(value = "拼团海报",notes = "拼团海报")
     public ApiResult<Object> poster(@Validated @RequestBody PinkShareParam param){
@@ -138,7 +135,6 @@ public class StoreCombinationController {
      * 取消开团
      */
     @AppLog(value = "取消开团", type = 1)
-    //@AuthCheck
     @PostMapping("/combination/remove")
     @ApiOperation(value = "取消开团",notes = "取消开团")
     public ApiResult<Boolean> remove(@Validated @RequestBody PinkCancelParam param){

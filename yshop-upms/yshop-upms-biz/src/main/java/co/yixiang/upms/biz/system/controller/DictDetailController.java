@@ -74,7 +74,6 @@ public class DictDetailController {
         return new ResponseEntity<>(dictDetailService.save(resources), HttpStatus.CREATED);
     }
 
-    //@ForbidSubmit
     //@Log("修改字典详情")
     @ApiOperation("修改字典详情")
     @PutMapping
@@ -84,7 +83,6 @@ public class DictDetailController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    //@ForbidSubmit
     //@Log("删除字典详情")
     @ApiOperation("删除字典详情")
     @DeleteMapping(value = "/{id}")

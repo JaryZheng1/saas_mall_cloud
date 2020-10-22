@@ -82,7 +82,7 @@ public class UserAddressController {
     * 添加或修改地址
     */
     @AppLog(value = "添加或修改地址", type = 1)
-    //@AuthCheck
+
     @PostMapping("/address/edit")
     @ApiOperation(value = "添加或修改地址",notes = "添加或修改地址")
     public ApiResult<Map<String,Object>> addYxUserAddress(@Valid @RequestBody AddressParam param){
@@ -97,7 +97,7 @@ public class UserAddressController {
      * 设置默认地址
      */
     @AppLog(value = "设置默认地址", type = 1)
-    //@AuthCheck
+
     @PostMapping("/address/default/set")
     @ApiOperation(value = "设置默认地址",notes = "设置默认地址")
     public ApiResult<Boolean> setDefault(@Valid @RequestBody IdParam idParam){
@@ -122,7 +122,7 @@ public class UserAddressController {
     /**
      * 用户地址列表
      */
-    //@AuthCheck
+
     @GetMapping("/address/list")
     @ApiOperation(value = "用户地址列表",notes = "用户地址列表")
     public ApiResult<List<YxUserAddressQueryVo>> getYxUserAddressPageList(@RequestParam(value = "page",defaultValue = "1") int page,

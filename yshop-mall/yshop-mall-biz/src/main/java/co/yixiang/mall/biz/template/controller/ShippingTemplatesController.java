@@ -69,7 +69,7 @@ public class ShippingTemplatesController {
         return new ResponseEntity<>(yxShippingTemplatesService.queryAll(criteria,pageable),HttpStatus.OK);
     }
 
-    @ForbidSubmit
+
     @PostMapping("/save/{id}")
     //@Log("新增/保存运费模板")
     @ApiOperation("新增/保存运费模板")
@@ -81,7 +81,7 @@ public class ShippingTemplatesController {
     }
 
 
-    @ForbidSubmit
+
     //@Log("删除运费模板")
     @ApiOperation("删除运费模板")
     @PreAuthorize("@el.check('admin','yxShippingTemplates:del')")

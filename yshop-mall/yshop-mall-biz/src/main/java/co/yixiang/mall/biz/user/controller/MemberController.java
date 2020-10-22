@@ -66,7 +66,7 @@ public class MemberController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
-    @ForbidSubmit
+
     //@Log("删除用户")
     @ApiOperation(value = "删除用户")
     @DeleteMapping(value = "/yxUser/{uid}")
@@ -76,7 +76,7 @@ public class MemberController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
-    @ForbidSubmit
+
     @ApiOperation(value = "用户禁用启用")
     @PostMapping(value = "/yxUser/onStatus/{id}")
     public ResponseEntity onStatus(@PathVariable Long id,@RequestBody String jsonStr){

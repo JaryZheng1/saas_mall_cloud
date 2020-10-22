@@ -53,7 +53,7 @@ public class UserExtractController {
     /**
      * 提现参数
      */
-    //@AuthCheck
+
     @GetMapping("/extract/bank")
     @ApiOperation(value = "提现参数",notes = "提现参数")
     public ApiResult<Object> bank(){
@@ -70,7 +70,7 @@ public class UserExtractController {
     * 用户提现
     */
     @AppLog(value = "用户提现", type = 1)
-    //@AuthCheck
+
     @PostMapping("/extract/cash")
     @ApiOperation(value = "用户提现",notes = "用户提现")
     public ApiResult<String> addYxUserExtract(@Valid @RequestBody UserExtParam param){

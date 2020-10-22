@@ -93,7 +93,6 @@ public class StoreProductController {
         return new ResponseEntity<>(queryAll,HttpStatus.OK);
     }
 
-    @ForbidSubmit
     //@Log("新增/修改商品")
     @ApiOperation(value = "新增/修改商品")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
@@ -105,7 +104,6 @@ public class StoreProductController {
     }
 
 
-    @ForbidSubmit
     //@Log("删除商品")
     @ApiOperation(value = "删除商品")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)

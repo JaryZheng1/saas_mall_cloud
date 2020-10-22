@@ -70,7 +70,7 @@ public class ShoperController {
     /**
      * 订单每月统计数据
      */
-    //@AuthCheck
+
     @GetMapping("/admin/order/data")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", value = "页码,默认为1", paramType = "query", dataType = "int"),
@@ -87,7 +87,6 @@ public class ShoperController {
      * 订单列表
      */
     @AppLog(value = "查看订单列表", type = 1)
-    //@AuthCheck
     @GetMapping("/admin/order/list")
     @ApiOperation(value = "订单列表",notes = "订单列表")
     public ApiResult<List<YxStoreOrderQueryVo>> orderList(ShoperQueryParam queryParam) {
@@ -99,7 +98,6 @@ public class ShoperController {
      * 订单详情
      */
     @AppLog(value = "查看订单详情", type = 1)
-    //@AuthCheck
     @GetMapping("/admin/order/detail/{key}")
     @ApiOperation(value = "订单详情",notes = "订单详情")
     public ApiResult<YxStoreOrderQueryVo> orderDetail(@PathVariable String key){
@@ -117,7 +115,6 @@ public class ShoperController {
      * 订单改价
      */
     @AppLog(value = "订单改价", type = 1)
-    //@AuthCheck
     @PostMapping("/admin/order/price")
     @ApiOperation(value = "订单改价",notes = "订单改价")
     public ApiResult<Boolean> orderPrice(@Validated @RequestBody OrderPriceParam param){
@@ -139,7 +136,6 @@ public class ShoperController {
      * 订单发货
      */
     @AppLog(value = "订单发货", type = 1)
-    //@AuthCheck
     @PostMapping("/admin/order/delivery/keep")
     @ApiOperation(value = "订单发货",notes = "订单发货")
     public ApiResult<Boolean> orderDelivery(@Validated @RequestBody OrderDeliveryParam param){
@@ -152,7 +148,6 @@ public class ShoperController {
      * 订单退款
      */
     @AppLog(value = "订单退款", type = 1)
-    //@AuthCheck
     @PostMapping("/admin/order/refund")
     @ApiOperation(value = "订单退款",notes = "订单退款")
     public ApiResult<Boolean> orderRefund(@Validated @RequestBody OrderRefundParam param){
