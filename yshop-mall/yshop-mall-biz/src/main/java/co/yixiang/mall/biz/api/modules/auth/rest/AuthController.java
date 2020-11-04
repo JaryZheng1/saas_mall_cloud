@@ -11,6 +11,7 @@ package co.yixiang.mall.biz.api.modules.auth.rest;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
+import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
@@ -88,6 +89,7 @@ public class AuthController {
     /**
      * 微信公众号授权
      */
+    @AnonymousAccess
     @GetMapping("/wechat/auth")
     @ApiOperation(value = "微信公众号授权", notes = "微信公众号授权")
     public ApiResult<YxUser> authLogin(@RequestParam(value = "code") String code,
