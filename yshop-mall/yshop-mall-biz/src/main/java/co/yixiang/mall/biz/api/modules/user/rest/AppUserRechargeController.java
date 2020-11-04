@@ -60,7 +60,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 @Api(value = "用户充值", tags = "用户:用户充值", description = "用户充值")
-public class UserRechargeController {
+public class AppUserRechargeController {
 
     private final YxUserRechargeService userRechargeService;
     private final RemoteWeixinService weixinPayService;

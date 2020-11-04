@@ -6,11 +6,13 @@ import co.yixiang.mall.common.mall.domain.YxUserRecharge;
 import co.yixiang.mall.common.order.domain.YxStoreOrder;
 import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
 
 /**
  * 订单服务
  */
+@Component
 @FeignClient(contextId = "remoteOrderService", value = ServiceNameConstants.MALL_SERVICE ,fallbackFactory = RemoteOrderService.class)
 public interface RemoteOrderService {
 

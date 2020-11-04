@@ -51,7 +51,7 @@ import java.util.Map;
 @RestController
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 @Api(value = "拼团", tags = "营销:拼团", description = "拼团")
-public class StoreCombinationController {
+public class AppStoreCombinationController {
 
     private final YxStoreCombinationService storeCombinationService;
     private final YxStorePinkService storePinkService;

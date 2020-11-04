@@ -68,7 +68,7 @@ import java.util.Map;
 @RestController
 @Api(value = "产品模块", tags = "商城:产品模块", description = "产品模块")
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
-public class StoreProductController {
+public class AppStoreProductController {
 
     private final YxStoreProductService storeProductService;
     private final YxStoreProductRelationService productRelationService;

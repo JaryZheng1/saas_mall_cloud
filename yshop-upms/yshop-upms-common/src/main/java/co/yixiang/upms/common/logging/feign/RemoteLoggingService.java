@@ -6,6 +6,7 @@ import co.yixiang.common.core.constant.ServiceNameConstants;
 import co.yixiang.upms.common.logging.hystix.RemoteLoggingFallbackFactory;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
  *
  * @author yshop
  */
+@Component
 @FeignClient(contextId = "remoteLoggingService", value = ServiceNameConstants.SYSTEM_SERVICE, fallbackFactory = RemoteLoggingFallbackFactory.class)
 public interface RemoteLoggingService
 {

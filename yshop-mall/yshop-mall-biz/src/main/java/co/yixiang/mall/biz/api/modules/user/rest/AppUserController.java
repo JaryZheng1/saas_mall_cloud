@@ -58,7 +58,7 @@ import static co.yixiang.common.core.constant.SystemConfigConstants.YSHOP_SHOW_R
 @RestController
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 @Api(value = "用户中心", tags = "用户:用户中心", description = "用户中心")
-public class UserController {
+public class AppUserController {
 
     private final YxUserService yxUserService;
     private final YxSystemGroupDataService systemGroupDataService;

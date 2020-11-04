@@ -1,2 +1,3 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-  co.yixiang.upms.common.system.hystrix.RemoteUserFallbackFactory
+  co.yixiang.upms.common.system.hystrix.RemoteUserFallbackFactory,\
+  co.yixiang.upms.common.logging.hystix.RemoteLoggingFallbackFactory

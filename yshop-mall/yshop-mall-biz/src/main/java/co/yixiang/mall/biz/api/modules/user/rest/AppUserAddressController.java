@@ -49,7 +49,7 @@ import java.util.Map;
 @RestController
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 @Api(value = "用户地址", tags = "用户:用户地址", description = "用户地址")
-public class UserAddressController {
+public class AppUserAddressController {
 
     private final YxUserAddressService userAddressService;
     private final YxSystemCityService systemCityService;

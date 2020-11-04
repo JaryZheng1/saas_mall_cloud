@@ -28,7 +28,6 @@ import co.yixiang.mall.biz.user.service.YxUserService;
 import co.yixiang.mall.common.activity.domain.YxStoreBargainUser;
 import co.yixiang.mall.common.activity.domain.YxStoreBargainUserHelp;
 import co.yixiang.mall.common.activity.vo.*;
-import co.yixiang.mall.common.aop.NoRepeatSubmit;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.google.common.collect.Maps;
 import io.swagger.annotations.Api;
@@ -58,7 +57,7 @@ import java.util.Map;
 @Api(value = "砍价商品", tags = "营销:砍价商品", description = "砍价商品")
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 @SuppressWarnings("unchecked")
-public class StoreBargainController {
+public class AppStoreBargainController {
 
     private final YxStoreBargainService storeBargainService;
     private final YxStoreBargainUserService storeBargainUserService;

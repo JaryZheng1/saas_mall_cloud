@@ -63,7 +63,7 @@ import java.util.Map;
 @RestController
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 @Api(value = "订单模块", tags = "商城:订单模块", description = "订单模块")
-public class StoreOrderController {
+public class AppStoreOrderController {
 
     private final YxStoreOrderService storeOrderService;
     private final OrderSupplyService orderSupplyService;

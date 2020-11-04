@@ -18,8 +18,8 @@ import java.util.stream.Collectors;
 /**
  * @author yshop
  */
-@Service(value = "el")
-public class ElPermissionService {
+@Service(value = "yshop")
+public class YshopPermissionService {
 
     public Boolean check(String ...permissions){
 

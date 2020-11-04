@@ -8,6 +8,7 @@ import co.yixiang.weixin.common.weixin.hystrix.RemoteWexinFallbackFactory;
 import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import me.chanjar.weixin.mp.bean.result.WxMpUser;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.Map;
 
+@Component
 @FeignClient(contextId = "remoteWeinxinService", value = ServiceNameConstants.WEIXIN_SERVICE ,fallbackFactory = RemoteWexinFallbackFactory.class)
 public interface RemoteWeixinService {
 

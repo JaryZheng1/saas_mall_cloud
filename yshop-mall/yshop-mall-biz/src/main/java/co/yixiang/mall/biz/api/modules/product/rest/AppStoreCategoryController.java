@@ -34,7 +34,7 @@ import java.util.List;
 @RestController
 @Api(value = "商品分类", tags = "商城:商品分类", description = "商品分类")
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
-public class StoreCategoryController {
+public class AppStoreCategoryController {
 
     private final YxStoreCategoryService yxStoreCategoryService;
 

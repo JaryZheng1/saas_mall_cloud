@@ -13,9 +13,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
  */
 
 @EnableCustomConfig
-@EnableFeignClients(value = {
-		"co.yixiang"
-})
+@EnableFeignClients
 @SpringCloudApplication
 @EnableYxResourceServer
 public class YshopGenApplication {

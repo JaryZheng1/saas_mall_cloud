@@ -14,9 +14,7 @@ import org.springframework.context.annotation.Bean;
  * @author yshop
  */
 @EnableCustomConfig
-@EnableFeignClients(value = {
-        "co.yixiang"
-})
+@EnableFeignClients
 @SpringCloudApplication
 @EnableYxResourceServer
 public class YshopWeixinApplication

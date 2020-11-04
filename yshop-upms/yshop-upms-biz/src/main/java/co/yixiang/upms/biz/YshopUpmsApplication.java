@@ -10,13 +10,11 @@ import org.springframework.context.annotation.Bean;
 
 /**
  * 后台管理模块
- * 
+ *
  * @author yshop
  */
 @EnableCustomConfig
-@EnableFeignClients(value = {
-        "co.yixiang"
-})
+@EnableFeignClients
 @SpringCloudApplication
 @EnableYxResourceServer
 public class YshopUpmsApplication

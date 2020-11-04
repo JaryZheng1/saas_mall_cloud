@@ -1,0 +1,67 @@
+spring:
+  redis:
+    host: localhost
+    port: 6379
+    password: 
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          lowerCaseServiceId: true
+          enabled: true
+      routes:
+        # 认证中心
+        - id: yshop-auth
+          uri: lb://yshop-auth
+          predicates:
+            - Path=/auth/**
+          filters:
+            # 验证码处理
+            - ValidateCodeFilter
+            - StripPrefix=1
+        # 系统模块
+        - id: yshop-upms
+          uri: lb://yshop-upms
+          predicates:
+            - Path=/system/**
+          filters:
+            - name: BlackListUrlFilter
+              args:
+                blacklistUrl:
+                  - /user/info/*
+            - StripPrefix=1
+       # 系统模块
+        - id: yshop-gen
+          uri: lb://yshop-gen
+          predicates:
+            - Path=/gen/**
+          filters:
+            - name: BlackListUrlFilter
+              args:
+                blacklistUrl:
+                  - /user/info/*
+            - StripPrefix=1
+         # 系统模块
+        - id: yshop-mall
+          uri: lb://yshop-mall
+          predicates:
+            - Path=/mall/**
+          filters:
+            - name: BlackListUrlFilter
+              args:
+                blacklistUrl:
+                  - /user/info/*
+            - StripPrefix=1
+           # 系统模块
+        - id: yshop-weixin
+          uri: lb://yshop-weixin
+          predicates:
+            - Path=/weixin/**
+          filters:
+            - name: BlackListUrlFilter
+              args:
+                blacklistUrl:
+                  - /user/info/*
+            - StripPrefix=1
+   
+  

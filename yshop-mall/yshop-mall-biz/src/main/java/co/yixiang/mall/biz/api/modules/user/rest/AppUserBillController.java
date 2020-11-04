@@ -51,7 +51,7 @@ import java.util.Map;
 @RestController
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 @Api(value = "用户分销", tags = "用户:用户分销", description = "用户分销")
-public class UserBillController {
+public class AppUserBillController {
 
     private final YxUserBillService userBillService;
     private final YxUserExtractService extractService;
