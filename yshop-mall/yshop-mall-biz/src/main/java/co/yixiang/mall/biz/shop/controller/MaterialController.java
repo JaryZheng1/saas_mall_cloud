@@ -11,7 +11,7 @@ package co.yixiang.mall.biz.shop.controller;
 
 import co.yixiang.common.security.utils.SecurityUtils;
 import co.yixiang.mall.biz.shop.service.YxMaterialService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.common.shop.domain.YxMaterial;
 import co.yixiang.mall.common.shop.dto.YxMaterialQueryCriteria;
 import io.swagger.annotations.Api;
@@ -40,14 +40,14 @@ public class MaterialController {
 
 
     @GetMapping(value = "/page")
-    //@Log("查询素材管理")
+    @Log("查询素材管理")
     @ApiOperation("查询素材管理")
     public ResponseEntity<Object> getYxMaterials(YxMaterialQueryCriteria criteria, Pageable pageable){
         return new ResponseEntity<>(yxMaterialService.queryAll(criteria,pageable),HttpStatus.OK);
     }
 
     @PostMapping
-    //@Log("新增素材管理")
+    @Log("新增素材管理")
     @ApiOperation("新增素材管理")
     public ResponseEntity<Object> create(@Validated @RequestBody YxMaterial resources){
         resources.setCreateId(SecurityUtils.getUsername());
@@ -55,7 +55,7 @@ public class MaterialController {
     }
 
     @PutMapping
-    //@Log("修改素材管理")
+    @Log("修改素材管理")
     @ApiOperation("修改素材管理")
     public ResponseEntity<Object> update(@Validated @RequestBody YxMaterial resources){
         yxMaterialService.saveOrUpdate(resources);
@@ -63,7 +63,7 @@ public class MaterialController {
     }
 
 
-    //@Log("删除素材管理")
+    @Log("删除素材管理")
     @ApiOperation("删除素材管理")
     @DeleteMapping(value = "/{id}")
     public ResponseEntity<Object> deleteAll(@PathVariable String id) {

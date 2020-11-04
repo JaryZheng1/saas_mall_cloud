@@ -5,13 +5,9 @@ import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.SecurityConstants;
 import co.yixiang.common.core.utils.ServletUtils;
 import co.yixiang.common.security.service.RedisClientDetailsService;
-import co.yixiang.mall.common.order.domain.YxExpress;
-import co.yixiang.mall.common.user.domain.YxUser;
-import co.yixiang.mall.common.user.feign.RemoteMemberUserService;
-import co.yixiang.mall.common.user.param.HLoginParam;
-import co.yixiang.mall.common.user.param.LoginParam;
-import co.yixiang.upms.common.system.feign.RemoteUserService;
-import com.sun.javafx.binding.StringConstant;
+import co.yixiang.mall.common.mall.domain.YxUser;
+import co.yixiang.mall.common.mall.feign.RemoteMemberUserService;
+import co.yixiang.mall.common.mall.param.HLoginParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.oauth2.common.OAuth2AccessToken;
 import org.springframework.security.oauth2.provider.ClientDetails;
@@ -24,14 +20,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
-import java.security.Principal;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
  * 身份信息获取
- * 
+ *
  * @author yshop
  */
 @RestController

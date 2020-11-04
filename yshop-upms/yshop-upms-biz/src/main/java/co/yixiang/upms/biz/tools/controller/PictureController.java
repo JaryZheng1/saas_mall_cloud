@@ -38,7 +38,7 @@ package co.yixiang.upms.biz.tools.controller;///**
 //        this.pictureService = pictureService;
 //    }
 //
-//    //@Log("查询图片")
+//    @Log("查询图片")
 //    @PreAuthorize("@el.check('pictures:list')")
 //    @GetMapping
 //    @ApiOperation("查询图片")
@@ -46,7 +46,7 @@ package co.yixiang.upms.biz.tools.controller;///**
 //        return new ResponseEntity<>(pictureService.queryAll(criteria,pageable), HttpStatus.OK);
 //    }
 //
-//    //@Log("导出数据")
+//    @Log("导出数据")
 //    @ApiOperation("导出数据")
 //    @GetMapping(value = "/download")
 //    @PreAuthorize("@el.check('pictures:list')")
@@ -54,7 +54,7 @@ package co.yixiang.upms.biz.tools.controller;///**
 //        pictureService.download(generator.convert(pictureService.queryAll(criteria), PictureDto.class), response);
 //    }
 //
-//    //@Log("上传图片")
+//    @Log("上传图片")
 //    @PreAuthorize("@el.check('pictures:add')")
 //    @PostMapping
 //    @ApiOperation("上传图片")
@@ -64,7 +64,7 @@ package co.yixiang.upms.biz.tools.controller;///**
 //        return new ResponseEntity<>(picture, HttpStatus.OK);
 //    }
 //
-//    //@Log("同步图床数据")
+//    @Log("同步图床数据")
 //    @ApiOperation("同步图床数据")
 //    @PostMapping(value = "/synchronize")
 //    public ResponseEntity<Object> synchronize(){
@@ -72,7 +72,7 @@ package co.yixiang.upms.biz.tools.controller;///**
 //        return new ResponseEntity<>(HttpStatus.OK);
 //    }
 //
-//    //@Log("多选删除图片")
+//    @Log("多选删除图片")
 //    @ApiOperation("多选删除图片")
 //    @PreAuthorize("@el.check('pictures:del')")
 //    @DeleteMapping

@@ -9,7 +9,7 @@
 package co.yixiang.mall.biz.shop.controller;
 
 import co.yixiang.mall.biz.order.service.YxExpressService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.common.order.domain.YxExpress;
 import co.yixiang.mall.common.order.dto.YxExpressQueryCriteria;
 import io.swagger.annotations.Api;
@@ -37,7 +37,7 @@ public class ExpressController {
         this.yxExpressService = yxExpressService;
     }
 
-    //@Log("查询快递")
+    @Log("查询快递")
     @ApiOperation(value = "查询快递")
     @GetMapping(value = "/yxExpress")
     @PreAuthorize("hasAnyAuthority('admin','YXEXPRESS_ALL','YXEXPRESS_SELECT')")
@@ -46,7 +46,7 @@ public class ExpressController {
     }
 
 
-    //@Log("新增快递")
+    @Log("新增快递")
     @ApiOperation(value = "新增快递")
     @PostMapping(value = "/yxExpress")
     @PreAuthorize("hasAnyAuthority('admin','YXEXPRESS_ALL','YXEXPRESS_CREATE')")
@@ -55,7 +55,7 @@ public class ExpressController {
     }
 
 
-    //@Log("修改快递")
+    @Log("修改快递")
     @ApiOperation(value = "修改快递")
     @PutMapping(value = "/yxExpress")
     @PreAuthorize("hasAnyAuthority('admin','YXEXPRESS_ALL','YXEXPRESS_EDIT')")
@@ -65,7 +65,7 @@ public class ExpressController {
     }
 
 
-    //@Log("删除快递")
+    @Log("删除快递")
     @ApiOperation(value = "删除快递")
     @DeleteMapping(value = "/yxExpress/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXEXPRESS_ALL','YXEXPRESS_DELETE')")

@@ -25,9 +25,9 @@ import co.yixiang.mall.biz.user.service.YxUserSignService;
 import co.yixiang.mall.common.aop.NoRepeatSubmit;
 import co.yixiang.mall.common.order.vo.UserOrderCountVo;
 import co.yixiang.mall.common.product.vo.YxStoreProductRelationQueryVo;
-import co.yixiang.mall.common.user.domain.YxUser;
-import co.yixiang.mall.common.user.vo.SignVo;
-import co.yixiang.mall.common.user.vo.YxUserQueryVo;
+import co.yixiang.mall.common.mall.domain.YxUser;
+import co.yixiang.mall.common.mall.vo.SignVo;
+import co.yixiang.mall.common.mall.vo.YxUserQueryVo;
 import com.google.common.collect.Maps;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -233,7 +233,14 @@ public class UserController {
         return ApiResult.ok("修改成功");
     }
 
-
+    /**
+     * 修改用户
+     * @param yxUser
+     */
+    @PostMapping("/user/updateById")
+    public void updateById(@RequestBody YxUser yxUser){
+        yxUserService.updateById(yxUser);
+    }
 
 
 }

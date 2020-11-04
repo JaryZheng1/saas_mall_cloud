@@ -8,9 +8,9 @@
 */
 package co.yixiang.mall.biz.product.controller;
 
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.product.service.YxStoreProductRuleService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.product.domain.YxStoreProductRule;
 import co.yixiang.mall.common.product.dto.YxStoreProductRuleDto;
 import co.yixiang.mall.common.product.dto.YxStoreProductRuleQueryCriteria;
@@ -28,7 +28,6 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-
 /**
 * @author hupeng
 * @date 2020-06-28
@@ -43,7 +42,7 @@ public class StoreProductRuleController {
     private final IGenerator generator;
 
 
-    //@Log("导出数据")
+    @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('admin','yxStoreProductRule:list')")
@@ -52,7 +51,7 @@ public class StoreProductRuleController {
     }
 
     @GetMapping
-    //@Log("查询sku规则")
+    @Log("查询sku规则")
     @ApiOperation("查询sku规则")
     @PreAuthorize("@el.check('admin','yxStoreProductRule:list')")
     public ResponseEntity<Object> getYxStoreProductRules(YxStoreProductRuleQueryCriteria criteria, Pageable pageable){
@@ -61,7 +60,7 @@ public class StoreProductRuleController {
 
 
     @PostMapping("/save/{id}")
-    //@Log("新增/修改sku规则")
+    @Log("新增/修改sku规则")
     @ApiOperation("新增/修改sku规则")
     @PreAuthorize("hasAnyAuthority('admin','yxStoreProductRule:add','yxStoreProductRule:edit')")
     public ResponseEntity<Object> create(@Validated @RequestBody YxStoreProductRule resources, @PathVariable Integer id){
@@ -77,7 +76,7 @@ public class StoreProductRuleController {
 
 
 
-    //@Log("删除sku规则")
+    @Log("删除sku规则")
     @ApiOperation("删除sku规则")
     @PreAuthorize("@el.check('admin','yxStoreProductRule:del')")
     @DeleteMapping

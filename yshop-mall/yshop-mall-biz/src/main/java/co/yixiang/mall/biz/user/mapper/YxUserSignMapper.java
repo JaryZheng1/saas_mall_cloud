@@ -10,7 +10,7 @@ package co.yixiang.mall.biz.user.mapper;
 
 
 import co.yixiang.common.mproot.common.mapper.CoreMapper;
-import co.yixiang.mall.common.user.domain.YxUserSign;
+import co.yixiang.mall.common.mall.domain.YxUserSign;
 import org.springframework.stereotype.Repository;
 
 /**

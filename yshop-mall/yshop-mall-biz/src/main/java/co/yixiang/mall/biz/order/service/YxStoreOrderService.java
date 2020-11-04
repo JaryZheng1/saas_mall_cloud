@@ -16,7 +16,7 @@ import co.yixiang.mall.common.order.dto.YxStoreOrderDto;
 import co.yixiang.mall.common.order.dto.YxStoreOrderQueryCriteria;
 import co.yixiang.mall.common.order.param.OrderParam;
 import co.yixiang.mall.common.order.vo.*;
-import co.yixiang.mall.common.user.domain.YxUser;
+import co.yixiang.mall.common.mall.domain.YxUser;
 import org.springframework.data.domain.Pageable;
 
 import javax.servlet.http.HttpServletResponse;

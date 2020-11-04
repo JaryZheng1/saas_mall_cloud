@@ -8,6 +8,7 @@
  */
 package co.yixiang.mall.biz.shop.controller;
 
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.domain.PageResult;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.product.service.YxStoreProductRelationService;
@@ -27,7 +28,6 @@ import org.springframework.web.bind.annotation.*;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Arrays;
-
 /**
  * @author hupeng
  * @date 2020-09-03
@@ -42,7 +42,7 @@ public class YxStoreProductRelationController {
     private final IGenerator generator;
 
 
-    //@Log("导出数据")
+    @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('admin','yxStoreProductRelation:list')")
@@ -51,7 +51,7 @@ public class YxStoreProductRelationController {
     }
 
     @GetMapping
-    //@Log("查询ProductRelation")
+    @Log("查询ProductRelation")
     @ApiOperation("查询ProductRelation")
     @PreAuthorize("@el.check('admin','yxStoreProductRelation:list')")
     public ResponseEntity<PageResult<YxStoreProductRelationDto>> getYxStoreProductRelations(YxStoreProductRelationQueryCriteria criteria, Pageable pageable){
@@ -59,7 +59,7 @@ public class YxStoreProductRelationController {
     }
 
     @PostMapping
-    //@Log("新增ProductRelation")
+    @Log("新增ProductRelation")
     @ApiOperation("新增ProductRelation")
     @PreAuthorize("@el.check('admin','yxStoreProductRelation:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody YxStoreProductRelation resources){
@@ -67,7 +67,7 @@ public class YxStoreProductRelationController {
     }
 
     @PutMapping
-    //@Log("修改ProductRelation")
+    @Log("修改ProductRelation")
     @ApiOperation("修改ProductRelation")
     @PreAuthorize("@el.check('admin','yxStoreProductRelation:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody YxStoreProductRelation resources){
@@ -75,7 +75,7 @@ public class YxStoreProductRelationController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    //@Log("删除ProductRelation")
+    @Log("删除ProductRelation")
     @ApiOperation("删除ProductRelation")
     @PreAuthorize("@el.check('admin','yxStoreProductRelation:del')")
     @DeleteMapping

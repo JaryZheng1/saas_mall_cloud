@@ -1,10 +1,9 @@
 package co.yixiang.common.security.service;
 
 import co.yixiang.common.core.api.ApiResult;
-import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.SecurityConstants;
 import co.yixiang.common.core.utils.ServletUtils;
-import co.yixiang.mall.common.user.domain.YxUser;
+import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.upms.common.system.dto.UserDto;
 import co.yixiang.upms.common.system.vo.UserInfo;
 import org.apache.commons.lang3.StringUtils;

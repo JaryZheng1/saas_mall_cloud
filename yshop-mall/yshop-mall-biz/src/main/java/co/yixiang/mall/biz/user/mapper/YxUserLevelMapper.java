@@ -9,8 +9,8 @@
 package co.yixiang.mall.biz.user.mapper;
 
 import co.yixiang.common.mproot.common.mapper.CoreMapper;
-import co.yixiang.mall.common.user.domain.YxUserLevel;
-import co.yixiang.mall.common.user.dto.UserLevelInfoDto;
+import co.yixiang.mall.common.mall.domain.YxUserLevel;
+import co.yixiang.mall.common.mall.dto.UserLevelInfoDto;
 import org.apache.ibatis.annotations.Select;
 import org.springframework.stereotype.Repository;
 

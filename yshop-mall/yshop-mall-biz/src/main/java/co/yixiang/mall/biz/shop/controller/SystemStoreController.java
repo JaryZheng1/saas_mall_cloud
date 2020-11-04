@@ -7,9 +7,9 @@ package co.yixiang.mall.biz.shop.controller;
 
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.utils.location.GetTencentLocationVO;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxSystemStore;
 import co.yixiang.mall.common.shop.dto.YxSystemStoreDto;
 import co.yixiang.mall.common.shop.dto.YxSystemStoreQueryCriteria;
@@ -29,7 +29,6 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-
 /**
 * @author hupeng
 * @date 2020-03-03
@@ -47,7 +46,7 @@ public class SystemStoreController {
     }
 
 
-    //@Log("所有门店")
+    @Log("所有门店")
     @ApiOperation("所有门店")
     @GetMapping(value = "/all")
     @PreAuthorize("@el.check('yxSystemStore:list')")
@@ -55,7 +54,7 @@ public class SystemStoreController {
         return new ResponseEntity<>(yxSystemStoreService.queryAll(criteria),HttpStatus.OK);
     }
 
-    //@Log("导出数据")
+    @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('yxSystemStore:list')")
@@ -64,7 +63,7 @@ public class SystemStoreController {
     }
 
     @GetMapping
-    //@Log("查询门店")
+    @Log("查询门店")
     @ApiOperation("查询门店")
     @PreAuthorize("@el.check('yxSystemStore:list')")
     public ResponseEntity<Object> getYxSystemStores(YxSystemStoreQueryCriteria criteria, Pageable pageable){
@@ -72,7 +71,7 @@ public class SystemStoreController {
     }
 
     @PostMapping(value = "/getL")
-    //@Log("获取经纬度")
+    @Log("获取经纬度")
     @ApiOperation("获取经纬度")
     @PreAuthorize("@el.check('yxSystemStore:getl')")
     public ResponseEntity<GetTencentLocationVO> create(@Validated @RequestBody String jsonStr) {
@@ -87,7 +86,7 @@ public class SystemStoreController {
 
 
     @PostMapping
-    //@Log("新增门店")
+    @Log("新增门店")
     @ApiOperation("新增门店")
     @PreAuthorize("@el.check('yxSystemStore:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody YxSystemStore resources){
@@ -96,7 +95,7 @@ public class SystemStoreController {
 
 
     @PutMapping
-    //@Log("修改门店")
+    @Log("修改门店")
     @ApiOperation("修改门店")
     @PreAuthorize("@el.check('yxSystemStore:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody YxSystemStore resources){
@@ -105,7 +104,7 @@ public class SystemStoreController {
     }
 
 
-    //@Log("删除门店")
+    @Log("删除门店")
     @ApiOperation("删除门店")
     @PreAuthorize("@el.check('yxSystemStore:del')")
     @DeleteMapping

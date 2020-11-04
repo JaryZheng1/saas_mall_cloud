@@ -10,10 +10,10 @@ package co.yixiang.mall.biz.user.service;
 
 
 import co.yixiang.common.mproot.common.service.BaseService;
-import co.yixiang.mall.common.user.domain.YxUser;
-import co.yixiang.mall.common.user.domain.YxUserSign;
-import co.yixiang.mall.common.user.vo.SignVo;
-import co.yixiang.mall.common.user.vo.YxUserQueryVo;
+import co.yixiang.mall.common.mall.domain.YxUser;
+import co.yixiang.mall.common.mall.domain.YxUserSign;
+import co.yixiang.mall.common.mall.vo.SignVo;
+import co.yixiang.mall.common.mall.vo.YxUserQueryVo;
 
 import java.util.List;
 

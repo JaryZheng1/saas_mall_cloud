@@ -5,7 +5,7 @@
  */
 package co.yixiang.mall.common.order.dto;
 
-import co.yixiang.mall.common.user.dto.YxUserDto;
+import co.yixiang.mall.common.mall.dto.YxUserDto;
 import lombok.Data;
 
 import java.io.Serializable;

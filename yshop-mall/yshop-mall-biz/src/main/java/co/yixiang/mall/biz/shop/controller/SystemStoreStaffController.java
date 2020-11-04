@@ -8,10 +8,10 @@
  */
 package co.yixiang.mall.biz.shop.controller;
 
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreService;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreStaffService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxSystemStore;
 import co.yixiang.mall.common.shop.domain.YxSystemStoreStaff;
 import co.yixiang.mall.common.shop.dto.YxSystemStoreStaffDto;
@@ -51,7 +51,7 @@ public class SystemStoreStaffController {
         this.generator = generator;
     }
 
-    //@Log("导出数据")
+    @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('yxSystemStoreStaff:list')")
@@ -60,7 +60,7 @@ public class SystemStoreStaffController {
     }
 
     @GetMapping
-    //@Log("查询门店店员")
+    @Log("查询门店店员")
     @ApiOperation("查询门店店员")
     @PreAuthorize("@el.check('yxSystemStoreStaff:list')")
     public ResponseEntity<Object> getYxSystemStoreStaffs(YxSystemStoreStaffQueryCriteria criteria, Pageable pageable){
@@ -68,7 +68,7 @@ public class SystemStoreStaffController {
     }
 
     @PostMapping
-    //@Log("新增门店店员")
+    @Log("新增门店店员")
     @ApiOperation("新增门店店员")
     @PreAuthorize("@el.check('yxSystemStoreStaff:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody YxSystemStoreStaff resources){
@@ -79,7 +79,7 @@ public class SystemStoreStaffController {
     }
 
     @PutMapping
-    //@Log("修改门店店员")
+    @Log("修改门店店员")
     @ApiOperation("修改门店店员")
     @PreAuthorize("@el.check('yxSystemStoreStaff:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody YxSystemStoreStaff resources){
@@ -91,7 +91,7 @@ public class SystemStoreStaffController {
     }
 
 
-    //@Log("删除门店店员")
+    @Log("删除门店店员")
     @ApiOperation("删除门店店员")
     @PreAuthorize("@el.check('yxSystemStoreStaff:del')")
     @DeleteMapping

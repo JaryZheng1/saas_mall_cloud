@@ -17,13 +17,12 @@ import co.yixiang.common.core.enums.OrderInfoEnum;
 import co.yixiang.common.core.enums.OrderLogEnum;
 import co.yixiang.common.log.annotation.AppLog;
 import co.yixiang.common.security.utils.SecurityUtils;
-import co.yixiang.mall.biz.api.modules.order.dto.OrderExtendDto;
+import co.yixiang.weixin.common.dto.OrderExtendDto;
 import co.yixiang.mall.biz.api.modules.order.param.*;
 import co.yixiang.mall.biz.api.modules.services.CreatShareProductService;
 import co.yixiang.mall.biz.api.modules.services.OrderSupplyService;
 import co.yixiang.mall.biz.order.service.YxStoreOrderService;
 import co.yixiang.mall.biz.user.service.YxUserService;
-import co.yixiang.mall.common.aop.NoRepeatSubmit;
 import co.yixiang.mall.common.express.ExpressService;
 import co.yixiang.mall.common.express.config.ExpressAutoConfiguration;
 import co.yixiang.mall.common.express.dao.ExpressInfo;
@@ -33,7 +32,7 @@ import co.yixiang.mall.common.order.vo.ComputeVo;
 import co.yixiang.mall.common.order.vo.ConfirmOrderVo;
 import co.yixiang.mall.common.order.vo.OrderCartInfoVo;
 import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
-import co.yixiang.mall.common.user.domain.YxUser;
+import co.yixiang.mall.common.mall.domain.YxUser;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -211,7 +210,24 @@ public class StoreOrderController {
         return ApiResult.ok(map);
     }
 
+    /**
+     * 余额支付远程调用接口
+     */
+    @GetMapping("/order/yuePay")
+    public void yuePay(@RequestParam String orderId, @RequestParam Long uid){
+        storeOrderService.yuePay(orderId,uid);
+     }
 
+
+    /**
+     * 支付成功后操作远程调用接口
+     * @param orderId 订单号
+     * @param payType 支付方式
+     */
+    @GetMapping("/order/paySuccess")
+    public void paySuccess(@RequestParam String orderId,@RequestParam String payType){
+        storeOrderService.paySuccess(orderId,payType);
+    }
     /**
      * 订单列表
      */
@@ -254,7 +270,14 @@ public class StoreOrderController {
         return ApiResult.ok(storeOrderService.handleOrder(storeOrder));
     }
 
-
+    /**
+     * 修改订单远程调用
+     * @param storeOrder
+     */
+    @PostMapping("/order/updateById")
+    public void updateById(@RequestBody YxStoreOrder storeOrder){
+        storeOrderService.updateById(storeOrder);
+    }
 
 
     /**

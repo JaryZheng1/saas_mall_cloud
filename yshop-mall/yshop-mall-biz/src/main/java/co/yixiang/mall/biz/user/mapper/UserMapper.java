@@ -9,8 +9,8 @@
 package co.yixiang.mall.biz.user.mapper;
 
 import co.yixiang.common.mproot.common.mapper.CoreMapper;
-import co.yixiang.mall.common.user.domain.YxUser;
-import co.yixiang.mall.common.user.dto.PromUserDto;
+import co.yixiang.mall.common.mall.domain.YxUser;
+import co.yixiang.mall.common.mall.dto.PromUserDto;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;

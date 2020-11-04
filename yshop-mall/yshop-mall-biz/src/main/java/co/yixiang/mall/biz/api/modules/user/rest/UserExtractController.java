@@ -17,7 +17,7 @@ import co.yixiang.mall.biz.activity.service.YxUserExtractService;
 import co.yixiang.mall.biz.shop.service.YxSystemConfigService;
 import co.yixiang.mall.biz.user.service.YxUserService;
 import co.yixiang.mall.common.activity.param.UserExtParam;
-import co.yixiang.mall.common.user.domain.YxUser;
+import co.yixiang.mall.common.mall.domain.YxUser;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;

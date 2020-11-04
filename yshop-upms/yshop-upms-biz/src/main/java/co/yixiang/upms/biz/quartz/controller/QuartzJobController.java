@@ -6,6 +6,7 @@
 package co.yixiang.upms.biz.quartz.controller;
 
 import co.yixiang.common.core.exception.BadRequestException;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.upms.biz.quartz.service.QuartzJobService;
 import co.yixiang.upms.biz.quartz.service.QuartzLogService;
@@ -63,7 +64,7 @@ public class QuartzJobController {
         return new ResponseEntity<>(quartzJobService.queryAll(criteria,pageable), HttpStatus.OK);
     }
 
-    //@Log("导出任务数据")
+    @Log("导出任务数据")
     @ApiOperation("导出任务数据")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('admin','timing:list')")
@@ -71,7 +72,7 @@ public class QuartzJobController {
         quartzJobService.download(generator.convert(quartzJobService.queryAll(criteria), QuartzJobDto.class), response);
     }
 
-    //@Log("导出日志数据")
+    @Log("导出日志数据")
     @ApiOperation("导出日志数据")
     @GetMapping(value = "/logs/download")
     @PreAuthorize("@el.check('admin','timing:list')")
@@ -87,7 +88,7 @@ public class QuartzJobController {
     }
 
 
-    //@Log("新增定时任务")
+    @Log("新增定时任务")
     @ApiOperation("新增定时任务")
     @PostMapping
     @PreAuthorize("@el.check('admin','timing:add')")
@@ -99,7 +100,7 @@ public class QuartzJobController {
     }
 
 
-    //@Log("修改定时任务")
+    @Log("修改定时任务")
     @ApiOperation("修改定时任务")
     @PutMapping
     @PreAuthorize("@el.check('admin','timing:edit')")
@@ -109,7 +110,7 @@ public class QuartzJobController {
     }
 
 
-    //@Log("更改定时任务状态")
+    @Log("更改定时任务状态")
     @ApiOperation("更改定时任务状态")
     @PutMapping(value = "/{id}")
     @PreAuthorize("@el.check('admin','timing:edit')")
@@ -120,7 +121,7 @@ public class QuartzJobController {
     }
 
 
-   // @Log("执行定时任务")
+    @Log("执行定时任务")
     @ApiOperation("执行定时任务")
     @PutMapping(value = "/exec/{id}")
     @PreAuthorize("@el.check('admin','timing:edit')")
@@ -130,7 +131,7 @@ public class QuartzJobController {
     }
 
 
-    //@Log("删除定时任务")
+    @Log("删除定时任务")
     @ApiOperation("删除定时任务")
     @DeleteMapping
     @PreAuthorize("@el.check('admin','timing:del')")

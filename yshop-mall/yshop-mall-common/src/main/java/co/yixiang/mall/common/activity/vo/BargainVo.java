@@ -1,7 +1,7 @@
 package co.yixiang.mall.common.activity.vo;
 
 
-import co.yixiang.mall.common.user.vo.YxUserQueryVo;
+import co.yixiang.mall.common.mall.vo.YxUserQueryVo;
 import lombok.Builder;
 import lombok.Data;
 

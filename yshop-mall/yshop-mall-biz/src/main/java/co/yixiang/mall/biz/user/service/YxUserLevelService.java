@@ -10,7 +10,7 @@ package co.yixiang.mall.biz.user.service;
 
 
 import co.yixiang.common.mproot.common.service.BaseService;
-import co.yixiang.mall.common.user.domain.YxUserLevel;
+import co.yixiang.mall.common.mall.domain.YxUserLevel;
 
 /**
  * <p>

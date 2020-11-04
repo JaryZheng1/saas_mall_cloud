@@ -9,6 +9,7 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.ObjectUtil;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.enums.SpecTypeEnum;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.activity.service.YxStoreCombinationService;
 import co.yixiang.mall.biz.product.service.YxStoreProductAttrResultService;
@@ -18,7 +19,6 @@ import co.yixiang.mall.biz.template.service.YxShippingTemplatesService;
 import co.yixiang.mall.common.activity.domain.YxStoreCombination;
 import co.yixiang.mall.common.activity.dto.YxStoreCombinationDto;
 import co.yixiang.mall.common.activity.dto.YxStoreCombinationQueryCriteria;
-import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.product.domain.YxStoreProductAttrResult;
 import co.yixiang.mall.common.product.domain.YxStoreProductAttrValue;
 import co.yixiang.mall.common.product.dto.ProductFormatDto;
@@ -65,7 +65,7 @@ public class StoreCombinationController {
         this.generator = generator;
     }
 
-    //@Log("查询拼团")
+    @Log("查询拼团")
     @ApiOperation(value = "查询拼团")
     @GetMapping(value = "/yxStoreCombination")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECOMBINATION_ALL','YXSTORECOMBINATION_SELECT')")
@@ -74,7 +74,7 @@ public class StoreCombinationController {
     }
 
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
-    //@Log("新增拼团")
+    @Log("新增拼团")
     @ApiOperation(value = "新增拼团")
     @PostMapping(value = "/yxStoreCombination")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECOMBINATION_ALL','YXSTORECOMBINATION_EDIT')")
@@ -156,7 +156,7 @@ public class StoreCombinationController {
     }
 
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
-    //@Log("修改拼团")
+    @Log("修改拼团")
     @ApiOperation(value = "新增/修改拼团")
     @PutMapping(value = "/yxStoreCombination")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECOMBINATION_ALL','YXSTORECOMBINATION_EDIT')")
@@ -181,7 +181,7 @@ public class StoreCombinationController {
     }
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
 
-    //@Log("删除拼团")
+    @Log("删除拼团")
     @ApiOperation(value = "删除拼团")
     @DeleteMapping(value = "/yxStoreCombination/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECOMBINATION_ALL','YXSTORECOMBINATION_DELETE')")

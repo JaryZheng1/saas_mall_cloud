@@ -40,7 +40,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
 import java.util.stream.Collectors;
-
+import co.yixiang.common.log.annotation.Log;
 /**
 * @author hupeng
 * @date 2019-12-14
@@ -67,7 +67,7 @@ public class StoreSeckillController {
         this.yxStoreProductAttrResultService = yxStoreProductAttrResultService;
     }
 
-    //@Log("列表")
+    @Log("列表")
     @ApiOperation(value = "列表")
     @GetMapping(value = "/yxStoreSeckill")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORESECKILL_ALL','YXSTORESECKILL_SELECT')")
@@ -77,7 +77,7 @@ public class StoreSeckillController {
 
 
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
-    //@Log("发布")
+    @Log("发布")
     @ApiOperation(value = "发布")
     @PutMapping(value = "/yxStoreSeckill")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORESECKILL_ALL','YXSTORESECKILL_EDIT')")
@@ -91,7 +91,7 @@ public class StoreSeckillController {
     }
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
 
-    //@Log("删除")
+    @Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreSeckill/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORESECKILL_ALL','YXSTORESECKILL_DELETE')")
@@ -100,7 +100,7 @@ public class StoreSeckillController {
         return new ResponseEntity(HttpStatus.OK);
     }
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
-    //@Log("新增秒杀")
+    @Log("新增秒杀")
     @ApiOperation(value = "新增秒杀")
     @PostMapping(value = "/yxStoreSeckill")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORESECKILL_ALL','YXSTORESECKILL_EDIT')")

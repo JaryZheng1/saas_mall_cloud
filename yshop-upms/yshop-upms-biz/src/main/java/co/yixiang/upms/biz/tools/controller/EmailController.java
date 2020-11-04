@@ -5,6 +5,7 @@
  */
 package co.yixiang.upms.biz.tools.controller;
 
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.upms.biz.tools.service.EmailConfigService;
 import co.yixiang.upms.common.tools.domain.EmailConfig;
 import co.yixiang.upms.common.tools.vo.EmailVo;
@@ -36,7 +37,7 @@ public class EmailController {
         return new ResponseEntity<>(emailService.find(), HttpStatus.OK);
     }
 
-    //@Log("配置邮件")
+    @Log("配置邮件")
     @PutMapping
     @ApiOperation("配置邮件")
     public ResponseEntity<Object> emailConfig(@Validated @RequestBody EmailConfig emailConfig){
@@ -44,7 +45,7 @@ public class EmailController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    //@Log("发送邮件")
+    @Log("发送邮件")
     @PostMapping
     @ApiOperation("发送邮件")
     public ResponseEntity<Object> send(@Validated @RequestBody EmailVo emailVo) throws Exception {

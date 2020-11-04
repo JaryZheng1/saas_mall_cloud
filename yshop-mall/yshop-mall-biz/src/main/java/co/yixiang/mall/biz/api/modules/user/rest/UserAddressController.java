@@ -18,9 +18,9 @@ import co.yixiang.common.security.utils.SecurityUtils;
 import co.yixiang.mall.biz.template.service.YxSystemCityService;
 import co.yixiang.mall.biz.user.service.YxUserAddressService;
 import co.yixiang.mall.common.template.domain.YxSystemCity;
-import co.yixiang.mall.common.user.param.AddressParam;
-import co.yixiang.mall.common.user.vo.CityVo;
-import co.yixiang.mall.common.user.vo.YxUserAddressQueryVo;
+import co.yixiang.mall.common.mall.param.AddressParam;
+import co.yixiang.mall.common.mall.vo.CityVo;
+import co.yixiang.mall.common.mall.vo.YxUserAddressQueryVo;
 import co.yixiang.mall.common.utils.CityTreeUtil;
 import co.yixiang.mall.common.web.param.IdParam;
 import com.google.common.collect.Lists;
@@ -97,7 +97,6 @@ public class UserAddressController {
      * 设置默认地址
      */
     @AppLog(value = "设置默认地址", type = 1)
-
     @PostMapping("/address/default/set")
     @ApiOperation(value = "设置默认地址",notes = "设置默认地址")
     public ApiResult<Boolean> setDefault(@Valid @RequestBody IdParam idParam){

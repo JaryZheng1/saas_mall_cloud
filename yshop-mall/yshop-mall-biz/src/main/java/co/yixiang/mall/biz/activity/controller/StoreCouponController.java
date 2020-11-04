@@ -8,10 +8,10 @@ package co.yixiang.mall.biz.activity.controller;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.enums.CouponEnum;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.activity.service.YxStoreCouponService;
 import co.yixiang.mall.common.activity.domain.YxStoreCoupon;
 import co.yixiang.mall.common.activity.dto.YxStoreCouponQueryCriteria;
-import co.yixiang.mall.common.aop.ForbidSubmit;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.data.domain.Pageable;
@@ -20,7 +20,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
 /**
 * @author hupeng
 * @date 2019-11-09
@@ -36,7 +35,7 @@ public class StoreCouponController {
         this.yxStoreCouponService = yxStoreCouponService;
     }
 
-    //@Log("查询")
+    @Log("查询")
     @ApiOperation(value = "查询")
     @GetMapping(value = "/yxStoreCoupon")
     @PreAuthorize("@el.check('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_SELECT')")
@@ -44,7 +43,7 @@ public class StoreCouponController {
         return new ResponseEntity<>(yxStoreCouponService.queryAll(criteria,pageable),HttpStatus.OK);
     }
 
-    //@Log("新增")
+    @Log("新增")
     @ApiOperation(value = "新增")
     @PostMapping(value = "/yxStoreCoupon")
     @PreAuthorize("@el.check('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_CREATE')")
@@ -59,7 +58,7 @@ public class StoreCouponController {
         return new ResponseEntity<>(yxStoreCouponService.save(resources),HttpStatus.CREATED);
     }
 
-    //@Log("修改")
+    @Log("修改")
     @ApiOperation(value = "修改")
     @PutMapping(value = "/yxStoreCoupon")
     @PreAuthorize("@el.check('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_EDIT')")
@@ -76,7 +75,7 @@ public class StoreCouponController {
     }
 
 
-    //@Log("删除")
+    @Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreCoupon/{id}")
     @PreAuthorize("@el.check('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_DELETE')")

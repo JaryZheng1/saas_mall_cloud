@@ -5,9 +5,9 @@ import cn.binarywang.wx.miniapp.bean.WxMaSubscribeMessage;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
-import co.yixiang.mall.biz.user.service.YxUserService;
-import co.yixiang.mall.common.user.domain.YxUser;
-import co.yixiang.mall.common.user.dto.WechatUserDto;
+import co.yixiang.mall.common.mall.domain.YxUser;
+import co.yixiang.mall.common.mall.dto.WechatUserDto;
+import co.yixiang.mall.common.mall.feign.RemoteMemberUserService;
 import co.yixiang.weixin.biz.config.WxMaConfiguration;
 import co.yixiang.weixin.common.domain.YxWechatTemplate;
 import co.yixiang.weixin.common.enums.WechatTempateEnum;
@@ -27,7 +27,7 @@ import java.util.Map;
 public class WeiXinSubscribeService {
 
     @Autowired
-    private YxUserService userService;
+    private RemoteMemberUserService userService;
     @Autowired
     private YxWechatTemplateService yxWechatTemplateService;
     /**
@@ -176,7 +176,7 @@ public class WeiXinSubscribeService {
      * @return String
      */
     private String getUserOpenid(Long uid){
-        YxUser yxUser = userService.getById(uid);
+        YxUser yxUser = userService.getUserByUid(uid);
         if(yxUser == null) {
             return "";
         }

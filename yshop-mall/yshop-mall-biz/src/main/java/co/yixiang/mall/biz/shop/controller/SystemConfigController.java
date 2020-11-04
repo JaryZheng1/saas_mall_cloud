@@ -13,9 +13,9 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.constant.SystemConfigConstants;
 import co.yixiang.common.redis.utils.RedisUtil;
 import co.yixiang.mall.biz.shop.service.YxSystemConfigService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxSystemConfig;
 import co.yixiang.mall.common.shop.dto.YxSystemConfigQueryCriteria;
+import co.yixiang.weixin.common.weixin.feign.RemoteWeixinService;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -27,7 +27,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
+import co.yixiang.common.log.annotation.Log;
 /**
 * @author hupeng
 * @date 2019-10-10
@@ -38,12 +38,14 @@ import org.springframework.web.bind.annotation.*;
 public class SystemConfigController {
 
     private final YxSystemConfigService yxSystemConfigService;
+    private final RemoteWeixinService weixinService;
 
-    public SystemConfigController(YxSystemConfigService yxSystemConfigService) {
+    public SystemConfigController(YxSystemConfigService yxSystemConfigService, RemoteWeixinService weixinService) {
         this.yxSystemConfigService = yxSystemConfigService;
+        this.weixinService = weixinService;
     }
 
-    //@Log("查询")
+    @Log("查询")
     @ApiOperation(value = "查询")
     @GetMapping(value = "/yxSystemConfig")
     @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMCONFIG_ALL','YXSYSTEMCONFIG_SELECT')")
@@ -52,7 +54,7 @@ public class SystemConfigController {
     }
 
 
-    //@Log("新增或修改")
+    @Log("新增或修改")
     @ApiOperation(value = "新增或修改")
     @PostMapping(value = "/yxSystemConfig")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
@@ -66,16 +68,13 @@ public class SystemConfigController {
                     YxSystemConfig yxSystemConfigModel = new YxSystemConfig();
                     yxSystemConfigModel.setMenuName(key);
                     yxSystemConfigModel.setValue(value.toString());
-                    //todo 配置微信相关
 //                    //重新配置微信相关
-//                    if(SystemConfigConstants.WECHAT_APPID.equals(key)){
-//                        WxMpConfiguration.removeWxMpService();
-//                        WxPayConfiguration.removeWxPayService();
-//                        WxMaConfiguration.removeWxMaService();
-//                    }
-//                    if(SystemConfigConstants.WXPAY_MCHID.equals(key) || SystemConfigConstants.WXAPP_APPID.equals(key)){
-//                        WxPayConfiguration.removeWxPayService();
-//                    }
+                    if(SystemConfigConstants.WECHAT_APPID.equals(key)){
+                        weixinService.refreshAllWxConfig();
+                    }
+                    if(SystemConfigConstants.WXPAY_MCHID.equals(key) || SystemConfigConstants.WXAPP_APPID.equals(key)){
+                        weixinService.refreshWxPayConfig();
+                    }
                     if(SystemConfigConstants.EXP_APPID.equals(key)){
                         RedisUtil.del(ShopConstants.YSHOP_EXPRESS_SERVICE);
                     }
@@ -92,6 +91,15 @@ public class SystemConfigController {
         return new ResponseEntity(HttpStatus.CREATED);
     }
 
+    /**
+     * 根据key获取配置信息
+     * @param name
+     * @return
+     */
+    @GetMapping("/yxSystemConfig/getData")
+    public String getData(@RequestParam String name) {
+        return yxSystemConfigService.getData(name);
+    }
 
 
 }

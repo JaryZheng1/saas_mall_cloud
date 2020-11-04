@@ -9,8 +9,8 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.exception.BadRequestException;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.shop.service.YxSystemGroupDataService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxSystemGroupData;
 import co.yixiang.mall.common.shop.dto.YxSystemGroupDataQueryCriteria;
 import com.alibaba.fastjson.JSON;
@@ -25,7 +25,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
 /**
 * @author hupeng
 * @date 2019-10-18
@@ -41,7 +40,7 @@ public class SystemGroupDataController {
         this.yxSystemGroupDataService = yxSystemGroupDataService;
     }
 
-    //@Log("查询数据配置")
+    @Log("查询数据配置")
     @ApiOperation(value = "查询数据配置")
     @GetMapping(value = "/yxSystemGroupData")
     @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMGROUPDATA_ALL','YXSYSTEMGROUPDATA_SELECT')")
@@ -55,7 +54,7 @@ public class SystemGroupDataController {
     }
 
 
-    //@Log("新增数据配置")
+    @Log("新增数据配置")
     @ApiOperation(value = "新增数据配置")
     @PostMapping(value = "/yxSystemGroupData")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
@@ -76,7 +75,7 @@ public class SystemGroupDataController {
     }
 
 
-    //@Log("修改数据配置")
+    @Log("修改数据配置")
     @ApiOperation(value = "修改数据配置")
     @PutMapping(value = "/yxSystemGroupData")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
@@ -109,7 +108,7 @@ public class SystemGroupDataController {
     }
 
 
-    //@Log("删除数据配置")
+    @Log("删除数据配置")
     @ApiOperation(value = "删除数据配置")
     @DeleteMapping(value = "/yxSystemGroupData/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMGROUPDATA_ALL','YXSYSTEMGROUPDATA_DELETE')")

@@ -23,7 +23,7 @@ import co.yixiang.upms.common.system.dto.UserDto;
 import co.yixiang.upms.common.system.dto.UserQueryCriteria;
 import co.yixiang.upms.common.system.vo.UserInfo;
 import co.yixiang.upms.common.system.vo.UserPassVo;
-import com.baomidou.mybatisplus.extension.api.R;
+import co.yixiang.common.log.annotation.Log;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Value;
@@ -75,7 +75,7 @@ public class SysUserController {
         this.generator = generator;
     }
 
-    //@Log("导出用户数据")
+    @Log("导出用户数据")
     @ApiOperation("导出用户数据")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('admin','user:list')")
@@ -83,7 +83,7 @@ public class SysUserController {
         userService.download(generator.convert(userService.queryAll(criteria), UserDto.class), response);
     }
 
-    //@Log("查询用户")
+    @Log("查询用户")
     @ApiOperation("查询用户")
     @GetMapping
     @PreAuthorize("@el.check('admin','user:list')")
@@ -160,7 +160,7 @@ public class SysUserController {
         return new ResponseEntity<>(userService.create(resources), HttpStatus.CREATED);
     }
 
-    //@Log("修改用户")
+    @Log("修改用户")
     @ApiOperation("修改用户")
     @PutMapping
     @PreAuthorize("@el.check('admin','user:edit')")
@@ -170,7 +170,7 @@ public class SysUserController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    //@Log("修改用户：个人中心")
+    @Log("修改用户：个人中心")
     @ApiOperation("修改用户：个人中心")
     @PutMapping(value = "center")
     public ResponseEntity<Object> center(@Validated(User.Update.class) @RequestBody User resources){
@@ -182,7 +182,7 @@ public class SysUserController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    //@Log("删除用户")
+    @Log("删除用户")
     @ApiOperation("删除用户")
     @DeleteMapping
     @PreAuthorize("@el.check('admin','user:del')")
@@ -225,7 +225,7 @@ public class SysUserController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    //@Log("修改邮箱")
+    @Log("修改邮箱")
 //    @ApiOperation("修改邮箱")
 //    @PostMapping(value = "/updateEmail/{code}")
 //    public ResponseEntity<Object> updateEmail(@PathVariable String code, @RequestBody User user){

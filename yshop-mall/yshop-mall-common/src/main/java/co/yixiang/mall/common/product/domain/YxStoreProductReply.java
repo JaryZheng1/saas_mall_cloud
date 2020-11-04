@@ -8,7 +8,7 @@ package co.yixiang.mall.common.product.domain;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.bean.copier.CopyOptions;
 import co.yixiang.common.mproot.domain.BaseDomain;
-import co.yixiang.mall.common.user.domain.YxUser;
+import co.yixiang.mall.common.mall.domain.YxUser;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;

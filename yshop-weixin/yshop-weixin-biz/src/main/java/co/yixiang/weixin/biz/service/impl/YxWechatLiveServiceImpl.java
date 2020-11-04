@@ -264,7 +264,7 @@ public class YxWechatLiveServiceImpl extends BaseServiceImpl<YxWechatLiveMapper,
      */
     @Override
     public List<YxWechatLiveDto> getList(int page, int limit, int order) {
-        //todo 添加状态判断
+
         QueryWrapper<YxWechatLive> wrapper = new QueryWrapper<>();
         wrapper.lambda()
                 .orderByDesc(YxWechatLive::getStartTime);

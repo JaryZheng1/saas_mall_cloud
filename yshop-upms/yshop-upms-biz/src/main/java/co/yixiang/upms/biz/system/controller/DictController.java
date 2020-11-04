@@ -7,6 +7,7 @@ package co.yixiang.upms.biz.system.controller;
 
 
 import co.yixiang.common.core.exception.BadRequestException;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.upms.biz.system.service.DictService;
 import co.yixiang.upms.common.system.domain.Dict;
@@ -43,7 +44,7 @@ public class DictController {
         this.generator = generator;
     }
 
-    //@Log("导出字典数据")
+    @Log("导出字典数据")
     @ApiOperation("导出字典数据")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('admin','dict:list')")
@@ -51,7 +52,7 @@ public class DictController {
         dictService.download(generator.convert(dictService.queryAll(criteria), DictDto.class), response);
     }
 
-    //@Log("查询字典")
+    @Log("查询字典")
     @ApiOperation("查询字典")
     @GetMapping(value = "/all")
     @PreAuthorize("@el.check('admin','dict:list')")
@@ -59,7 +60,7 @@ public class DictController {
         return new ResponseEntity<>(dictService.queryAll(new DictQueryCriteria()), HttpStatus.OK);
     }
 
-    //@Log("查询字典")
+    @Log("查询字典")
     @ApiOperation("查询字典")
     @GetMapping
     @PreAuthorize("@el.check('admin','dict:list')")
@@ -67,7 +68,7 @@ public class DictController {
         return new ResponseEntity<>(dictService.queryAll(resources,pageable), HttpStatus.OK);
     }
 
-    //@Log("新增字典")
+    @Log("新增字典")
     @ApiOperation("新增字典")
     @PostMapping
     @PreAuthorize("@el.check('admin','dict:add')")

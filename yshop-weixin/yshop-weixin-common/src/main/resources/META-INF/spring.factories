@@ -1,2 +1,2 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-  co.yixiang.weixin.common.system.hystrix.RemoteUserFallbackFactory
+  co.yixiang.weixin.common.weixin.hystrix.RemoteWexinFallbackFactory

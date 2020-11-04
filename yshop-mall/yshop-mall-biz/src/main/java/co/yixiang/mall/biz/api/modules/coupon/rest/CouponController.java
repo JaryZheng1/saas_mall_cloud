@@ -19,7 +19,6 @@ import co.yixiang.mall.biz.api.modules.coupon.param.YxStoreCouponQueryParam;
 import co.yixiang.mall.common.activity.vo.StoreCouponUserVo;
 import co.yixiang.mall.common.activity.vo.YxStoreCouponIssueQueryVo;
 import co.yixiang.mall.common.activity.vo.YxStoreCouponUserQueryVo;
-import co.yixiang.mall.common.aop.NoRepeatSubmit;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -34,7 +33,7 @@ import java.util.List;
 
 /**
  * <p>
- * 优惠券 todo
+ * 优惠券
  * </p>
  *
  * @author hupeng

@@ -10,11 +10,11 @@ package co.yixiang.mall.biz.template.controller;
 
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.exception.BadRequestException;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.product.service.YxStoreProductService;
 import co.yixiang.mall.biz.template.service.YxShippingTemplatesService;
 import co.yixiang.mall.biz.template.service.YxSystemCityService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.product.domain.YxStoreProduct;
 import co.yixiang.mall.common.template.domain.YxSystemCity;
 import co.yixiang.mall.common.template.dto.ShippingTemplatesDto;
@@ -53,7 +53,7 @@ public class ShippingTemplatesController {
     private final YxStoreProductService yxStoreProductService;
 
 
-    //@Log("导出数据")
+    @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('admin','yxShippingTemplates:list')")
@@ -62,7 +62,7 @@ public class ShippingTemplatesController {
     }
 
     @GetMapping
-    //@Log("查询运费模板")
+    @Log("查询运费模板")
     @ApiOperation("查询运费模板")
     @PreAuthorize("@el.check('admin','yxShippingTemplates:list')")
     public ResponseEntity<Object> getYxShippingTemplatess(YxShippingTemplatesQueryCriteria criteria, Pageable pageable){
@@ -71,7 +71,7 @@ public class ShippingTemplatesController {
 
 
     @PostMapping("/save/{id}")
-    //@Log("新增/保存运费模板")
+    @Log("新增/保存运费模板")
     @ApiOperation("新增/保存运费模板")
     @PreAuthorize("hasAnyAuthority('admin','yxShippingTemplates:add','yxShippingTemplates:edit')")
     public ResponseEntity<Object> create(@PathVariable Integer id,
@@ -82,7 +82,7 @@ public class ShippingTemplatesController {
 
 
 
-    //@Log("删除运费模板")
+    @Log("删除运费模板")
     @ApiOperation("删除运费模板")
     @PreAuthorize("@el.check('admin','yxShippingTemplates:del')")
     @DeleteMapping

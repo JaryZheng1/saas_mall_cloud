@@ -10,9 +10,9 @@ package co.yixiang.mall.biz.user.service;
 
 import co.yixiang.common.mproot.common.service.BaseService;
 import co.yixiang.mall.common.shop.domain.YxSystemUserLevel;
-import co.yixiang.mall.common.user.dto.UserLevelDto;
-import co.yixiang.mall.common.user.dto.YxSystemUserLevelDto;
-import co.yixiang.mall.common.user.dto.YxSystemUserLevelQueryCriteria;
+import co.yixiang.mall.common.mall.dto.UserLevelDto;
+import co.yixiang.mall.common.mall.dto.YxSystemUserLevelDto;
+import co.yixiang.mall.common.mall.dto.YxSystemUserLevelQueryCriteria;
 import org.springframework.data.domain.Pageable;
 
 import javax.servlet.http.HttpServletResponse;

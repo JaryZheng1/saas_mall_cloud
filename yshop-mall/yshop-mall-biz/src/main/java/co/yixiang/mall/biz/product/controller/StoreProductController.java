@@ -46,7 +46,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
 import java.util.stream.Collectors;
-
+import co.yixiang.common.log.annotation.Log;
 /**
  * @author hupeng
  * @date 2019-10-04
@@ -77,7 +77,7 @@ public class StoreProductController {
         this.generator = generator;
     }
 
-    //@Log("查询商品")
+    @Log("查询商品")
     @ApiOperation(value = "查询商品")
     @GetMapping(value = "/yxStoreProduct")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREPRODUCT_ALL','YXSTOREPRODUCT_SELECT')")
@@ -93,7 +93,7 @@ public class StoreProductController {
         return new ResponseEntity<>(queryAll,HttpStatus.OK);
     }
 
-    //@Log("新增/修改商品")
+    @Log("新增/修改商品")
     @ApiOperation(value = "新增/修改商品")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
     @PostMapping(value = "/yxStoreProduct/addOrSave")
@@ -104,7 +104,7 @@ public class StoreProductController {
     }
 
 
-    //@Log("删除商品")
+    @Log("删除商品")
     @ApiOperation(value = "删除商品")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
     @DeleteMapping(value = "/yxStoreProduct/{id}")

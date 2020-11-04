@@ -24,10 +24,6 @@
             <groupId>co.yixiang</groupId>
             <artifactId>yshop-common-core</artifactId>
         </dependency>
-        <dependency>
-            <groupId>co.yixiang</groupId>
-            <artifactId>yshop-mall-biz</artifactId>
-        </dependency>
     </dependencies>
 
 </project>

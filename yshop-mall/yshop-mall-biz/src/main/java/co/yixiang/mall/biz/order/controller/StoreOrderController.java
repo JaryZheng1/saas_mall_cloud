@@ -16,10 +16,10 @@ import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.enums.OrderInfoEnum;
 import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.core.exception.BadRequestException;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.order.service.YxStoreOrderService;
 import co.yixiang.mall.biz.order.service.YxStoreOrderStatusService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.express.ExpressService;
 import co.yixiang.mall.common.express.config.ExpressAutoConfiguration;
 import co.yixiang.mall.common.express.dao.ExpressInfo;
@@ -45,7 +45,6 @@ import java.io.IOException;
 import java.text.ParseException;
 import java.util.List;
 import java.util.Map;
-
 /**
  * @author hupeng
  * @date 2019-10-14
@@ -169,7 +168,7 @@ public class StoreOrderController {
     }
 
 
-    //@Log("删除")
+    @Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreOrder/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_DELETE')")
@@ -179,7 +178,7 @@ public class StoreOrderController {
     }
 
 
-    //@Log("修改订单")
+    @Log("修改订单")
     @ApiOperation(value = "修改订单")
     @PostMapping(value = "/yxStoreOrder/edit")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_EDIT')")
@@ -206,7 +205,7 @@ public class StoreOrderController {
     }
 
 
-    //@Log("修改订单备注")
+    @Log("修改订单备注")
     @ApiOperation(value = "修改订单备注")
     @PostMapping(value = "/yxStoreOrder/remark")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_EDIT')")
@@ -234,7 +233,7 @@ public class StoreOrderController {
         return new ResponseEntity<>(expressInfo, HttpStatus.OK);
     }
 
-    //@Log("导出数据")
+    @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/yxStoreOrder/download")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_SELECT')")

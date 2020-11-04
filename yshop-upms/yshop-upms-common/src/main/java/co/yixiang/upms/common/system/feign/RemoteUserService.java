@@ -23,5 +23,5 @@ public interface RemoteUserService
      * @return 结果
      */
     @GetMapping(value = "/user/info/{username}",consumes="application/json", headers = {"Accept=application/json", "Content-Type=application/json"})
-    public ApiResult<UserInfo> getUserInfo(@PathVariable("username") String username);
+     ApiResult<UserInfo> getUserInfo(@PathVariable("username") String username);
 }

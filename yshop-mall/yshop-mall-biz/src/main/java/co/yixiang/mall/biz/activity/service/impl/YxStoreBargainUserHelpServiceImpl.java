@@ -18,7 +18,7 @@ import co.yixiang.mall.biz.user.service.YxUserService;
 import co.yixiang.mall.common.activity.domain.YxStoreBargainUser;
 import co.yixiang.mall.common.activity.domain.YxStoreBargainUserHelp;
 import co.yixiang.mall.common.activity.vo.YxStoreBargainUserHelpQueryVo;
-import co.yixiang.mall.common.user.domain.YxUser;
+import co.yixiang.mall.common.mall.domain.YxUser;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.extern.slf4j.Slf4j;

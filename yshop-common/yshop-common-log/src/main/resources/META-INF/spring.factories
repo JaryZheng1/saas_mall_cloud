@@ -1,3 +1,2 @@
-#org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-#  co.yixiang.common.log.service.AsyncLogService,\
-#  co.yixiang.common.log.aspect.LogAspect
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  co.yixiang.common.log.aspect.LogAspect

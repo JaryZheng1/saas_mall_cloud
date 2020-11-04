@@ -5,6 +5,7 @@
  */
 package co.yixiang.upms.biz.tools.controller;
 
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.upms.biz.tools.service.QiNiuService;
 import co.yixiang.upms.common.tools.domain.QiniuConfig;
 import co.yixiang.upms.common.tools.domain.QiniuContent;
@@ -23,7 +24,6 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
-
 /**
  * 发送邮件
  * @author 郑杰
@@ -46,7 +46,7 @@ public class QiniuController {
         return new ResponseEntity<>(qiNiuService.find(), HttpStatus.OK);
     }
 
-    //@Log("配置七牛云存储")
+    @Log("配置七牛云存储")
     @ApiOperation("配置七牛云存储")
     @PutMapping(value = "/config")
     public ResponseEntity<Object> emailConfig(@Validated @RequestBody QiniuConfig qiniuConfig){
@@ -55,21 +55,21 @@ public class QiniuController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    //@Log("导出数据")
+    @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
     public void download(HttpServletResponse response, QiniuQueryCriteria criteria) throws IOException {
         qiNiuService.downloadList(qiNiuService.queryAll(criteria), response);
     }
 
-    //@Log("查询文件")
+    @Log("查询文件")
     @ApiOperation("查询文件")
     @GetMapping
     public ResponseEntity<Object> getRoles(QiniuQueryCriteria criteria, Pageable pageable){
         return new ResponseEntity<>(qiNiuService.queryAll(criteria,pageable), HttpStatus.OK);
     }
 
-    //@Log("上传文件")
+    @Log("上传文件")
     @ApiOperation("上传文件")
     @PostMapping
     public ResponseEntity<Object> upload(@RequestParam MultipartFile file){
@@ -81,7 +81,7 @@ public class QiniuController {
         return new ResponseEntity<>(map, HttpStatus.OK);
     }
 
-    //@Log("同步七牛云数据")
+    @Log("同步七牛云数据")
     @ApiOperation("同步七牛云数据")
     @PostMapping(value = "/synchronize")
     public ResponseEntity<Object> synchronize(){
@@ -89,7 +89,7 @@ public class QiniuController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    //@Log("下载文件")
+    @Log("下载文件")
     @ApiOperation("下载文件")
     @GetMapping(value = "/download/{id}")
     public ResponseEntity<Object> download(@PathVariable Long id){
@@ -98,7 +98,7 @@ public class QiniuController {
         return new ResponseEntity<>(map, HttpStatus.OK);
     }
 
-    //@Log("删除文件")
+    @Log("删除文件")
     @ApiOperation("删除文件")
     @DeleteMapping(value = "/{id}")
     public ResponseEntity<Object> delete(@PathVariable Long id){
@@ -106,7 +106,7 @@ public class QiniuController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    //@Log("删除多张图片")
+    @Log("删除多张图片")
     @ApiOperation("删除多张图片")
     @DeleteMapping
     public ResponseEntity<Object> deleteAll(@RequestBody Long[] ids) {

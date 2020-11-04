@@ -21,7 +21,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
+import co.yixiang.common.log.annotation.Log;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Set;
@@ -49,7 +49,7 @@ public class JobController {
         this.generator = generator;
     }
 
-    //@Log("导出岗位数据")
+    @Log("导出岗位数据")
     @ApiOperation("导出岗位数据")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('admin','job:list')")
@@ -57,7 +57,7 @@ public class JobController {
         jobService.download(generator.convert(jobService.queryAll(criteria), JobDto.class), response);
     }
 
-    //@Log("查询岗位")
+    @Log("查询岗位")
     @ApiOperation("查询岗位")
     @GetMapping
     @PreAuthorize("@el.check('admin','job:list','user:list')")
@@ -67,7 +67,7 @@ public class JobController {
         return new ResponseEntity<>(jobService.queryAll(criteria, pageable), HttpStatus.OK);
     }
 
-    //@Log("新增岗位")
+    @Log("新增岗位")
     @ApiOperation("新增岗位")
     @PostMapping
     @PreAuthorize("@el.check('admin','job:add')")
@@ -91,7 +91,7 @@ public class JobController {
     }
 
 
-    //@Log("删除岗位")
+    @Log("删除岗位")
     @ApiOperation("删除岗位")
     @DeleteMapping
     @PreAuthorize("@el.check('admin','job:del')")

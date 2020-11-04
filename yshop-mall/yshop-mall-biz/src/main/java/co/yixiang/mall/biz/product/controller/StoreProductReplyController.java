@@ -23,7 +23,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Date;
-
+import co.yixiang.common.log.annotation.Log;
 /**
 * @author hupeng
 * @date 2019-11-03
@@ -40,7 +40,7 @@ public class StoreProductReplyController {
         this.yxStoreProductReplyService = yxStoreProductReplyService;
     }
 
-    //@Log("查询")
+    @Log("查询")
     @ApiOperation(value = "查询")
     @GetMapping(value = "/yxStoreProductReply")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREPRODUCTREPLY_ALL','YXSTOREPRODUCTREPLY_SELECT')")
@@ -50,7 +50,7 @@ public class StoreProductReplyController {
 
 
 
-    //@Log("修改")
+    @Log("修改")
     @ApiOperation(value = "修改")
     @PutMapping(value = "/yxStoreProductReply")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREPRODUCTREPLY_ALL','YXSTOREPRODUCTREPLY_EDIT')")
@@ -62,7 +62,7 @@ public class StoreProductReplyController {
     }
 
 
-    //@Log("删除")
+    @Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreProductReply/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREPRODUCTREPLY_ALL','YXSTOREPRODUCTREPLY_DELETE')")

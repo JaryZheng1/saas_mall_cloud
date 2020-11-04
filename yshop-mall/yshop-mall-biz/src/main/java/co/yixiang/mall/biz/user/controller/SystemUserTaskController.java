@@ -6,8 +6,8 @@
 package co.yixiang.mall.biz.user.controller;
 
 import co.yixiang.mall.biz.user.service.YxSystemUserTaskService;
-import co.yixiang.mall.common.user.domain.YxSystemUserTask;
-import co.yixiang.mall.common.user.dto.YxSystemUserTaskQueryCriteria;
+import co.yixiang.mall.common.mall.domain.YxSystemUserTask;
+import co.yixiang.mall.common.mall.dto.YxSystemUserTaskQueryCriteria;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.data.domain.PageRequest;
@@ -18,7 +18,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
+import co.yixiang.common.log.annotation.Log;
 /**
 * @author hupeng
 * @date 2019-12-04
@@ -34,7 +34,7 @@ public class SystemUserTaskController {
         this.yxSystemUserTaskService = yxSystemUserTaskService;
     }
 
-    //@Log("查询")
+    @Log("查询")
     @ApiOperation(value = "查询")
     @GetMapping(value = "/yxSystemUserTask")
     @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMUSERTASK_ALL','YXSYSTEMUSERTASK_SELECT')")
@@ -48,7 +48,7 @@ public class SystemUserTaskController {
                 HttpStatus.OK);
     }
 
-    //@Log("新增")
+    @Log("新增")
     @ApiOperation(value = "新增")
     @PostMapping(value = "/yxSystemUserTask")
     @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMUSERTASK_ALL','YXSYSTEMUSERTASK_CREATE')")
@@ -56,7 +56,7 @@ public class SystemUserTaskController {
         return new ResponseEntity(yxSystemUserTaskService.save(resources),HttpStatus.CREATED);
     }
 
-    //@Log("修改")
+    @Log("修改")
     @ApiOperation(value = "修改")
     @PutMapping(value = "/yxSystemUserTask")
     @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMUSERTASK_ALL','YXSYSTEMUSERTASK_EDIT')")
@@ -66,7 +66,7 @@ public class SystemUserTaskController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
-    //@Log("删除")
+    @Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxSystemUserTask/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMUSERTASK_ALL','YXSYSTEMUSERTASK_DELETE')")

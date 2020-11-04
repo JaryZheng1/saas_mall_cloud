@@ -81,6 +81,11 @@
             <artifactId>yshop-common-redis</artifactId>
         </dependency>
 
+        <!--yshop Common Wexin-->
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-weixin-common</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

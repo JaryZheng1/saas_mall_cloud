@@ -23,7 +23,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
+import co.yixiang.common.log.annotation.Log;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.HashSet;
@@ -58,7 +58,7 @@ public class MenuController {
     }
 
 
-    //@Log("导出菜单数据")
+    @Log("导出菜单数据")
     @ApiOperation("导出菜单数据")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('menu:list')")
@@ -82,7 +82,7 @@ public class MenuController {
         return new ResponseEntity<>(menuService.getMenuTree(menuService.findByPid(0L)), HttpStatus.OK);
     }
 
-    //@Log("查询菜单")
+    @Log("查询菜单")
     @ApiOperation("查询菜单")
     @GetMapping
     @PreAuthorize("@el.check('menu:list')")
@@ -92,7 +92,7 @@ public class MenuController {
     }
 
 
-    //@Log("新增菜单")
+    @Log("新增菜单")
     @ApiOperation("新增菜单")
     @PostMapping
     @PreAuthorize("@el.check('menu:add')")
@@ -105,7 +105,7 @@ public class MenuController {
     }
 
 
-    //@Log("修改菜单")
+    @Log("修改菜单")
     @ApiOperation("修改菜单")
     @PutMapping
     @PreAuthorize("@el.check('menu:edit')")
@@ -115,7 +115,7 @@ public class MenuController {
     }
 
 
-    //@Log("删除菜单")
+    @Log("删除菜单")
     @ApiOperation("删除菜单")
     @DeleteMapping
     @PreAuthorize("@el.check('menu:del')")

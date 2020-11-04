@@ -10,22 +10,25 @@ package co.yixiang.weixin.biz.service;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
+import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.BusinessException;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.enums.*;
 import co.yixiang.common.core.utils.IpUtil;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
-import co.yixiang.mall.biz.order.service.YxStoreOrderService;
-import co.yixiang.mall.biz.user.service.YxUserRechargeService;
-import co.yixiang.mall.biz.user.service.YxUserService;
+import co.yixiang.mall.common.mall.domain.YxUser;
+import co.yixiang.mall.common.mall.domain.YxUserRecharge;
+import co.yixiang.mall.common.mall.dto.WechatUserDto;
+import co.yixiang.mall.common.mall.feign.RemoteMemberUserService;
+import co.yixiang.mall.common.mall.feign.RemoteOrderService;
 import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
-import co.yixiang.mall.common.user.domain.YxUser;
-import co.yixiang.mall.common.user.domain.YxUserRecharge;
-import co.yixiang.mall.common.user.dto.WechatUserDto;
 import co.yixiang.weixin.biz.config.WxPayConfiguration;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import co.yixiang.weixin.common.dto.OrderExtendDto;
 import com.github.binarywang.wxpay.bean.entpay.EntPayRequest;
+import com.github.binarywang.wxpay.bean.order.WxPayAppOrderResult;
+import com.github.binarywang.wxpay.bean.order.WxPayMpOrderResult;
+import com.github.binarywang.wxpay.bean.order.WxPayMwebOrderResult;
 import com.github.binarywang.wxpay.bean.request.WxPayRefundRequest;
 import com.github.binarywang.wxpay.bean.request.WxPayUnifiedOrderRequest;
 import com.github.binarywang.wxpay.exception.WxPayException;
@@ -35,6 +38,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * @ClassName 微信支付WeixinPayService
@@ -49,12 +54,9 @@ public class WeixinPayService {
     private RedisUtils redisUtils;
 
     @Autowired
-    private YxUserService userService;
+    private RemoteMemberUserService userService;
     @Autowired
-    private YxStoreOrderService storeOrderService;
-    @Autowired
-    private YxUserRechargeService userRechargeService;
-
+    private RemoteOrderService storeOrderService;
 
     /**
      * 统一支付入口
@@ -70,7 +72,8 @@ public class WeixinPayService {
         BigDecimal bigDecimal = new BigDecimal(100);
         //普通支付
         if(BillDetailEnum.TYPE_3.getValue().equals(attach)){
-            YxStoreOrderQueryVo orderInfo = storeOrderService.getOrderInfo(orderId,null);
+            ApiResult<YxStoreOrderQueryVo> yxStoreOrderQueryVoApiResult = storeOrderService.orderDetail(orderId);
+            YxStoreOrderQueryVo orderInfo = yxStoreOrderQueryVoApiResult.getData();
             if(ObjectUtil.isNull(orderInfo)) {
                 throw new YshopException("订单不存在");
             }
@@ -86,8 +89,7 @@ public class WeixinPayService {
             //计算分
             payPrice = bigDecimal.multiply(orderInfo.getPayPrice()).intValue();
         }else{ //充值
-            YxUserRecharge userRecharge = userRechargeService.getOne(Wrappers.<YxUserRecharge>lambdaQuery()
-                    .eq(YxUserRecharge::getOrderId,orderId));
+            YxUserRecharge userRecharge = storeOrderService.getOneByOrderId(orderId);
             if(userRecharge == null) {
                 throw new BusinessException("充值订单不存在");
             }
@@ -100,7 +102,7 @@ public class WeixinPayService {
         }
 
 
-        YxUser yxUser = userService.getById(uid);
+        YxUser yxUser = userService.getUserByUid(uid);
         if(yxUser == null) {
             throw new YshopException("用户错误");
         }
@@ -156,7 +158,8 @@ public class WeixinPayService {
      */
     public void refundOrder(String orderId, Integer totalFee) {
 
-        YxStoreOrderQueryVo orderInfo = storeOrderService.getOrderInfo(orderId,null);
+        ApiResult<YxStoreOrderQueryVo> yxStoreOrderQueryVoApiResult = storeOrderService.orderDetail(orderId);
+        YxStoreOrderQueryVo orderInfo = yxStoreOrderQueryVoApiResult.getData();
         if(PayTypeEnum.YUE.getValue().equals(orderInfo.getPayType())) {
             return;
         }
@@ -203,7 +206,79 @@ public class WeixinPayService {
 
     }
 
+    public Map<String, Object> goPay(Map<String, Object> map, String orderId, Long uid, String payType,
+                                     String from, OrderExtendDto orderDTO){
+        switch (PayTypeEnum.toType(payType)){
+            case WEIXIN:
+                Map<String,String> jsConfig = new HashMap<>();
+                if(AppFromEnum.WEIXIN_H5.getValue().equals(from)){
+                    WxPayMwebOrderResult wxPayMwebOrderResult = (WxPayMwebOrderResult)this
+                            .unifyPay(orderId,from, BillDetailEnum.TYPE_3.getValue(),"H5商品购买");
 
+                    log.info("wxPayMwebOrderResult:{}",wxPayMwebOrderResult);
+                    jsConfig.put("mweb_url",wxPayMwebOrderResult.getMwebUrl());
+                    orderDTO.setJsConfig(jsConfig);
+                    map.put("result",orderDTO);
+                    map.put("status","WECHAT_H5_PAY");
+                    map.put("payMsg","订单创建成功");
+                    return map;
+                } else if(AppFromEnum.ROUNTINE.getValue().equals(from)){
+                    map.put("status","WECHAT_PAY");
+                    WxPayMpOrderResult wxPayMpOrderResult = (WxPayMpOrderResult)this
+                            .unifyPay(orderId,from, BillDetailEnum.TYPE_3.getValue(),"小程序商品购买");
+                    jsConfig.put("appId",wxPayMpOrderResult.getAppId());
+                    jsConfig.put("timeStamp",wxPayMpOrderResult.getTimeStamp());
+                    jsConfig.put("paySign",wxPayMpOrderResult.getPaySign());
+                    jsConfig.put("nonceStr",wxPayMpOrderResult.getNonceStr());
+                    jsConfig.put("package",wxPayMpOrderResult.getPackageValue());
+                    jsConfig.put("signType",wxPayMpOrderResult.getSignType());
+                    orderDTO.setJsConfig(jsConfig);
+                    map.put("payMsg","订单创建成功");
+                    map.put("result",orderDTO);
+                    return map;
+                }else if(AppFromEnum.APP.getValue().equals(from)){//app支付
+                    map.put("status","WECHAT_APP_PAY");
+                    WxPayAppOrderResult wxPayAppOrderResult = (WxPayAppOrderResult)this
+                            .unifyPay(orderId,from, BillDetailEnum.TYPE_3.getValue(),"APP商品购买");
+                    jsConfig.put("appid",wxPayAppOrderResult.getAppId());
+                    jsConfig.put("partnerid",wxPayAppOrderResult.getPartnerId());
+                    jsConfig.put("prepayid",wxPayAppOrderResult.getPrepayId());
+                    jsConfig.put("package",wxPayAppOrderResult.getPackageValue());
+                    jsConfig.put("noncestr",wxPayAppOrderResult.getNonceStr());
+                    jsConfig.put("timestamp",wxPayAppOrderResult.getTimeStamp());
+                    jsConfig.put("sign",wxPayAppOrderResult.getSign());
+                    orderDTO.setJsConfig(jsConfig);
+                    map.put("result",orderDTO);
+                    map.put("payMsg","订单创建成功");
+                    return map;
+                }else{//公众号
+                    map.put("status","WECHAT_PAY");
+                    WxPayMpOrderResult wxPayMpOrderResult = (WxPayMpOrderResult)this
+                            .unifyPay(orderId,from, BillDetailEnum.TYPE_3.getValue(),"公众号商品购买");
+
+                    log.info("WxPayMpOrderResult:{}",wxPayMpOrderResult);
+
+                    jsConfig.put("appId",wxPayMpOrderResult.getAppId());
+                    jsConfig.put("timestamp",wxPayMpOrderResult.getTimeStamp());
+                    jsConfig.put("nonceStr",wxPayMpOrderResult.getNonceStr());
+                    jsConfig.put("package",wxPayMpOrderResult.getPackageValue());
+                    jsConfig.put("signType",wxPayMpOrderResult.getSignType());
+                    jsConfig.put("paySign",wxPayMpOrderResult.getPaySign());
+                    orderDTO.setJsConfig(jsConfig);
+                    map.put("result",orderDTO);
+                    map.put("payMsg","订单创建成功");
+
+                    return map;
+                }
+            case YUE:
+                storeOrderService.yuePay(orderId,uid);
+                map.put("payMsg","余额支付成功");
+                return map;
+        }
+
+        map.put("payMsg","订单生成失败");
+        return map;
+    }
     /**
      * 返回H5 url
      * @return url

@@ -8,6 +8,7 @@ package co.yixiang.upms.biz.system.controller;
 import cn.hutool.core.collection.CollectionUtil;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.utils.ValidationUtil;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.upms.biz.config.DataScope;
 import co.yixiang.upms.biz.system.service.DeptService;
@@ -52,7 +53,7 @@ public class DeptController {
         this.generator = generator;
     }
 
-    //@Log("导出部门数据")
+    @Log("导出部门数据")
     @ApiOperation("导出部门数据")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('admin','dept:list')")
@@ -60,7 +61,7 @@ public class DeptController {
         deptService.download(generator.convert(deptService.queryAll(criteria), DeptDto.class), response);
     }
 
-    //@Log("查询部门")
+    @Log("查询部门")
     @ApiOperation("查询部门")
     @GetMapping
     @PreAuthorize("@el.check('user:list','admin','dept:list')")
@@ -71,7 +72,7 @@ public class DeptController {
         return new ResponseEntity<>(deptService.buildTree(deptDtos), HttpStatus.OK);
     }
 
-    //@Log("新增部门")
+    @Log("新增部门")
     @ApiOperation("新增部门")
     @PostMapping
     @PreAuthorize("@el.check('admin','dept:add')")
@@ -82,7 +83,7 @@ public class DeptController {
         return new ResponseEntity<>(deptService.save(resources), HttpStatus.CREATED);
     }
 
-    //@Log("修改部门")
+    @Log("修改部门")
     @ApiOperation("修改部门")
     @PutMapping
     @PreAuthorize("@el.check('admin','dept:edit')")

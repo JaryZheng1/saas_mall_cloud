@@ -19,7 +19,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
+import co.yixiang.common.log.annotation.Log;
 /**
 * @author hupeng
 * @date 2019-11-14
@@ -37,7 +37,7 @@ public class UserExtractController {
 
     }
 
-    //@Log("查询")
+    @Log("查询")
     @ApiOperation(value = "查询")
     @GetMapping(value = "/yxUserExtract")
     @PreAuthorize("hasAnyAuthority('admin','YXUSEREXTRACT_ALL','YXUSEREXTRACT_SELECT')")
@@ -47,7 +47,7 @@ public class UserExtractController {
 
 
 
-    //@Log("修改审核")
+    @Log("修改审核")
     @ApiOperation(value = "修改审核")
     @PutMapping(value = "/yxUserExtract")
     @PreAuthorize("hasAnyAuthority('admin','YXUSEREXTRACT_ALL','YXUSEREXTRACT_EDIT')")

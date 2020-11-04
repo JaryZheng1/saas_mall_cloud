@@ -1,7 +1,7 @@
 package co.yixiang.mall.common.utils;
 
 
-import co.yixiang.mall.common.user.vo.CityVo;
+import co.yixiang.mall.common.mall.vo.CityVo;
 import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;

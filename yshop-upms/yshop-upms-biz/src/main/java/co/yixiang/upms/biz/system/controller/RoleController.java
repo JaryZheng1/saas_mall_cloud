@@ -27,7 +27,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
+import co.yixiang.common.log.annotation.Log;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Collections;
@@ -63,7 +63,7 @@ public class RoleController {
         return new ResponseEntity<>(roleService.findById(id), HttpStatus.OK);
     }
 
-    //@Log("导出角色数据")
+    @Log("导出角色数据")
     @ApiOperation("导出角色数据")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('role:list')")
@@ -78,7 +78,7 @@ public class RoleController {
         return new ResponseEntity<>(roleService.queryAlls(criteria,pageable), HttpStatus.OK);
     }
 
-    //@Log("查询角色")
+    @Log("查询角色")
     @ApiOperation("查询角色")
     @GetMapping
     @PreAuthorize("@el.check('roles:list')")
@@ -93,7 +93,7 @@ public class RoleController {
     }
 
 
-    //@Log("新增角色")
+    @Log("新增角色")
     @ApiOperation("新增角色")
     @PostMapping
     @PreAuthorize("@el.check('roles:add')")
@@ -106,7 +106,7 @@ public class RoleController {
     }
 
 
-    //@Log("修改角色")
+    @Log("修改角色")
     @ApiOperation("修改角色")
     @PutMapping
     @PreAuthorize("@el.check('roles:edit')")
@@ -117,7 +117,7 @@ public class RoleController {
     }
 
 
-    //@Log("修改角色菜单")
+    @Log("修改角色菜单")
     @ApiOperation("修改角色菜单")
     @PutMapping(value = "/menu")
     @PreAuthorize("@el.check('roles:edit')")
@@ -129,7 +129,7 @@ public class RoleController {
     }
 
 
-    //@Log("删除角色")
+    @Log("删除角色")
     @ApiOperation("删除角色")
     @DeleteMapping
     @PreAuthorize("@el.check('roles:del')")

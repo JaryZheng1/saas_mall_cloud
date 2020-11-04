@@ -113,7 +113,6 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
         } else if ("seckill".equals(type)) {
             storeProductMapper.incSeckillStockIncSales(num, productId, activityId);
         }
-        //todo 处理砍价商品库存
     }
 
     /**
@@ -146,8 +145,6 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
                 throw new YshopException("秒杀商品库存不足");
             }
         }
-        //todo 处理砍价库存
-
     }
 
 

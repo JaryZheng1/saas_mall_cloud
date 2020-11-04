@@ -12,7 +12,7 @@ package co.yixiang.mall.biz.user.service.impl;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.mall.biz.user.mapper.YxUserTaskFinishMapper;
 import co.yixiang.mall.biz.user.service.YxUserTaskFinishService;
-import co.yixiang.mall.common.user.domain.YxUserTaskFinish;
+import co.yixiang.mall.common.mall.domain.YxUserTaskFinish;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

@@ -6,6 +6,7 @@
 package co.yixiang.upms.biz.tools.controller;
 
 import co.yixiang.common.core.annotation.AnonymousAccess;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.upms.biz.tools.service.AlipayConfigService;
 import co.yixiang.upms.biz.tools.utils.AliPayStatusEnum;
 import co.yixiang.upms.biz.tools.utils.AlipayUtils;
@@ -68,7 +69,7 @@ public class AliPayController {
         return ResponseEntity.ok(payUrl);
     }
 
-    //@Log("支付宝手机网页支付")
+    @Log("支付宝手机网页支付")
     @ApiOperation("手机网页支付")
     @PostMapping(value = "/toPayAsWeb")
     public ResponseEntity<String> toPayAsWeb(@Validated @RequestBody TradeVo trade) throws Exception{

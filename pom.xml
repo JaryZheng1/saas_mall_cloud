@@ -268,12 +268,6 @@
                 <artifactId>yshop-weixin-common</artifactId>
                 <version>${yshop.version}</version>
             </dependency>
-            <!--商城依赖模块-->
-            <dependency>
-                <groupId>co.yixiang</groupId>
-                <artifactId>yshop-mall-biz</artifactId>
-                <version>${yshop.version}</version>
-            </dependency>
             <dependency>
                 <groupId>com.codingapi.txlcn</groupId>
                 <artifactId>txlcn-tc</artifactId>

@@ -13,9 +13,9 @@ import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
-import co.yixiang.mall.biz.user.service.YxUserService;
-import co.yixiang.mall.common.user.domain.YxUser;
-import co.yixiang.mall.common.user.dto.WechatUserDto;
+import co.yixiang.mall.common.mall.domain.YxUser;
+import co.yixiang.mall.common.mall.dto.WechatUserDto;
+import co.yixiang.mall.common.mall.feign.RemoteMemberUserService;
 import co.yixiang.weixin.biz.config.WxMpConfiguration;
 import co.yixiang.weixin.common.domain.YxWechatTemplate;
 import co.yixiang.weixin.common.enums.WechatTempateEnum;
@@ -41,11 +41,10 @@ public class WeixinTemplateService {
     private RedisUtils redisUtils;
 
     @Autowired
-    private YxUserService userService;
-    @Autowired
     private YxWechatTemplateService yxWechatTemplateService;
 
-
+    @Autowired
+    private RemoteMemberUserService userService;
 
 
     /**
@@ -209,7 +208,7 @@ public class WeixinTemplateService {
      * @return String
      */
     private String getUserOpenid(Long uid){
-        YxUser yxUser = userService.getById(uid);
+        YxUser yxUser = userService.getUserByUid(uid);
         if(yxUser == null) {
             return "";
         }

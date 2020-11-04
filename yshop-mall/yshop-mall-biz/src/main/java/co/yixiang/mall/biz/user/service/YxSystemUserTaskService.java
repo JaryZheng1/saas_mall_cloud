@@ -9,10 +9,10 @@
 package co.yixiang.mall.biz.user.service;
 
 import co.yixiang.common.mproot.common.service.BaseService;
-import co.yixiang.mall.common.user.domain.YxSystemUserTask;
-import co.yixiang.mall.common.user.dto.TaskDto;
-import co.yixiang.mall.common.user.dto.YxSystemUserTaskDto;
-import co.yixiang.mall.common.user.dto.YxSystemUserTaskQueryCriteria;
+import co.yixiang.mall.common.mall.domain.YxSystemUserTask;
+import co.yixiang.mall.common.mall.dto.TaskDto;
+import co.yixiang.mall.common.mall.dto.YxSystemUserTaskDto;
+import co.yixiang.mall.common.mall.dto.YxSystemUserTaskQueryCriteria;
 import org.springframework.data.domain.Pageable;
 
 import javax.servlet.http.HttpServletResponse;

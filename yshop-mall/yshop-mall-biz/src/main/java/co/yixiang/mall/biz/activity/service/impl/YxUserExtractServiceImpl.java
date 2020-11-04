@@ -27,7 +27,7 @@ import co.yixiang.mall.common.activity.domain.YxUserExtract;
 import co.yixiang.mall.common.activity.dto.YxUserExtractDto;
 import co.yixiang.mall.common.activity.dto.YxUserExtractQueryCriteria;
 import co.yixiang.mall.common.activity.param.UserExtParam;
-import co.yixiang.mall.common.user.domain.YxUser;
+import co.yixiang.mall.common.mall.domain.YxUser;
 import com.github.pagehelper.PageInfo;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Pageable;

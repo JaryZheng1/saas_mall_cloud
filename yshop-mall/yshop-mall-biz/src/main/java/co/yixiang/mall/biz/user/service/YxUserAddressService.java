@@ -10,9 +10,9 @@ package co.yixiang.mall.biz.user.service;
 
 
 import co.yixiang.common.mproot.common.service.BaseService;
-import co.yixiang.mall.common.user.domain.YxUserAddress;
-import co.yixiang.mall.common.user.param.AddressParam;
-import co.yixiang.mall.common.user.vo.YxUserAddressQueryVo;
+import co.yixiang.mall.common.mall.domain.YxUserAddress;
+import co.yixiang.mall.common.mall.param.AddressParam;
+import co.yixiang.mall.common.mall.vo.YxUserAddressQueryVo;
 
 import java.util.List;
 

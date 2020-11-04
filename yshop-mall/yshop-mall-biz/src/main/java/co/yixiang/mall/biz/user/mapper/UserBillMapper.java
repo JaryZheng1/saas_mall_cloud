@@ -9,12 +9,12 @@
 package co.yixiang.mall.biz.user.mapper;
 
 import co.yixiang.common.mproot.common.mapper.CoreMapper;
-import co.yixiang.mall.common.user.domain.YxUserBill;
-import co.yixiang.mall.common.user.dto.BillOrderRecordDto;
-import co.yixiang.mall.common.user.dto.MUserBillDto;
-import co.yixiang.mall.common.user.dto.YxUserBillDto;
-import co.yixiang.mall.common.user.vo.BillVo;
-import co.yixiang.mall.common.user.vo.SignVo;
+import co.yixiang.mall.common.mall.domain.YxUserBill;
+import co.yixiang.mall.common.mall.dto.BillOrderRecordDto;
+import co.yixiang.mall.common.mall.dto.MUserBillDto;
+import co.yixiang.mall.common.mall.dto.YxUserBillDto;
+import co.yixiang.mall.common.mall.vo.BillVo;
+import co.yixiang.mall.common.mall.vo.SignVo;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.toolkit.Constants;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;

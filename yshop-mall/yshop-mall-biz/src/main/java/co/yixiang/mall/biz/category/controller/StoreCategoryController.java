@@ -11,9 +11,9 @@ package co.yixiang.mall.biz.category.controller;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.category.service.YxStoreCategoryService;
 import co.yixiang.mall.biz.product.service.YxStoreProductService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.category.domain.YxStoreCategory;
 import co.yixiang.mall.common.category.dto.YxStoreCategoryDto;
 import co.yixiang.mall.common.category.dto.YxStoreCategoryQueryCriteria;
@@ -31,7 +31,6 @@ import org.springframework.web.bind.annotation.*;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
-
 /**
 * @author hupeng
 * @date 2019-10-03
@@ -52,7 +51,7 @@ public class StoreCategoryController {
         this.yxStoreProductService = yxStoreProductService;
     }
 
-    //@Log("导出数据")
+    @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/yxStoreCategory/download")
     @PreAuthorize("@el.check('admin','YXSTORECATEGORY_SELECT')")
@@ -61,7 +60,7 @@ public class StoreCategoryController {
     }
 
 
-    //@Log("查询商品分类")
+    @Log("查询商品分类")
     @ApiOperation(value = "查询商品分类")
     @GetMapping(value = "/yxStoreCategory")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECATEGORY_ALL','YXSTORECATEGORY_SELECT')")
@@ -71,7 +70,7 @@ public class StoreCategoryController {
     }
 
 
-    //@Log("新增商品分类")
+    @Log("新增商品分类")
     @ApiOperation(value = "新增商品分类")
     @PostMapping(value = "/yxStoreCategory")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
@@ -90,7 +89,7 @@ public class StoreCategoryController {
     }
 
 
-    //@Log("修改商品分类")
+    @Log("修改商品分类")
     @ApiOperation(value = "修改商品分类")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
     @PutMapping(value = "/yxStoreCategory")
@@ -115,7 +114,7 @@ public class StoreCategoryController {
     }
 
 
-    //@Log("删除商品分类")
+    @Log("删除商品分类")
     @ApiOperation(value = "删除商品分类")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
     @DeleteMapping(value = "/yxStoreCategory/{id}")

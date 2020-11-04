@@ -17,7 +17,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+import co.yixiang.common.log.annotation.Log;
 /**
 * @author hupeng
 * @date 2019-11-18
@@ -33,7 +33,7 @@ public class StorePinkController {
         this.yxStorePinkService = yxStorePinkService;
     }
 
-    //@Log("查询记录")
+    @Log("查询记录")
     @ApiOperation(value = "查询记录")
     @GetMapping(value = "/yxStorePink")
     @PreAuthorize("@el.check('admin','YXSTOREPINK_ALL','YXSTOREPINK_SELECT')")

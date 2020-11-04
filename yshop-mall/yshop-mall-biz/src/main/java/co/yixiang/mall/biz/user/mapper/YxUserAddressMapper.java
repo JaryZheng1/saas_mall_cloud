@@ -9,7 +9,7 @@
 package co.yixiang.mall.biz.user.mapper;
 
 
-import co.yixiang.mall.common.user.domain.YxUserAddress;
+import co.yixiang.mall.common.mall.domain.YxUserAddress;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.springframework.stereotype.Repository;
 

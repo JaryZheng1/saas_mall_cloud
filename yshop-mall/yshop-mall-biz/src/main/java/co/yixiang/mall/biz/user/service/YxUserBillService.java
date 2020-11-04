@@ -9,11 +9,11 @@
 package co.yixiang.mall.biz.user.service;
 
 import co.yixiang.common.mproot.common.service.BaseService;
-import co.yixiang.mall.common.user.domain.YxUserBill;
-import co.yixiang.mall.common.user.dto.YxUserBillDto;
-import co.yixiang.mall.common.user.dto.YxUserBillQueryCriteria;
-import co.yixiang.mall.common.user.vo.BillVo;
-import co.yixiang.mall.common.user.vo.YxUserBillQueryVo;
+import co.yixiang.mall.common.mall.domain.YxUserBill;
+import co.yixiang.mall.common.mall.dto.YxUserBillDto;
+import co.yixiang.mall.common.mall.dto.YxUserBillQueryCriteria;
+import co.yixiang.mall.common.mall.vo.BillVo;
+import co.yixiang.mall.common.mall.vo.YxUserBillQueryVo;
 import org.springframework.data.domain.Pageable;
 
 import javax.servlet.http.HttpServletResponse;

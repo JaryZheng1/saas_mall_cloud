@@ -6,9 +6,9 @@
 package co.yixiang.mall.biz.user.controller;
 
 import co.yixiang.mall.biz.user.service.YxSystemUserLevelService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.common.shop.domain.YxSystemUserLevel;
-import co.yixiang.mall.common.user.dto.YxSystemUserLevelQueryCriteria;
+import co.yixiang.mall.common.mall.dto.YxSystemUserLevelQueryCriteria;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.data.domain.Pageable;
@@ -33,7 +33,7 @@ public class SystemUserLevelController {
         this.yxSystemUserLevelService = yxSystemUserLevelService;
     }
 
-    //@Log("查询")
+    @Log("查询")
     @ApiOperation(value = "查询")
     @GetMapping(value = "/yxSystemUserLevel")
     @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMUSERLEVEL_ALL','YXSYSTEMUSERLEVEL_SELECT')")
@@ -42,7 +42,7 @@ public class SystemUserLevelController {
     }
 
 
-    //@Log("新增")
+    @Log("新增")
     @ApiOperation(value = "新增")
     @PostMapping(value = "/yxSystemUserLevel")
     @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMUSERLEVEL_ALL','YXSYSTEMUSERLEVEL_CREATE')")
@@ -51,7 +51,7 @@ public class SystemUserLevelController {
     }
 
 
-    //@Log("修改")
+    @Log("修改")
     @ApiOperation(value = "修改")
     @PutMapping(value = "/yxSystemUserLevel")
     @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMUSERLEVEL_ALL','YXSYSTEMUSERLEVEL_EDIT')")
@@ -61,7 +61,7 @@ public class SystemUserLevelController {
     }
 
 
-    //@Log("删除")
+    @Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxSystemUserLevel/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMUSERLEVEL_ALL','YXSYSTEMUSERLEVEL_DELETE')")

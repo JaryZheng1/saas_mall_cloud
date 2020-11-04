@@ -20,7 +20,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+import co.yixiang.common.log.annotation.Log;
 /**
 * @author hupeng
 * @date 2019-11-10
@@ -36,7 +36,7 @@ public class StoreCouponUserController {
         this.yxStoreCouponUserService = yxStoreCouponUserService;
     }
 
-    //@Log("查询Y")
+    @Log("查询Y")
     @ApiOperation(value = "查询")
     @GetMapping(value = "/yxStoreCouponUser")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPONUSER_ALL','YXSTORECOUPONUSER_SELECT')")

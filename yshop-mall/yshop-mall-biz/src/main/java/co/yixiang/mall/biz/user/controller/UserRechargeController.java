@@ -5,11 +5,13 @@
  */
 package co.yixiang.mall.biz.user.controller;
 
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.user.service.YxUserRechargeService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
-import co.yixiang.mall.common.user.dto.YxUserRechargeDto;
-import co.yixiang.mall.common.user.dto.YxUserRechargeQueryCriteria;
+import co.yixiang.mall.common.mall.domain.YxUserRecharge;
+import co.yixiang.mall.common.mall.dto.YxUserRechargeDto;
+import co.yixiang.mall.common.mall.dto.YxUserRechargeQueryCriteria;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.data.domain.Pageable;
@@ -39,7 +41,7 @@ public class UserRechargeController {
         this.generator = generator;
     }
 
-    //@Log("导出数据")
+    @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('yxUserRecharge:list')")
@@ -48,7 +50,7 @@ public class UserRechargeController {
     }
 
     @GetMapping
-    //@Log("查询充值管理")
+    @Log("查询充值管理")
     @ApiOperation("查询充值管理")
     @PreAuthorize("@el.check('yxUserRecharge:list')")
     public ResponseEntity<Object> getYxUserRecharges(YxUserRechargeQueryCriteria criteria, Pageable pageable){
@@ -59,12 +61,19 @@ public class UserRechargeController {
 
 
 
-    //@Log("删除充值管理")
+    @Log("删除充值管理")
     @ApiOperation("删除充值管理")
     @PreAuthorize("@el.check('yxUserRecharge:del')")
     @DeleteMapping
     public ResponseEntity<Object> deleteAll(@RequestBody Integer[] ids) {
         yxUserRechargeService.removeByIds(new ArrayList<>(Arrays.asList(ids)));
         return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+    @GetMapping("/getOneByOrderId")
+    public YxUserRecharge getOneByOrderId(@RequestParam String orderId){
+        YxUserRecharge userRecharge = yxUserRechargeService.getOne(Wrappers.<YxUserRecharge>lambdaQuery()
+                .eq(YxUserRecharge::getOrderId,orderId));
+        return userRecharge;
     }
 }

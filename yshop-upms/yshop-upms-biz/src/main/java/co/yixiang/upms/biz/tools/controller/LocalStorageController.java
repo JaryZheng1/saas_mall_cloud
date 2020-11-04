@@ -5,6 +5,7 @@
  */
 package co.yixiang.upms.biz.tools.controller;
 
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.upms.biz.tools.service.LocalStorageService;
 import co.yixiang.upms.common.tools.dto.LocalStorageDto;
@@ -38,7 +39,7 @@ public class LocalStorageController {
     private final IGenerator generator;
 
 
-    //@Log("导出数据")
+    @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
     @PreAuthorize("@el.check('admin','storage:list')")
@@ -47,7 +48,7 @@ public class LocalStorageController {
     }
 
     @GetMapping
-    //@Log("查询文件")
+    @Log("查询文件")
     @ApiOperation("查询文件")
     @PreAuthorize("@el.check('admin','storage:list')")
     public ResponseEntity<Object> getLocalStorages(LocalStorageQueryCriteria criteria, Pageable pageable){
@@ -55,7 +56,7 @@ public class LocalStorageController {
     }
 
     @PostMapping
-    //@Log("新增文件")
+    @Log("新增文件")
     @ApiOperation("新增文件")
     @PreAuthorize("@el.check('admin','storage:add')")
     public ResponseEntity<Object> create(@RequestParam String name, @RequestParam("file") MultipartFile file){
@@ -63,7 +64,7 @@ public class LocalStorageController {
     }
 
     @PutMapping
-    //@Log("修改文件")
+    @Log("修改文件")
     @ApiOperation("修改文件")
     @PreAuthorize("@el.check('admin','storage:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody LocalStorageDto resources){
@@ -71,7 +72,7 @@ public class LocalStorageController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    //@Log("删除文件")
+    @Log("删除文件")
     @ApiOperation("删除文件")
     @PreAuthorize("@el.check('admin','storage:del')")
     @DeleteMapping

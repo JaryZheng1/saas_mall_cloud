@@ -10,10 +10,10 @@ package co.yixiang.mall.biz.activity.controller;
 
 import cn.hutool.core.util.ObjectUtil;
 import co.yixiang.common.core.api.YshopException;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.activity.service.YxStoreBargainService;
 import co.yixiang.mall.common.activity.domain.YxStoreBargain;
 import co.yixiang.mall.common.activity.dto.YxStoreBargainQueryCriteria;
-import co.yixiang.mall.common.aop.ForbidSubmit;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.data.domain.Pageable;
@@ -22,7 +22,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
 /**
 * @author hupeng
 * @date 2019-12-22
@@ -38,7 +37,7 @@ public class StoreBargainController {
         this.yxStoreBargainService = yxStoreBargainService;
     }
 
-    //@Log("查询砍价")
+    @Log("查询砍价")
     @ApiOperation(value = "查询砍价")
     @GetMapping(value = "/yxStoreBargain")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREBARGAIN_ALL','YXSTOREBARGAIN_SELECT')")
@@ -48,7 +47,7 @@ public class StoreBargainController {
 
 
 
-    //@Log("修改砍价")
+    @Log("修改砍价")
     @ApiOperation(value = "修改砍价")
     @PutMapping(value = "/yxStoreBargain")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREBARGAIN_ALL','YXSTOREBARGAIN_EDIT')")
@@ -68,7 +67,7 @@ public class StoreBargainController {
     }
 
 
-    //@Log("删除砍价")
+    @Log("删除砍价")
     @ApiOperation(value = "删除砍价")
     @DeleteMapping(value = "/yxStoreBargain/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREBARGAIN_ALL','YXSTOREBARGAIN_DELETE')")

@@ -30,7 +30,7 @@ import co.yixiang.mall.common.activity.dto.YxStoreCouponUserQueryCriteria;
 import co.yixiang.mall.common.activity.vo.StoreCouponUserVo;
 import co.yixiang.mall.common.activity.vo.YxStoreCouponUserQueryVo;
 import co.yixiang.mall.common.cart.vo.YxStoreCartQueryVo;
-import co.yixiang.mall.common.user.domain.YxUser;
+import co.yixiang.mall.common.mall.domain.YxUser;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.github.pagehelper.PageInfo;

@@ -9,8 +9,8 @@
 package co.yixiang.mall.biz.shop.controller;
 
 
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.shop.service.YxMaterialGroupService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxMaterialGroup;
 import co.yixiang.mall.common.shop.dto.YxMaterialGroupQueryCriteria;
 import io.swagger.annotations.Api;
@@ -20,7 +20,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
 /**
 * @author hupeng
 * @date 2020-01-09
@@ -39,14 +38,14 @@ public class MaterialGroupController {
 
 
     @GetMapping(value = "/page")
-    //@Log("查询素材分组")
+    @Log("查询素材分组")
     @ApiOperation("查询素材分组")
     public ResponseEntity<Object> getYxMaterialGroups(YxMaterialGroupQueryCriteria criteria, Pageable pageable){
         return new ResponseEntity<>(yxMaterialGroupService.queryAll(criteria,pageable),HttpStatus.OK);
     }
 
     @PostMapping
-    //@Log("新增素材分组")
+    @Log("新增素材分组")
     @ApiOperation("新增素材分组")
     public ResponseEntity<Object> create(@Validated @RequestBody YxMaterialGroup resources){
         return new ResponseEntity<>(yxMaterialGroupService.save(resources),HttpStatus.CREATED);
@@ -54,7 +53,7 @@ public class MaterialGroupController {
 
 
     @PutMapping
-    //@Log("修改素材分组")
+    @Log("修改素材分组")
     @ApiOperation("修改素材分组")
     public ResponseEntity<Object> update(@Validated @RequestBody YxMaterialGroup resources){
         yxMaterialGroupService.saveOrUpdate(resources);
@@ -62,7 +61,7 @@ public class MaterialGroupController {
     }
 
 
-    //@Log("删除素材分组")
+    @Log("删除素材分组")
     @ApiOperation("删除素材分组")
     @DeleteMapping(value = "/{id}")
     public ResponseEntity<Object> deleteAll(@PathVariable String id) {
