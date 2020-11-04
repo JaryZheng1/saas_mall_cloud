@@ -24,7 +24,7 @@ public interface RemoteMemberUserService
      * @return 结果
      */
     @PostMapping(value = "/api/auth/login")
-    ApiResult<YxUser> HLogin(HLoginParam loginParam);
+    ApiResult<YxUser> HLogin(@RequestBody HLoginParam loginParam);
 
     /**
      * 通过用户名查询用户信息
@@ -41,7 +41,7 @@ public interface RemoteMemberUserService
      * @return
      */
     @GetMapping(value = "/yxUser/getUserByUid")
-    YxUser getUserByUid(@RequestParam Long uid);
+    YxUser getUserByUid(@RequestParam(value = "uid") Long uid);
 
     /**
      * 修改用户

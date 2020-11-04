@@ -2,6 +2,7 @@ package co.yixiang.mall.common.feign;
 
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.constant.ServiceNameConstants;
+import co.yixiang.mall.common.hystrix.RemoteOrderFallbackFactory;
 import co.yixiang.mall.common.mall.domain.YxUserRecharge;
 import co.yixiang.mall.common.order.domain.YxStoreOrder;
 import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
@@ -11,14 +12,14 @@ import org.springframework.web.bind.annotation.*;
 /**
  * 订单服务
  */
-@FeignClient(contextId = "remoteOrderService", value = ServiceNameConstants.MALL_SERVICE ,fallbackFactory = RemoteOrderService.class)
+@FeignClient(contextId = "remoteOrderService", value = ServiceNameConstants.MALL_SERVICE ,fallbackFactory = RemoteOrderFallbackFactory.class)
 public interface RemoteOrderService {
 
     /**
      * 订单详情
      */
     @GetMapping("/admin/order/detail/{key}")
-    ApiResult<YxStoreOrderQueryVo> orderDetail(@PathVariable String key);
+    ApiResult<YxStoreOrderQueryVo> orderDetail(@PathVariable(value = "key") String key);
 
     /**
      * 余额支付
@@ -26,7 +27,7 @@ public interface RemoteOrderService {
      * @param uid
      */
     @GetMapping("/order/yuePay")
-    void yuePay(@RequestParam String orderId, @RequestParam Long uid);
+    void yuePay(@RequestParam(value = "orderId") String orderId, @RequestParam(value = "uid") Long uid);
 
     /**
      * 根据订单id获取充值详情
@@ -34,7 +35,7 @@ public interface RemoteOrderService {
      * @return
      */
     @GetMapping("/yxUserRecharge/getOneByOrderId")
-    YxUserRecharge getOneByOrderId(@RequestParam String orderId);
+    YxUserRecharge getOneByOrderId(@RequestParam(value = "orderId") String orderId);
 
 
     /**
@@ -43,7 +44,7 @@ public interface RemoteOrderService {
      * @param payType 支付方式
      */
     @GetMapping("/order/paySuccess")
-    void paySuccess(String orderId,String payType);
+    void paySuccess(@RequestParam(value = "orderId") String orderId,@RequestParam(value = "payType")String payType);
 
     /**
      * 充值远程接口
@@ -58,7 +59,7 @@ public interface RemoteOrderService {
      * @return
      */
     @GetMapping("/yxSystemConfig/getData")
-    String getData(@RequestParam String name);
+    String getData(@RequestParam(value = "name") String name);
 
 
     /**

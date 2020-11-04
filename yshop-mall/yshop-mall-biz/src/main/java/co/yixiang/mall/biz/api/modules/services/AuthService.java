@@ -23,25 +23,20 @@ import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.biz.api.modules.auth.param.RegParam;
 import co.yixiang.mall.biz.shop.service.YxSystemAttachmentService;
 import co.yixiang.mall.biz.user.service.YxUserService;
-import co.yixiang.mall.common.shop.domain.YxSystemAttachment;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.dto.WechatUserDto;
 import co.yixiang.mall.common.mall.vo.OnlineUser;
+import co.yixiang.mall.common.shop.domain.YxSystemAttachment;
 import co.yixiang.weixin.common.weixin.feign.RemoteWeixinService;
 import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import me.chanjar.weixin.mp.bean.result.WxMpUser;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -51,21 +46,20 @@ import java.util.List;
  **/
 @Slf4j
 @Service
-@RequiredArgsConstructor(onConstructor = @__(@Autowired))
+
 public class AuthService {
 
     private final YxUserService userService;
     private final RedisUtils redisUtils;
-    private static Integer expiredTimeIn;
     private final YxSystemAttachmentService systemAttachmentService;
     private final RemoteWeixinService weixinService;
 
-    @Value("${yshop.security.token-expired-in}")
-    public void setExpiredTimeIn(Integer expiredTimeIn) {
-        AuthService.expiredTimeIn = expiredTimeIn;
+    public AuthService(YxUserService userService, RedisUtils redisUtils, YxSystemAttachmentService systemAttachmentService, RemoteWeixinService weixinService) {
+        this.userService = userService;
+        this.redisUtils = redisUtils;
+        this.systemAttachmentService = systemAttachmentService;
+        this.weixinService = weixinService;
     }
-
-
 
     /**
      * 小程序登陆
@@ -271,26 +265,26 @@ public class AuthService {
     }
 
 
-    /**
-     * 保存在线用户信息
-     * @param yxUser /
-     * @param token /
-     * @param request /
-     */
-    public void save(YxUser yxUser, String token, HttpServletRequest request){
-        String job = "yshop开发工程师";
-        String ip = StringUtils.getIp(request);
-        String browser = StringUtils.getBrowser(request);
-        String address = StringUtils.getCityInfo(ip);
-        OnlineUser onlineUser = null;
-        try {
-            onlineUser = new OnlineUser(yxUser.getUsername(), yxUser.getNickname(), job, browser ,
-                    ip, address, EncryptUtils.desEncrypt(token), new Date());
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        redisUtils.set(ShopConstants.YSHOP_APP_LOGIN_USER + token, onlineUser, AuthService.expiredTimeIn);
-    }
+//    /**
+//     * 保存在线用户信息
+//     * @param yxUser /
+//     * @param token /
+//     * @param request /
+//     */
+//    public void save(YxUser yxUser, String token, HttpServletRequest request){
+//        String job = "yshop开发工程师";
+//        String ip = StringUtils.getIp(request);
+//        String browser = StringUtils.getBrowser(request);
+//        String address = StringUtils.getCityInfo(ip);
+//        OnlineUser onlineUser = null;
+//        try {
+//            onlineUser = new OnlineUser(yxUser.getUsername(), yxUser.getNickname(), job, browser ,
+//                    ip, address, EncryptUtils.desEncrypt(token), new Date());
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//        redisUtils.set(ShopConstants.YSHOP_APP_LOGIN_USER + token, onlineUser, AuthService.expiredTimeIn);
+//    }
 
     /**
      * 检测用户是否在之前已经登录，已经登录踢下线

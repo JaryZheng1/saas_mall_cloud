@@ -18,7 +18,7 @@ public class WeixinPayController {
         return weixinPayService.goPay(wxPayDto.getMap(),wxPayDto.getOrderId(),wxPayDto.getUid(),wxPayDto.getPayType(),wxPayDto.getFrom(),wxPayDto.getOrderDTO());
     }
 
-    @PostMapping("/goPay/")
+    @PostMapping("/unifyPay/")
     public Object unifyPay(@RequestParam String orderId, @RequestParam String from,
                                         @RequestParam String attach, @RequestParam String body){
         return weixinPayService.unifyPay(orderId,from,attach,body);

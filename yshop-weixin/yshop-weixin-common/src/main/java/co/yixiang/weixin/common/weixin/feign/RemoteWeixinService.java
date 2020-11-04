@@ -54,7 +54,7 @@ public interface RemoteWeixinService {
       * @return
       */
      @GetMapping("/wxMaOauth")
-     WxMpUser wxMpOauth(@RequestParam String code);
+     WxMpUser wxMpOauth(@RequestParam("code") String code);
 
      /**
       * 统一支付远程调用接口
@@ -64,7 +64,7 @@ public interface RemoteWeixinService {
       * @param body
       * @return
       */
-     @PostMapping("/goPay/")
-     Object unifyPay(@RequestParam String orderId, @RequestParam String from,
-                            @RequestParam String attach, @RequestParam String body);
+     @PostMapping("/weixinPay/unifyPay")
+     Object unifyPay(@RequestParam("orderId") String orderId, @RequestParam("from") String from,
+                            @RequestParam("attach") String attach, @RequestParam("body") String body);
 }
