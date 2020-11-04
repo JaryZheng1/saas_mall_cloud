@@ -19,7 +19,7 @@ import co.yixiang.common.log.annotation.AppLog;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.common.security.utils.SecurityUtils;
 import co.yixiang.mall.common.mall.domain.YxUser;
-import co.yixiang.mall.common.mall.feign.RemoteMemberUserService;
+import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.weixin.biz.app.param.BindPhoneParam;
 import co.yixiang.weixin.biz.app.param.WxPhoneParam;
 import co.yixiang.weixin.biz.config.WxMaConfiguration;

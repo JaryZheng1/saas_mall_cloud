@@ -7,7 +7,7 @@ import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.dto.WechatUserDto;
-import co.yixiang.mall.common.mall.feign.RemoteMemberUserService;
+import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.weixin.biz.config.WxMaConfiguration;
 import co.yixiang.weixin.common.domain.YxWechatTemplate;
 import co.yixiang.weixin.common.enums.WechatTempateEnum;

@@ -18,7 +18,7 @@ import co.yixiang.common.core.enums.PayMethodEnum;
 import co.yixiang.common.core.enums.PayTypeEnum;
 import co.yixiang.common.core.utils.BigNum;
 import co.yixiang.mall.common.mall.domain.YxUserRecharge;
-import co.yixiang.mall.common.mall.feign.RemoteOrderService;
+import co.yixiang.mall.common.feign.RemoteOrderService;
 import co.yixiang.mall.common.order.domain.YxStoreOrder;
 import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
 import co.yixiang.weixin.biz.config.WxMaConfiguration;

@@ -10,14 +10,14 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import javax.servlet.http.HttpServletRequest;
 
 /**
  * Created by hupeng on 2020/9/25.
  */
-@Service
+@Component
 public class UsernameUserDetailService extends BaseUserDetailService {
 
     private Logger logger = LoggerFactory.getLogger(this.getClass());

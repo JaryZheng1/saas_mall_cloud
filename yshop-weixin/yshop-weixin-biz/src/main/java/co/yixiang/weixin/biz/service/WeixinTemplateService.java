@@ -15,7 +15,7 @@ import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.dto.WechatUserDto;
-import co.yixiang.mall.common.mall.feign.RemoteMemberUserService;
+import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.weixin.biz.config.WxMpConfiguration;
 import co.yixiang.weixin.common.domain.YxWechatTemplate;
 import co.yixiang.weixin.common.enums.WechatTempateEnum;

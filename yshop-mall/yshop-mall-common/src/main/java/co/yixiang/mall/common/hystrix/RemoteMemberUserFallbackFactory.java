@@ -1,9 +1,9 @@
-package co.yixiang.mall.common.mall.hystrix;
+package co.yixiang.mall.common.hystrix;
 
 
 import co.yixiang.common.core.api.ApiResult;
+import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.mall.common.mall.domain.YxUser;
-import co.yixiang.mall.common.mall.feign.RemoteMemberUserService;
 import co.yixiang.mall.common.mall.param.HLoginParam;
 import feign.hystrix.FallbackFactory;
 import org.slf4j.Logger;

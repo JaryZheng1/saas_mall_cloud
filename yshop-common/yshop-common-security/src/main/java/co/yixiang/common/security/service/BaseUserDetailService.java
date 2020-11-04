@@ -1,7 +1,7 @@
 package co.yixiang.common.security.service;
 
 import co.yixiang.common.security.domain.JwtUser;
-import co.yixiang.mall.common.mall.feign.RemoteMemberUserService;
+import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.upms.common.system.dto.DeptSmallDto;
 import co.yixiang.upms.common.system.dto.JobSmallDto;
 import co.yixiang.upms.common.system.dto.UserDto;

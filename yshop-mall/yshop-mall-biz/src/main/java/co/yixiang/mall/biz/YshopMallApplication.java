@@ -2,10 +2,10 @@ package co.yixiang.mall.biz;
 
 import co.yixiang.common.core.utils.SpringContextHolder;
 import co.yixiang.common.security.annotation.EnableCustomConfig;
+import co.yixiang.common.security.annotation.EnableYxFeignClients;
 import co.yixiang.common.security.annotation.EnableYxResourceServer;
 import org.springframework.boot.SpringApplication;
 import org.springframework.cloud.client.SpringCloudApplication;
-import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.context.annotation.Bean;
 
 /**
@@ -14,7 +14,7 @@ import org.springframework.context.annotation.Bean;
  * @author yshop
  */
 @EnableCustomConfig
-@EnableFeignClients
+@EnableYxFeignClients
 @SpringCloudApplication
 @EnableYxResourceServer
 public class YshopMallApplication

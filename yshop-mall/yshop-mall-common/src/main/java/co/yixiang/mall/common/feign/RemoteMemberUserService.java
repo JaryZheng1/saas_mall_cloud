@@ -1,13 +1,12 @@
-package co.yixiang.mall.common.mall.feign;
+package co.yixiang.mall.common.feign;
 
 
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.constant.ServiceNameConstants;
+import co.yixiang.mall.common.hystrix.RemoteMemberUserFallbackFactory;
 import co.yixiang.mall.common.mall.domain.YxUser;
-import co.yixiang.mall.common.mall.hystrix.RemoteMemberUserFallbackFactory;
 import co.yixiang.mall.common.mall.param.HLoginParam;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -15,7 +14,6 @@ import org.springframework.web.bind.annotation.*;
  *
  * @author yshop
  */
-@Component
 @FeignClient(contextId = "remoteMemberUserService", value = ServiceNameConstants.MALL_SERVICE, fallbackFactory = RemoteMemberUserFallbackFactory.class)
 public interface RemoteMemberUserService
 {

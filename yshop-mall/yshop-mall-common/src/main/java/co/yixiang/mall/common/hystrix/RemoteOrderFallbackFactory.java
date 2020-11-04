@@ -1,9 +1,9 @@
-package co.yixiang.mall.common.mall.hystrix;
+package co.yixiang.mall.common.hystrix;
 
 
 import co.yixiang.common.core.api.ApiResult;
+import co.yixiang.mall.common.feign.RemoteOrderService;
 import co.yixiang.mall.common.mall.domain.YxUserRecharge;
-import co.yixiang.mall.common.mall.feign.RemoteOrderService;
 import co.yixiang.mall.common.order.domain.YxStoreOrder;
 import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
 import feign.hystrix.FallbackFactory;

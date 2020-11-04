@@ -21,7 +21,7 @@ import co.yixiang.mall.biz.shop.service.YxSystemGroupDataService;
 import co.yixiang.mall.biz.user.service.YxUserRechargeService;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.domain.YxUserRecharge;
-import co.yixiang.mall.common.mall.feign.RemoteMemberUserService;
+import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.mall.common.shop.domain.YxSystemGroupData;
 import co.yixiang.mall.common.shop.dto.YxSystemGroupDataQueryCriteria;
 import co.yixiang.mall.common.shop.vo.YxSystemGroupDataVo;

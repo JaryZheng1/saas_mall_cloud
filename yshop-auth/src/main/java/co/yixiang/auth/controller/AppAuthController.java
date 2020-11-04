@@ -6,7 +6,7 @@ import co.yixiang.common.core.constant.SecurityConstants;
 import co.yixiang.common.core.utils.ServletUtils;
 import co.yixiang.common.security.service.RedisClientDetailsService;
 import co.yixiang.mall.common.mall.domain.YxUser;
-import co.yixiang.mall.common.mall.feign.RemoteMemberUserService;
+import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.mall.common.mall.param.HLoginParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.oauth2.common.OAuth2AccessToken;

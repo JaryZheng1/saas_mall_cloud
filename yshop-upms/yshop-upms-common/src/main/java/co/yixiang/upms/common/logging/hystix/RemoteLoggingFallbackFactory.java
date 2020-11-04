@@ -25,8 +25,6 @@ public class RemoteLoggingFallbackFactory implements FallbackFactory<RemoteLoggi
         log.error("日志付服务调用失败:{}", throwable.getMessage());
         return new RemoteLoggingService()
         {
-
-
             @Override
             public ApiResult save(String username, String ip, ProceedingJoinPoint joinPoint, Log log, Long uid) {
                 return null;
