@@ -265,9 +265,7 @@ public class YxWechatLiveServiceImpl extends BaseServiceImpl<YxWechatLiveMapper,
     public List<YxWechatLiveDto> getList(int page, int limit, int order) {
 
         LambdaQueryWrapper<YxWechatLive> wrapper = new LambdaQueryWrapper<>();
-        wrapper
-                .orderByDesc(YxWechatLive::getStartTime);
-
+        wrapper.orderByDesc(YxWechatLive::getStartTime);
 
         Page<YxWechatLive> pageModel = new Page<>(page, limit);
 

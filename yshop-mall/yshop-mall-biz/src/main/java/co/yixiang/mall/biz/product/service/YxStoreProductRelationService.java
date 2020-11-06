@@ -43,8 +43,9 @@ public interface YxStoreProductRelationService extends BaseService<YxStoreProduc
      *添加收藏
      * @param productId 商品id
      * @param uid 用户id
+     * @param category
      */
-    void addRroductRelation(long productId,long uid);
+    void addRroductRelation(long productId,long uid,String category);
 
     /**
      * 取消收藏
