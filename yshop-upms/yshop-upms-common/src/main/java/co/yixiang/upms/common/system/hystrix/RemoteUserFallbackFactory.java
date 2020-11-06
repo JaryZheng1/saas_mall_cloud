@@ -1,9 +1,7 @@
 package co.yixiang.upms.common.system.hystrix;
 
 
-import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.upms.common.system.feign.RemoteUserService;
-import co.yixiang.upms.common.system.vo.UserInfo;
 import feign.hystrix.FallbackFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,13 +20,6 @@ public class RemoteUserFallbackFactory implements FallbackFactory<RemoteUserServ
     public RemoteUserService create(Throwable throwable)
     {
         log.error("用户服务调用失败:{}", throwable.getMessage());
-        return new RemoteUserService()
-        {
-            @Override
-            public ApiResult<UserInfo> getUserInfo(String username)
-            {
-                return null;
-            }
-        };
+        return username -> null;
     }
 }

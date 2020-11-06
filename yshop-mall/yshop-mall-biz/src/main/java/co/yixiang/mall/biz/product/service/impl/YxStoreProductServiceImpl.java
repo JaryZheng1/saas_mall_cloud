@@ -108,9 +108,9 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
         //先处理商品库存，活动商品也要处理，因为共享库存
         storeProductMapper.incStockDecSales(num, productId);
         //处理商品外层显示的库存
-        if ("combination".equals(type)) {
+        if (ProductTypeEnum.COMBINATION.getValue().equals(type)) {
             storeProductMapper.incCombinationStockIncSales(num, productId, activityId);
-        } else if ("seckill".equals(type)) {
+        } else if (ProductTypeEnum.SECKILL.getValue().equals(type)) {
             storeProductMapper.incSeckillStockIncSales(num, productId, activityId);
         }
     }
@@ -134,12 +134,12 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
             throw new YshopException("共享商品库存不足");
         }
         //处理商品外层显示的库存
-        if ("combination".equals(type)) {
+        if (ProductTypeEnum.COMBINATION.getValue().equals(type)) {
             int combinationRes = storeProductMapper.decCombinationStockIncSales(num, productId, activityId);
             if (combinationRes == 0) {
                 throw new YshopException("拼团商品库存不足");
             }
-        } else if ("seckill".equals(type)) {
+        } else if (ProductTypeEnum.SECKILL.getValue().equals(type)) {
             int seckillRes = storeProductMapper.decSeckillStockIncSales(num, productId, activityId);
             if (seckillRes == 0) {
                 throw new YshopException("秒杀商品库存不足");
@@ -190,9 +190,9 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
         if (storeProductAttrValue == null) {
             return 0;
         }
-        if ("pink".equals(type)) {
+        if (ProductTypeEnum.PINK.getValue().equals(type)) {
             return storeProductAttrValue.getPinkStock();
-        } else if ("seckill".equals(type)) {
+        } else if (ProductTypeEnum.SECKILL.getValue().equals(type)) {
             return storeProductAttrValue.getSeckillStock();
         }
         return storeProductAttrValue.getStock();
@@ -248,6 +248,11 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
                 productQueryParam.getLimit());
 
         IPage<YxStoreProduct> pageList = storeProductMapper.selectPage(pageModel, wrapper);
+
+        //处理虚拟销量
+        for (YxStoreProduct vo: pageList.getRecords()) {
+            vo.setSales(vo.getSales()+vo.getFicti());
+        }
 
         List<YxStoreProductQueryVo> list = generator.convert(pageList.getRecords(), YxStoreProductQueryVo.class);
 

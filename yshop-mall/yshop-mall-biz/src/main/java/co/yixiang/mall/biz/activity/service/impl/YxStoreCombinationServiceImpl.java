@@ -14,6 +14,7 @@ import cn.hutool.core.util.NumberUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.YshopException;
+import co.yixiang.common.core.enums.ProductTypeEnum;
 import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.core.enums.SpecTypeEnum;
 import co.yixiang.common.core.exception.BadRequestException;
@@ -215,11 +216,12 @@ public class YxStoreCombinationServiceImpl extends BaseServiceImpl<YxStoreCombin
             //成团人数
             combinationDTO.setCountPeoplePink(yxStorePinkMapper.selectCount(new QueryWrapper<YxStorePink>().lambda()
                     .eq(YxStorePink::getCid,combinationDTO.getId())
-                    .eq(YxStorePink::getKId,0)));//团长
+                    //团长
+                    .eq(YxStorePink::getKId,0)));
             //获取查看拼团产品人数
             combinationDTO.setCountPeopleBrowse(yxStoreVisitMapper.selectCount(new QueryWrapper<YxStoreVisit>().lambda()
                     .eq(YxStoreVisit::getProductId,combinationDTO.getId())
-                    .eq(YxStoreVisit::getProductType,"combination")));
+                    .eq(YxStoreVisit::getProductType, ProductTypeEnum.COMBINATION.getValue())));
         }
         Map<String, Object> map = new LinkedHashMap<>(2);
         map.put("content",combinationDTOS);

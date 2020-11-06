@@ -13,6 +13,7 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.BusinessException;
 import co.yixiang.common.core.api.YshopException;
+import co.yixiang.common.core.enums.ProductTypeEnum;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
@@ -159,9 +160,9 @@ public class YxStoreProductAttrServiceImpl extends BaseServiceImpl<StoreProductA
     @Override
     public void incProductAttrStock(Integer num, Long productId, String unique, String type ) {
 
-        if("combination".equals(type)){
+        if(ProductTypeEnum.COMBINATION.getValue().equals(type)){
            yxStoreProductAttrValueMapper.incCombinationStockDecSales(num,productId,unique);
-        }else if("seckill".equals(type)){
+        }else if(ProductTypeEnum.SECKILL.getValue().equals(type)){
            yxStoreProductAttrValueMapper.incSeckillStockDecSales(num,productId,unique);
         }else {
             yxStoreProductAttrValueMapper.incStockDecSales(num,productId,unique);
@@ -177,9 +178,9 @@ public class YxStoreProductAttrServiceImpl extends BaseServiceImpl<StoreProductA
     @Override
     public void decProductAttrStock(int num, Long productId, String unique,String type) {
         int res = 0;
-        if("combination".equals(type)){
+        if(ProductTypeEnum.COMBINATION.getValue().equals(type)){
             res =  yxStoreProductAttrValueMapper.decCombinationStockIncSales(num,productId,unique);
-        }else if("seckill".equals(type)){
+        }else if(ProductTypeEnum.SECKILL.getValue().equals(type)){
             res =  yxStoreProductAttrValueMapper.decSeckillStockIncSales(num,productId,unique);
         }else {
             res =  yxStoreProductAttrValueMapper.decStockIncSales(num,productId,unique);

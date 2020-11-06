@@ -13,6 +13,7 @@ import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.enums.CartTypeEnum;
 import co.yixiang.common.core.enums.OrderInfoEnum;
+import co.yixiang.common.core.enums.ProductTypeEnum;
 import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.core.utils.FileUtil;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
@@ -22,11 +23,8 @@ import co.yixiang.mall.biz.activity.mapper.YxStoreBargainMapper;
 import co.yixiang.mall.biz.activity.mapper.YxStoreCombinationMapper;
 import co.yixiang.mall.biz.activity.mapper.YxStoreSeckillMapper;
 import co.yixiang.mall.biz.activity.service.YxStoreBargainService;
-import co.yixiang.mall.biz.activity.service.YxStoreCombinationService;
-import co.yixiang.mall.biz.activity.service.YxStoreSeckillService;
 import co.yixiang.mall.biz.cart.mapper.StoreCartMapper;
 import co.yixiang.mall.biz.cart.service.YxStoreCartService;
-import co.yixiang.mall.biz.order.service.YxStoreOrderService;
 import co.yixiang.mall.biz.product.service.YxStoreProductAttrService;
 import co.yixiang.mall.biz.product.service.YxStoreProductService;
 import co.yixiang.mall.biz.user.service.YxUserService;
@@ -79,13 +77,7 @@ public class YxStoreCartServiceImpl extends BaseServiceImpl<StoreCartMapper, YxS
     @Autowired
     private YxStoreProductAttrService productAttrService;
     @Autowired
-    private YxStoreCombinationService storeCombinationService;
-    @Autowired
-    private YxStoreSeckillService storeSeckillService;
-    @Autowired
     private YxStoreBargainService storeBargainService;
-    @Autowired
-    private YxStoreOrderService storeOrderService;
     @Autowired
     private YxUserService userService;
 
@@ -354,7 +346,7 @@ public class YxStoreCartServiceImpl extends BaseServiceImpl<StoreCartMapper, YxS
                 throw new YshopException("该产品已下架或删除");
             }
 
-            int stock = productService.getProductStock(productId, productAttrUnique, "pink");
+            int stock = productService.getProductStock(productId, productAttrUnique, ProductTypeEnum.PINK.getValue());
             if (stock < cartNum) {
                 throw new YshopException(product.getStoreName() + "库存不足" + cartNum);
             }
@@ -368,7 +360,7 @@ public class YxStoreCartServiceImpl extends BaseServiceImpl<StoreCartMapper, YxS
                 throw new YshopException("该产品已下架或删除");
             }
 
-            int stock = productService.getProductStock(productId, productAttrUnique, "seckill");
+            int stock = productService.getProductStock(productId, productAttrUnique, ProductTypeEnum.SECKILL.getValue());
             if (stock < cartNum) {
                 throw new YshopException(product.getStoreName() + "库存不足" + cartNum);
             }
