@@ -42,14 +42,13 @@ import co.yixiang.mall.common.activity.dto.YxStoreCombinationQueryCriteria;
 import co.yixiang.mall.common.activity.vo.CombinationQueryVo;
 import co.yixiang.mall.common.activity.vo.StoreCombinationVo;
 import co.yixiang.mall.common.activity.vo.YxStoreCombinationQueryVo;
-import co.yixiang.mall.common.product.domain.YxStoreProduct;
 import co.yixiang.mall.common.product.domain.YxStoreProductAttrValue;
 import co.yixiang.mall.common.product.dto.FromatDetailDto;
 import co.yixiang.mall.common.product.dto.ProductFormatDto;
 import co.yixiang.mall.common.product.dto.ProductResultDto;
 import co.yixiang.mall.common.product.vo.YxStoreProductAttrQueryVo;
 import co.yixiang.mall.common.template.domain.YxShippingTemplates;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.pagehelper.PageInfo;
@@ -177,8 +176,8 @@ public class YxStoreCombinationServiceImpl extends BaseServiceImpl<YxStoreCombin
         CombinationQueryVo combinationQueryVo = new CombinationQueryVo();
         Date nowTime = new Date();
         Page<YxStoreCombination> pageModel = new Page<>(page, limit);
-        QueryWrapper<YxStoreCombination> wrapper = new QueryWrapper<>();
-        wrapper.lambda()
+        LambdaQueryWrapper<YxStoreCombination> wrapper = new LambdaQueryWrapper<>();
+        wrapper
                 .eq(YxStoreCombination::getIsShow,1)
                 .le(YxStoreCombination::getStartTime,nowTime)
                 .ge(YxStoreCombination::getStopTime,nowTime)
@@ -187,10 +186,7 @@ public class YxStoreCombinationServiceImpl extends BaseServiceImpl<YxStoreCombin
 
         List<YxStoreCombinationQueryVo> collect = yxStoreCombinationIPage.getRecords().stream().map(i -> {
             YxStoreCombinationQueryVo yxStoreCombinationQueryVo = new YxStoreCombinationQueryVo();
-            YxStoreProduct product = storeProductService.getById(i.getProductId());
             BeanUtils.copyProperties(i, yxStoreCombinationQueryVo);
-            yxStoreCombinationQueryVo.setSales(product.getSales());
-            yxStoreCombinationQueryVo.setProductPrice(product.getPrice());
             return yxStoreCombinationQueryVo;
         }).collect(Collectors.toList());
         combinationQueryVo.setStoreCombinationQueryVos(collect);
@@ -210,16 +206,16 @@ public class YxStoreCombinationServiceImpl extends BaseServiceImpl<YxStoreCombin
         List<YxStoreCombinationDto> combinationDTOS = generator.convert(page.getList(),YxStoreCombinationDto.class);
         for (YxStoreCombinationDto combinationDTO : combinationDTOS) {
             //参与人数
-            combinationDTO.setCountPeopleAll(yxStorePinkMapper.selectCount(new QueryWrapper<YxStorePink>().lambda()
+            combinationDTO.setCountPeopleAll(yxStorePinkMapper.selectCount(new LambdaQueryWrapper<YxStorePink>()
                     .eq(YxStorePink::getCid,combinationDTO.getId())));
 
             //成团人数
-            combinationDTO.setCountPeoplePink(yxStorePinkMapper.selectCount(new QueryWrapper<YxStorePink>().lambda()
+            combinationDTO.setCountPeoplePink(yxStorePinkMapper.selectCount(new LambdaQueryWrapper<YxStorePink>()
                     .eq(YxStorePink::getCid,combinationDTO.getId())
                     //团长
                     .eq(YxStorePink::getKId,0)));
             //获取查看拼团产品人数
-            combinationDTO.setCountPeopleBrowse(yxStoreVisitMapper.selectCount(new QueryWrapper<YxStoreVisit>().lambda()
+            combinationDTO.setCountPeopleBrowse(yxStoreVisitMapper.selectCount(new LambdaQueryWrapper<YxStoreVisit>()
                     .eq(YxStoreVisit::getProductId,combinationDTO.getId())
                     .eq(YxStoreVisit::getProductType, ProductTypeEnum.COMBINATION.getValue())));
         }

@@ -11,6 +11,7 @@ package co.yixiang.weixin.biz.service;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
+import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.common.mall.domain.YxUser;
@@ -67,7 +68,9 @@ public class WeixinTemplateService {
         map.put("keyword3",price);
         map.put("remark", ShopConstants.YSHOP_WECHAT_PUSH_REMARK);
         String tempId = this.getTempId(WechatTempateEnum.RECHARGE_SUCCESS.getValue());
-        this.sendWxMpTemplateMessage( openid, tempId, this.getSiteUrl()+"/user/account",map);
+        if(StrUtil.isNotBlank(tempId)) {
+            this.sendWxMpTemplateMessage( openid, tempId, this.getSiteUrl()+"/user/account",map);
+        }
     }
 
 
@@ -92,7 +95,9 @@ public class WeixinTemplateService {
         map.put("keyword2",price);
         map.put("remark",ShopConstants.YSHOP_WECHAT_PUSH_REMARK);
         String tempId = this.getTempId(WechatTempateEnum.PAY_SUCCESS.getValue());
-        this.sendWxMpTemplateMessage( openid,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
+        if(StrUtil.isNotBlank(tempId)) {
+            this.sendWxMpTemplateMessage( openid,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
+        }
     }
 
     /**
@@ -118,7 +123,9 @@ public class WeixinTemplateService {
         map.put("keyword3", time);
         map.put("remark",ShopConstants.YSHOP_WECHAT_PUSH_REMARK);
         String tempId = this.getTempId(WechatTempateEnum.REFUND_SUCCESS.getValue());
-        this.sendWxMpTemplateMessage( openid,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
+        if(StrUtil.isNotBlank(tempId)) {
+            this.sendWxMpTemplateMessage( openid,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
+        }
     }
 
     /**
@@ -144,7 +151,9 @@ public class WeixinTemplateService {
         map.put("keyword3",deliveryId);
         map.put("remark",ShopConstants.YSHOP_WECHAT_PUSH_REMARK);
         String tempId = this.getTempId(WechatTempateEnum.DELIVERY_SUCCESS.getValue());
-        this.sendWxMpTemplateMessage( openid,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
+        if(StrUtil.isNotBlank(tempId)) {
+            this.sendWxMpTemplateMessage( openid,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
+        }
     }
 
 
@@ -185,6 +194,10 @@ public class WeixinTemplateService {
                 .one();
         if (yxWechatTemplate == null) {
             throw new YshopException("请后台配置key:" + key + "模板消息id");
+        }
+
+        if(ShopCommonEnum.IS_STATUS_0.getValue().equals(yxWechatTemplate.getStatus())){
+            return "";
         }
 
         return yxWechatTemplate.getTempid();

@@ -20,6 +20,7 @@ import co.yixiang.common.core.enums.*;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.exception.ErrorRequestException;
 import co.yixiang.common.core.utils.FileUtil;
+import co.yixiang.common.core.utils.RegexUtil;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
@@ -44,11 +45,11 @@ import co.yixiang.mall.common.template.domain.YxShippingTemplates;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.pagehelper.PageInfo;
+import com.mysql.cj.util.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -150,8 +151,8 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
 
     @Override
     public YxStoreProduct getProductInfo(int id) {
-        QueryWrapper<YxStoreProduct> wrapper = new QueryWrapper<>();
-        wrapper.eq("is_del", 0).eq("is_show", 1).eq("id", id);
+        LambdaQueryWrapper<YxStoreProduct> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(YxStoreProduct::getIsDel, 0).eq(YxStoreProduct::getIsShow, 1).eq(YxStoreProduct::getId, id);
         YxStoreProduct storeProduct = this.baseMapper.selectOne(wrapper);
         if (ObjectUtil.isNull(storeProduct)) {
             throw new ErrorRequestException("商品不存在或已下架");
@@ -209,40 +210,53 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
     @Override
     public List<YxStoreProductQueryVo> getGoodsList(YxStoreProductQueryParam productQueryParam) {
 
-        QueryWrapper<YxStoreProduct> wrapper = new QueryWrapper<>();
-        wrapper.lambda().eq(YxStoreProduct::getIsShow, CommonEnum.SHOW_STATUS_1.getValue());
+        LambdaQueryWrapper<YxStoreProduct> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(YxStoreProduct::getIsShow, CommonEnum.SHOW_STATUS_1.getValue());
 
-        //分类搜索
+        //多字段模糊查询分类搜索
         if (StrUtil.isNotBlank(productQueryParam.getSid()) &&
                 !ShopConstants.YSHOP_ZERO.equals(productQueryParam.getSid())) {
-            wrapper.lambda().eq(YxStoreProduct::getCateId, productQueryParam.getSid());
+            wrapper.eq(YxStoreProduct::getCateId, productQueryParam.getSid());
         }
+
         //关键字搜索
         if (StrUtil.isNotEmpty(productQueryParam.getKeyword())) {
-            wrapper.lambda().like(YxStoreProduct::getStoreName, productQueryParam.getKeyword());
+            wrapper.and(wrapper1 -> {
+                wrapper1.or();
+                wrapper1.like(YxStoreProduct::getStoreName, productQueryParam.getKeyword());
+                wrapper1.or();
+                wrapper1.like(YxStoreProduct::getStoreInfo, productQueryParam.getKeyword());
+                wrapper1.or();
+                wrapper1.like(YxStoreProduct::getKeyword, productQueryParam.getKeyword());
+            });
         }
 
         //新品搜索
         if (StrUtil.isNotBlank(productQueryParam.getNews()) &&
                 !ShopConstants.YSHOP_ZERO.equals(productQueryParam.getNews())) {
-            wrapper.lambda().eq(YxStoreProduct::getIsNew, ShopCommonEnum.IS_NEW_1.getValue());
+            wrapper.eq(YxStoreProduct::getIsNew, ShopCommonEnum.IS_NEW_1.getValue());
         }
 
         //销量排序
         if (SortEnum.DESC.getValue().equals(productQueryParam.getSalesOrder())) {
-            wrapper.lambda().orderByDesc(YxStoreProduct::getSales);
+            wrapper.orderByDesc(YxStoreProduct::getSales);
         } else if (SortEnum.ASC.getValue().equals(productQueryParam.getSalesOrder())) {
-            wrapper.lambda().orderByAsc(YxStoreProduct::getSales);
+            wrapper.orderByAsc(YxStoreProduct::getSales);
         }
 
         //价格排序
         if (SortEnum.DESC.getValue().equals(productQueryParam.getPriceOrder())) {
-            wrapper.lambda().orderByDesc(YxStoreProduct::getPrice);
+            wrapper.orderByDesc(YxStoreProduct::getPrice);
         } else if (SortEnum.ASC.getValue().equals(productQueryParam.getPriceOrder())) {
-            wrapper.lambda().orderByAsc(YxStoreProduct::getPrice);
+            wrapper.orderByAsc(YxStoreProduct::getPrice);
         }
 
-        wrapper.lambda().orderByDesc(YxStoreProduct::getSort);
+        wrapper.orderByDesc(YxStoreProduct::getSort);
+
+        //无其他排序条件时,防止因为商品排序导致商品重复
+        if (StringUtils.isNullOrEmpty(productQueryParam.getPriceOrder()) && StringUtils.isNullOrEmpty(productQueryParam.getSalesOrder())) {
+            wrapper.orderByDesc(YxStoreProduct::getId);
+        }
 
         Page<YxStoreProduct> pageModel = new Page<>(productQueryParam.getPage(),
                 productQueryParam.getLimit());
@@ -270,8 +284,8 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
      */
     @Override
     public ProductVo goodsDetail(Long id, Long uid, String latitude, String longitude) {
-        QueryWrapper<YxStoreProduct> wrapper = new QueryWrapper<>();
-        wrapper.lambda().eq(YxStoreProduct::getIsShow, ShopCommonEnum.SHOW_1.getValue())
+        LambdaQueryWrapper<YxStoreProduct> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(YxStoreProduct::getIsShow, ShopCommonEnum.SHOW_1.getValue())
                 .eq(YxStoreProduct::getId, id);
         YxStoreProduct storeProduct = storeProductMapper.selectOne(wrapper);
         if (ObjectUtil.isNull(storeProduct)) {
@@ -376,26 +390,26 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
     @Override
     public List<YxStoreProductQueryVo> getList(int page, int limit, int order) {
 
-        QueryWrapper<YxStoreProduct> wrapper = new QueryWrapper<>();
-        wrapper.lambda().eq(YxStoreProduct::getIsShow, ShopCommonEnum.SHOW_1.getValue())
+        LambdaQueryWrapper<YxStoreProduct> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(YxStoreProduct::getIsShow, ShopCommonEnum.SHOW_1.getValue())
                 .orderByDesc(YxStoreProduct::getSort);
 
         // order
         switch (ProductEnum.toType(order)) {
             case TYPE_1:
-                wrapper.lambda().eq(YxStoreProduct::getIsBest,
+                wrapper.eq(YxStoreProduct::getIsBest,
                         ShopCommonEnum.IS_STATUS_1.getValue()); //精品推荐
                 break;
             case TYPE_3:
-                wrapper.lambda().eq(YxStoreProduct::getIsNew,
+                wrapper.eq(YxStoreProduct::getIsNew,
                         ShopCommonEnum.IS_STATUS_1.getValue());//// 首发新品
                 break;
             case TYPE_4:
-                wrapper.lambda().eq(YxStoreProduct::getIsBenefit,
+                wrapper.eq(YxStoreProduct::getIsBenefit,
                         ShopCommonEnum.IS_STATUS_1.getValue()); //// 猜你喜欢
                 break;
             case TYPE_2:
-                wrapper.lambda().eq(YxStoreProduct::getIsHot,
+                wrapper.eq(YxStoreProduct::getIsHot,
                         ShopCommonEnum.IS_STATUS_1.getValue());//// 热门榜单
                 break;
         }
@@ -503,6 +517,7 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
     @Override
     public void insertAndEditYxStoreProduct(StoreProductDto storeProductDto) {
 
+        storeProductDto.setDescription(RegexUtil.converProductDescription(storeProductDto.getDescription()));
         ProductResultDto resultDTO = this.computedProduct(storeProductDto.getAttrs());
 
         //添加商品

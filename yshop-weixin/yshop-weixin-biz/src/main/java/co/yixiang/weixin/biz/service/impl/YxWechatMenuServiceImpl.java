@@ -14,7 +14,7 @@ import co.yixiang.weixin.biz.service.YxWechatMenuService;
 import co.yixiang.weixin.common.domain.YxWechatMenu;
 import co.yixiang.weixin.common.dto.YxWechatMenuDto;
 import co.yixiang.weixin.common.dto.YxWechatMenuQueryCriteria;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.github.pagehelper.PageInfo;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Pageable;
@@ -79,7 +79,7 @@ public class YxWechatMenuServiceImpl extends BaseServiceImpl<WechatMenuMapper, Y
 
     @Override
     public Boolean isExist(String wechat_menus) {
-        YxWechatMenu yxWechatMenu = this.getOne(new QueryWrapper<YxWechatMenu>().lambda()
+        YxWechatMenu yxWechatMenu = this.getOne(new LambdaQueryWrapper<YxWechatMenu>()
                 .eq(YxWechatMenu::getKey,wechat_menus));
         if(yxWechatMenu == null){
             return false;

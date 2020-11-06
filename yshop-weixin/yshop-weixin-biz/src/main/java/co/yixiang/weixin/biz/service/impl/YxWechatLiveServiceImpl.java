@@ -29,7 +29,6 @@ import co.yixiang.weixin.common.domain.YxWechatLiveGoods;
 import co.yixiang.weixin.common.dto.*;
 import co.yixiang.weixin.common.vo.WechatLiveVo;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.pagehelper.PageHelper;
@@ -265,8 +264,8 @@ public class YxWechatLiveServiceImpl extends BaseServiceImpl<YxWechatLiveMapper,
     @Override
     public List<YxWechatLiveDto> getList(int page, int limit, int order) {
 
-        QueryWrapper<YxWechatLive> wrapper = new QueryWrapper<>();
-        wrapper.lambda()
+        LambdaQueryWrapper<YxWechatLive> wrapper = new LambdaQueryWrapper<>();
+        wrapper
                 .orderByDesc(YxWechatLive::getStartTime);
 
 

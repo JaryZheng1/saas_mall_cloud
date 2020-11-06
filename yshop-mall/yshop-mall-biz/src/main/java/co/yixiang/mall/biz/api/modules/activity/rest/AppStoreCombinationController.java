@@ -22,9 +22,11 @@ import co.yixiang.mall.biz.api.modules.activity.param.PinkShareParam;
 import co.yixiang.mall.biz.api.modules.services.CreatShareProductService;
 import co.yixiang.mall.biz.product.service.YxStoreProductRelationService;
 import co.yixiang.mall.biz.shop.service.YxSystemConfigService;
+import co.yixiang.mall.biz.user.service.YxUserService;
 import co.yixiang.mall.common.activity.vo.CombinationQueryVo;
 import co.yixiang.mall.common.activity.vo.PinkInfoVo;
 import co.yixiang.mall.common.activity.vo.StoreCombinationVo;
+import co.yixiang.mall.common.mall.domain.YxUser;
 import com.google.common.collect.Maps;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -58,6 +60,7 @@ public class AppStoreCombinationController {
     private final YxSystemConfigService systemConfigService;
     private final YxStoreProductRelationService relationService;
     private final CreatShareProductService creatShareProductService;
+    private final YxUserService yxUserService;
 
     @Value("${file.path}")
     private String path;
@@ -124,8 +127,9 @@ public class AppStoreCombinationController {
             throw new YshopException("未配置api地址");
         }
         Long uid = SecurityUtils.getLoginUser().getId();
+        YxUser userInfo = yxUserService.getById(uid);
         Map<String,Object> map = Maps.newHashMap();
-        String spreadUrl = creatShareProductService.getPinkPosterUrl(Long.valueOf(param.getId()),uid,
+        String spreadUrl = creatShareProductService.getPinkPosterUrl(Long.valueOf(param.getId()),userInfo,
                 siteUrl,apiUrl,path,param.getFrom());
         map.put("url",spreadUrl);
         return ApiResult.ok(map);

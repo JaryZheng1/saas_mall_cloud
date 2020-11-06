@@ -33,10 +33,10 @@ import co.yixiang.mall.common.activity.domain.YxStoreBargain;
 import co.yixiang.mall.common.activity.domain.YxStoreBargainUser;
 import co.yixiang.mall.common.activity.domain.YxStoreCombination;
 import co.yixiang.mall.common.activity.domain.YxStorePink;
+import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
 import co.yixiang.mall.common.product.domain.YxStoreProduct;
 import co.yixiang.mall.common.shop.domain.YxSystemAttachment;
-import co.yixiang.mall.common.mall.domain.YxUser;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FileUtils;
@@ -45,7 +45,11 @@ import org.springframework.stereotype.Service;
 
 import javax.imageio.ImageIO;
 import javax.imageio.stream.ImageInputStream;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontFormatException;
+import java.awt.Graphics;
+import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -268,14 +272,15 @@ public class CreatShareProductService {
     /**
      * 获取砍价海报
      * @param bargainId 砍价商品id
-     * @param uid 用户
+     * @param userInfo 用户
      * @param siteUrl h5地址
      * @param apiUrl api地址
      * @param path 本地图片路径
      * @return url
      */
-    public String getBargainPosterUrl(Long bargainId,  Long uid,String siteUrl,
+    public String getBargainPosterUrl(Long bargainId, YxUser userInfo,String siteUrl,
                                       String apiUrl,String path,String from){
+        Long uid = userInfo.getUid();
         YxStoreBargain storeBargainQueryVo = storeBargainService
                 .getById(bargainId);
         YxStoreBargainUser storeBargainUser = storeBargainUserService
@@ -466,14 +471,15 @@ public class CreatShareProductService {
     /**
      * 获取拼团海报
      * @param pinkId 拼团id
-     * @param uid 用户
+     * @param userInfo 用户
      * @param siteUrl h5地址
      * @param apiUrl api地址
      * @param path 本地图片路径
      * @return url
      */
-    public String getPinkPosterUrl(Long pinkId, Long uid,String siteUrl,
+    public String getPinkPosterUrl(Long pinkId, YxUser userInfo,String siteUrl,
                                       String apiUrl,String path,String from){
+        Long uid = userInfo.getUid();
         YxStorePink storePink = storePinkService.getById(pinkId);
         if(ObjectUtil.isNull(storePink)) {
             throw new YshopException("拼团不存在");

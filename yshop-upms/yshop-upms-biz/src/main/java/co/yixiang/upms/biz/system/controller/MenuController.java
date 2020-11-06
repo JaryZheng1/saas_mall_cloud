@@ -15,7 +15,7 @@ import co.yixiang.upms.common.system.domain.Menu;
 import co.yixiang.upms.common.system.dto.MenuDto;
 import co.yixiang.upms.common.system.dto.MenuQueryCriteria;
 import co.yixiang.upms.common.system.dto.UserDto;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.http.HttpStatus;
@@ -123,7 +123,7 @@ public class MenuController {
         Set<Menu> menuSet = new HashSet<>();
         for (Long id : ids) {
             List<Menu> menuList = menuService.findByPid(id);
-            menuSet.add(menuService.getOne(new QueryWrapper<Menu>().eq("id",id)));
+            menuSet.add(menuService.getOne(new LambdaQueryWrapper<Menu>().eq(Menu::getId,id)));
             menuSet = menuService.getDeleteMenus(menuList, menuSet);
         }
         menuService.delete(menuSet);

@@ -28,6 +28,7 @@ import co.yixiang.mall.biz.user.service.YxUserService;
 import co.yixiang.mall.common.activity.domain.YxStoreBargainUser;
 import co.yixiang.mall.common.activity.domain.YxStoreBargainUserHelp;
 import co.yixiang.mall.common.activity.vo.*;
+import co.yixiang.mall.common.mall.domain.YxUser;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.google.common.collect.Maps;
 import io.swagger.annotations.Api;
@@ -65,6 +66,7 @@ public class AppStoreBargainController {
     private final YxUserService userService;
     private final YxSystemConfigService systemConfigService;
     private final CreatShareProductService creatShareProductService;
+    private final YxUserService yxUserService;
 
     @Value("${file.path}")
     private String path;
@@ -234,8 +236,9 @@ public class AppStoreBargainController {
             throw new YshopException("未配置api地址");
         }
         Long uid = SecurityUtils.getLoginUser().getId();
+        YxUser userInfo = yxUserService.getById(uid);
         Map<String,Object> map = Maps.newHashMap();
-        String url = creatShareProductService.getBargainPosterUrl(bargainId,uid,siteUrl,apiUrl,path,param.getFrom());
+        String url = creatShareProductService.getBargainPosterUrl(bargainId,userInfo,siteUrl,apiUrl,path,param.getFrom());
         map.put("url",url);
         return ApiResult.ok(map);
     }

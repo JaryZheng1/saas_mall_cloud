@@ -15,7 +15,7 @@ import co.yixiang.weixin.biz.service.YxWechatReplyService;
 import co.yixiang.weixin.common.domain.YxWechatReply;
 import co.yixiang.weixin.common.dto.YxWechatReplyDto;
 import co.yixiang.weixin.common.dto.YxWechatReplyQueryCriteria;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.github.pagehelper.PageInfo;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Pageable;
@@ -83,7 +83,7 @@ public class YxWechatReplyServiceImpl extends BaseServiceImpl<WechatReplyMapper,
 
     @Override
     public YxWechatReply isExist(String key) {
-        YxWechatReply yxWechatReply = this.getOne(new QueryWrapper<YxWechatReply>().lambda()
+        YxWechatReply yxWechatReply = this.getOne(new LambdaQueryWrapper<YxWechatReply>()
                 .eq(YxWechatReply::getKey,key));
         return yxWechatReply;
     }

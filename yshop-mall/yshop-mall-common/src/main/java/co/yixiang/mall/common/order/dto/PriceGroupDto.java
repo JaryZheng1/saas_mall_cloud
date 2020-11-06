@@ -1,5 +1,7 @@
 package co.yixiang.mall.common.order.dto;
 
+import co.yixiang.common.core.serializer.BigDecimalSerializer;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -12,10 +14,19 @@ import java.math.BigDecimal;
 @Data
 public class PriceGroupDto {
 
+    @JsonSerialize(using = BigDecimalSerializer.class)
     private BigDecimal costPrice;
+
+    @JsonSerialize(using = BigDecimalSerializer.class)
     private BigDecimal storeFreePostage;
+
+    @JsonSerialize(using = BigDecimalSerializer.class)
     private BigDecimal storePostage;
+
+    @JsonSerialize(using = BigDecimalSerializer.class)
     private BigDecimal totalPrice;
+
+    @JsonSerialize(using = BigDecimalSerializer.class)
     private BigDecimal vipPrice;
 
 }

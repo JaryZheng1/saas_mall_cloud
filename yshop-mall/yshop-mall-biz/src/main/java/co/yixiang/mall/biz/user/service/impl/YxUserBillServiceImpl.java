@@ -26,6 +26,7 @@ import co.yixiang.mall.common.mall.dto.YxUserBillDto;
 import co.yixiang.mall.common.mall.dto.YxUserBillQueryCriteria;
 import co.yixiang.mall.common.mall.vo.BillVo;
 import co.yixiang.mall.common.mall.vo.YxUserBillQueryVo;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
@@ -118,9 +119,9 @@ public class YxUserBillServiceImpl extends BaseServiceImpl<UserBillMapper, YxUse
      */
     @Override
     public int cumulativeAttendance(Long uid) {
-        QueryWrapper<YxUserBill> wrapper = new QueryWrapper<>();
-        wrapper.eq("uid",uid).eq("category","integral")
-                .eq("type","sign").eq("pm",1);
+        LambdaQueryWrapper<YxUserBill> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(YxUserBill::getUid,uid).eq(YxUserBill::getCategory,"integral")
+                .eq(YxUserBill::getType,"sign").eq(YxUserBill::getPm,1);
         return yxUserBillMapper.selectCount(wrapper);
     }
 
@@ -205,8 +206,9 @@ public class YxUserBillServiceImpl extends BaseServiceImpl<UserBillMapper, YxUse
         Page<YxUserBill> pageModel = new Page<>(page, limit);
         List<BillVo> billDTOList = yxUserBillMapper.getBillList(wrapper,pageModel);
         for (BillVo billDTO : billDTOList) {
-            QueryWrapper<YxUserBill> wrapperT = new QueryWrapper<>();
-            wrapperT.lambda().in(YxUserBill::getId,Arrays.asList(billDTO.getIds().split(",")));
+            LambdaQueryWrapper<YxUserBill> wrapperT = new LambdaQueryWrapper<>();
+            wrapperT.in(YxUserBill::getId,Arrays.asList(billDTO.getIds().split(",")));
+            wrapperT.orderByDesc(YxUserBill::getCreateTime);
             billDTO.setList(yxUserBillMapper.getUserBillList(wrapperT));
 
         }
@@ -239,8 +241,8 @@ public class YxUserBillServiceImpl extends BaseServiceImpl<UserBillMapper, YxUse
      */
     @Override
     public List<YxUserBillQueryVo> userBillList(Long uid, String category, int page, int limit) {
-        QueryWrapper<YxUserBill> wrapper = new QueryWrapper<>();
-        wrapper.lambda()
+        LambdaQueryWrapper<YxUserBill> wrapper = new LambdaQueryWrapper<>();
+        wrapper
                 .eq(YxUserBill::getStatus, ShopCommonEnum.IS_STATUS_1.getValue())
                 .eq(YxUserBill::getUid,uid)
                 .eq(YxUserBill::getCategory,category)

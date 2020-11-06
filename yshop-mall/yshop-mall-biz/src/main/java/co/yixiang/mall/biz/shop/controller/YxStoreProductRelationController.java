@@ -12,6 +12,7 @@ import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.domain.PageResult;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.product.service.YxStoreProductRelationService;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.product.domain.YxStoreProductRelation;
 import co.yixiang.mall.common.product.dto.YxStoreProductRelationDto;
 import co.yixiang.mall.common.product.dto.YxStoreProductRelationQueryCriteria;
@@ -75,6 +76,7 @@ public class YxStoreProductRelationController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
+    @ForbidSubmit
     @Log("删除ProductRelation")
     @ApiOperation("删除ProductRelation")
     @PreAuthorize("@el.check('admin','yxStoreProductRelation:del')")

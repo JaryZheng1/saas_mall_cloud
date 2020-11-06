@@ -23,7 +23,7 @@ package co.yixiang.upms.biz.tools.service.impl;///**
 //import co.yixiang.upms.common.tools.mapper.PictureMapper;
 //import co.yixiang.upms.common.tools.service.PictureService;
 //import com.alibaba.fastjson.JSON;
-//import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+//import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 //import com.github.pagehelper.PageInfo;
 //import org.springframework.beans.factory.annotation.Value;
 //import org.springframework.data.domain.Pageable;
@@ -111,7 +111,7 @@ package co.yixiang.upms.biz.tools.service.impl;///**
 //    public Picture upload(MultipartFile multipartFile, String username) {
 //        File file = FileUtil.toFile(multipartFile);
 //        // 验证是否重复上传
-//        Picture picture = this.getOne(new QueryWrapper<Picture>().eq("md5code",FileUtil.getMd5(file)));
+//        Picture picture = this.getOne(new LambdaQueryWrapper<Picture>().eq("md5code",FileUtil.getMd5(file)));
 //        if(picture != null){
 //            return picture;
 //        }
@@ -170,7 +170,7 @@ package co.yixiang.upms.biz.tools.service.impl;///**
 //        JSONObject jsonObject = JSONUtil.parseObj(result);
 //        List<Picture> pictures = JSON.parseArray(jsonObject.get("data").toString(), Picture.class);
 //        for (Picture picture : pictures) {
-//            if(this.getOne(new QueryWrapper<Picture>().eq("url",picture.getUrl()))==null){
+//            if(this.getOne(new LambdaQueryWrapper<Picture>().eq("url",picture.getUrl()))==null){
 //                picture.setSize(FileUtil.getSize(Integer.parseInt(picture.getSize())));
 //                picture.setUsername("System Sync");
 //                picture.setMd5code(null);

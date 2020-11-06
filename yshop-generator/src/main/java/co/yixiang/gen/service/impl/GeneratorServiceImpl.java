@@ -18,7 +18,7 @@ import co.yixiang.gen.domain.vo.TableInfo;
 import co.yixiang.gen.service.GeneratorService;
 import co.yixiang.gen.service.mapper.ColumnInfoMapper;
 import co.yixiang.gen.utils.GenUtil;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.commons.lang3.StringUtils;
@@ -61,8 +61,8 @@ public class GeneratorServiceImpl extends BaseServiceImpl<ColumnInfoMapper, Colu
 
     @Override
     public List<ColumnConfig> getColumns(String tableName) {
-        List<ColumnConfig> columnInfos = this.list(new QueryWrapper<ColumnConfig>()
-                .eq("table_name",tableName).orderByAsc("id"));
+        List<ColumnConfig> columnInfos = this.list(new LambdaQueryWrapper<ColumnConfig>()
+                .eq(ColumnConfig::getTableName,tableName).orderByAsc(ColumnConfig::getId));
         if(CollectionUtil.isNotEmpty(columnInfos)){
             return columnInfos;
         } else {

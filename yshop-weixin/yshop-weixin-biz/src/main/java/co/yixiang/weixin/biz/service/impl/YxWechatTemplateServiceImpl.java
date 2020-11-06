@@ -14,7 +14,7 @@ import co.yixiang.weixin.biz.service.YxWechatTemplateService;
 import co.yixiang.weixin.common.domain.YxWechatTemplate;
 import co.yixiang.weixin.common.dto.YxWechatTemplateDto;
 import co.yixiang.weixin.common.dto.YxWechatTemplateQueryCriteria;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.github.pagehelper.PageInfo;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Pageable;
@@ -83,7 +83,7 @@ public class YxWechatTemplateServiceImpl extends BaseServiceImpl<WechatTemplateM
 
     @Override
     public YxWechatTemplate findByTempkey(String recharge_success_key) {
-        return this.getOne(new QueryWrapper<YxWechatTemplate>().lambda()
+        return this.getOne(new LambdaQueryWrapper<YxWechatTemplate>()
                 .eq(YxWechatTemplate::getTempkey,recharge_success_key));
     }
 }

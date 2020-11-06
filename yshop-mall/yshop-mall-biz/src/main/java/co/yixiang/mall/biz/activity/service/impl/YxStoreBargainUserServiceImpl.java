@@ -22,7 +22,7 @@ import co.yixiang.mall.common.activity.domain.YxStoreBargain;
 import co.yixiang.mall.common.activity.domain.YxStoreBargainUser;
 import co.yixiang.mall.common.activity.domain.YxStoreBargainUserHelp;
 import co.yixiang.mall.common.activity.vo.YxStoreBargainUserQueryVo;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -188,8 +188,8 @@ public class YxStoreBargainUserServiceImpl extends BaseServiceImpl<YxStoreBargai
      */
     @Override
     public YxStoreBargainUser getBargainUserInfo(Long bargainId, Long uid) {
-        QueryWrapper<YxStoreBargainUser> wrapper = new QueryWrapper<>();
-        wrapper.lambda().eq(YxStoreBargainUser::getBargainId,bargainId)
+        LambdaQueryWrapper<YxStoreBargainUser> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(YxStoreBargainUser::getBargainId,bargainId)
                 .eq(YxStoreBargainUser::getUid,uid)
                 .last("limit 1");
         return yxStoreBargainUserMapper.selectOne(wrapper);

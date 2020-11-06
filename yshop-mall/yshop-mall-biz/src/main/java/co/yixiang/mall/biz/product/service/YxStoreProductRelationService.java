@@ -50,8 +50,9 @@ public interface YxStoreProductRelationService extends BaseService<YxStoreProduc
      * 取消收藏
      * @param productId 商品id
      * @param uid 用户id
+     * @param category
      */
-    void delRroductRelation(long productId,long uid);
+    void delRroductRelation(long productId,long uid,String category);
 
     /**
      * 获取用户收藏列表

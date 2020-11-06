@@ -9,7 +9,7 @@ import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.gen.domain.GenConfig;
 import co.yixiang.gen.service.GenConfigService;
 import co.yixiang.gen.service.mapper.GenConfigMapper;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
@@ -26,7 +26,7 @@ public class GenConfigServiceImpl extends BaseServiceImpl<GenConfigMapper, GenCo
     @Override
 //    @Cacheable(key = "#p0")
     public GenConfig find(String tableName) {
-        GenConfig genConfig = this.getOne(new QueryWrapper<GenConfig>().eq("table_name",tableName));
+        GenConfig genConfig = this.getOne(new LambdaQueryWrapper<GenConfig>().eq(GenConfig::getTableName,tableName));
         if(genConfig == null){
             return new GenConfig(tableName);
         }
