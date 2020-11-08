@@ -7,7 +7,6 @@ import cn.binarywang.wx.miniapp.message.WxMaMessageHandler;
 import cn.binarywang.wx.miniapp.message.WxMaMessageRouter;
 import co.yixiang.common.core.constant.SystemConfigConstants;
 import co.yixiang.common.core.utils.ShopKeyUtils;
-import co.yixiang.common.redis.utils.RedisUtil;
 import co.yixiang.common.redis.utils.RedisUtils;
 import com.google.common.collect.Maps;
 import me.chanjar.weixin.common.api.WxConsts;
@@ -40,10 +39,10 @@ public class WxMaConfiguration {
         if(wxMaService == null || redisUtils.get(ShopKeyUtils.getYshopWeiXinMaSevice()) == null){
             WxMaDefaultConfigImpl config = new WxMaDefaultConfigImpl();
             config.setMsgDataFormat("JSON");
-            config.setAppid(RedisUtil.get(ShopKeyUtils.getWxAppAppId()));
-            config.setSecret(RedisUtil.get(ShopKeyUtils.getWxAppSecret()));
-            config.setToken(RedisUtil.get(ShopKeyUtils.getWechatMaToken()));
-            config.setAesKey(RedisUtil.get(ShopKeyUtils.getWechatMaEncodingAESKey()));
+            config.setAppid(redisUtils.getY(ShopKeyUtils.getWxAppAppId()));
+            config.setSecret(redisUtils.getY(ShopKeyUtils.getWxAppSecret()));
+            config.setToken(redisUtils.getY(ShopKeyUtils.getWechatMaToken()));
+            config.setAesKey(redisUtils.getY(ShopKeyUtils.getWechatMaEncodingAESKey()));
             wxMaService = new WxMaServiceImpl();
             wxMaService.setWxMaConfig(config);
             maServices.put(ShopKeyUtils.getYshopWeiXinMaSevice(), wxMaService);

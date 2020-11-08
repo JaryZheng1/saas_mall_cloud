@@ -25,7 +25,7 @@ import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
-import co.yixiang.common.redis.utils.RedisUtil;
+import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.biz.category.service.YxStoreCategoryService;
 import co.yixiang.mall.biz.product.mapper.StoreProductMapper;
 import co.yixiang.mall.biz.product.service.*;
@@ -91,7 +91,8 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
     private YxSystemStoreService systemStoreService;
     @Autowired
     private YxShippingTemplatesService shippingTemplatesService;
-
+    @Autowired
+    private RedisUtils redisUtils;
 
     /**
      * 增加库存 减少销量
@@ -322,7 +323,7 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
         productVo.setReplyChance(replyPer);
 
         //获取运费模板名称
-        String storeFreePostage = RedisUtil.get("store_free_postage");
+        String storeFreePostage = redisUtils.getY("store_free_postage");
         String tempName = "";
         if (StrUtil.isBlank(storeFreePostage)
                 || !NumberUtil.isNumber(storeFreePostage)
@@ -347,7 +348,7 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
 
         //门店
         productVo.setSystemStore(systemStoreService.getStoreInfo(latitude, longitude));
-        productVo.setMapKey(RedisUtil.get(ShopKeyUtils.getTengXunMapKey()));
+        productVo.setMapKey(redisUtils.getY(ShopKeyUtils.getTengXunMapKey()));
         //添加足迹
         YxStoreProductRelation foot = relationService.getOne(new LambdaQueryWrapper<YxStoreProductRelation>()
                 .eq(YxStoreProductRelation::getUid, uid)

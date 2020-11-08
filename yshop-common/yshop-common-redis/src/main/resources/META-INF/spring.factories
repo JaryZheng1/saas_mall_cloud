@@ -3,4 +3,4 @@ org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
   co.yixiang.common.redis.service.RedisService,\
   co.yixiang.common.redis.utils.RedisUtils
 
-  
+

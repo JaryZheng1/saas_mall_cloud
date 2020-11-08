@@ -22,7 +22,7 @@ import co.yixiang.common.core.utils.FileUtil;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
-import co.yixiang.common.redis.utils.RedisUtil;
+import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.biz.activity.mapper.YxStoreCombinationMapper;
 import co.yixiang.mall.biz.activity.mapper.YxStorePinkMapper;
 import co.yixiang.mall.biz.activity.mapper.YxStoreVisitMapper;
@@ -76,7 +76,8 @@ public class YxStoreCombinationServiceImpl extends BaseServiceImpl<YxStoreCombin
 
     @Autowired
     private IGenerator generator;
-
+    @Autowired
+    private RedisUtils redisUtil;
     @Autowired
     private YxStorePinkMapper yxStorePinkMapper;
     @Autowired
@@ -138,7 +139,7 @@ public class YxStoreCombinationServiceImpl extends BaseServiceImpl<YxStoreCombin
         storeCombinationVo.setReplyChance(replyService.replyPer(storeCombinationQueryVo.getProductId()));
 
         //获取运费模板名称
-        String storeFreePostage = RedisUtil.get("store_free_postage");
+        String storeFreePostage = redisUtil.getY("store_free_postage");
         String tempName = "";
         if(StrUtil.isBlank(storeFreePostage)
                 || !NumberUtil.isNumber(storeFreePostage)

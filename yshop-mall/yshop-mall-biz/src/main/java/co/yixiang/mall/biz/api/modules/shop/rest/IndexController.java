@@ -17,7 +17,7 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.enums.ProductEnum;
 import co.yixiang.common.core.utils.FileUtil;
 import co.yixiang.common.core.utils.ShopKeyUtils;
-import co.yixiang.common.redis.utils.RedisUtil;
+import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.biz.activity.service.YxStoreCombinationService;
 import co.yixiang.mall.biz.activity.service.YxStoreSeckillService;
 import co.yixiang.mall.biz.api.modules.shop.param.YxSystemStoreQueryParam;
@@ -60,6 +60,7 @@ public class IndexController {
     private final YxSystemStoreService systemStoreService;
     private final YxStoreCombinationService storeCombinationService;
     private final YxStoreSeckillService storeSeckillService;
+    private final  RedisUtils redisUtils;
     //todo 微信模块远程调用
 //    private final YxWechatLiveService wechatLiveService;
 
@@ -75,7 +76,7 @@ public class IndexController {
                 .combinationList(storeCombinationService.getList(1,8).getStoreCombinationQueryVos())
                 .firstList(storeProductService.getList(1,6,ProductEnum.TYPE_3.getValue()))
                 .likeInfo(storeProductService.getList(1,8,ProductEnum.TYPE_2.getValue()))
-                .mapKey(RedisUtil.get(ShopKeyUtils.getTengXunMapKey()))
+                .mapKey(redisUtils.getY(ShopKeyUtils.getTengXunMapKey()))
                 .menus(systemGroupDataService.getDatas(ShopConstants.YSHOP_HOME_MENUS))
                 .roll(systemGroupDataService.getDatas(ShopConstants.YSHOP_HOME_ROLL_NEWS))
                 .seckillList(storeSeckillService.getList(1, 4))

@@ -11,7 +11,8 @@ package co.yixiang.mall.biz.shop.controller;
 import cn.hutool.core.util.ObjectUtil;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.constant.SystemConfigConstants;
-import co.yixiang.common.redis.utils.RedisUtil;
+import co.yixiang.common.log.annotation.Log;
+import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.biz.shop.service.YxSystemConfigService;
 import co.yixiang.mall.common.shop.domain.YxSystemConfig;
 import co.yixiang.mall.common.shop.dto.YxSystemConfigQueryCriteria;
@@ -27,7 +28,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import co.yixiang.common.log.annotation.Log;
 /**
 * @author hupeng
 * @date 2019-10-10
@@ -39,10 +39,11 @@ public class SystemConfigController {
 
     private final YxSystemConfigService yxSystemConfigService;
     private final RemoteWeixinService weixinService;
-
-    public SystemConfigController(YxSystemConfigService yxSystemConfigService, RemoteWeixinService weixinService) {
+    private final RedisUtils redisUtils;
+    public SystemConfigController(YxSystemConfigService yxSystemConfigService, RemoteWeixinService weixinService, RedisUtils redisUtils) {
         this.yxSystemConfigService = yxSystemConfigService;
         this.weixinService = weixinService;
+        this.redisUtils = redisUtils;
     }
 
     @Log("查询")
@@ -76,9 +77,9 @@ public class SystemConfigController {
                         weixinService.refreshWxPayConfig();
                     }
                     if(SystemConfigConstants.EXP_APPID.equals(key)){
-                        RedisUtil.del(ShopConstants.YSHOP_EXPRESS_SERVICE);
+                        redisUtils.del(ShopConstants.YSHOP_EXPRESS_SERVICE);
                     }
-                    RedisUtil.set(key,value.toString(),0);
+                    redisUtils.set(key,value.toString(),0);
                     if(ObjectUtil.isNull(yxSystemConfig)){
                         yxSystemConfigService.save(yxSystemConfigModel);
                     }else{

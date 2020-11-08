@@ -6,7 +6,6 @@
 package co.yixiang.weixin.biz.config;
 
 import co.yixiang.common.core.utils.ShopKeyUtils;
-import co.yixiang.common.redis.utils.RedisUtil;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.weixin.biz.handler.*;
 import com.google.common.collect.Maps;
@@ -77,10 +76,10 @@ public class WxMpConfiguration {
         //增加一个redis标识
         if(wxMpService == null || redisUtils.get(ShopKeyUtils.getYshopWeiXinMpSevice()) == null) {
             WxMpDefaultConfigImpl configStorage = new WxMpDefaultConfigImpl();
-            configStorage.setAppId(RedisUtil.get(ShopKeyUtils.getWechatAppId()));
-            configStorage.setSecret(RedisUtil.get(ShopKeyUtils.getWechatAppSecret()));
-            configStorage.setToken(RedisUtil.get(ShopKeyUtils.getWechatToken()));
-            configStorage.setAesKey(RedisUtil.get(ShopKeyUtils.getWechatEncodingAESKey()));
+            configStorage.setAppId(redisUtils.getY(ShopKeyUtils.getWechatAppId()));
+            configStorage.setSecret(redisUtils.getY(ShopKeyUtils.getWechatAppSecret()));
+            configStorage.setToken(redisUtils.getY(ShopKeyUtils.getWechatToken()));
+            configStorage.setAesKey(redisUtils.getY(ShopKeyUtils.getWechatEncodingAESKey()));
             wxMpService = new WxMpServiceImpl();
             wxMpService.setWxMpConfigStorage(configStorage);
             mpServices.put(ShopKeyUtils.getYshopWeiXinMpSevice(), wxMpService);

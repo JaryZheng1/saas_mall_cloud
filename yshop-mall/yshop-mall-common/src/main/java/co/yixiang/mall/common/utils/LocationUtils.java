@@ -6,8 +6,9 @@ import cn.hutool.http.HttpUtil;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.core.utils.location.GetTencentLocationVO;
-import co.yixiang.common.redis.utils.RedisUtil;
+import co.yixiang.common.redis.utils.RedisUtils;
 import com.alibaba.fastjson.JSONObject;
+import org.springframework.beans.factory.annotation.Autowired;
 
 /**
  * 具体查看 https://lbs.qq.com/service/webService/webServiceGuide/webServiceGeocoder
@@ -20,7 +21,8 @@ import com.alibaba.fastjson.JSONObject;
 public class LocationUtils {
 
     private static double EARTH_RADIUS = 6378.137;
-
+    @Autowired
+    private static RedisUtils redisUtils;
     private static double rad(double d) {
         return d * Math.PI / 180.0;
     }
@@ -58,7 +60,7 @@ public class LocationUtils {
 
 
     public static GetTencentLocationVO getLocation(String addr) {
-        String key = RedisUtil.get(ShopKeyUtils.getTengXunMapKey());
+        String key = redisUtils.getY(ShopKeyUtils.getTengXunMapKey());
         if (StrUtil.isBlank(key)) {
             throw new BadRequestException("请先配置腾讯地图key");
         }

@@ -22,7 +22,7 @@ import co.yixiang.common.core.utils.OrderUtil;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
-import co.yixiang.common.redis.utils.RedisUtil;
+import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.biz.activity.mapper.YxStoreSeckillMapper;
 import co.yixiang.mall.biz.activity.service.YxStoreSeckillService;
 import co.yixiang.mall.biz.product.service.YxStoreProductAttrService;
@@ -77,6 +77,9 @@ public class YxStoreSeckillServiceImpl extends BaseServiceImpl<YxStoreSeckillMap
     @Autowired
     private YxShippingTemplatesService shippingTemplatesService;
 
+    @Autowired
+    private RedisUtils redisUtils;
+
 
 //    @Override
 //    public YxStoreSeckill getSeckill(int id) {
@@ -108,7 +111,7 @@ public class YxStoreSeckillServiceImpl extends BaseServiceImpl<YxStoreSeckillMap
         //获取商品sku
         Map<String, Object> returnMap = yxStoreProductAttrService.getProductAttrDetail(storeSeckill.getProductId());
         //获取运费模板名称
-        String storeFreePostage = RedisUtil.get("store_free_postage");
+        String storeFreePostage = redisUtils.getY("store_free_postage");
         String tempName = "";
         if(StrUtil.isBlank(storeFreePostage)
                 || !NumberUtil.isNumber(storeFreePostage)

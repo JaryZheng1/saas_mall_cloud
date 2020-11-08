@@ -17,7 +17,7 @@ import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
-import co.yixiang.common.redis.utils.RedisUtil;
+import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.biz.shop.mapper.SystemStoreMapper;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreService;
 import co.yixiang.mall.common.product.vo.YxSystemStoreQueryVo;
@@ -53,7 +53,7 @@ public class YxSystemStoreServiceImpl extends BaseServiceImpl<SystemStoreMapper,
 
     private final IGenerator generator;
     private final SystemStoreMapper systemStoreMapper;
-
+    private final RedisUtils redisUtil;
     @Override
     public YxSystemStoreQueryVo getYxSystemStoreById(int id){
         return generator.convert(this.getById(id),YxSystemStoreQueryVo.class);
@@ -97,7 +97,7 @@ public class YxSystemStoreServiceImpl extends BaseServiceImpl<SystemStoreMapper,
         if(yxSystemStore == null) {
             return null;
         }
-        String mention = RedisUtil.get(ShopKeyUtils.getStoreSelfMention());
+        String mention = redisUtil.getY(ShopKeyUtils.getStoreSelfMention());
         if(StrUtil.isBlank(mention) || ShopCommonEnum.ENABLE_2.getValue().toString().equals(mention)) {
             return null;
         }
