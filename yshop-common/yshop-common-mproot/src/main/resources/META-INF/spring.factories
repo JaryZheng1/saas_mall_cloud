@@ -1,3 +1,5 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
     co.yixiang.common.mproot.dozer.config.DozerMapperConfig,\
-    co.yixiang.common.mproot.dozer.service.EJBGenerator
+    co.yixiang.common.mproot.dozer.service.EJBGenerator,\
+  co.yixiang.common.mproot.config.MetaHandler,\
+    co.yixiang.common.mproot.config.MybatisConfig
