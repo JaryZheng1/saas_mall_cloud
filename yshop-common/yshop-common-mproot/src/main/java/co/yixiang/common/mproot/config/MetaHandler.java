@@ -19,6 +19,7 @@ import org.apache.ibatis.reflection.MetaObject;
 import org.springframework.stereotype.Component;
 
 import java.sql.Timestamp;
+import java.util.Date;
 
 /**
  * 处理新增和更新的基础数据填充，配合BaseEntity和MyBatisPlusConfig使用
@@ -36,31 +37,20 @@ public class MetaHandler implements MetaObjectHandler {
     @Override
     public void insertFill(MetaObject metaObject) {
         try {
-            Timestamp time=new Timestamp(System.currentTimeMillis());
+            Date now=new Date();
             if (metaObject.hasSetter("createTime")) {
                 log.debug("自动插入 createTime");
-                this.setFieldValByName("createTime", time, metaObject);
+                this.setFieldValByName("createTime", now, metaObject);
             }
             if (metaObject.hasSetter("updateTime")) {
                 log.debug("自动插入 updateTime");
-                this.setFieldValByName("updateTime", time, metaObject);
-            }
-            if (metaObject.hasSetter("createDate")) {
-                log.debug("自动插入 createDate");
-                this.setFieldValByName("createDate", time, metaObject);
-            }
-            if (metaObject.hasSetter("updateDate")) {
-                log.debug("自动插入 updateDate");
-                this.setFieldValByName("updateDate", time, metaObject);
+                this.setFieldValByName("updateTime", now, metaObject);
             }
             if (metaObject.hasSetter("isDel")) {
                 log.debug("自动插入 isDel");
                 this.setFieldValByName("isDel", 0, metaObject);
             }
-            if(metaObject.hasSetter("addTime")){
-                String timestamp = String.valueOf(System.currentTimeMillis()/1000);
-                this.setFieldValByName("addTime", Integer.valueOf(timestamp), metaObject);
-            }
+
         } catch (Exception e) {
             log.error("自动注入失败:{}", e);
         }
@@ -74,14 +64,10 @@ public class MetaHandler implements MetaObjectHandler {
     @Override
     public void updateFill(MetaObject metaObject) {
         try {
-            Timestamp time=new Timestamp(System.currentTimeMillis());
+            Date now=new Date();
             if (metaObject.hasSetter("updateTime")) {
                 log.debug("自动插入 updateTime");
-                this.setFieldValByName("updateTime", time, metaObject);
-            }
-            if (metaObject.hasSetter("updateDate")) {
-                log.debug("自动插入 updateDate");
-                this.setFieldValByName("updateDate", time, metaObject);
+                this.setFieldValByName("updateTime", now, metaObject);
             }
             if (metaObject.hasSetter("isDel")) {
                 log.debug("自动插入 isDel");
