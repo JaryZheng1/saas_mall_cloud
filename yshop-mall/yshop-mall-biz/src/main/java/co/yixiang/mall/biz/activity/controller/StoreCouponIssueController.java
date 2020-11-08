@@ -35,7 +35,7 @@ public class StoreCouponIssueController {
     @Log( "查询已发布")
     @ApiOperation(value = "查询已发布")
     @GetMapping(value = "/yxStoreCouponIssue")
-    @PreAuthorize("@el.check('admin','YXSTORECOUPONISSUE_ALL','YXSTORECOUPONISSUE_SELECT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPONISSUE_ALL','YXSTORECOUPONISSUE_SELECT')")
     public ResponseEntity getYxStoreCouponIssues(YxStoreCouponIssueQueryCriteria criteria, Pageable pageable){
         return new ResponseEntity<>(yxStoreCouponIssueService.queryAll(criteria,pageable),HttpStatus.OK);
     }
@@ -43,7 +43,7 @@ public class StoreCouponIssueController {
     @Log("发布")
     @ApiOperation(value = "发布")
     @PostMapping(value = "/yxStoreCouponIssue")
-    @PreAuthorize("@el.check('admin','YXSTORECOUPONISSUE_ALL','YXSTORECOUPONISSUE_CREATE')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPONISSUE_ALL','YXSTORECOUPONISSUE_CREATE')")
     public ResponseEntity create(@Validated @RequestBody YxStoreCouponIssue resources){
         if(resources.getTotalCount() > 0) {
             resources.setRemainCount(resources.getTotalCount());
@@ -54,7 +54,7 @@ public class StoreCouponIssueController {
     @Log("修改状态")
     @ApiOperation(value = "修改状态")
     @PutMapping(value = "/yxStoreCouponIssue")
-    @PreAuthorize("@el.check('admin','YXSTORECOUPONISSUE_ALL','YXSTORECOUPONISSUE_EDIT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPONISSUE_ALL','YXSTORECOUPONISSUE_EDIT')")
     public ResponseEntity update(@Validated @RequestBody YxStoreCouponIssue resources){
         yxStoreCouponIssueService.saveOrUpdate(resources);
         return new ResponseEntity(HttpStatus.NO_CONTENT);
@@ -64,7 +64,7 @@ public class StoreCouponIssueController {
     @Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreCouponIssue/{id}")
-    @PreAuthorize("@el.check('admin','YXSTORECOUPONISSUE_ALL','YXSTORECOUPONISSUE_DELETE')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPONISSUE_ALL','YXSTORECOUPONISSUE_DELETE')")
     public ResponseEntity delete(@PathVariable Integer id){
         yxStoreCouponIssueService.removeById(id);
         return new ResponseEntity(HttpStatus.OK);

@@ -37,7 +37,7 @@ public class WechatLiveController {
     private final YxWechatLiveService yxWechatLiveService;
 
 
-    @GetMapping("yxWechatLive")
+    @GetMapping("wechatLive")
     @ApiOperation("查询所有直播间")
     public ApiResult<WechatLiveVo> getYxWechatLives(YxWechatLiveQueryCriteria criteria, Pageable pageable){
         return ApiResult.ok(yxWechatLiveService.queryAll(criteria,pageable));

@@ -2,10 +2,9 @@ package co.yixiang.upms.common.logging.hystix;
 
 
 import co.yixiang.common.core.api.ApiResult;
-import co.yixiang.upms.common.logging.domain.Log;
 import co.yixiang.upms.common.logging.feign.RemoteLoggingService;
+import co.yixiang.upms.common.logging.vo.LogVo;
 import feign.hystrix.FallbackFactory;
-import org.aspectj.lang.ProceedingJoinPoint;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -25,8 +24,9 @@ public class RemoteLoggingFallbackFactory implements FallbackFactory<RemoteLoggi
         log.error("日志付服务调用失败:{}", throwable.getMessage());
         return new RemoteLoggingService()
         {
+
             @Override
-            public ApiResult save(String username, String ip, ProceedingJoinPoint joinPoint, Log log, Long uid) {
+            public ApiResult save(LogVo logVo) {
                 return null;
             }
         };

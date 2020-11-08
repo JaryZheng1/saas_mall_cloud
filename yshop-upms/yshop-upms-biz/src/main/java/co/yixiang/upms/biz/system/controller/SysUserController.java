@@ -78,7 +78,7 @@ public class SysUserController {
     @Log("导出用户数据")
     @ApiOperation("导出用户数据")
     @GetMapping(value = "/download")
-    @PreAuthorize("@el.check('admin','user:list')")
+    @PreAuthorize("hasAnyAuthority('admin','user:list')")
     public void download(HttpServletResponse response, UserQueryCriteria criteria) throws IOException {
         userService.download(generator.convert(userService.queryAll(criteria), UserDto.class), response);
     }
@@ -86,7 +86,7 @@ public class SysUserController {
     @Log("查询用户")
     @ApiOperation("查询用户")
     @GetMapping
-    @PreAuthorize("@el.check('admin','user:list')")
+    @PreAuthorize("hasAnyAuthority('admin','user:list')")
     public ResponseEntity<Object> getUsers(UserQueryCriteria criteria, Pageable pageable){
         Set<Long> deptSet = new HashSet<>();
         Set<Long> result = new HashSet<>();
@@ -152,7 +152,7 @@ public class SysUserController {
    // @Log("新增用户")
     @ApiOperation("新增用户")
     @PostMapping
-    @PreAuthorize("@el.check('admin','user:add')")
+    @PreAuthorize("hasAnyAuthority('admin','user:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody User resources){
         checkLevel(resources);
         // 默认密码 123456
@@ -163,7 +163,7 @@ public class SysUserController {
     @Log("修改用户")
     @ApiOperation("修改用户")
     @PutMapping
-    @PreAuthorize("@el.check('admin','user:edit')")
+    @PreAuthorize("hasAnyAuthority('admin','user:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody User resources){
         checkLevel(resources);
         userService.update(resources);
@@ -185,7 +185,7 @@ public class SysUserController {
     @Log("删除用户")
     @ApiOperation("删除用户")
     @DeleteMapping
-    @PreAuthorize("@el.check('admin','user:del')")
+    @PreAuthorize("hasAnyAuthority('admin','user:del')")
     public ResponseEntity<Object> delete(@RequestBody Set<Long> ids){
         UserDto user = userService.findByName(SecurityUtils.getUsername());
         for (Long id : ids) {

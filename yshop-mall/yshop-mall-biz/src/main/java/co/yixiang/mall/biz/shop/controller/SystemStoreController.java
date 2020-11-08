@@ -49,7 +49,7 @@ public class SystemStoreController {
     @Log("所有门店")
     @ApiOperation("所有门店")
     @GetMapping(value = "/all")
-    @PreAuthorize("@el.check('yxSystemStore:list')")
+    @PreAuthorize("hasAnyAuthority('yxSystemStore:list')")
     public ResponseEntity<Object>  getAll(YxSystemStoreQueryCriteria criteria) {
         return new ResponseEntity<>(yxSystemStoreService.queryAll(criteria),HttpStatus.OK);
     }
@@ -57,7 +57,7 @@ public class SystemStoreController {
     @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
-    @PreAuthorize("@el.check('yxSystemStore:list')")
+    @PreAuthorize("hasAnyAuthority('yxSystemStore:list')")
     public void download(HttpServletResponse response, YxSystemStoreQueryCriteria criteria) throws IOException {
         yxSystemStoreService.download(generator.convert(yxSystemStoreService.queryAll(criteria), YxSystemStoreDto.class), response);
     }
@@ -65,7 +65,7 @@ public class SystemStoreController {
     @GetMapping
     @Log("查询门店")
     @ApiOperation("查询门店")
-    @PreAuthorize("@el.check('yxSystemStore:list')")
+    @PreAuthorize("hasAnyAuthority('yxSystemStore:list')")
     public ResponseEntity<Object> getYxSystemStores(YxSystemStoreQueryCriteria criteria, Pageable pageable){
         return new ResponseEntity<>(yxSystemStoreService.queryAll(criteria,pageable),HttpStatus.OK);
     }
@@ -73,7 +73,7 @@ public class SystemStoreController {
     @PostMapping(value = "/getL")
     @Log("获取经纬度")
     @ApiOperation("获取经纬度")
-    @PreAuthorize("@el.check('yxSystemStore:getl')")
+    @PreAuthorize("hasAnyAuthority('yxSystemStore:getl')")
     public ResponseEntity<GetTencentLocationVO> create(@Validated @RequestBody String jsonStr) {
         JSONObject jsonObject = JSON.parseObject(jsonStr);
         String addr = jsonObject.getString("addr");
@@ -88,7 +88,7 @@ public class SystemStoreController {
     @PostMapping
     @Log("新增门店")
     @ApiOperation("新增门店")
-    @PreAuthorize("@el.check('yxSystemStore:add')")
+    @PreAuthorize("hasAnyAuthority('yxSystemStore:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody YxSystemStore resources){
         return new ResponseEntity<>(yxSystemStoreService.save(resources),HttpStatus.CREATED);
     }
@@ -97,7 +97,7 @@ public class SystemStoreController {
     @PutMapping
     @Log("修改门店")
     @ApiOperation("修改门店")
-    @PreAuthorize("@el.check('yxSystemStore:edit')")
+    @PreAuthorize("hasAnyAuthority('yxSystemStore:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody YxSystemStore resources){
         yxSystemStoreService.saveOrUpdate(resources);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
@@ -106,7 +106,7 @@ public class SystemStoreController {
 
     @Log("删除门店")
     @ApiOperation("删除门店")
-    @PreAuthorize("@el.check('yxSystemStore:del')")
+    @PreAuthorize("hasAnyAuthority('yxSystemStore:del')")
     @DeleteMapping
     public ResponseEntity<Object> deleteAll(@RequestBody Integer[] ids) {
         yxSystemStoreService.removeByIds(new ArrayList<>(Arrays.asList(ids)));

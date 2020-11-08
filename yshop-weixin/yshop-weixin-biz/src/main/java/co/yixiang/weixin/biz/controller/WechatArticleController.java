@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.*;
 */
 @Api(tags = "商城:微信图文管理")
 @RestController
-@RequestMapping("api")
+@RequestMapping
 public class WechatArticleController {
 
     private final YxArticleService yxArticleService;

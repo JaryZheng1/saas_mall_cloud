@@ -11,6 +11,7 @@ package co.yixiang.mall.biz.api.modules.activity.rest;
 import cn.hutool.core.util.NumberUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
+import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.SystemConfigConstants;
@@ -77,6 +78,7 @@ public class AppStoreBargainController {
     /**
      * 砍价产品列表
      */
+    @AnonymousAccess
     @GetMapping("/bargain/list")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", value = "页码,默认为1", paramType = "query", dataType = "int"),

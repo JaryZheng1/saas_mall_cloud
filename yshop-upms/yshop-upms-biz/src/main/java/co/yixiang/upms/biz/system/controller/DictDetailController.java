@@ -66,7 +66,7 @@ public class DictDetailController {
     @Log("新增字典详情")
     @ApiOperation("新增字典详情")
     @PostMapping
-    @PreAuthorize("@el.check('admin','dict:add')")
+    @PreAuthorize("hasAnyAuthority('admin','dict:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody DictDetail resources){
         if (resources.getId() != null) {
             throw new BadRequestException("A new "+ ENTITY_NAME +" cannot already have an ID");
@@ -78,7 +78,7 @@ public class DictDetailController {
     @Log("修改字典详情")
     @ApiOperation("修改字典详情")
     @PutMapping
-    @PreAuthorize("@el.check('admin','dict:edit')")
+    @PreAuthorize("hasAnyAuthority('admin','dict:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody DictDetail resources){
         dictDetailService.saveOrUpdate(resources);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
@@ -87,7 +87,7 @@ public class DictDetailController {
     @Log("删除字典详情")
     @ApiOperation("删除字典详情")
     @DeleteMapping(value = "/{id}")
-    @PreAuthorize("@el.check('admin','dict:del')")
+    @PreAuthorize("hasAnyAuthority('admin','dict:del')")
     public ResponseEntity<Object> delete(@PathVariable Long id){
         dictDetailService.removeById(id);
         return new ResponseEntity<>(HttpStatus.OK);

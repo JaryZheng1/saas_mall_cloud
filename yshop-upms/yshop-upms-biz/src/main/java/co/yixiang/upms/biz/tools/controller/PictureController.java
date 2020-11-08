@@ -39,7 +39,7 @@ package co.yixiang.upms.biz.tools.controller;///**
 //    }
 //
 //    @Log("查询图片")
-//    @PreAuthorize("@el.check('pictures:list')")
+//    @PreAuthorize("hasAnyAuthority('pictures:list')")
 //    @GetMapping
 //    @ApiOperation("查询图片")
 //    public ResponseEntity<Object> getRoles(PictureQueryCriteria criteria, Pageable pageable){
@@ -49,13 +49,13 @@ package co.yixiang.upms.biz.tools.controller;///**
 //    @Log("导出数据")
 //    @ApiOperation("导出数据")
 //    @GetMapping(value = "/download")
-//    @PreAuthorize("@el.check('pictures:list')")
+//    @PreAuthorize("hasAnyAuthority('pictures:list')")
 //    public void download(HttpServletResponse response, PictureQueryCriteria criteria) throws IOException {
 //        pictureService.download(generator.convert(pictureService.queryAll(criteria), PictureDto.class), response);
 //    }
 //
 //    @Log("上传图片")
-//    @PreAuthorize("@el.check('pictures:add')")
+//    @PreAuthorize("hasAnyAuthority('pictures:add')")
 //    @PostMapping
 //    @ApiOperation("上传图片")
 //    public ResponseEntity<Object> upload(@RequestParam MultipartFile file){
@@ -74,7 +74,7 @@ package co.yixiang.upms.biz.tools.controller;///**
 //
 //    @Log("多选删除图片")
 //    @ApiOperation("多选删除图片")
-//    @PreAuthorize("@el.check('pictures:del')")
+//    @PreAuthorize("hasAnyAuthority('pictures:del')")
 //    @DeleteMapping
 //    public ResponseEntity<Object> deleteAll(@RequestBody Long[] ids) {
 //        pictureService.deleteAll(ids);

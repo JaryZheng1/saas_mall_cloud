@@ -52,7 +52,7 @@ public class JobController {
     @Log("导出岗位数据")
     @ApiOperation("导出岗位数据")
     @GetMapping(value = "/download")
-    @PreAuthorize("@el.check('admin','job:list')")
+    @PreAuthorize("hasAnyAuthority('admin','job:list')")
     public void download(HttpServletResponse response, JobQueryCriteria criteria) throws IOException {
         jobService.download(generator.convert(jobService.queryAll(criteria), JobDto.class), response);
     }
@@ -60,7 +60,7 @@ public class JobController {
     @Log("查询岗位")
     @ApiOperation("查询岗位")
     @GetMapping
-    @PreAuthorize("@el.check('admin','job:list','user:list')")
+    @PreAuthorize("hasAnyAuthority('admin','job:list','user:list')")
     public ResponseEntity<Object> getJobs(JobQueryCriteria criteria, Pageable pageable){
         // 数据权限
         criteria.setDeptIds(dataScope.getDeptIds());
@@ -70,7 +70,7 @@ public class JobController {
     @Log("新增岗位")
     @ApiOperation("新增岗位")
     @PostMapping
-    @PreAuthorize("@el.check('admin','job:add')")
+    @PreAuthorize("hasAnyAuthority('admin','job:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody Job resources){
         if (resources.getId() != null) {
             throw new BadRequestException("A new "+ ENTITY_NAME +" cannot already have an ID");
@@ -83,7 +83,7 @@ public class JobController {
    // @Log("修改岗位")
     @ApiOperation("修改岗位")
     @PutMapping
-    @PreAuthorize("@el.check('admin','job:edit')")
+    @PreAuthorize("hasAnyAuthority('admin','job:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody Job resources){
         resources.setDeptId(resources.getDept().getId());
         jobService.saveOrUpdate(resources);
@@ -94,7 +94,7 @@ public class JobController {
     @Log("删除岗位")
     @ApiOperation("删除岗位")
     @DeleteMapping
-    @PreAuthorize("@el.check('admin','job:del')")
+    @PreAuthorize("hasAnyAuthority('admin','job:del')")
     public ResponseEntity<Object> delete(@RequestBody Set<Long> ids){
         try {
             jobService.removeByIds(ids);

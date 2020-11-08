@@ -36,7 +36,7 @@ public class StorePinkController {
     @Log("查询记录")
     @ApiOperation(value = "查询记录")
     @GetMapping(value = "/yxStorePink")
-    @PreAuthorize("@el.check('admin','YXSTOREPINK_ALL','YXSTOREPINK_SELECT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTOREPINK_ALL','YXSTOREPINK_SELECT')")
     public ResponseEntity getYxStorePinks(YxStorePinkQueryCriteria criteria, Pageable pageable){
         return new ResponseEntity<>(yxStorePinkService.queryAll(criteria,pageable),HttpStatus.OK);
     }

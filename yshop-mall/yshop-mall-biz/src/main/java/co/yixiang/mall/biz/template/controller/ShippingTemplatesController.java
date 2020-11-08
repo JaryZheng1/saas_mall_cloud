@@ -56,7 +56,7 @@ public class ShippingTemplatesController {
     @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
-    @PreAuthorize("@el.check('admin','yxShippingTemplates:list')")
+    @PreAuthorize("hasAnyAuthority('admin','yxShippingTemplates:list')")
     public void download(HttpServletResponse response, YxShippingTemplatesQueryCriteria criteria) throws IOException {
         yxShippingTemplatesService.download(generator.convert(yxShippingTemplatesService.queryAll(criteria), YxShippingTemplatesDto.class), response);
     }
@@ -64,7 +64,7 @@ public class ShippingTemplatesController {
     @GetMapping
     @Log("查询运费模板")
     @ApiOperation("查询运费模板")
-    @PreAuthorize("@el.check('admin','yxShippingTemplates:list')")
+    @PreAuthorize("hasAnyAuthority('admin','yxShippingTemplates:list')")
     public ResponseEntity<Object> getYxShippingTemplatess(YxShippingTemplatesQueryCriteria criteria, Pageable pageable){
         return new ResponseEntity<>(yxShippingTemplatesService.queryAll(criteria,pageable),HttpStatus.OK);
     }
@@ -84,7 +84,7 @@ public class ShippingTemplatesController {
 
     @Log("删除运费模板")
     @ApiOperation("删除运费模板")
-    @PreAuthorize("@el.check('admin','yxShippingTemplates:del')")
+    @PreAuthorize("hasAnyAuthority('admin','yxShippingTemplates:del')")
     @DeleteMapping
     public ResponseEntity<Object> deleteAll(@RequestBody Integer[] ids) {
         List<YxStoreProduct> productList = yxStoreProductService.list();

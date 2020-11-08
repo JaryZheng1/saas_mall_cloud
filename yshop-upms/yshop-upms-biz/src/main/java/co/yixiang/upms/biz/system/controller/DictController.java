@@ -47,7 +47,7 @@ public class DictController {
     @Log("导出字典数据")
     @ApiOperation("导出字典数据")
     @GetMapping(value = "/download")
-    @PreAuthorize("@el.check('admin','dict:list')")
+    @PreAuthorize("hasAnyAuthority('admin','dict:list')")
     public void download(HttpServletResponse response, DictQueryCriteria criteria) throws IOException {
         dictService.download(generator.convert(dictService.queryAll(criteria), DictDto.class), response);
     }
@@ -55,7 +55,7 @@ public class DictController {
     @Log("查询字典")
     @ApiOperation("查询字典")
     @GetMapping(value = "/all")
-    @PreAuthorize("@el.check('admin','dict:list')")
+    @PreAuthorize("hasAnyAuthority('admin','dict:list')")
     public ResponseEntity<Object> all(){
         return new ResponseEntity<>(dictService.queryAll(new DictQueryCriteria()), HttpStatus.OK);
     }
@@ -63,7 +63,7 @@ public class DictController {
     @Log("查询字典")
     @ApiOperation("查询字典")
     @GetMapping
-    @PreAuthorize("@el.check('admin','dict:list')")
+    @PreAuthorize("hasAnyAuthority('admin','dict:list')")
     public ResponseEntity<Object> getDicts(DictQueryCriteria resources, Pageable pageable){
         return new ResponseEntity<>(dictService.queryAll(resources,pageable), HttpStatus.OK);
     }
@@ -71,7 +71,7 @@ public class DictController {
     @Log("新增字典")
     @ApiOperation("新增字典")
     @PostMapping
-    @PreAuthorize("@el.check('admin','dict:add')")
+    @PreAuthorize("hasAnyAuthority('admin','dict:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody Dict resources){
         if (resources.getId() != null) {
             throw new BadRequestException("A new "+ ENTITY_NAME +" cannot already have an ID");
@@ -82,7 +82,7 @@ public class DictController {
    // @Log("修改字典")
     @ApiOperation("修改字典")
     @PutMapping
-    @PreAuthorize("@el.check('admin','dict:edit')")
+    @PreAuthorize("hasAnyAuthority('admin','dict:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody Dict resources){
         dictService.saveOrUpdate(resources);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
@@ -91,7 +91,7 @@ public class DictController {
    // @Log("删除字典")
     @ApiOperation("删除字典")
     @DeleteMapping(value = "/{id}")
-    @PreAuthorize("@el.check('admin','dict:del')")
+    @PreAuthorize("hasAnyAuthority('admin','dict:del')")
     public ResponseEntity<Object> delete(@PathVariable Long id){
         dictService.removeById(id);
         return new ResponseEntity<>(HttpStatus.OK);

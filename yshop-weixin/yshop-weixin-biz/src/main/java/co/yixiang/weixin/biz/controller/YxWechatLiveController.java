@@ -38,7 +38,7 @@ import java.util.Arrays;
 @AllArgsConstructor
 @Api(tags = "wxlive管理")
 @RestController
-@RequestMapping("/api/yxWechatLive")
+@RequestMapping("/yxWechatLive")
 public class YxWechatLiveController {
 
     private final YxWechatLiveService yxWechatLiveService;
@@ -48,7 +48,7 @@ public class YxWechatLiveController {
 //    @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
-    @PreAuthorize("@el.check('admin','yxWechatLive:list')")
+    @PreAuthorize("hasAnyAuthority('admin','yxWechatLive:list')")
     public void download(HttpServletResponse response, YxWechatLiveQueryCriteria criteria) throws IOException {
         yxWechatLiveService.download(generator.convert(yxWechatLiveService.queryAll(criteria), YxWechatLiveDto.class), response);
     }
@@ -56,7 +56,7 @@ public class YxWechatLiveController {
     @GetMapping
 //    @Log("查询wxlive")
     @ApiOperation("查询wxlive")
-    @PreAuthorize("@el.check('admin','yxWechatLive:list')")
+    @PreAuthorize("hasAnyAuthority('admin','yxWechatLive:list')")
     public ResponseEntity<Object> getYxWechatLives(YxWechatLiveQueryCriteria criteria, Pageable pageable){
         return new ResponseEntity<>(yxWechatLiveService.queryAll(criteria,pageable),HttpStatus.OK);
     }
@@ -66,7 +66,7 @@ public class YxWechatLiveController {
     @PostMapping
 //    @Log("新增wxlive")
     @ApiOperation("新增wxlive")
-    @PreAuthorize("@el.check('admin','yxWechatLive:add')")
+    @PreAuthorize("hasAnyAuthority('admin','yxWechatLive:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody YxWechatLive resources){
         return new ResponseEntity<>(yxWechatLiveService.saveLive(resources),HttpStatus.CREATED);
     }
@@ -76,7 +76,7 @@ public class YxWechatLiveController {
     @PostMapping("/addGoods")
 //    @Log("添加商品")
     @ApiOperation("添加商品")
-    @PreAuthorize("@el.check('admin','yxWechatLive:add')")
+    @PreAuthorize("hasAnyAuthority('admin','yxWechatLive:add')")
     public ResponseEntity<Object> addGoods(@Validated @RequestBody UpdateGoodsDto resources){
         return new ResponseEntity<>(yxWechatLiveService.addGoods(resources),HttpStatus.CREATED);
     }
@@ -86,7 +86,7 @@ public class YxWechatLiveController {
     @PutMapping
 //    @Log("修改wxlive")
     @ApiOperation("修改wxlive")
-    @PreAuthorize("@el.check('admin','yxWechatLive:edit')")
+    @PreAuthorize("hasAnyAuthority('admin','yxWechatLive:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody YxWechatLive resources){
         yxWechatLiveService.updateById(resources);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
@@ -96,7 +96,7 @@ public class YxWechatLiveController {
     @ForbidSubmit
 //    @Log("删除wxlive")
     @ApiOperation("删除wxlive")
-    @PreAuthorize("@el.check('admin','yxWechatLive:del')")
+    @PreAuthorize("hasAnyAuthority('admin','yxWechatLive:del')")
     @DeleteMapping
     public ResponseEntity<Object> deleteAll(@RequestBody Long[] ids) {
         Arrays.asList(ids).forEach(id->{

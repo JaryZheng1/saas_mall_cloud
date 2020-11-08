@@ -44,7 +44,7 @@ public class UserRechargeController {
     @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
-    @PreAuthorize("@el.check('yxUserRecharge:list')")
+    @PreAuthorize("hasAnyAuthority('yxUserRecharge:list')")
     public void download(HttpServletResponse response, YxUserRechargeQueryCriteria criteria) throws IOException {
         yxUserRechargeService.download(generator.convert(yxUserRechargeService.queryAll(criteria), YxUserRechargeDto.class), response);
     }
@@ -52,7 +52,7 @@ public class UserRechargeController {
     @GetMapping
     @Log("查询充值管理")
     @ApiOperation("查询充值管理")
-    @PreAuthorize("@el.check('yxUserRecharge:list')")
+    @PreAuthorize("hasAnyAuthority('yxUserRecharge:list')")
     public ResponseEntity<Object> getYxUserRecharges(YxUserRechargeQueryCriteria criteria, Pageable pageable){
         return new ResponseEntity<>(yxUserRechargeService.queryAll(criteria,pageable),HttpStatus.OK);
     }
@@ -63,7 +63,7 @@ public class UserRechargeController {
 
     @Log("删除充值管理")
     @ApiOperation("删除充值管理")
-    @PreAuthorize("@el.check('yxUserRecharge:del')")
+    @PreAuthorize("hasAnyAuthority('yxUserRecharge:del')")
     @DeleteMapping
     public ResponseEntity<Object> deleteAll(@RequestBody Integer[] ids) {
         yxUserRechargeService.removeByIds(new ArrayList<>(Arrays.asList(ids)));

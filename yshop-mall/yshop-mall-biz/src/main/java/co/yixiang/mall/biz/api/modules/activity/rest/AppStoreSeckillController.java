@@ -11,6 +11,7 @@ package co.yixiang.mall.biz.api.modules.activity.rest;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.NumberUtil;
 import cn.hutool.core.util.StrUtil;
+import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
@@ -63,6 +64,7 @@ public class AppStoreSeckillController {
     /**
      * 秒杀产品列表
      */
+    @AnonymousAccess
     @GetMapping("/seckill/list/{time}")
     @ApiOperation(value = "秒杀产品列表", notes = "秒杀产品列表")
     public ApiResult<List<YxStoreSeckillQueryVo>> getYxStoreSeckillPageList(@PathVariable String time,

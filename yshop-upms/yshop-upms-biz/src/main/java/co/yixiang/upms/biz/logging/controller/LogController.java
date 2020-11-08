@@ -9,9 +9,9 @@ import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.security.utils.SecurityUtils;
 import co.yixiang.upms.biz.logging.service.LogService;
 import co.yixiang.upms.common.logging.dto.LogQueryCriteria;
+import co.yixiang.upms.common.logging.vo.LogVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
-import org.aspectj.lang.ProceedingJoinPoint;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -40,7 +40,7 @@ public class LogController {
     @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
-    @PreAuthorize("@el.check('admin','log:list')")
+    @PreAuthorize("hasAnyAuthority('admin','log:list')")
     public void download(HttpServletResponse response, LogQueryCriteria criteria) throws IOException {
         criteria.setLogType("INFO");
         logService.download(logService.queryAll(criteria), response);
@@ -49,21 +49,21 @@ public class LogController {
     @Log("导出错误数据")
     @ApiOperation("导出错误数据")
     @GetMapping(value = "/error/download")
-    @PreAuthorize("@el.check('admin','log:list')")
+    @PreAuthorize("hasAnyAuthority('admin','log:list')")
     public void errorDownload(HttpServletResponse response, LogQueryCriteria criteria) throws IOException {
         criteria.setLogType("ERROR");
         logService.download(logService.queryAll(criteria), response);
     }
     @GetMapping
     @ApiOperation("日志查询")
-    @PreAuthorize("@el.check('admin','log:list')")
+    @PreAuthorize("hasAnyAuthority('admin','log:list')")
     public ResponseEntity<Object> getLogs(LogQueryCriteria criteria, Pageable pageable){
         criteria.setLogType("INFO");
         criteria.setType(0);
         return new ResponseEntity<>(logService.queryAll(criteria,pageable), HttpStatus.OK);
     }
     @GetMapping(value = "/mlogs")
-    @PreAuthorize("@el.check('admin','log:list')")
+    @PreAuthorize("hasAnyAuthority('admin','log:list')")
     public ResponseEntity getApiLogs(LogQueryCriteria criteria, Pageable pageable){
         criteria.setLogType("INFO");
         criteria.setType(1);
@@ -79,7 +79,7 @@ public class LogController {
 
     @GetMapping(value = "/error")
     @ApiOperation("错误日志查询")
-    @PreAuthorize("@el.check('admin','logError:list')")
+    @PreAuthorize("hasAnyAuthority('admin','logError:list')")
     public ResponseEntity<Object> getErrorLogs(LogQueryCriteria criteria, Pageable pageable){
         criteria.setLogType("ERROR");
         return new ResponseEntity<>(logService.queryAll(criteria,pageable), HttpStatus.OK);
@@ -87,15 +87,15 @@ public class LogController {
 
     @GetMapping(value = "/error/{id}")
     @ApiOperation("日志异常详情查询")
-    @PreAuthorize("@el.check('admin','logError:detail')")
+    @PreAuthorize("hasAnyAuthority('admin','logError:detail')")
     public ResponseEntity<Object> getErrorLogs(@PathVariable Long id){
         return new ResponseEntity<>(logService.findByErrDetail(id), HttpStatus.OK);
     }
 
 
     @PostMapping(value = "/save")
-    public ResponseEntity<Object> save(String username, String ip, ProceedingJoinPoint joinPoint, co.yixiang.upms.common.logging.domain.Log log, Long uid){
-        logService.save(username,ip,joinPoint,log,uid);
+    public ResponseEntity<Object> save(@RequestBody LogVo logVo){
+        logService.save(logVo.getUsername(),logVo.getIp(),logVo.getJoinPoint(),logVo.getLog(),logVo.getUid());
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
@@ -103,7 +103,7 @@ public class LogController {
     @DeleteMapping(value = "/del/error")
     @Log("删除所有ERROR日志")
     @ApiOperation("删除所有ERROR日志")
-    @PreAuthorize("@el.check('admin','logError:remove')")
+    @PreAuthorize("hasAnyAuthority('admin','logError:remove')")
     public ResponseEntity<Object> delAllByError(){
         logService.delAllByError();
         return new ResponseEntity<>(HttpStatus.OK);
@@ -112,7 +112,7 @@ public class LogController {
     @DeleteMapping(value = "/del/info")
     @Log("删除所有INFO日志")
     @ApiOperation("删除所有INFO日志")
-    @PreAuthorize("@el.check('admin','logInfo:remove')")
+    @PreAuthorize("hasAnyAuthority('admin','logInfo:remove')")
     public ResponseEntity<Object> delAllByInfo(){
         logService.delAllByInfo();
         return new ResponseEntity<>(HttpStatus.OK);

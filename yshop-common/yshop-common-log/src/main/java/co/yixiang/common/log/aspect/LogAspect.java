@@ -11,6 +11,7 @@ import co.yixiang.common.core.utils.ThrowableUtil;
 import co.yixiang.common.security.utils.SecurityUtils;
 import co.yixiang.upms.common.logging.domain.Log;
 import co.yixiang.upms.common.logging.feign.RemoteLoggingService;
+import co.yixiang.upms.common.logging.vo.LogVo;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -60,9 +61,13 @@ public class LogAspect {
         Log log = new Log("INFO",System.currentTimeMillis() - currentTime.get());
         currentTime.remove();
         HttpServletRequest request = RequestHolder.getHttpServletRequest();
-        logService.save(getUsername(),
-                StringUtils.getIp(RequestHolder.getHttpServletRequest()),joinPoint,
-                log,getUid());
+        LogVo logVo = new LogVo();
+        logVo.setUsername(getUsername());
+        logVo.setIp(StringUtils.getIp(RequestHolder.getHttpServletRequest()));
+        logVo.setJoinPoint(joinPoint);
+        logVo.setLog(log);
+        logVo.setUid(getUid());
+        logService.save(logVo);
         return result;
     }
 
@@ -78,9 +83,13 @@ public class LogAspect {
         currentTime.remove();
         log.setExceptionDetail(ThrowableUtil.getStackTrace(e).getBytes());
         HttpServletRequest request = RequestHolder.getHttpServletRequest();
-        logService.save(getUsername(),
-                StringUtils.getIp(RequestHolder.getHttpServletRequest()),
-                (ProceedingJoinPoint)joinPoint, log,getUid());
+        LogVo logVo = new LogVo();
+        logVo.setUsername(getUsername());
+        logVo.setIp(StringUtils.getIp(RequestHolder.getHttpServletRequest()));
+        logVo.setJoinPoint((ProceedingJoinPoint)joinPoint);
+        logVo.setLog(log);
+        logVo.setUid(getUid());
+        logService.save(logVo);
     }
 
     public String getUsername() {

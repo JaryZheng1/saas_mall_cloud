@@ -30,7 +30,7 @@ import java.io.IOException;
 */
 @Api(tags = "商城:微信模板管理")
 @RestController
-@RequestMapping("/api/yxWechatTemplate")
+@RequestMapping("/yxWechatTemplate")
 @AllArgsConstructor
 public class WechatTemplateController {
 
@@ -41,14 +41,14 @@ public class WechatTemplateController {
 
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
-    @PreAuthorize("@el.check('admin','yxWechatTemplate:list')")
+    @PreAuthorize("hasAnyAuthority('admin','yxWechatTemplate:list')")
     public void download(HttpServletResponse response, YxWechatTemplateQueryCriteria criteria) throws IOException {
         yxWechatTemplateService.download(generator.convert(yxWechatTemplateService.queryAll(criteria), YxWechatTemplateDto.class), response);
     }
 
     @GetMapping
     @ApiOperation("查询微信模板消息")
-    @PreAuthorize("@el.check('admin','yxWechatTemplate:list')")
+    @PreAuthorize("hasAnyAuthority('admin','yxWechatTemplate:list')")
     public ResponseEntity<Object> getYxWechatTemplates(YxWechatTemplateQueryCriteria criteria, Pageable pageable){
         return new ResponseEntity<>(yxWechatTemplateService.queryAll(criteria,pageable),HttpStatus.OK);
     }
@@ -56,7 +56,7 @@ public class WechatTemplateController {
     @ForbidSubmit
     @PostMapping
     @ApiOperation("新增微信模板消息")
-    @PreAuthorize("@el.check('admin','yxWechatTemplate:add')")
+    @PreAuthorize("hasAnyAuthority('admin','yxWechatTemplate:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody YxWechatTemplate resources){
         return new ResponseEntity<>(yxWechatTemplateService.save(resources),HttpStatus.CREATED);
     }
@@ -64,7 +64,7 @@ public class WechatTemplateController {
     @ForbidSubmit
     @PutMapping
     @ApiOperation("修改微信模板消息")
-    @PreAuthorize("@el.check('admin','yxWechatTemplate:edit')")
+    @PreAuthorize("hasAnyAuthority('admin','yxWechatTemplate:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody YxWechatTemplate resources){
         yxWechatTemplateService.updateById(resources);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
@@ -72,7 +72,7 @@ public class WechatTemplateController {
 
     @ForbidSubmit
     @ApiOperation("删除微信模板消息")
-    @PreAuthorize("@el.check('admin','yxWechatTemplate:del')")
+    @PreAuthorize("hasAnyAuthority('admin','yxWechatTemplate:del')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Object> deleteAll(@PathVariable Integer id) {
         yxWechatTemplateService.removeById(id);

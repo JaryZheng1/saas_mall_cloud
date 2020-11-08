@@ -14,6 +14,7 @@ import cn.hutool.core.util.NumberUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.qrcode.QrCodeUtil;
+import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
@@ -83,6 +84,7 @@ public class AppStoreProductController {
     /**
      * 获取首页更多产品
      */
+    @AnonymousAccess
     @GetMapping("/groom/list/{type}")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "type", value = "类型：1精品推荐，2热门榜单，3首发新品，4促销单品", paramType = "query", dataType = "int")
@@ -106,6 +108,7 @@ public class AppStoreProductController {
     /**
      * 获取产品列表
      */
+    @AnonymousAccess
     @GetMapping("/products")
     @ApiOperation(value = "商品列表",notes = "商品列表")
     public ApiResult<List<YxStoreProductQueryVo>> goodsList(YxStoreProductQueryParam productQueryParam){
@@ -115,6 +118,7 @@ public class AppStoreProductController {
     /**
      * 为你推荐
      */
+    @AnonymousAccess
     @GetMapping("/product/hot")
     @ApiOperation(value = "为你推荐",notes = "为你推荐")
     public ApiResult<List<YxStoreProductQueryVo>> productRecommend(YxStoreProductQueryParam queryParam){

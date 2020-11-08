@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.*;
 */
 @Api(tags = "商城:微信回復管理")
 @RestController
-@RequestMapping("api")
+@RequestMapping
 public class WechatReplyController {
 
     private final YxWechatReplyService yxWechatReplyService;
@@ -35,7 +35,7 @@ public class WechatReplyController {
 
     @ApiOperation(value = "查询")
     @GetMapping(value = "/yxWechatReply")
-    @PreAuthorize("@el.check('admin','YXWECHATREPLY_ALL','YXWECHATREPLY_SELECT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXWECHATREPLY_ALL','YXWECHATREPLY_SELECT')")
     public ResponseEntity getYxWechatReplys(){
         return new ResponseEntity<>(yxWechatReplyService.isExist("subscribe"),HttpStatus.OK);
     }
@@ -44,7 +44,7 @@ public class WechatReplyController {
     @ForbidSubmit
     @ApiOperation(value = "新增自动回复")
     @PostMapping(value = "/yxWechatReply")
-    @PreAuthorize("@el.check('admin','YXWECHATREPLY_ALL','YXWECHATREPLY_CREATE')")
+    @PreAuthorize("hasAnyAuthority('admin','YXWECHATREPLY_ALL','YXWECHATREPLY_CREATE')")
     public ResponseEntity create(@RequestBody String jsonStr){
         JSONObject jsonObject = JSON.parseObject(jsonStr);
         YxWechatReply yxWechatReply = new YxWechatReply();

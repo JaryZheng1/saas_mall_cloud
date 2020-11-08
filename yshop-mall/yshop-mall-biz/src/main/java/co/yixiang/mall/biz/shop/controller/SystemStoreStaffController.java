@@ -54,7 +54,7 @@ public class SystemStoreStaffController {
     @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
-    @PreAuthorize("@el.check('yxSystemStoreStaff:list')")
+    @PreAuthorize("hasAnyAuthority('yxSystemStoreStaff:list')")
     public void download(HttpServletResponse response, YxSystemStoreStaffQueryCriteria criteria) throws IOException {
         yxSystemStoreStaffService.download(generator.convert(yxSystemStoreStaffService.queryAll(criteria), YxSystemStoreStaffDto.class), response);
     }
@@ -62,7 +62,7 @@ public class SystemStoreStaffController {
     @GetMapping
     @Log("查询门店店员")
     @ApiOperation("查询门店店员")
-    @PreAuthorize("@el.check('yxSystemStoreStaff:list')")
+    @PreAuthorize("hasAnyAuthority('yxSystemStoreStaff:list')")
     public ResponseEntity<Object> getYxSystemStoreStaffs(YxSystemStoreStaffQueryCriteria criteria, Pageable pageable){
         return new ResponseEntity<>(yxSystemStoreStaffService.queryAll(criteria,pageable),HttpStatus.OK);
     }
@@ -70,7 +70,7 @@ public class SystemStoreStaffController {
     @PostMapping
     @Log("新增门店店员")
     @ApiOperation("新增门店店员")
-    @PreAuthorize("@el.check('yxSystemStoreStaff:add')")
+    @PreAuthorize("hasAnyAuthority('yxSystemStoreStaff:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody YxSystemStoreStaff resources){
         YxSystemStore systemStore = yxSystemStoreService.getOne(Wrappers.<YxSystemStore>lambdaQuery()
                 .eq(YxSystemStore::getId,resources.getStoreId()));
@@ -81,7 +81,7 @@ public class SystemStoreStaffController {
     @PutMapping
     @Log("修改门店店员")
     @ApiOperation("修改门店店员")
-    @PreAuthorize("@el.check('yxSystemStoreStaff:edit')")
+    @PreAuthorize("hasAnyAuthority('yxSystemStoreStaff:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody YxSystemStoreStaff resources){
         YxSystemStore systemStore = yxSystemStoreService.getOne(Wrappers.<YxSystemStore>lambdaQuery()
                 .eq(YxSystemStore::getId,resources.getStoreId()));
@@ -93,7 +93,7 @@ public class SystemStoreStaffController {
 
     @Log("删除门店店员")
     @ApiOperation("删除门店店员")
-    @PreAuthorize("@el.check('yxSystemStoreStaff:del')")
+    @PreAuthorize("hasAnyAuthority('yxSystemStoreStaff:del')")
     @DeleteMapping
     public ResponseEntity<Object> deleteAll(@RequestBody Integer[] ids) {
         yxSystemStoreStaffService.removeByIds(new ArrayList<>(Arrays.asList(ids)));

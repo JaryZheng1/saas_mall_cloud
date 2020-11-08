@@ -38,7 +38,7 @@ public class StoreCouponController {
     @Log("查询")
     @ApiOperation(value = "查询")
     @GetMapping(value = "/yxStoreCoupon")
-    @PreAuthorize("@el.check('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_SELECT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_SELECT')")
     public ResponseEntity getYxStoreCoupons(YxStoreCouponQueryCriteria criteria, Pageable pageable){
         return new ResponseEntity<>(yxStoreCouponService.queryAll(criteria,pageable),HttpStatus.OK);
     }
@@ -46,7 +46,7 @@ public class StoreCouponController {
     @Log("新增")
     @ApiOperation(value = "新增")
     @PostMapping(value = "/yxStoreCoupon")
-    @PreAuthorize("@el.check('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_CREATE')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_CREATE')")
     public ResponseEntity create(@Validated @RequestBody YxStoreCoupon resources){
         if(CouponEnum.TYPE_1.getValue().equals(resources.getType())
                 && StrUtil.isEmpty(resources.getProductId())){
@@ -61,7 +61,7 @@ public class StoreCouponController {
     @Log("修改")
     @ApiOperation(value = "修改")
     @PutMapping(value = "/yxStoreCoupon")
-    @PreAuthorize("@el.check('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_EDIT')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_EDIT')")
     public ResponseEntity update(@Validated @RequestBody YxStoreCoupon resources){
         if(CouponEnum.TYPE_1.getValue().equals(resources.getType())
                 && StrUtil.isEmpty(resources.getProductId())){
@@ -78,7 +78,7 @@ public class StoreCouponController {
     @Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreCoupon/{id}")
-    @PreAuthorize("@el.check('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_DELETE')")
+    @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_DELETE')")
     public ResponseEntity delete(@PathVariable Integer id){
         yxStoreCouponService.removeById(id);
         return new ResponseEntity(HttpStatus.OK);

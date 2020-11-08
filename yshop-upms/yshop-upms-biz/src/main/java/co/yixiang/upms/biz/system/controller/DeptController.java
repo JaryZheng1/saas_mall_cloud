@@ -56,7 +56,7 @@ public class DeptController {
     @Log("导出部门数据")
     @ApiOperation("导出部门数据")
     @GetMapping(value = "/download")
-    @PreAuthorize("@el.check('admin','dept:list')")
+    @PreAuthorize("hasAnyAuthority('admin','dept:list')")
     public void download(HttpServletResponse response, DeptQueryCriteria criteria) throws IOException {
         deptService.download(generator.convert(deptService.queryAll(criteria), DeptDto.class), response);
     }
@@ -64,7 +64,7 @@ public class DeptController {
     @Log("查询部门")
     @ApiOperation("查询部门")
     @GetMapping
-    @PreAuthorize("@el.check('user:list','admin','dept:list')")
+    @PreAuthorize("hasAnyAuthority('user:list','admin','dept:list')")
     public ResponseEntity<Object> getDepts(DeptQueryCriteria criteria){
         // 数据权限
         criteria.setIds(dataScope.getDeptIds());
@@ -75,7 +75,7 @@ public class DeptController {
     @Log("新增部门")
     @ApiOperation("新增部门")
     @PostMapping
-    @PreAuthorize("@el.check('admin','dept:add')")
+    @PreAuthorize("hasAnyAuthority('admin','dept:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody Dept resources){
         if (resources.getId() != null) {
             throw new BadRequestException("A new "+ ENTITY_NAME +" cannot already have an ID");
@@ -86,7 +86,7 @@ public class DeptController {
     @Log("修改部门")
     @ApiOperation("修改部门")
     @PutMapping
-    @PreAuthorize("@el.check('admin','dept:edit')")
+    @PreAuthorize("hasAnyAuthority('admin','dept:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody Dept resources){
         if(resources.getId().equals(resources.getPid())) {
             throw new BadRequestException("上级不能为自己");
@@ -103,7 +103,7 @@ public class DeptController {
    // @Log("删除部门")
     @ApiOperation("删除部门")
     @DeleteMapping
-    @PreAuthorize("@el.check('admin','dept:del')")
+    @PreAuthorize("hasAnyAuthority('admin','dept:del')")
     public ResponseEntity<Object> delete(@RequestBody Set<Long> ids){
         List<Long> deptIds = new ArrayList<>();
         for (Long id : ids) {

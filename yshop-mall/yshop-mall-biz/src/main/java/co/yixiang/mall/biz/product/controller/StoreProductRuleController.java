@@ -45,7 +45,7 @@ public class StoreProductRuleController {
     @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
-    @PreAuthorize("@el.check('admin','yxStoreProductRule:list')")
+    @PreAuthorize("hasAnyAuthority('admin','yxStoreProductRule:list')")
     public void download(HttpServletResponse response, YxStoreProductRuleQueryCriteria criteria) throws IOException {
         yxStoreProductRuleService.download(generator.convert(yxStoreProductRuleService.queryAll(criteria), YxStoreProductRuleDto.class), response);
     }
@@ -53,7 +53,7 @@ public class StoreProductRuleController {
     @GetMapping
     @Log("查询sku规则")
     @ApiOperation("查询sku规则")
-    @PreAuthorize("@el.check('admin','yxStoreProductRule:list')")
+    @PreAuthorize("hasAnyAuthority('admin','yxStoreProductRule:list')")
     public ResponseEntity<Object> getYxStoreProductRules(YxStoreProductRuleQueryCriteria criteria, Pageable pageable){
         return new ResponseEntity<>(yxStoreProductRuleService.queryAll(criteria,pageable),HttpStatus.OK);
     }
@@ -78,7 +78,7 @@ public class StoreProductRuleController {
 
     @Log("删除sku规则")
     @ApiOperation("删除sku规则")
-    @PreAuthorize("@el.check('admin','yxStoreProductRule:del')")
+    @PreAuthorize("hasAnyAuthority('admin','yxStoreProductRule:del')")
     @DeleteMapping
     public ResponseEntity<Object> deleteAll(@RequestBody Integer[] ids) {
         yxStoreProductRuleService.removeByIds(new ArrayList<>(Arrays.asList(ids)));

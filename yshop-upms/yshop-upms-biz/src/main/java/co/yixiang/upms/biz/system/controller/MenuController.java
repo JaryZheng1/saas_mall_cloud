@@ -61,7 +61,7 @@ public class MenuController {
     @Log("导出菜单数据")
     @ApiOperation("导出菜单数据")
     @GetMapping(value = "/download")
-    @PreAuthorize("@el.check('menu:list')")
+    @PreAuthorize("hasAnyAuthority('menu:list')")
     public void download(HttpServletResponse response, MenuQueryCriteria criteria) throws IOException {
         menuService.download(generator.convert(menuService.queryAll(criteria), MenuDto.class), response);
     }
@@ -77,7 +77,7 @@ public class MenuController {
 
     @ApiOperation("返回全部的菜单")
     @GetMapping(value = "/tree")
-    @PreAuthorize("@el.check('menu:list','roles:list')")
+    @PreAuthorize("hasAnyAuthority('menu:list','roles:list')")
     public ResponseEntity<Object> getMenuTree(){
         return new ResponseEntity<>(menuService.getMenuTree(menuService.findByPid(0L)), HttpStatus.OK);
     }
@@ -85,7 +85,7 @@ public class MenuController {
     @Log("查询菜单")
     @ApiOperation("查询菜单")
     @GetMapping
-    @PreAuthorize("@el.check('menu:list')")
+    @PreAuthorize("hasAnyAuthority('menu:list')")
     public ResponseEntity<Object> getMenus(MenuQueryCriteria criteria){
         List<MenuDto> menuDtoList = generator.convert(menuService.queryAll(criteria),MenuDto.class);
         return new ResponseEntity<>(menuService.buildTree(menuDtoList), HttpStatus.OK);
@@ -95,7 +95,7 @@ public class MenuController {
     @Log("新增菜单")
     @ApiOperation("新增菜单")
     @PostMapping
-    @PreAuthorize("@el.check('menu:add')")
+    @PreAuthorize("hasAnyAuthority('menu:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody Menu resources){
         if (resources.getId() != null) {
             throw new BadRequestException("A new "+ ENTITY_NAME +" cannot already have an ID");
@@ -108,7 +108,7 @@ public class MenuController {
     @Log("修改菜单")
     @ApiOperation("修改菜单")
     @PutMapping
-    @PreAuthorize("@el.check('menu:edit')")
+    @PreAuthorize("hasAnyAuthority('menu:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody Menu resources){
         menuService.update(resources);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
@@ -118,7 +118,7 @@ public class MenuController {
     @Log("删除菜单")
     @ApiOperation("删除菜单")
     @DeleteMapping
-    @PreAuthorize("@el.check('menu:del')")
+    @PreAuthorize("hasAnyAuthority('menu:del')")
     public ResponseEntity<Object> delete(@RequestBody Set<Long> ids){
         Set<Menu> menuSet = new HashSet<>();
         for (Long id : ids) {
