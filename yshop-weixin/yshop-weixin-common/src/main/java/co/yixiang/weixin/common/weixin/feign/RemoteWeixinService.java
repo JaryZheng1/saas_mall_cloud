@@ -30,13 +30,13 @@ public interface RemoteWeixinService {
      /**
       * 刷新所有微信配置
       */
-     @GetMapping("/refreshAllWxConfig")
+     @GetMapping("/weixinConfig/refreshAllWxConfig")
      void refreshAllWxConfig();
 
      /**
       * 刷新微信支付配置
       */
-     @GetMapping("/refreshWxPayConfig")
+     @GetMapping("/weixinConfig/refreshWxPayConfig")
      void refreshWxPayConfig();
 
 
@@ -45,7 +45,7 @@ public interface RemoteWeixinService {
       * @param loginParam
       * @return
       */
-     @PostMapping("/wxMaOauth")
+     @PostMapping("/weixinOauth/wxMaOauth")
      WxMaUserInfo wxMaOauth(@RequestBody LoginParam loginParam);
 
      /**
@@ -53,7 +53,7 @@ public interface RemoteWeixinService {
       * @param code
       * @return
       */
-     @GetMapping("/wxMaOauth")
+     @GetMapping("/weixinOauth/wxMaOauth")
      WxMpUser wxMpOauth(@RequestParam("code") String code);
 
      /**

@@ -21,6 +21,7 @@ import co.yixiang.common.core.constant.SystemConfigConstants;
 import co.yixiang.common.core.enums.AppFromEnum;
 import co.yixiang.common.core.enums.OrderInfoEnum;
 import co.yixiang.common.core.utils.OrderUtil;
+import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.biz.activity.service.YxStoreBargainService;
 import co.yixiang.mall.biz.activity.service.YxStoreBargainUserService;
 import co.yixiang.mall.biz.activity.service.YxStoreCombinationService;
@@ -44,11 +45,7 @@ import org.springframework.stereotype.Service;
 
 import javax.imageio.ImageIO;
 import javax.imageio.stream.ImageInputStream;
-import java.awt.Color;
-import java.awt.Font;
-import java.awt.FontFormatException;
-import java.awt.Graphics;
-import java.awt.Image;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -70,6 +67,7 @@ public class CreatShareProductService {
     private final YxStoreCombinationService storeCombinationService;
     private final YxSystemStoreService systemStoreService;
     private final YxSystemConfigService systemConfigService;
+    private final RedisUtils redisUtils;
 
     /**
      * 返回门店信息与二维码

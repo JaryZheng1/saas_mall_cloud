@@ -9,7 +9,6 @@ import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.security.utils.SecurityUtils;
 import co.yixiang.upms.biz.logging.service.LogService;
 import co.yixiang.upms.common.logging.dto.LogQueryCriteria;
-import co.yixiang.upms.common.logging.vo.LogVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.data.domain.Pageable;
@@ -94,8 +93,8 @@ public class LogController {
 
 
     @PostMapping(value = "/save")
-    public ResponseEntity<Object> save(@RequestBody LogVo logVo){
-        logService.save(logVo.getUsername(),logVo.getIp(),logVo.getJoinPoint(),logVo.getLog(),logVo.getUid());
+    public ResponseEntity<Object> save(@RequestBody co.yixiang.upms.common.logging.domain.Log log){
+        logService.save(log);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
