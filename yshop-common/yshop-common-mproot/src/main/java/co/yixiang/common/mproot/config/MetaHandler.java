@@ -53,9 +53,9 @@ public class MetaHandler implements MetaObjectHandler {
                 log.debug("自动插入 updateDate");
                 this.setFieldValByName("updateDate", time, metaObject);
             }
-            if (metaObject.hasSetter("delFlag")) {
-                log.debug("自动插入 delFlag");
-                this.setFieldValByName("delFlag", false, metaObject);
+            if (metaObject.hasSetter("isDel")) {
+                log.debug("自动插入 isDel");
+                this.setFieldValByName("isDel", 0, metaObject);
             }
             if(metaObject.hasSetter("addTime")){
                 String timestamp = String.valueOf(System.currentTimeMillis()/1000);
@@ -83,9 +83,9 @@ public class MetaHandler implements MetaObjectHandler {
                 log.debug("自动插入 updateDate");
                 this.setFieldValByName("updateDate", time, metaObject);
             }
-            if (metaObject.hasSetter("delFlag")) {
-                log.debug("自动插入 delFlag");
-                this.setFieldValByName("delFlag", null, metaObject);
+            if (metaObject.hasSetter("isDel")) {
+                log.debug("自动插入 isDel");
+                this.setFieldValByName("isDel", null, metaObject);
             }
             if (metaObject.hasSetter("createTime")) {
                 log.debug("自动插入 createTime");
