@@ -66,47 +66,7 @@ public class AppLogAspect {
         HttpServletRequest request = RequestHolder.getHttpServletRequest();
         MethodSignature signature = (MethodSignature) joinPoint.getSignature();
         Method method = signature.getMethod();
-        AppLog aopLog = method.getAnnotation(AppLog.class);
-
-        // 方法路径
-        String methodName = joinPoint.getTarget().getClass().getName()+"."+signature.getName()+"()";
-
-        StringBuilder params = new StringBuilder("{");
-        //参数值
-        Object[] argValues = joinPoint.getArgs();
-        //参数名称
-        String[] argNames = ((MethodSignature)joinPoint.getSignature()).getParameterNames();
-        if(argValues != null){
-            for (int i = 0; i < argValues.length; i++) {
-                params.append(" ").append(argNames[i]).append(": ").append(argValues[i]);
-            }
-        }
-        // 描述
-        if (log != null) {
-            log.setDescription(aopLog.value());
-        }
-        //类型 0-后台 1-前台
-        log.setType(aopLog.type());
-        if(getUid() != null) {
-            log.setUid(getUid());
-        }
-        assert log != null;
-        log.setRequestIp( StringUtils.getIp(RequestHolder.getHttpServletRequest()));
-        String username = getUsername();
-        String loginPath = "login";
-        if(loginPath.equals(signature.getName())){
-            try {
-                assert argValues != null;
-                username = new JSONObject(argValues[0]).get("username").toString();
-            }catch (Exception e){
-                e.printStackTrace();
-            }
-        }
-        log.setAddress(StringUtils.getCityInfo(log.getRequestIp()));
-        log.setMethod(methodName);
-        log.setUsername(username);
-        log.setParams(params.toString() + " }");
-        logService.saveSysLog(log);
+        saveLog(joinPoint, log, signature, method);
         return result;
     }
 
@@ -124,17 +84,28 @@ public class AppLogAspect {
         HttpServletRequest request = RequestHolder.getHttpServletRequest();
         MethodSignature signature = (MethodSignature) joinPoint.getSignature();
         Method method = signature.getMethod();
+        saveLog(joinPoint, log, signature, method);
+    }
+
+    /**
+     * 方法抽取
+     * @param joinPoint
+     * @param log
+     * @param signature
+     * @param method
+     */
+    private void saveLog(JoinPoint joinPoint, Log log, MethodSignature signature, Method method) {
         AppLog aopLog = method.getAnnotation(AppLog.class);
 
         // 方法路径
-        String methodName = joinPoint.getTarget().getClass().getName()+"."+signature.getName()+"()";
+        String methodName = joinPoint.getTarget().getClass().getName() + "." + signature.getName() + "()";
 
         StringBuilder params = new StringBuilder("{");
         //参数值
         Object[] argValues = joinPoint.getArgs();
         //参数名称
-        String[] argNames = ((MethodSignature)joinPoint.getSignature()).getParameterNames();
-        if(argValues != null){
+        String[] argNames = ((MethodSignature) joinPoint.getSignature()).getParameterNames();
+        if (argValues != null) {
             for (int i = 0; i < argValues.length; i++) {
                 params.append(" ").append(argNames[i]).append(": ").append(argValues[i]);
             }
@@ -145,18 +116,18 @@ public class AppLogAspect {
         }
         //类型 0-后台 1-前台
         log.setType(aopLog.type());
-        if(getUid() != null) {
+        if (getUid() != null) {
             log.setUid(getUid());
         }
-        assert log != null;
-        log.setRequestIp( StringUtils.getIp(RequestHolder.getHttpServletRequest()));
+        assert log !=null;
+        log.setRequestIp(StringUtils.getIp(RequestHolder.getHttpServletRequest()));
         String username = getUsername();
         String loginPath = "login";
-        if(loginPath.equals(signature.getName())){
+        if (loginPath.equals(signature.getName())) {
             try {
-                assert argValues != null;
+                assert argValues !=null;
                 username = new JSONObject(argValues[0]).get("username").toString();
-            }catch (Exception ex){
+            } catch (Exception ex) {
                 ex.printStackTrace();
             }
         }

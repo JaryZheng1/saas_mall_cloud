@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 import java.util.Map;
 
 /**
- * 微信支付服务降级处理
+ * 微信服务降级处理
  * @author yshop
  */
 @Component

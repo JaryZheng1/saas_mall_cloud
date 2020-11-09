@@ -10,7 +10,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 /**
- * 微信支付服务降级处理
+ *日志服务降级处理
  * @author yshop
  */
 @Component
