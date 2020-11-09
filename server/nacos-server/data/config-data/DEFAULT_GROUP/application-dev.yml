@@ -55,3 +55,52 @@ file:
   # 文件大小 /M
   maxSize: 100
   avatarMaxSize: 5
+
+mybatis-plus:
+  check-config-location: true
+  mapperLocations: classpath:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# Spring
+spring:
+  redis:
+    host: localhost
+    port: 6379
+    password:
+
+#是否允许生成代码，生产环境设置为false
+generator:
+  enabled: true
+
+
+# swagger 配置
+swagger:
+  title: 系统模块接口文档
+  license: Powered By yshop
+  licenseUrl: https://www.yixiang.co
+  authorization:
+    name: Yshop OAuth
+    auth-regex: ^.*$
+    authorization-scope-list:
+      - scope: server
+        description: 客户端授权范围
+    token-url-list:
+      - http://localhost:8080/auth/oauth/token
+
+task:
+  pool:
+    # 核心线程池大小
+    core-pool-size: 10
+    # 最大线程数
+    max-pool-size: 30
+    # 活跃时间
+    keep-alive-seconds: 60
+    # 队列容量
+    queue-capacity: 50
