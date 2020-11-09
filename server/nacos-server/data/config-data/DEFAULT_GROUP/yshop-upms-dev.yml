@@ -1,9 +1,5 @@
 # Spring
-spring: 
-  redis:
-    host: localhost
-    port: 6379
-    password: 
+spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/yshop_cloud_upms?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
@@ -11,52 +7,9 @@ spring:
     password: root
 
 mybatis-plus:
-  check-config-location: true
   typeAliasesPackage: co.yixiang.upms.common.system,co.yixiang.upms.common.gen.domain,co.yixiang.upms.common.job.domain
-  # 配置mapper的扫描，找到所有的mapper.xml映射文件
-  mapperLocations: classpath:mapper/**/*.xml
-  configuration:
-    map-underscore-to-camel-case: true
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
-  global-config:
-    db-config:
-      id-type: auto
-      logic-delete-value: 1
-      logic-not-delete-value: 0
-
-# swagger 配置
-swagger:
-  title: 系统模块接口文档
-  license: Powered By yshop
-  licenseUrl: https://www.yixiang.co
-  authorization:
-    name: Yshop OAuth
-    auth-regex: ^.*$
-    authorization-scope-list:
-      - scope: server
-        description: 客户端授权范围
-    token-url-list:
-      - http://localhost:8080/auth/oauth/token
-
-# 文件存储路径
-file:
-  path: D:\yshop\file\
-  avatar: D:\yshop\avatar\
-  # 文件大小 /M
-  maxSize: 100
-  avatarMaxSize: 5
 
 
-task:
-  pool:
-    # 核心线程池大小
-    core-pool-size: 10
-    # 最大线程数
-    max-pool-size: 30
-    # 活跃时间
-    keep-alive-seconds: 60
-    # 队列容量
-    queue-capacity: 50
 
 #七牛云
 qiniu:
