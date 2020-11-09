@@ -6,6 +6,7 @@ import co.yixiang.common.core.constant.ServiceNameConstants;
 import co.yixiang.mall.common.hystrix.RemoteMemberUserFallbackFactory;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.param.HLoginParam;
+import co.yixiang.mall.common.mall.param.LoginParam;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,6 +26,16 @@ public interface RemoteMemberUserService
      */
     @PostMapping(value = "/api/auth/login")
     ApiResult<YxUser> HLogin(@RequestBody HLoginParam loginParam);
+
+
+    /**
+     * 微信小程序授权登录
+     *
+     * @param loginParam LoginParam
+     * @return 结果
+     */
+    @PostMapping(value = "/api/auth/wxapp/auth")
+    ApiResult<YxUser> wxappLogin(@RequestBody LoginParam loginParam);
 
     /**
      * 通过用户名查询用户信息

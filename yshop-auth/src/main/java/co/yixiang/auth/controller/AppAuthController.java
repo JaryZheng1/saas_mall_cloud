@@ -5,9 +5,10 @@ import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.SecurityConstants;
 import co.yixiang.common.core.utils.ServletUtils;
 import co.yixiang.common.security.service.RedisClientDetailsService;
-import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.feign.RemoteMemberUserService;
+import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.param.HLoginParam;
+import co.yixiang.mall.common.mall.param.LoginParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.oauth2.common.OAuth2AccessToken;
 import org.springframework.security.oauth2.provider.ClientDetails;
@@ -65,7 +66,24 @@ public class AppAuthController
 
     }
 
+    /**
+     * 小程序授权登录
+     * @param loginParam
+     * @return
+     */
+    @PostMapping(value = "/wxappLogin")
+    public ApiResult<OAuth2AccessToken> wxapp(@Validated @RequestBody LoginParam loginParam){
 
+
+        //去请求原有的逻辑获取用户信息
+        ApiResult<YxUser> yxUserApiResult = remoteMemberUserService.wxappLogin(loginParam);
+
+        //然后根据移动端用户信息账号密码去手动发起oauth2
+        OAuth2AccessToken auth2AccessToken = this.getOauth2AccessToken(yxUserApiResult.getData().getUsername(),"123456");
+
+        return ApiResult.ok(auth2AccessToken).setMsg("登陆成功");
+
+    }
     /**
      * 手动创建token
      * @param username

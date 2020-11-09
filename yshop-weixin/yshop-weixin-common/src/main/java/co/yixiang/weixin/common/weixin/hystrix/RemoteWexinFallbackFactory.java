@@ -25,7 +25,7 @@ public class RemoteWexinFallbackFactory implements FallbackFactory<RemoteWeixinS
     @Override
     public RemoteWeixinService create(Throwable throwable)
     {
-        log.error("微信支付服务调用失败:{}", throwable.getMessage());
+        log.error("微信服务调用失败:{}", throwable.getMessage());
         return new RemoteWeixinService()
         {
             @Override

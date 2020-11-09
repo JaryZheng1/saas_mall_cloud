@@ -5,6 +5,7 @@ import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.param.HLoginParam;
+import co.yixiang.mall.common.mall.param.LoginParam;
 import feign.hystrix.FallbackFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,6 +29,11 @@ public class RemoteMemberUserFallbackFactory implements FallbackFactory<RemoteMe
         {
             @Override
             public ApiResult<YxUser> HLogin(HLoginParam loginParam) {
+                return null;
+            }
+
+            @Override
+            public ApiResult<YxUser> wxappLogin(LoginParam loginParam) {
                 return null;
             }
 

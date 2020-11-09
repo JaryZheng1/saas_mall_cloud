@@ -1,4 +1,4 @@
-package co.yixiang.mall.biz.api.modules.auth.param;
+package co.yixiang.mall.common.param;
 
 
 import io.swagger.annotations.ApiModelProperty;
