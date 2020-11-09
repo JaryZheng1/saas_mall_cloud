@@ -6,6 +6,7 @@ org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
   co.yixiang.common.security.handler.CustomAccessDeniedHandler,\
   co.yixiang.common.security.handler.GlobalExceptionHandler,\
   co.yixiang.common.security.config.AuthIgnoreConfig,\
-  co.yixiang.common.security.service.RedisClientDetailsService
+  co.yixiang.common.security.service.RedisClientDetailsService,\
+  co.yixiang.common.security.service.JwtPermissionService
 
 

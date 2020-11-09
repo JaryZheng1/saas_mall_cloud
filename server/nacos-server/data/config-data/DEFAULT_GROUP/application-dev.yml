@@ -63,6 +63,7 @@ security:
         - /user/info/*
         - /api/auth/**
         - /weixinOauth/**
+        - /shopindex/**
         - /operlog
         - /logininfor
 # 文件存储路径

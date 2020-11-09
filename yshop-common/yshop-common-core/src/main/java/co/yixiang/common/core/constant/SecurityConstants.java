@@ -35,7 +35,7 @@ public class SecurityConstants
     /**
      * 用户名字段
      */
-    public static final String DETAILS_USERNAME = "username";
+    public static final String DETAILS_USERNAME = "user_name";
 
     /**
      * 认证类型参数 key

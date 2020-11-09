@@ -30,8 +30,8 @@ public abstract class BaseUserDetailService implements UserDetailsService {
     protected RemoteUserService remoteUserService;
     @Autowired
     protected RemoteMemberUserService remoteMemberUserService;
-
-
+    @Autowired
+    protected JwtPermissionService permissionService;
 
     @Override
     public UserDetails loadUserByUsername(String var1) throws UsernameNotFoundException {
@@ -46,6 +46,8 @@ public abstract class BaseUserDetailService implements UserDetailsService {
         if(permissions != null && !permissions.isEmpty()){
             simpleGrantedAuthorities = permissions.stream().map(SimpleGrantedAuthority::new)
                             .collect(Collectors.toList());
+        }else {
+            simpleGrantedAuthorities =  permissionService.mapToGrantedAuthorities(user);
         }
 
         return createJwtUser(user,simpleGrantedAuthorities);

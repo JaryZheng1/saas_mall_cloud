@@ -10,7 +10,6 @@ package co.yixiang.mall.biz.api.modules.shop.rest;
 
 import cn.hutool.core.io.file.FileReader;
 import cn.hutool.core.io.resource.ClassPathResource;
-import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
@@ -36,6 +35,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.io.File;
@@ -53,6 +53,7 @@ import java.util.Map;
 @RestController
 @RequiredArgsConstructor(onConstructor = @__(@Autowired))
 @Api(value = "首页模块", tags = "商城:首页模块", description = "首页模块")
+@RequestMapping("/shopindex")
 public class IndexController {
 
     private final YxSystemGroupDataService systemGroupDataService;
@@ -64,7 +65,6 @@ public class IndexController {
     //todo 微信模块远程调用
 //    private final YxWechatLiveService wechatLiveService;
 
-    @AnonymousAccess
     @Cacheable(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY)
     @GetMapping("/index")
     @ApiOperation(value = "首页数据",notes = "首页数据")
@@ -85,7 +85,6 @@ public class IndexController {
         return ApiResult.ok(indexVo);
     }
 
-    @AnonymousAccess
     @GetMapping("/search/keyword")
     @ApiOperation(value = "热门搜索关键字获取",notes = "热门搜索关键字获取")
     public ApiResult<List<String>> search(){
@@ -98,7 +97,6 @@ public class IndexController {
     }
 
 
-    @AnonymousAccess
     @PostMapping("/image_base64")
     @ApiOperation(value = "获取图片base64",notes = "获取图片base64")
     @Deprecated
@@ -107,7 +105,6 @@ public class IndexController {
     }
 
 
-    @AnonymousAccess
     @GetMapping("/citys")
     @ApiOperation(value = "获取城市json",notes = "获取城市json")
     public ApiResult<JSONObject> cityJson(){
@@ -127,7 +124,6 @@ public class IndexController {
 
     }
 
-    @AnonymousAccess
     @GetMapping("/store_list")
     @ApiOperation(value = "获取门店列表",notes = "获取门店列表")
     public ApiResult<Map<String,Object>> storeList( YxSystemStoreQueryParam param){
