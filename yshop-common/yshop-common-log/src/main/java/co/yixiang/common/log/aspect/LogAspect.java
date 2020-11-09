@@ -9,9 +9,9 @@ import cn.hutool.json.JSONObject;
 import co.yixiang.common.core.utils.RequestHolder;
 import co.yixiang.common.core.utils.StringUtils;
 import co.yixiang.common.core.utils.ThrowableUtil;
+import co.yixiang.common.log.service.AsyncLogService;
 import co.yixiang.common.security.utils.SecurityUtils;
 import co.yixiang.upms.common.logging.domain.Log;
-import co.yixiang.upms.common.logging.feign.RemoteLoggingService;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -34,11 +34,11 @@ import java.lang.reflect.Method;
 @Slf4j
 public class LogAspect {
 
-    private final RemoteLoggingService logService;
+    private final AsyncLogService logService;
 
     ThreadLocal<Long> currentTime = new ThreadLocal<>();
 
-    public LogAspect(RemoteLoggingService logService) {
+    public LogAspect(AsyncLogService logService) {
         this.logService = logService;
     }
 
@@ -105,7 +105,7 @@ public class LogAspect {
         log.setMethod(methodName);
         log.setUsername(username);
         log.setParams(params.toString() + " }");
-        logService.save(log);
+        logService.saveSysLog(log);
         return result;
     }
 
@@ -164,7 +164,7 @@ public class LogAspect {
         log.setMethod(methodName);
         log.setUsername(username);
         log.setParams(params.toString() + " }");
-        logService.save(log);
+        logService.saveSysLog(log);
     }
 
     public String getUsername() {
