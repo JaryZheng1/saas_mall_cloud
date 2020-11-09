@@ -4,9 +4,17 @@ spring:
     username: root
     password: 123456
   redis:
+    database: 6
     host: localhost
     port: 6379
     password:
+    lettuce:
+      pool:
+        min-idle: 8
+        max-idle: 500
+        max-active: 2000
+        max-wait: 10000
+    timeout: 5000
 #请求处理的超时时间
 ribbon:
   ReadTimeout: 10000
