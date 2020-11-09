@@ -10,6 +10,8 @@ import cn.hutool.crypto.asymmetric.RSA;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.utils.PageUtil;
+import co.yixiang.common.core.utils.YshopConstant;
+import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.common.security.domain.JwtUser;
 import co.yixiang.common.security.utils.SecurityUtils;
@@ -17,13 +19,14 @@ import co.yixiang.upms.biz.config.DataScope;
 import co.yixiang.upms.biz.system.service.DeptService;
 import co.yixiang.upms.biz.system.service.RoleService;
 import co.yixiang.upms.biz.system.service.UserService;
+import co.yixiang.upms.biz.tools.service.VerificationCodeService;
 import co.yixiang.upms.common.system.domain.User;
 import co.yixiang.upms.common.system.dto.RoleSmallDto;
 import co.yixiang.upms.common.system.dto.UserDto;
 import co.yixiang.upms.common.system.dto.UserQueryCriteria;
 import co.yixiang.upms.common.system.vo.UserInfo;
 import co.yixiang.upms.common.system.vo.UserPassVo;
-import co.yixiang.common.log.annotation.Log;
+import co.yixiang.upms.common.tools.domain.VerificationCode;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Value;
@@ -31,6 +34,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
 import org.springframework.validation.annotation.Validated;
@@ -44,8 +48,6 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-//import org.springframework.security.crypto.password.PasswordEncoder;
-
 /**
  * @author hupeng
  * @date 2018-11-23
@@ -57,23 +59,24 @@ public class SysUserController {
 
     @Value("${rsa.private_key:11111}")
     private String privateKey;
-//    private final PasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
     private final UserService userService;
     private final DataScope dataScope;
     private final DeptService deptService;
     private final RoleService roleService;
-    //private final VerificationCodeService verificationCodeService;
+    private final VerificationCodeService verificationCodeService;
     private final IGenerator generator;
 
-    public SysUserController(UserService userService, DataScope dataScope, DeptService deptService, RoleService roleService, IGenerator generator) {
-//        this.passwordEncoder = passwordEncoder;
+    public SysUserController(PasswordEncoder passwordEncoder, UserService userService, DataScope dataScope, DeptService deptService, RoleService roleService, VerificationCodeService verificationCodeService, IGenerator generator) {
+        this.passwordEncoder = passwordEncoder;
         this.userService = userService;
         this.dataScope = dataScope;
         this.deptService = deptService;
         this.roleService = roleService;
-        //this.verificationCodeService = verificationCodeService;
+        this.verificationCodeService = verificationCodeService;
         this.generator = generator;
     }
+
 
     @Log("导出用户数据")
     @ApiOperation("导出用户数据")
@@ -149,14 +152,14 @@ public class SysUserController {
     }
 
    // @ForbidSubmit
-   // @Log("新增用户")
+    @Log("新增用户")
     @ApiOperation("新增用户")
     @PostMapping
     @PreAuthorize("hasAnyAuthority('admin','user:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody User resources){
         checkLevel(resources);
         // 默认密码 123456
-       //resources.setPassword(passwordEncoder.encode("123456"));
+       resources.setPassword(passwordEncoder.encode("123456"));
         return new ResponseEntity<>(userService.create(resources), HttpStatus.CREATED);
     }
 
@@ -207,13 +210,13 @@ public class SysUserController {
         String oldPass = new String(rsa.decrypt(passVo.getOldPass(), KeyType.PrivateKey));
         String newPass = new String(rsa.decrypt(passVo.getNewPass(), KeyType.PrivateKey));
         UserDto user = userService.findByName(SecurityUtils.getUsername());
-//        if(!passwordEncoder.matches(oldPass, user.getPassword())){
-//            throw new BadRequestException("修改失败，旧密码错误");
-//        }
-//        if(passwordEncoder.matches(newPass, user.getPassword())){
-//            throw new BadRequestException("新密码不能与旧密码相同");
-//        }
-//        userService.updatePass(user.getUsername(),passwordEncoder.encode(newPass));
+        if(!passwordEncoder.matches(oldPass, user.getPassword())){
+            throw new BadRequestException("修改失败，旧密码错误");
+        }
+        if(passwordEncoder.matches(newPass, user.getPassword())){
+            throw new BadRequestException("新密码不能与旧密码相同");
+        }
+        userService.updatePass(user.getUsername(),passwordEncoder.encode(newPass));
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
@@ -226,21 +229,21 @@ public class SysUserController {
     }
 
     @Log("修改邮箱")
-//    @ApiOperation("修改邮箱")
-//    @PostMapping(value = "/updateEmail/{code}")
-//    public ResponseEntity<Object> updateEmail(@PathVariable String code, @RequestBody User user){
-//        // 密码解密
-//        RSA rsa = new RSA(privateKey, null);
-//        String password = new String(rsa.decrypt(user.getPassword(), KeyType.PrivateKey));
-//        UserDto userDto = userService.findByName(SecurityUtils.getUsername());
-//        if(!passwordEncoder.matches(password, userDto.getPassword())){
-//            throw new BadRequestException("密码错误");
-//        }
-//        VerificationCode verificationCode = new VerificationCode(code, YshopConstant.RESET_MAIL,"email",user.getEmail());
-//        verificationCodeService.validated(verificationCode);
-//        userService.updateEmail(userDto.getUsername(),user.getEmail());
-//        return new ResponseEntity<>(HttpStatus.OK);
-//    }
+    @ApiOperation("修改邮箱")
+    @PostMapping(value = "/updateEmail/{code}")
+    public ResponseEntity<Object> updateEmail(@PathVariable String code, @RequestBody User user){
+        // 密码解密
+        RSA rsa = new RSA(privateKey, null);
+        String password = new String(rsa.decrypt(user.getPassword(), KeyType.PrivateKey));
+        UserDto userDto = userService.findByName(SecurityUtils.getUsername());
+        if(!passwordEncoder.matches(password, userDto.getPassword())){
+            throw new BadRequestException("密码错误");
+        }
+        VerificationCode verificationCode = new VerificationCode(code, YshopConstant.RESET_MAIL,"email",user.getEmail());
+        verificationCodeService.validated(verificationCode);
+        userService.updateEmail(userDto.getUsername(),user.getEmail());
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
 
     /**
      * 如果当前用户的角色级别低于创建用户的角色级别，则抛出权限不足的错误

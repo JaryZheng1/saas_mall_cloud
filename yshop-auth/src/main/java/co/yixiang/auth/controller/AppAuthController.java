@@ -1,5 +1,6 @@
 package co.yixiang.auth.controller;
 
+import cn.hutool.core.date.DateUtil;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.SecurityConstants;
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -72,7 +74,7 @@ public class AppAuthController
      * @return
      */
     @PostMapping(value = "/wxappLogin")
-    public ApiResult<OAuth2AccessToken> wxapp(@Validated @RequestBody LoginParam loginParam){
+    public ApiResult<Map<String,Object>> wxapp(@Validated @RequestBody LoginParam loginParam){
 
 
         //去请求原有的逻辑获取用户信息
@@ -80,8 +82,11 @@ public class AppAuthController
 
         //然后根据移动端用户信息账号密码去手动发起oauth2
         OAuth2AccessToken auth2AccessToken = this.getOauth2AccessToken(yxUserApiResult.getData().getUsername(),"123456");
+        Map<String, Object> map = new LinkedHashMap<>(2);
 
-        return ApiResult.ok(auth2AccessToken).setMsg("登陆成功");
+        map.put("token", auth2AccessToken.getValue());
+        map.put("expires_time", DateUtil.formatDateTime(auth2AccessToken.getExpiration()));
+        return ApiResult.ok(map).setMsg("登陆成功");
 
     }
     /**

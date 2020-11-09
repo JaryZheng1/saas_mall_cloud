@@ -32,6 +32,7 @@ import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.extern.slf4j.Slf4j;
 import me.chanjar.weixin.mp.bean.result.WxMpUser;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -53,12 +54,13 @@ public class AuthService {
     private final RedisUtils redisUtils;
     private final YxSystemAttachmentService systemAttachmentService;
     private final RemoteWeixinService weixinService;
-
-    public AuthService(YxUserService userService, RedisUtils redisUtils, YxSystemAttachmentService systemAttachmentService, RemoteWeixinService weixinService) {
+    private final PasswordEncoder passwordEncoder;
+    public AuthService(YxUserService userService, RedisUtils redisUtils, YxSystemAttachmentService systemAttachmentService, RemoteWeixinService weixinService, PasswordEncoder passwordEncoder) {
         this.userService = userService;
         this.redisUtils = redisUtils;
         this.systemAttachmentService = systemAttachmentService;
         this.weixinService = weixinService;
+        this.passwordEncoder = passwordEncoder;
     }
 
     /**
@@ -98,6 +100,7 @@ public class AuthService {
                         .avatar(wxMpUser.getAvatarUrl())
                         .addIp(ip)
                         .lastIp(ip)
+                        .password(passwordEncoder.encode("123456"))
                         .userType(AppFromEnum.ROUNTINE.getValue())
                         .build();
 

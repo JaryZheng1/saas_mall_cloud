@@ -45,6 +45,7 @@ security:
         - /actuator/**
         - /user/info/*
         - /api/auth/**
+        - /weixinOauth/**
         - /operlog
         - /logininfor
 # 文件存储路径
