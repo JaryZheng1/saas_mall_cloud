@@ -21,6 +21,7 @@ import co.yixiang.common.core.constant.SystemConfigConstants;
 import co.yixiang.common.core.enums.AppFromEnum;
 import co.yixiang.common.core.enums.OrderInfoEnum;
 import co.yixiang.common.core.utils.OrderUtil;
+import co.yixiang.common.core.utils.file.FileUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.biz.activity.service.YxStoreBargainService;
 import co.yixiang.mall.biz.activity.service.YxStoreBargainUserService;
@@ -39,7 +40,6 @@ import co.yixiang.mall.common.product.domain.YxStoreProduct;
 import co.yixiang.mall.common.shop.domain.YxSystemAttachment;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
