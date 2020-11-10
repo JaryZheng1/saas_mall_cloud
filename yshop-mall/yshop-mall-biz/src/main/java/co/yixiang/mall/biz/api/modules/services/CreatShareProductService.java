@@ -123,22 +123,9 @@ public class CreatShareProductService {
         String spreadUrl = "";
         Long uid = userInfo.getUid();
 
-        File newFile = new File("fx.jpg");
-        File newFileT = new File("simsunb.ttf");
-        try {
-            if(!newFile.exists()){
-                InputStream stream =  getClass().getClassLoader().getResourceAsStream("fx.jpg");
-                FileUtils.copyInputStreamToFile(stream, newFile);
-            }
-            if(!newFileT.exists()){
-                InputStream streamT =  getClass().getClassLoader()
-                        .getResourceAsStream("simsunb.ttf");
-                FileUtils.copyInputStreamToFile(streamT, newFileT);
-            }
-        } catch (IOException e) {
-            log.error(e.getMessage());
-            throw new YshopException(e.getMessage());
-        }
+        File newFile = new File("classpath:fx.jpg");
+        File newFileT = new File("classpath:simsunb.ttf");
+
 
         if(StrUtil.isNotBlank(from) && AppFromEnum.APP.getValue().equals(from)){
             String spreadPicName = uid + "_"+from+"_user_spread.jpg";
@@ -340,22 +327,8 @@ public class CreatShareProductService {
             storeBargainService.deleteBargainImg(spreadPicName);
         }
         String spreadUrl = "";
-        File newFile = new File("poster.jpg");
-        File newFileT = new File("simsunb.ttf");
-        try {
-            if(!newFile.exists()){
-                InputStream stream =  getClass().getClassLoader().getResourceAsStream("poster.jpg");
-                FileUtils.copyInputStreamToFile(stream, newFile);
-            }
-            if(!newFileT.exists()){
-                InputStream streamT =  getClass().getClassLoader()
-                        .getResourceAsStream("simsunb.ttf");
-                FileUtils.copyInputStreamToFile(streamT, newFileT);
-            }
-        } catch (IOException e) {
-            log.error(e.getMessage());
-            throw new YshopException(e.getMessage());
-        }
+        File newFile = new File("classpath:poster.jpg");
+        File newFileT = new File("classpath:simsunb.ttf");
         if(ObjectUtil.isNull(attachmentT)){
             try {
 
@@ -531,23 +504,9 @@ public class CreatShareProductService {
 //        InputStream stream =  getClass().getClassLoader().getResourceAsStream("poster.jpg");
 //        InputStream streamT =  getClass().getClassLoader()
 //                .getResourceAsStream("simsunb.ttf");
-        File newFile = new File("poster.jpg");
-        File newFileT = new File("simsunb.ttf");
-        try {
-            if(!newFileT.exists()){
-                InputStream streamT =  getClass().getClassLoader()
-                        .getResourceAsStream("simsunb.ttf");
-                FileUtils.copyInputStreamToFile(streamT, newFileT);
-            }
-            if(!newFile.exists()){
-                InputStream stream =  getClass().getClassLoader().getResourceAsStream("poster.jpg");
-                FileUtils.copyInputStreamToFile(stream, newFile);
-            }
+        File newFile = new File("classpath:poster.jpg");
+        File newFileT = new File("classpath:simsunb.ttf");
 
-        } catch (IOException e) {
-            log.error(e.getMessage());
-            throw new YshopException(e.getMessage());
-        }
         if(ObjectUtil.isNull(attachmentT)){
             try {
 
@@ -698,12 +657,7 @@ public class CreatShareProductService {
             }
             g.drawImage(priductUrl.getScaledInstance(750,590,Image.SCALE_DEFAULT),0,0,null);
 
-            File newFileT = new File("simsunb.ttf");
-            if(!newFileT.exists()){
-                InputStream streamT =  getClass().getClassLoader()
-                        .getResourceAsStream("simsunb.ttf");
-                FileUtils.copyInputStreamToFile(streamT, newFileT);
-            }
+            File newFileT = new File("classpath:simsunb.ttf");
             Font font =  Font.createFont(Font.TRUETYPE_FONT, newFileT);
             //文案标题
             g.setFont(font.deriveFont(Font.BOLD,34));
