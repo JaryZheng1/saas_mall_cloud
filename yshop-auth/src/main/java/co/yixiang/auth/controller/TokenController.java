@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /**
  * token 控制
- * 
+ *
  * @author yshop
  */
 @RestController
@@ -26,8 +26,11 @@ public class TokenController
     private TokenStore tokenStore;
 
 
-
-
+    /**
+     * 退出登陆
+     * @param authHeader
+     * @return
+     */
     @DeleteMapping("/logout")
     public ApiResult<?> logout(@RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authHeader)
     {

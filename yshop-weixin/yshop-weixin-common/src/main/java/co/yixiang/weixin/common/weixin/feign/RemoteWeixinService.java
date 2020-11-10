@@ -15,6 +15,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.Map;
 
+/**
+ * 微信服务
+ *
+ * @author yshop
+ */
 @FeignClient(contextId = "remoteWeinxinService", value = ServiceNameConstants.WEIXIN_SERVICE ,fallbackFactory = RemoteWexinFallbackFactory.class)
 public interface RemoteWeixinService {
 

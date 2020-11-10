@@ -16,7 +16,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.common.OAuth2AccessToken;
 import org.springframework.security.oauth2.common.exceptions.InvalidGrantException;
 import org.springframework.security.oauth2.provider.*;
-import org.springframework.security.oauth2.provider.password.ResourceOwnerPasswordTokenGranter;
 import org.springframework.security.oauth2.provider.token.AuthorizationServerTokenServices;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -42,8 +41,6 @@ public class AppAuthController
     private RemoteMemberUserService remoteMemberUserService;
     @Autowired
     private RedisClientDetailsService redisClientDetailsService;
-    @Autowired
-    private ResourceOwnerPasswordTokenGranter granter;
     private final AuthorizationServerTokenServices tokenServices;
     private final AuthenticationManager authenticationManager;
     private final OAuth2RequestFactory oAuth2RequestFactory;
@@ -89,13 +86,22 @@ public class AppAuthController
         ApiResult<YxUser> yxUserApiResult = remoteMemberUserService.wxappLogin(loginParam);
 
         //然后根据移动端用户信息账号密码去手动发起oauth2
+        return getMapApiResult(yxUserApiResult);
+
+    }
+
+    /**
+     *  方法提取
+     * @param yxUserApiResult
+     * @return
+     */
+    private ApiResult<Map<String, Object>> getMapApiResult(ApiResult<YxUser> yxUserApiResult) {
         OAuth2AccessToken auth2AccessToken = this.getOauth2AccessToken(yxUserApiResult.getData().getUsername(),"123456");
         Map<String, Object> map = new LinkedHashMap<>(2);
 
         map.put("token", auth2AccessToken.getValue());
         map.put("expires_time", DateUtil.formatDateTime(auth2AccessToken.getExpiration()));
         return ApiResult.ok(map).setMsg("登陆成功");
-
     }
 
 
@@ -114,12 +120,7 @@ public class AppAuthController
         ApiResult<YxUser> yxUserApiResult = remoteMemberUserService.authLogin(code,spread);
 
         //然后根据移动端用户信息账号密码去手动发起oauth2
-        OAuth2AccessToken auth2AccessToken = this.getOauth2AccessToken(yxUserApiResult.getData().getUsername(),"123456");
-        Map<String, Object> map = new LinkedHashMap<>(2);
-
-        map.put("token", auth2AccessToken.getValue());
-        map.put("expires_time", DateUtil.formatDateTime(auth2AccessToken.getExpiration()));
-        return ApiResult.ok(map).setMsg("登陆成功");
+        return getMapApiResult(yxUserApiResult);
 
     }
     /**
