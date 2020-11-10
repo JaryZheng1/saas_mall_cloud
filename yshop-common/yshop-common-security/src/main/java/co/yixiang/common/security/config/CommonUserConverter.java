@@ -19,6 +19,7 @@ import org.springframework.security.oauth2.provider.token.UserAuthenticationConv
 import org.springframework.util.StringUtils;
 import co.yixiang.common.core.constant.SecurityConstants;
 import co.yixiang.common.core.text.Convert;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -27,14 +28,15 @@ import javax.servlet.http.HttpServletRequest;
  *
  * @author lengleng
  */
-public class CommonUserConverter extends DefaultUserAuthenticationConverter {
+public class CommonUserConverter implements UserAuthenticationConverter {
     private static final String N_A = "N/A";
 
     private UserDetailsService userDetailsService;
 
-    public CommonUserConverter(UserDetailsService userDetailsService){
-        this.userDetailsService=userDetailsService;
+    public CommonUserConverter(UserDetailsService userDetailsService) {
+        this.userDetailsService = userDetailsService;
     }
+
     /**
      * 将授权信息返回到资源服务
      */
@@ -55,13 +57,19 @@ public class CommonUserConverter extends DefaultUserAuthenticationConverter {
     @Override
     public Authentication extractAuthentication(Map<String, ?> map) {
         if (map.containsKey(USERNAME)) {
+            Long userId = Convert.toLong(map.get(SecurityConstants.DETAILS_USER_ID));
+            String username = (String) map.get(SecurityConstants.DETAILS_USERNAME);
             Collection<? extends GrantedAuthority> authorities = this.getAuthorities(map);
+            if (userId == null) {
+                final HttpServletRequest servletRequest = ServletUtils.getRequest();
+                servletRequest.setAttribute(SecurityConstants.LOGIN_TYPE, SecurityConstants.APP_LOGIN);
+            }
             if (this.userDetailsService != null) {
-                final HttpServletRequest httpServletRequest = ServletUtils.getRequest();
-                httpServletRequest.setAttribute(SecurityConstants.LOGIN_TYPE, SecurityConstants.APP_LOGIN);
-                UserDetails user = this.userDetailsService.loadUserByUsername((String)map.get(SecurityConstants.DETAILS_USERNAME));
+                UserDetails user = this.userDetailsService.loadUserByUsername(username);
                 return new UsernamePasswordAuthenticationToken(user, N_A, authorities);
             }
+
+
         }
         return null;
     }

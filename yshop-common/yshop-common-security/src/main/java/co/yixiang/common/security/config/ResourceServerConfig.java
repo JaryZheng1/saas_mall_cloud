@@ -49,22 +49,7 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter
     {
         return new BCryptPasswordEncoder();
     }
-
-    @Bean
-    public TokenEnhancer tokenEnhancer() {
-        return (accessToken, authentication) -> {
-
-            final Map<String, Object> additionalInfo = new HashMap<>(8);
-            JwtUser jwtUser = (JwtUser) authentication.getUserAuthentication().getPrincipal();
-            additionalInfo.put(SecurityConstants.DETAILS_USER_ID, jwtUser.getId());
-            additionalInfo.put(SecurityConstants.DETAILS_USERNAME, jwtUser.getUsername());
-            ((DefaultOAuth2AccessToken) accessToken).setAdditionalInformation(additionalInfo);
-            return accessToken;
-        };
-    }
-
-
-
+    
     @Override
     public void configure(HttpSecurity http) throws Exception
     {
