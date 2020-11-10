@@ -6,10 +6,8 @@ import co.yixiang.common.core.constant.ServiceNameConstants;
 import co.yixiang.upms.common.logging.domain.Log;
 import co.yixiang.upms.common.logging.hystix.RemoteLoggingFallbackFactory;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-
 /**
  * 日志服务
  *
@@ -23,6 +21,6 @@ public interface RemoteLoggingService
      *
      * @return 结果
      */
-    @RequestMapping(value = "/logs/save", method = RequestMethod.POST,consumes="application/json", headers = {"Accept=application/json", "Content-Type=application/json"})
+    @PostMapping(value = "/logs/save")
     ApiResult save(@RequestBody Log map);
 }
