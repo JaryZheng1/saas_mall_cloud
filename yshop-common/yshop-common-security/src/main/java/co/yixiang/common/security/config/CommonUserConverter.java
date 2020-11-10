@@ -1,27 +1,20 @@
 package co.yixiang.common.security.config;
 
-import java.util.Collection;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.stream.Collectors;
-
-import co.yixiang.common.core.utils.ServletUtils;
+import cn.hutool.core.map.MapUtil;
+import co.yixiang.common.core.constant.SecurityConstants;
 import co.yixiang.common.security.domain.JwtUser;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.oauth2.provider.token.DefaultUserAuthenticationConverter;
 import org.springframework.security.oauth2.provider.token.UserAuthenticationConverter;
 import org.springframework.util.StringUtils;
-import co.yixiang.common.core.constant.SecurityConstants;
-import co.yixiang.common.core.text.Convert;
-import org.springframework.web.context.request.ServletRequestAttributes;
-
-import javax.servlet.http.HttpServletRequest;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * https://my.oschina.net/giegie/blog/3023768 根据checktoken 的结果转化用户信息
@@ -55,25 +48,22 @@ public class CommonUserConverter implements UserAuthenticationConverter {
      * 获取用户认证信息
      */
     @Override
-    public Authentication extractAuthentication(Map<String, ?> map) {
-        if (map.containsKey(USERNAME)) {
-            Long userId = Convert.toLong(map.get(SecurityConstants.DETAILS_USER_ID));
-            String username = (String) map.get(SecurityConstants.DETAILS_USERNAME);
-            Collection<? extends GrantedAuthority> authorities = this.getAuthorities(map);
-            if (userId == null) {
-                final HttpServletRequest servletRequest = ServletUtils.getRequest();
-                servletRequest.setAttribute(SecurityConstants.LOGIN_TYPE, SecurityConstants.APP_LOGIN);
-            }
-            if (this.userDetailsService != null) {
-                UserDetails user = this.userDetailsService.loadUserByUsername(username);
-                return new UsernamePasswordAuthenticationToken(user, N_A, authorities);
-            }
-
-
+    public Authentication extractAuthentication(Map<String, ?> responseMap)
+    {
+        if (responseMap.containsKey(USERNAME))
+        {
+            Collection<? extends GrantedAuthority> authorities = getAuthorities(responseMap);
+            Collection<SimpleGrantedAuthority> simpleGrantedAuthorities = authorities.stream()
+                    .map(a->( new SimpleGrantedAuthority(a.getAuthority()))).collect(Collectors.toList());
+            Map<String, ?> userInfo = MapUtil.get(responseMap, SecurityConstants.DETAILS_USER, Map.class);
+            String username = MapUtil.getStr(userInfo, SecurityConstants.DETAILS_USERNAME);
+            Long userId = MapUtil.getLong(userInfo, SecurityConstants.DETAILS_USER_ID);
+            JwtUser user = new JwtUser(userId, username, "", "","","","","","","", simpleGrantedAuthorities,
+                    true, null, null);
+            return new UsernamePasswordAuthenticationToken(user, N_A, authorities);
         }
         return null;
     }
-
     /**
      * 获取权限资源信息
      */

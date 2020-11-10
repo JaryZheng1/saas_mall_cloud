@@ -2,8 +2,7 @@ package co.yixiang.auth.config;
 
 import co.yixiang.auth.exception.CustomWebResponseExceptionTranslator;
 import co.yixiang.common.core.constant.CacheConstants;
-import co.yixiang.common.core.constant.SecurityConstants;
-import co.yixiang.common.security.domain.JwtUser;
+import co.yixiang.common.security.config.CustomTokenEnhancer;
 import co.yixiang.common.security.service.RedisClientDetailsService;
 import co.yixiang.common.security.service.UsernameUserDetailService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +12,6 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.oauth2.common.DefaultOAuth2AccessToken;
 import org.springframework.security.oauth2.config.annotation.configurers.ClientDetailsServiceConfigurer;
 import org.springframework.security.oauth2.config.annotation.web.configuration.AuthorizationServerConfigurerAdapter;
 import org.springframework.security.oauth2.config.annotation.web.configuration.EnableAuthorizationServer;
@@ -27,8 +25,6 @@ import org.springframework.security.oauth2.provider.token.TokenEnhancer;
 import org.springframework.security.oauth2.provider.token.TokenStore;
 import org.springframework.security.oauth2.provider.token.store.redis.RedisTokenStore;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -51,9 +47,6 @@ public class AuthServerConfig extends AuthorizationServerConfigurerAdapter
     private UsernameUserDetailService userDetailsService;
 
     @Autowired
-    private TokenEnhancer tokenEnhancer;
-
-    @Autowired
     private RedisClientDetailsService redisClientDetailsService;
 
     /**
@@ -68,7 +61,7 @@ public class AuthServerConfig extends AuthorizationServerConfigurerAdapter
                 // 指定token存储位置
                 .tokenStore(tokenStore())
                 // 自定义生成令牌
-                .tokenEnhancer(tokenEnhancer)
+                .tokenEnhancer(tokenEnhancer())
                 // 用户账号密码认证
                 .userDetailsService(userDetailsService)
                 // 指定认证管理器
@@ -112,31 +105,17 @@ public class AuthServerConfig extends AuthorizationServerConfigurerAdapter
         return tokenStore;
     }
 
-    /**
-     * 自定义生成令牌
-     */
-    @Bean
-    public TokenEnhancer tokenEnhancer()
-    {
-        return (accessToken, authentication) -> {
-            if (authentication.getUserAuthentication() != null)
-            {
-                Map<String, Object> additionalInformation = new LinkedHashMap<String, Object>();
-                JwtUser user = (JwtUser) authentication.getUserAuthentication().getPrincipal();
-                additionalInformation.put(SecurityConstants.DETAILS_USER_ID, user.getId());
-                additionalInformation.put(SecurityConstants.DETAILS_USERNAME, user.getUsername());
-                ((DefaultOAuth2AccessToken) accessToken).setAdditionalInformation(additionalInformation);
-            }
-            return accessToken;
-        };
-    }
 
+    @Bean
+    public TokenEnhancer tokenEnhancer() {
+        return new CustomTokenEnhancer();
+    }
 
     @Bean
     @Primary
     public DefaultTokenServices defaultTokenServices() {
         DefaultTokenServices tokenServices = new DefaultTokenServices();
-
+        tokenServices.setTokenEnhancer(tokenEnhancer());
         tokenServices.setTokenStore(tokenStore());
         tokenServices.setSupportRefreshToken(true);
         tokenServices.setClientDetailsService(redisClientDetailsService);
@@ -151,7 +130,7 @@ public class AuthServerConfig extends AuthorizationServerConfigurerAdapter
     }
 
     @Bean
-    public DefaultOAuth2RequestFactory oAuth2RequestFactory() {
+    public OAuth2RequestFactory oAuth2RequestFactory() {
         return new DefaultOAuth2RequestFactory(redisClientDetailsService);
     }
 

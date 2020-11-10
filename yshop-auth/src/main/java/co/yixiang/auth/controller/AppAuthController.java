@@ -11,10 +11,13 @@ import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.param.HLoginParam;
 import co.yixiang.mall.common.mall.param.LoginParam;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.*;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.common.OAuth2AccessToken;
-import org.springframework.security.oauth2.provider.ClientDetails;
-import org.springframework.security.oauth2.provider.TokenRequest;
+import org.springframework.security.oauth2.common.exceptions.InvalidGrantException;
+import org.springframework.security.oauth2.provider.*;
 import org.springframework.security.oauth2.provider.password.ResourceOwnerPasswordTokenGranter;
+import org.springframework.security.oauth2.provider.token.AuthorizationServerTokenServices;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -41,6 +44,14 @@ public class AppAuthController
     private RedisClientDetailsService redisClientDetailsService;
     @Autowired
     private ResourceOwnerPasswordTokenGranter granter;
+    private final AuthorizationServerTokenServices tokenServices;
+    private final AuthenticationManager authenticationManager;
+    private final OAuth2RequestFactory oAuth2RequestFactory;
+    public AppAuthController(AuthorizationServerTokenServices tokenServices, AuthenticationManager authenticationManager, OAuth2RequestFactory oAuth2RequestFactory) {
+        this.tokenServices = tokenServices;
+        this.authenticationManager = authenticationManager;
+        this.oAuth2RequestFactory = oAuth2RequestFactory;
+    }
 
     /**
      * H5登陆
@@ -136,10 +147,29 @@ public class AppAuthController
         requestParameters.put(PASSWORD, password);
 
         String grantTypes = String.join(",", clientDetails.getAuthorizedGrantTypes());
+
+
+        Authentication userAuth = new UsernamePasswordAuthenticationToken(username, password);
+        ((AbstractAuthenticationToken) userAuth).setDetails(requestParameters);
+        try {
+            userAuth = authenticationManager.authenticate(userAuth);
+        }
+        catch (AccountStatusException ase) {
+            //covers expired, locked, disabled cases (mentioned in section 5.2, draft 31)
+            throw new InvalidGrantException(ase.getMessage());
+        }
+        catch (BadCredentialsException e) {
+            // If the username/password are wrong the spec says we should send 400/invalid grant
+            throw new InvalidGrantException(e.getMessage());
+        }
+        if (userAuth == null || !userAuth.isAuthenticated()) {
+            throw new InvalidGrantException("Could not authenticate user: " + username);
+        }
         TokenRequest tokenRequest = new TokenRequest(requestParameters, clientDetails.getClientId(),
                 clientDetails.getScope(),
                 grantTypes);
-        return granter.grant(SecurityConstants.PASSWORD, tokenRequest);
+        OAuth2Request storedOAuth2Request =  oAuth2RequestFactory.createOAuth2Request(clientDetails, tokenRequest);
+        return tokenServices.createAccessToken(new OAuth2Authentication(storedOAuth2Request, userAuth));
     }
 
 }

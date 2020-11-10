@@ -35,7 +35,7 @@ public class SecurityConstants
     /**
      * 用户名字段
      */
-    public static final String DETAILS_USERNAME = "user_name";
+    public static final String DETAILS_USERNAME = "username";
 
     /**
      * 认证类型参数 key
@@ -57,6 +57,31 @@ public class SecurityConstants
     public static final String APP_LOGIN = "app_login";
 
 
+    /**
+     * 客户端模式
+     */
+    public static final String CLIENT_CREDENTIALS = "client_credentials";
 
+
+    /**
+     * 用户基本信息
+     */
+    public static final String DETAILS_USER = "user_info";
+
+    /**
+     * 协议字段
+     */
+    public static final  String DETAILS_LICENSE = "license";
+
+
+    /**
+     * 项目的license
+     */
+    public static final String YSHOP_LICENSE = "made by yshop";
+
+    /**
+     * 激活字段 兼容外围系统接入
+     */
+    public static final String ACTIVE = "active";
 
 }
