@@ -1,4 +1,4 @@
-package co.yixiang.auth.handler;
+package co.yixiang.common.security.handler;
 
 import org.springframework.security.core.Authentication;
 
@@ -6,7 +6,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 /**
- * @date  token 发放成功处理
+ *  token 发放成功处理
  */
 public interface AuthenticationSuccessHandler {
 

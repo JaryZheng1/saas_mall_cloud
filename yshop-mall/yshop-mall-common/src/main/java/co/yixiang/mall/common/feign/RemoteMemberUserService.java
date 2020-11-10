@@ -29,6 +29,13 @@ public interface RemoteMemberUserService
 
 
     /**
+     * 保存用户登录信息远程接口
+     * @return
+     */
+    @PostMapping("/api/auth/saveLoginOnUser")
+    void saveLoginOnUser(@RequestBody YxUser yxUser,@RequestParam(value = "token") String token);
+
+    /**
      * 微信小程序授权登录
      *
      * @param loginParam LoginParam

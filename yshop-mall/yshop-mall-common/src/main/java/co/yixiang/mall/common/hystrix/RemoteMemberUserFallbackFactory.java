@@ -33,6 +33,11 @@ public class RemoteMemberUserFallbackFactory implements FallbackFactory<RemoteMe
             }
 
             @Override
+            public void saveLoginOnUser(YxUser yxUser, String token) {
+
+            }
+
+            @Override
             public ApiResult<YxUser> wxappLogin(LoginParam loginParam) {
                 return null;
             }

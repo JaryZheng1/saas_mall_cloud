@@ -118,6 +118,14 @@ public class AuthController {
 
     }
 
+    /**
+     * 保存用户登录信息远程接口
+     * @return
+     */
+    @PostMapping("/saveLoginOnUser")
+    public void saveLoginOnUser(@RequestBody YxUser yxUser,@RequestParam String token, HttpServletRequest request){
+        authService.save(yxUser, token, request);
+    }
 
     @ApiOperation("H5登录授权")
     @PostMapping(value = "/login")

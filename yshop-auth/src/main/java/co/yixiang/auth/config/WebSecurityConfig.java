@@ -20,8 +20,6 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 import org.springframework.security.config.core.GrantedAuthorityDefaults;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
-import org.springframework.security.web.authentication.SimpleUrlAuthenticationFailureHandler;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 /**
@@ -71,10 +69,25 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter
         .addFilterBefore(getPhoneLoginAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class)
         .authorizeRequests()
         .antMatchers(
-            "/actuator/**",
-            "/app/token/**",
-            "/oauth/*",
-            "/token/**").permitAll()
+                "/actuator/**",
+                "/app/token/**",
+                "/oauth/*",
+                "/token/**",
+                "/v2/api-docs",
+                "/actuator/**",
+                "/user/info/*",
+                 "/api/auth/**",
+                 "/weixinOauth/**",
+                 "/mall/shopindex/**",
+                 "/operlog",
+                 "/logininfor",
+                 "/wechat/notify",
+                 "/notify/refund",
+                 "/wechat/serve",
+                 "/wxapp/config",
+                 "/wechat/config",
+                 "/logs/save"
+                    ).permitAll()
         .anyRequest().authenticated()
         .and().csrf().disable();
     }

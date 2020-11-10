@@ -6,3 +6,8 @@ spring:
 
 mybatis-plus:
   typeAliasesPackage: co.yixiang.mall.common.domain
+  
+yshop:
+  security:
+    jwt-key: yshopmini
+    token-expired-in: 86400000

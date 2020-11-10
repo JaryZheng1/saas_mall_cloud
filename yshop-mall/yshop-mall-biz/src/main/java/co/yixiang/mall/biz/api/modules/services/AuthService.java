@@ -32,12 +32,15 @@ import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.extern.slf4j.Slf4j;
 import me.chanjar.weixin.mp.bean.result.WxMpUser;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -55,6 +58,11 @@ public class AuthService {
     private final YxSystemAttachmentService systemAttachmentService;
     private final RemoteWeixinService weixinService;
     private final PasswordEncoder passwordEncoder;
+    private static Integer expiredTimeIn;
+    @Value("${yshop.security.token-expired-in}")
+    public void setExpiredTimeIn(Integer expiredTimeIn) {
+        AuthService.expiredTimeIn = expiredTimeIn;
+    }
     public AuthService(YxUserService userService, RedisUtils redisUtils, YxSystemAttachmentService systemAttachmentService, RemoteWeixinService weixinService, PasswordEncoder passwordEncoder) {
         this.userService = userService;
         this.redisUtils = redisUtils;
@@ -269,26 +277,26 @@ public class AuthService {
     }
 
 
-//    /**
-//     * 保存在线用户信息
-//     * @param yxUser /
-//     * @param token /
-//     * @param request /
-//     */
-//    public void save(YxUser yxUser, String token, HttpServletRequest request){
-//        String job = "yshop开发工程师";
-//        String ip = StringUtils.getIp(request);
-//        String browser = StringUtils.getBrowser(request);
-//        String address = StringUtils.getCityInfo(ip);
-//        OnlineUser onlineUser = null;
-//        try {
-//            onlineUser = new OnlineUser(yxUser.getUsername(), yxUser.getNickname(), job, browser ,
-//                    ip, address, EncryptUtils.desEncrypt(token), new Date());
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
-//        redisUtils.set(ShopConstants.YSHOP_APP_LOGIN_USER + token, onlineUser, AuthService.expiredTimeIn);
-//    }
+    /**
+     * 保存在线用户信息
+     * @param yxUser /
+     * @param token /
+     * @param request /
+     */
+    public void save(YxUser yxUser, String token, HttpServletRequest request){
+        String job = "yshop开发工程师";
+        String ip = StringUtils.getIp(request);
+        String browser = StringUtils.getBrowser(request);
+        String address = StringUtils.getCityInfo(ip);
+        OnlineUser onlineUser = null;
+        try {
+            onlineUser = new OnlineUser(yxUser.getUsername(), yxUser.getNickname(), job, browser ,
+                    ip, address, EncryptUtils.desEncrypt(token), new Date());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        redisUtils.set(ShopConstants.YSHOP_APP_LOGIN_USER + token, onlineUser, AuthService.expiredTimeIn);
+    }
 
     /**
      * 检测用户是否在之前已经登录，已经登录踢下线

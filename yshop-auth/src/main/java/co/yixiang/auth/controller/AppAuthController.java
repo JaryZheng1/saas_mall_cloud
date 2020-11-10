@@ -68,7 +68,8 @@ public class AppAuthController
 
         //然后根据移动端用户信息账号密码去手动发起oauth2
         OAuth2AccessToken auth2AccessToken = this.getOauth2AccessToken(loginParam.getUsername(),loginParam.getPassword());
-
+        //保存在线用户信息
+        remoteMemberUserService.saveLoginOnUser(yxUserApiResult.getData(),auth2AccessToken.getValue());
         return ApiResult.ok(auth2AccessToken).setMsg("登陆成功");
 
     }
@@ -79,7 +80,7 @@ public class AppAuthController
      * @return
      */
     @PostMapping(value = "/wxappLogin")
-    public ApiResult<Map<String,Object>> wxapp(@Validated @RequestBody LoginParam loginParam){
+    public ApiResult<Map<String,Object>> wxapp(@Validated @RequestBody LoginParam loginParam,HttpServletRequest request){
 
 
         //去请求原有的逻辑获取用户信息
@@ -98,7 +99,8 @@ public class AppAuthController
     private ApiResult<Map<String, Object>> getMapApiResult(ApiResult<YxUser> yxUserApiResult) {
         OAuth2AccessToken auth2AccessToken = this.getOauth2AccessToken(yxUserApiResult.getData().getUsername(),"123456");
         Map<String, Object> map = new LinkedHashMap<>(2);
-
+        //保存在线用户信息
+        remoteMemberUserService.saveLoginOnUser(yxUserApiResult.getData(),auth2AccessToken.getValue());
         map.put("token", auth2AccessToken.getValue());
         map.put("expires_time", DateUtil.formatDateTime(auth2AccessToken.getExpiration()));
         return ApiResult.ok(map).setMsg("登陆成功");
@@ -113,8 +115,8 @@ public class AppAuthController
      */
     @GetMapping(value = "/wechatLogin")
     public ApiResult<Map<String,Object>> wechatLogin( @RequestParam(value = "code") String code,
-                                                         @RequestParam(value = "spread") String spread){
-
+                                                         @RequestParam(value = "spread") String spread,
+                                                                             HttpServletRequest request){
 
         //去请求原有的逻辑获取用户信息
         ApiResult<YxUser> yxUserApiResult = remoteMemberUserService.authLogin(code,spread);

@@ -8,6 +8,8 @@ org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
   co.yixiang.common.security.config.AuthIgnoreConfig,\
   co.yixiang.common.security.service.RedisClientDetailsService,\
   co.yixiang.common.security.service.JwtPermissionService,\
-  co.yixiang.common.security.config.CustomTokenEnhancer
+  co.yixiang.common.security.config.CustomTokenEnhancer,\
+  co.yixiang.common.security.listener.AuthenticationFailureEventListener,\
+  co.yixiang.common.security.listener.AuthenticationSuccessEventListener
 
 
