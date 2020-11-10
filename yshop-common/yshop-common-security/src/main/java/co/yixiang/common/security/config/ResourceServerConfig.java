@@ -1,5 +1,6 @@
 package co.yixiang.common.security.config;
 
+import co.yixiang.common.core.constant.SecurityConstants;
 import co.yixiang.common.security.domain.JwtUser;
 import co.yixiang.common.security.service.UsernameUserDetailService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,7 +9,6 @@ import org.springframework.boot.autoconfigure.security.oauth2.resource.ResourceS
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.ExpressionUrlAuthorizationConfigurer;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.common.DefaultOAuth2AccessToken;
@@ -55,9 +55,9 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter
         return (accessToken, authentication) -> {
 
             final Map<String, Object> additionalInfo = new HashMap<>(8);
-            JwtUser pigxUser = (JwtUser) authentication.getUserAuthentication().getPrincipal();
-            additionalInfo.put("user_id", pigxUser.getId());
-            additionalInfo.put("username", pigxUser.getUsername());
+            JwtUser jwtUser = (JwtUser) authentication.getUserAuthentication().getPrincipal();
+            additionalInfo.put(SecurityConstants.DETAILS_USER_ID, jwtUser.getId());
+            additionalInfo.put(SecurityConstants.DETAILS_USERNAME, jwtUser.getUsername());
             ((DefaultOAuth2AccessToken) accessToken).setAdditionalInformation(additionalInfo);
             return accessToken;
         };
