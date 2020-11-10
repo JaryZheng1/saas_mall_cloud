@@ -16,10 +16,7 @@ import org.springframework.security.oauth2.provider.ClientDetails;
 import org.springframework.security.oauth2.provider.TokenRequest;
 import org.springframework.security.oauth2.provider.password.ResourceOwnerPasswordTokenGranter;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
@@ -79,6 +76,31 @@ public class AppAuthController
 
         //去请求原有的逻辑获取用户信息
         ApiResult<YxUser> yxUserApiResult = remoteMemberUserService.wxappLogin(loginParam);
+
+        //然后根据移动端用户信息账号密码去手动发起oauth2
+        OAuth2AccessToken auth2AccessToken = this.getOauth2AccessToken(yxUserApiResult.getData().getUsername(),"123456");
+        Map<String, Object> map = new LinkedHashMap<>(2);
+
+        map.put("token", auth2AccessToken.getValue());
+        map.put("expires_time", DateUtil.formatDateTime(auth2AccessToken.getExpiration()));
+        return ApiResult.ok(map).setMsg("登陆成功");
+
+    }
+
+
+    /**
+     * 公众号授权登录
+     * @param code
+     * @param spread
+     * @return
+     */
+    @GetMapping(value = "/wechatLogin")
+    public ApiResult<Map<String,Object>> wechatLogin( @RequestParam(value = "code") String code,
+                                                         @RequestParam(value = "spread") String spread){
+
+
+        //去请求原有的逻辑获取用户信息
+        ApiResult<YxUser> yxUserApiResult = remoteMemberUserService.authLogin(code,spread);
 
         //然后根据移动端用户信息账号密码去手动发起oauth2
         OAuth2AccessToken auth2AccessToken = this.getOauth2AccessToken(yxUserApiResult.getData().getUsername(),"123456");

@@ -180,6 +180,7 @@ public class AuthService {
                         .username(openid)
                         .nickname(nickname)
                         .avatar(wxMpUser.getHeadImgUrl())
+                        .password(passwordEncoder.encode("123456"))
                         .addIp(ip)
                         .lastIp(ip)
                         .userType(AppFromEnum.WECHAT.getValue())

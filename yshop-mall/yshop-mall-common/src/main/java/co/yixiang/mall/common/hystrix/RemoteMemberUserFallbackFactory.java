@@ -38,6 +38,11 @@ public class RemoteMemberUserFallbackFactory implements FallbackFactory<RemoteMe
             }
 
             @Override
+            public ApiResult<YxUser> authLogin(String code, String spread) {
+                return null;
+            }
+
+            @Override
             public ApiResult<YxUser> getUserInfo(String username) {
                 return null;
             }

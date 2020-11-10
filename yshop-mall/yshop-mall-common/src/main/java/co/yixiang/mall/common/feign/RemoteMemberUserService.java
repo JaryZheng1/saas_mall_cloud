@@ -37,6 +37,14 @@ public interface RemoteMemberUserService
     @PostMapping(value = "/api/auth/wxapp/auth")
     ApiResult<YxUser> wxappLogin(@RequestBody LoginParam loginParam);
 
+
+    /**
+     * 微信公众号授权
+     */
+    @GetMapping("/wechat/auth")
+    ApiResult<YxUser> authLogin(@RequestParam(value = "code") String code,
+                                       @RequestParam(value = "spread") String spread);
+
     /**
      * 通过用户名查询用户信息
      *

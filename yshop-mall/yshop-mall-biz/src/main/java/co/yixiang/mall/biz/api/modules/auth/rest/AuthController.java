@@ -93,8 +93,7 @@ public class AuthController {
     @GetMapping("/wechat/auth")
     @ApiOperation(value = "微信公众号授权", notes = "微信公众号授权")
     public ApiResult<YxUser> authLogin(@RequestParam(value = "code") String code,
-                                                    @RequestParam(value = "spread") String spread,
-                                                    HttpServletRequest request) {
+                                                    @RequestParam(value = "spread") String spread) {
 
             YxUser yxUser = authService.wechatLogin(code,spread);
 //            String token =  JwtToken.makeToken(yxUser.getUid());
