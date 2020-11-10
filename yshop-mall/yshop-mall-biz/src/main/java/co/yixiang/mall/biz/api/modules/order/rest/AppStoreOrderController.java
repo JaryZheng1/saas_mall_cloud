@@ -160,10 +160,10 @@ public class AppStoreOrderController {
             return ApiResult.ok(map,"支付成功");
         }
 
-        orderSupplyService.goPay(map,orderId,yxUser.getUid(),
-                param.getPayType(),param.getFrom(),orderDTO);
+        Map<String, Object> goPay = orderSupplyService.goPay(map, orderId, yxUser.getUid(),
+                param.getPayType(), param.getFrom(), orderDTO);
 
-        return ApiResult.ok(map,map.get("payMsg").toString());
+        return ApiResult.ok(map,goPay.get("payMsg").toString());
     }
 
 
