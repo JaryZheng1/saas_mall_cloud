@@ -1,4 +1,4 @@
-package co.yixiang.auth.handler.handler;
+package co.yixiang.auth.handler;
 
 import co.yixiang.common.security.handler.AuthenticationFailureHandler;
 import lombok.AllArgsConstructor;
