@@ -110,7 +110,7 @@ swagger:
       - scope: server
         description: 客户端授权范围
     token-url-list:
-      - http://localhost:8080/auth/oauth/token
+      - http://localhost:8081/auth/oauth/token
 
 task:
   pool:

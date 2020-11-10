@@ -1,9 +1,10 @@
 package co.yixiang.common.swagger.config;
 
-import java.util.ArrayList;
-import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Component
 @ConfigurationProperties("swagger")
@@ -17,7 +18,7 @@ public class SwaggerProperties
     /**
      * swagger会解析的包路径
      **/
-    private String basePackage = "";
+    private String basePackage = "co.yixiang";
 
     /**
      * swagger会解析的url规则
