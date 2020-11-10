@@ -30,7 +30,7 @@ import org.springframework.web.bind.annotation.*;
 * @author hupeng
 * @date 2019-10-06
 */
-@Api(tags = "商城:微信菜單")
+@Api(tags = "商城:微信菜单")
 @RestController
 @RequestMapping
 @SuppressWarnings("unchecked")
