@@ -66,6 +66,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter
     protected void configure(HttpSecurity http) throws Exception
     {
         http
+        .csrf().disable()
         .addFilterBefore(getPhoneLoginAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class)
         .authorizeRequests()
         .antMatchers(
@@ -88,8 +89,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter
                  "/wechat/config",
                  "/logs/save"
                     ).permitAll()
-        .anyRequest().authenticated()
-        .and().csrf().disable();
+        .anyRequest().authenticated();
     }
 
     /**
