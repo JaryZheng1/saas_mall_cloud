@@ -39,16 +39,15 @@ import co.yixiang.mall.common.product.domain.YxStoreProduct;
 import co.yixiang.mall.common.shop.domain.YxSystemAttachment;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.util.ResourceUtils;
 
 import javax.imageio.ImageIO;
 import javax.imageio.stream.ImageInputStream;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -68,8 +67,7 @@ public class CreatShareProductService {
     private final YxStoreCombinationService storeCombinationService;
     private final YxSystemStoreService systemStoreService;
     private final YxSystemConfigService systemConfigService;
-    private final RedisUtils redisUtils;
-
+    private final RedisUtils redisService;
     /**
      * 返回门店信息与二维码
      * @param storeOrder 订单
@@ -78,7 +76,7 @@ public class CreatShareProductService {
     public YxStoreOrderQueryVo handleQrcode(YxStoreOrderQueryVo storeOrder, String path){
         //门店
         if(OrderInfoEnum.SHIPPIING_TYPE_2.getValue().equals(storeOrder.getShippingType())){
-            String mapKey = redisUtils.getY(SystemConfigConstants.TENGXUN_MAP_KEY);
+            String mapKey = redisService.getY(SystemConfigConstants.TENGXUN_MAP_KEY);
             if(StrUtil.isBlank(mapKey)) {
                 throw new YshopException("请配置腾讯地图key");
             }
@@ -120,18 +118,26 @@ public class CreatShareProductService {
      * @return url
      */
     public String getSpreadUrl(String from, YxUser userInfo, String siteUrl,
-                               String apiUrl, String path) throws FileNotFoundException {
+                               String apiUrl, String path){
         String spreadUrl = "";
         Long uid = userInfo.getUid();
 
-        File newFile = ResourceUtils.getFile("classpath:fx.jpg");
-        File newFileT = null;
+        File newFile = new File("fx.jpg");
+        File newFileT = new File("simsunb.ttf");
         try {
-            newFileT = ResourceUtils.getFile("classpath:simsunb.ttf");
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
+            if(!newFile.exists()){
+                InputStream stream =  getClass().getClassLoader().getResourceAsStream("fx.jpg");
+                FileUtils.copyInputStreamToFile(stream, newFile);
+            }
+            if(!newFileT.exists()){
+                InputStream streamT =  getClass().getClassLoader()
+                        .getResourceAsStream("simsunb.ttf");
+                FileUtils.copyInputStreamToFile(streamT, newFileT);
+            }
+        } catch (IOException e) {
+            log.error(e.getMessage());
+            throw new YshopException(e.getMessage());
         }
-
 
         if(StrUtil.isNotBlank(from) && AppFromEnum.APP.getValue().equals(from)){
             String spreadPicName = uid + "_"+from+"_user_spread.jpg";
@@ -269,7 +275,7 @@ public class CreatShareProductService {
      * @return url
      */
     public String getBargainPosterUrl(Long bargainId, YxUser userInfo,String siteUrl,
-                                      String apiUrl,String path,String from) throws FileNotFoundException {
+                                      String apiUrl,String path,String from){
         Long uid = userInfo.getUid();
         YxStoreBargain storeBargainQueryVo = storeBargainService
                 .getById(bargainId);
@@ -333,12 +339,21 @@ public class CreatShareProductService {
             storeBargainService.deleteBargainImg(spreadPicName);
         }
         String spreadUrl = "";
-        File newFile = ResourceUtils.getFile("classpath:poster.jpg");
-        File newFileT = null;
+        File newFile = new File("poster.jpg");
+        File newFileT = new File("simsunb.ttf");
         try {
-            newFileT = ResourceUtils.getFile("classpath:simsunb.ttf");
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
+            if(!newFile.exists()){
+                InputStream stream =  getClass().getClassLoader().getResourceAsStream("poster.jpg");
+                FileUtils.copyInputStreamToFile(stream, newFile);
+            }
+            if(!newFileT.exists()){
+                InputStream streamT =  getClass().getClassLoader()
+                        .getResourceAsStream("simsunb.ttf");
+                FileUtils.copyInputStreamToFile(streamT, newFileT);
+            }
+        } catch (IOException e) {
+            log.error(e.getMessage());
+            throw new YshopException(e.getMessage());
         }
         if(ObjectUtil.isNull(attachmentT)){
             try {
@@ -459,7 +474,7 @@ public class CreatShareProductService {
      * @return url
      */
     public String getPinkPosterUrl(Long pinkId, YxUser userInfo,String siteUrl,
-                                      String apiUrl,String path,String from) throws FileNotFoundException {
+                                   String apiUrl,String path,String from){
         Long uid = userInfo.getUid();
         YxStorePink storePink = storePinkService.getById(pinkId);
         if(ObjectUtil.isNull(storePink)) {
@@ -515,14 +530,23 @@ public class CreatShareProductService {
 //        InputStream stream =  getClass().getClassLoader().getResourceAsStream("poster.jpg");
 //        InputStream streamT =  getClass().getClassLoader()
 //                .getResourceAsStream("simsunb.ttf");
-        File newFile = ResourceUtils.getFile("classpath:poster.jpg");
-        File newFileT = null;
+        File newFile = new File("poster.jpg");
+        File newFileT = new File("simsunb.ttf");
         try {
-            newFileT = ResourceUtils.getFile("classpath:simsunb.ttf");
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        }
+            if(!newFileT.exists()){
+                InputStream streamT =  getClass().getClassLoader()
+                        .getResourceAsStream("simsunb.ttf");
+                FileUtils.copyInputStreamToFile(streamT, newFileT);
+            }
+            if(!newFile.exists()){
+                InputStream stream =  getClass().getClassLoader().getResourceAsStream("poster.jpg");
+                FileUtils.copyInputStreamToFile(stream, newFile);
+            }
 
+        } catch (IOException e) {
+            log.error(e.getMessage());
+            throw new YshopException(e.getMessage());
+        }
         if(ObjectUtil.isNull(attachmentT)){
             try {
 
@@ -673,8 +697,12 @@ public class CreatShareProductService {
             }
             g.drawImage(priductUrl.getScaledInstance(750,590,Image.SCALE_DEFAULT),0,0,null);
 
-            File newFileT = ResourceUtils.getFile("classpath:simsunb.ttf");
-                    ResourceUtils.getFile("classpath:simsunb.ttf");
+            File newFileT = new File("simsunb.ttf");
+            if(!newFileT.exists()){
+                InputStream streamT =  getClass().getClassLoader()
+                        .getResourceAsStream("simsunb.ttf");
+                FileUtils.copyInputStreamToFile(streamT, newFileT);
+            }
             Font font =  Font.createFont(Font.TRUETYPE_FONT, newFileT);
             //文案标题
             g.setFont(font.deriveFont(Font.BOLD,34));
@@ -802,7 +830,7 @@ public class CreatShareProductService {
 
             g.dispose();
             //先将画好的海报写到本地
-            File file = ResourceUtils.getFile(spreadPicPath);
+            File file = new File(spreadPicPath);
             try {
                 ImageIO.write(img, "jpg",file);
             } catch (IOException e) {
