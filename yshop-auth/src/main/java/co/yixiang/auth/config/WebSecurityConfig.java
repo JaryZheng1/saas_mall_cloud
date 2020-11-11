@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
@@ -75,20 +76,10 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter
                 "/oauth/*",
                 "/token/**",
                 "/v2/api-docs",
-                "/actuator/**",
-                "/user/info/*",
-                 "/api/auth/**",
-                 "/weixinOauth/**",
-                 "/shopindex/index",
-                 "/operlog",
-                 "/logininfor",
-                 "/wechat/notify",
-                 "/notify/refund",
-                 "/wechat/serve",
-                 "/wxapp/config",
-                 "/wechat/config",
-                 "/logs/save"
+                "/avatar/**",
+                "/file/**"
                     ).permitAll()
+                .antMatchers(HttpMethod.OPTIONS, "/**").permitAll()
         .anyRequest().authenticated();
     }
 

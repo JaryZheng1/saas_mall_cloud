@@ -42,6 +42,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.FileNotFoundException;
 import java.util.List;
 import java.util.Map;
 
@@ -227,7 +228,7 @@ public class AppStoreBargainController {
 
     @PostMapping("/bargain/poster")
     @ApiOperation(value = "砍价海报",notes = "砍价海报")
-    public ApiResult<Map<String,Object>> poster(@Validated @RequestBody BargainShareParam param){
+    public ApiResult<Map<String,Object>> poster(@Validated @RequestBody BargainShareParam param) throws FileNotFoundException {
         Long bargainId = Long.valueOf(param.getBargainId());
         String siteUrl = systemConfigService.getData(SystemConfigConstants.SITE_URL);
         if(StrUtil.isBlank(siteUrl)){

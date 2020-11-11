@@ -40,6 +40,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.FileNotFoundException;
 import java.util.Map;
 
 /**
@@ -119,7 +120,7 @@ public class AppStoreCombinationController {
     @AppLog(value = "生成拼团海报", type = 1)
     @PostMapping("/combination/poster")
     @ApiOperation(value = "拼团海报",notes = "拼团海报")
-    public ApiResult<Object> poster(@Validated @RequestBody PinkShareParam param){
+    public ApiResult<Object> poster(@Validated @RequestBody PinkShareParam param) throws FileNotFoundException {
         String siteUrl = systemConfigService.getData(SystemConfigConstants.SITE_URL);
         if(StrUtil.isEmpty(siteUrl)){
             throw new YshopException("未配置h5地址");

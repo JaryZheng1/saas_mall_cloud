@@ -37,6 +37,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -115,7 +116,7 @@ public class AppUserBillController {
             @ApiImplicitParam(name = "form", value = "来源", paramType = "query", dataType = "string")
     })
     @ApiOperation(value = "分销二维码海报生成",notes = "分销二维码海报生成")
-    public ApiResult<List<Map<String,Object>>> spreadBanner(@RequestParam(value = "",required=false) String from){
+    public ApiResult<List<Map<String,Object>>> spreadBanner(@RequestParam(value = "",required=false) String from) throws FileNotFoundException {
         Long uid = SecurityUtils.getLoginUser().getId();
         YxUser yxUser = yxUserService.getById(uid);
         String siteUrl = systemConfigService.getData(SystemConfigConstants.SITE_URL);

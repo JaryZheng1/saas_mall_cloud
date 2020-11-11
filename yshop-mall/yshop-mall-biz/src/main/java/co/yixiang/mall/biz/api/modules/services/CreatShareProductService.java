@@ -120,11 +120,11 @@ public class CreatShareProductService {
      * @return url
      */
     public String getSpreadUrl(String from, YxUser userInfo, String siteUrl,
-                               String apiUrl, String path){
+                               String apiUrl, String path) throws FileNotFoundException {
         String spreadUrl = "";
         Long uid = userInfo.getUid();
 
-        File newFile = new File("classpath:fx.jpg");
+        File newFile = ResourceUtils.getFile("classpath:fx.jpg");
         File newFileT = null;
         try {
             newFileT = ResourceUtils.getFile("classpath:simsunb.ttf");
@@ -269,7 +269,7 @@ public class CreatShareProductService {
      * @return url
      */
     public String getBargainPosterUrl(Long bargainId, YxUser userInfo,String siteUrl,
-                                      String apiUrl,String path,String from){
+                                      String apiUrl,String path,String from) throws FileNotFoundException {
         Long uid = userInfo.getUid();
         YxStoreBargain storeBargainQueryVo = storeBargainService
                 .getById(bargainId);
@@ -333,7 +333,7 @@ public class CreatShareProductService {
             storeBargainService.deleteBargainImg(spreadPicName);
         }
         String spreadUrl = "";
-        File newFile = new File("classpath:poster.jpg");
+        File newFile = ResourceUtils.getFile("classpath:poster.jpg");
         File newFileT = null;
         try {
             newFileT = ResourceUtils.getFile("classpath:simsunb.ttf");
@@ -459,7 +459,7 @@ public class CreatShareProductService {
      * @return url
      */
     public String getPinkPosterUrl(Long pinkId, YxUser userInfo,String siteUrl,
-                                      String apiUrl,String path,String from){
+                                      String apiUrl,String path,String from) throws FileNotFoundException {
         Long uid = userInfo.getUid();
         YxStorePink storePink = storePinkService.getById(pinkId);
         if(ObjectUtil.isNull(storePink)) {
@@ -515,7 +515,7 @@ public class CreatShareProductService {
 //        InputStream stream =  getClass().getClassLoader().getResourceAsStream("poster.jpg");
 //        InputStream streamT =  getClass().getClassLoader()
 //                .getResourceAsStream("simsunb.ttf");
-        File newFile = new File("classpath:poster.jpg");
+        File newFile = ResourceUtils.getFile("classpath:poster.jpg");
         File newFileT = null;
         try {
             newFileT = ResourceUtils.getFile("classpath:simsunb.ttf");
@@ -802,7 +802,7 @@ public class CreatShareProductService {
 
             g.dispose();
             //先将画好的海报写到本地
-            File file = new File(spreadPicPath);
+            File file = ResourceUtils.getFile(spreadPicPath);
             try {
                 ImageIO.write(img, "jpg",file);
             } catch (IOException e) {

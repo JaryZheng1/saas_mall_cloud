@@ -73,6 +73,7 @@ security:
         - /wechat/config
         - /logs/save
         - /file/**
+        - /upload
 # 文件存储路径
 file:
   path: D:\yshop\file\
