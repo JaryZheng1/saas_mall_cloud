@@ -23,3 +23,7 @@ spring:
         # 共享配置
         shared-configs:
           - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+
+tx-lcn:
+  client:
+    manager-address: 127.0.0.1:8888

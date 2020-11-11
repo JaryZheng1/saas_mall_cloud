@@ -116,4 +116,10 @@ public class LogController {
         logService.delAllByInfo();
         return new ResponseEntity<>(HttpStatus.OK);
     }
+
+    @PostMapping(value = "/tx/save")
+    public void testSaveLog(){
+        //自己模拟对象
+        logService.save(new co.yixiang.upms.common.logging.domain.Log());
+    }
 }
