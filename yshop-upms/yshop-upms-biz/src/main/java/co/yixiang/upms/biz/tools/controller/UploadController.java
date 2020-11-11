@@ -53,9 +53,9 @@ public class UploadController {
     public ResponseEntity<Object> create(@RequestParam(defaultValue = "") String name,
                                          @RequestParam(defaultValue = "") String type,
                                          @RequestParam("file") MultipartFile[] files) {
-        String localUrl = redisUtils.getY("admin_api_url");
+        String localUrl = redisUtils.getY("admin_api_url")+ "/system";
         if(StrUtil.isBlank(type)){
-            localUrl = redisUtils.getY("api_url") + "/api";
+            localUrl = redisUtils.getY("api_url") + "/system";
         }
         String mode = redisUtils.getY("file_store_mode");
         StringBuilder url = new StringBuilder();
