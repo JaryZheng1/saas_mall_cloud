@@ -63,6 +63,7 @@
     </dependencies>
 
     <build>
+        <finalName>yshop-tx-manage</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
