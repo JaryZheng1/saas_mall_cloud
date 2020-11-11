@@ -72,6 +72,7 @@ security:
         - /wxapp/config
         - /wechat/config
         - /logs/save
+        - /file/**
 # 文件存储路径
 file:
   path: D:\yshop\file\

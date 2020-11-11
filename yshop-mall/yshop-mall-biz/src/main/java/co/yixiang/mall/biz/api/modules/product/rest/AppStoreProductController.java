@@ -180,9 +180,9 @@ public class AppStoreProductController {
             systemAttachmentService.attachmentAdd(name,String.valueOf(FileUtil.size(file)),
                     fileDir+name,"qrcode/"+name);
 
-            qrcodeUrl = apiUrl + "/api/file/qrcode/"+name;
+            qrcodeUrl = apiUrl + "/mall/file/qrcode/"+name;
         }else{
-            qrcodeUrl = apiUrl + "/api/file/" + attachment.getSattDir();
+            qrcodeUrl = apiUrl + "/mall/file/" + attachment.getSattDir();
         }
         String spreadPicName = id+"_"+uid + "_"+from+"_product_user_spread.jpg";
         String spreadPicPath = fileDir+spreadPicName;
