@@ -21,7 +21,6 @@ import co.yixiang.common.core.constant.SystemConfigConstants;
 import co.yixiang.common.core.enums.AppFromEnum;
 import co.yixiang.common.core.enums.OrderInfoEnum;
 import co.yixiang.common.core.utils.OrderUtil;
-import co.yixiang.common.core.utils.file.FileUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.biz.activity.service.YxStoreBargainService;
 import co.yixiang.mall.biz.activity.service.YxStoreBargainUserService;
@@ -42,12 +41,14 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ResourceUtils;
 
 import javax.imageio.ImageIO;
 import javax.imageio.stream.ImageInputStream;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -97,9 +98,9 @@ public class CreatShareProductService {
                         FileUtil.file(fileDir+name));
                 systemAttachmentService.attachmentAdd(name,String.valueOf(FileUtil.size(file)),
                         fileDir+name,"qrcode/"+name);
-                qrcodeUrl = apiUrl + "/api/file/qrcode/"+name;
+                qrcodeUrl = apiUrl + "/mall/file/qrcode/"+name;
             }else{
-                qrcodeUrl = apiUrl + "/api/file/" + attachment.getSattDir();
+                qrcodeUrl = apiUrl + "/mall/file/" + attachment.getSattDir();
             }
             storeOrder.setCode(qrcodeUrl);
             storeOrder.setMapKey(mapKey);
@@ -124,7 +125,12 @@ public class CreatShareProductService {
         Long uid = userInfo.getUid();
 
         File newFile = new File("classpath:fx.jpg");
-        File newFileT = new File("classpath:simsunb.ttf");
+        File newFileT = null;
+        try {
+            newFileT = ResourceUtils.getFile("classpath:simsunb.ttf");
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
 
 
         if(StrUtil.isNotBlank(from) && AppFromEnum.APP.getValue().equals(from)){
@@ -164,12 +170,12 @@ public class CreatShareProductService {
                             String.valueOf(FileUtil.size(new File(spreadPicPath))),
                             spreadPicPath,"qrcode/"+spreadPicName,uid,inviteCode);
 
-                    spreadUrl = apiUrl + "/api/file/qrcode/"+spreadPicName;
+                    spreadUrl = apiUrl + "/mall/file/qrcode/"+spreadPicName;
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
             }else{
-                spreadUrl = apiUrl + "/api/file/" + attachmentT.getSattDir();
+                spreadUrl = apiUrl + "/mall/file/" + attachmentT.getSattDir();
             }
         }
         else{//其他
@@ -238,13 +244,13 @@ public class CreatShareProductService {
                             String.valueOf(FileUtil.size(new File(spreadPicPath))),
                             spreadPicPath,"qrcode/"+spreadPicName);
 
-                    spreadUrl = apiUrl + "/api/file/qrcode/"+spreadPicName;
+                    spreadUrl = apiUrl + "/mall/file/qrcode/"+spreadPicName;
 
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
             }else{
-                spreadUrl = apiUrl + "/api/file/" + attachmentT.getSattDir();
+                spreadUrl = apiUrl + "/mall/file/" + attachmentT.getSattDir();
             }
 
         }
@@ -328,7 +334,12 @@ public class CreatShareProductService {
         }
         String spreadUrl = "";
         File newFile = new File("classpath:poster.jpg");
-        File newFileT = new File("classpath:simsunb.ttf");
+        File newFileT = null;
+        try {
+            newFileT = ResourceUtils.getFile("classpath:simsunb.ttf");
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
         if(ObjectUtil.isNull(attachmentT)){
             try {
 
@@ -424,14 +435,14 @@ public class CreatShareProductService {
                         String.valueOf(FileUtil.size(new File(spreadPicPath))),
                         spreadPicPath,"qrcode/"+spreadPicName);
 
-                spreadUrl = apiUrl + "/api/file/qrcode/"+spreadPicName;
+                spreadUrl = apiUrl + "/mall/file/qrcode/"+spreadPicName;
             } catch (Exception e) {
                 e.printStackTrace();
                 log.error(e.getMessage());
                 throw new YshopException("生成失败");
             }
         }else{
-            spreadUrl = apiUrl + "/api/file/" + attachmentT.getSattDir();
+            spreadUrl = apiUrl + "/mall/file/" + attachmentT.getSattDir();
         }
 
         return  spreadUrl;
@@ -505,7 +516,12 @@ public class CreatShareProductService {
 //        InputStream streamT =  getClass().getClassLoader()
 //                .getResourceAsStream("simsunb.ttf");
         File newFile = new File("classpath:poster.jpg");
-        File newFileT = new File("classpath:simsunb.ttf");
+        File newFileT = null;
+        try {
+            newFileT = ResourceUtils.getFile("classpath:simsunb.ttf");
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
 
         if(ObjectUtil.isNull(attachmentT)){
             try {
@@ -608,14 +624,14 @@ public class CreatShareProductService {
                         String.valueOf(FileUtil.size(new File(spreadPicPath))),
                         spreadPicPath,"qrcode/"+spreadPicName);
 
-                spreadUrl = apiUrl + "/api/file/qrcode/"+spreadPicName;
+                spreadUrl = apiUrl + "/mall/file/qrcode/"+spreadPicName;
 
             } catch (Exception e) {
                 log.error(e.getMessage());
                 throw new YshopException(e.getMessage());
             }
         }else{
-            spreadUrl = apiUrl + "/api/file/" + attachmentT.getSattDir();
+            spreadUrl = apiUrl + "/mall/file/" + attachmentT.getSattDir();
         }
 
         return  spreadUrl;
@@ -657,7 +673,8 @@ public class CreatShareProductService {
             }
             g.drawImage(priductUrl.getScaledInstance(750,590,Image.SCALE_DEFAULT),0,0,null);
 
-            File newFileT = new File("classpath:simsunb.ttf");
+            File newFileT = ResourceUtils.getFile("classpath:simsunb.ttf");
+                    ResourceUtils.getFile("classpath:simsunb.ttf");
             Font font =  Font.createFont(Font.TRUETYPE_FONT, newFileT);
             //文案标题
             g.setFont(font.deriveFont(Font.BOLD,34));
@@ -794,10 +811,10 @@ public class CreatShareProductService {
             systemAttachmentService.attachmentAdd(spreadPicName,
                     String.valueOf(FileUtil.size(new File(spreadPicPath))),
                     spreadPicPath,"qrcode/"+spreadPicName);
-            spreadUrl = apiUrl + "/api/file/qrcode/"+spreadPicName;
+            spreadUrl = apiUrl + "/mall/file/qrcode/"+spreadPicName;
             //保存到本地 生成文件名字
         }else {
-            spreadUrl = apiUrl + "/api/file/" + attachmentT.getSattDir();
+            spreadUrl = apiUrl + "/mall/file/" + attachmentT.getSattDir();
         }
 
         return spreadUrl;

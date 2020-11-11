@@ -79,7 +79,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter
                 "/user/info/*",
                  "/api/auth/**",
                  "/weixinOauth/**",
-                 "/mall/shopindex/**",
+                 "/shopindex/index",
                  "/operlog",
                  "/logininfor",
                  "/wechat/notify",
