@@ -163,7 +163,7 @@ public class AppStoreOrderController {
         Map<String, Object> goPay = orderSupplyService.goPay(map, orderId, yxUser.getUid(),
                 param.getPayType(), param.getFrom(), orderDTO);
 
-        return ApiResult.ok(map,goPay.get("payMsg").toString());
+        return ApiResult.ok(goPay,goPay.get("payMsg").toString());
     }
 
 
@@ -205,9 +205,9 @@ public class AppStoreOrderController {
         }
 
 
-        orderSupplyService.goPay(map,orderId,uid, param.getPaytype(),param.getFrom(),orderDTO);
+        Map<String, Object> goPay= orderSupplyService.goPay(map,orderId,uid, param.getPaytype(),param.getFrom(),orderDTO);
 
-        return ApiResult.ok(map);
+        return ApiResult.ok(goPay);
     }
 
     /**
