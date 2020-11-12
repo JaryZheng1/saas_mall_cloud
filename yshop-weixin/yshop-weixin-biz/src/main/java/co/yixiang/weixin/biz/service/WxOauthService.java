@@ -45,7 +45,7 @@ public class WxOauthService {
      */
     public WxMpUser wxMpOauthService(String code){
         WxMpService wxService = WxMpConfiguration.getWxMpService();
-        WxMpOAuth2AccessToken wxMpOAuth2AccessToken = new WxMpOAuth2AccessToken();
+        WxMpOAuth2AccessToken wxMpOAuth2AccessToken;
         WxMpUser wxMpUser = new WxMpUser();
         try {
             wxMpOAuth2AccessToken = wxService.getOAuth2Service().getAccessToken(code);

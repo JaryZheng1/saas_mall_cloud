@@ -35,7 +35,6 @@ import java.util.List;
 @Api(value = "文章模块", tags = "商城:文章模块", description = "文章模块")
 public class ArticleController {
 
-    //todo 商城模块文章详情
     private final YxArticleService articleService;
 
 

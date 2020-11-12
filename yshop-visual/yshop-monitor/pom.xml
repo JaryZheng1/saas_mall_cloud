@@ -57,6 +57,7 @@
     </dependencies>
 
     <build>
+        <finalName>yshop-monitor</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
