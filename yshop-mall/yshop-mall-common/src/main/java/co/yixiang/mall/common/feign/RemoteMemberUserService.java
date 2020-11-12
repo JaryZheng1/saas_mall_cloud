@@ -10,6 +10,8 @@ import co.yixiang.mall.common.mall.param.LoginParam;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 /**
  * 用户服务
  *
@@ -75,5 +77,13 @@ public interface RemoteMemberUserService
      */
     @PostMapping("/user/updateById")
     void updateById(@RequestBody YxUser yxUser);
+
+
+    /**
+     *  查询所有用户信息
+     * @return Map<Long,YxUser>
+     */
+    @GetMapping(value = "/yxUser/getAllUserMap")
+    Map<Long,YxUser> getAllUserMap();
 
 }

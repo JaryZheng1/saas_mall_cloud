@@ -11,6 +11,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+import java.util.Map;
+
 /**
  * 用户服务降级处理
  * @author yshop
@@ -60,6 +62,11 @@ public class RemoteMemberUserFallbackFactory implements FallbackFactory<RemoteMe
             @Override
             public void updateById(YxUser yxUser) {
 
+            }
+
+            @Override
+            public Map<Long, YxUser> getAllUserMap() {
+                return null;
             }
         };
     }

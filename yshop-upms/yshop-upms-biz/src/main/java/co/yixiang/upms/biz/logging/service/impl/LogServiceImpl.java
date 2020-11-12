@@ -15,6 +15,8 @@ import co.yixiang.common.log.annotation.AppLog;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
+import co.yixiang.mall.common.feign.RemoteMemberUserService;
+import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.upms.biz.logging.service.LogService;
 import co.yixiang.upms.biz.logging.service.mapper.LogMapper;
 import co.yixiang.upms.common.logging.domain.Log;
@@ -50,16 +52,22 @@ public class LogServiceImpl extends BaseServiceImpl<LogMapper, Log> implements L
     private final LogMapper logMapper;
 
     private final IGenerator generator;
+    private final RemoteMemberUserService userService;
 
-    public LogServiceImpl(LogMapper logMapper, IGenerator generator) {
+    public LogServiceImpl(LogMapper logMapper, IGenerator generator, RemoteMemberUserService userService) {
         this.logMapper = logMapper;
         this.generator = generator;
+        this.userService = userService;
     }
 
     @Override
     public Object findAllByPageable(String nickname, Pageable pageable) {
         getPage(pageable);
         PageInfo<Log> page = new PageInfo<>(logMapper.findAllByPageable(nickname));
+        Map<Long, YxUser> userMap = userService.getAllUserMap();
+        page.getList().forEach(i ->{
+            i.setUsername(userMap.get(i.getUid()).getNickname());
+        });
         Map<String,Object> map = new LinkedHashMap<>(2);
         map.put("content",page.getList());
         map.put("totalElements",page.getTotal());

@@ -24,6 +24,10 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
 * @author hupeng
 * @date 2019-10-06
@@ -104,5 +108,20 @@ public class MemberController {
     public YxUser getUserByUid(@RequestParam Long uid){
         return yxUserService.getById(uid);
     }
+
+    /**
+     *  查询所有用户信息
+     * @return Map<Long,YxUser>
+     */
+    @GetMapping(value = "/yxUser/getAllUserMap")
+    public Map<Long,YxUser> getUserByUid(){
+        List<YxUser> list = yxUserService.list();
+        Map<Long,YxUser> yxUserMap = new HashMap<>();
+        list.forEach(i ->{
+            yxUserMap.put(i.getUid(),i);
+        });
+        return yxUserMap;
+    }
+
 
 }

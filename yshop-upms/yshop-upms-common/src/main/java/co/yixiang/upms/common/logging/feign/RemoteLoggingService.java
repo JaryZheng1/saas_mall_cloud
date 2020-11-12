@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 public interface RemoteLoggingService
 {
     /**
-     * 通过用户名查询用户信息
+     * 保存日志
      *
      * @return 结果
      */
