@@ -56,7 +56,7 @@ public class AppAuthController
      * @return
      */
     @PostMapping(value = "/login")
-    public ApiResult<OAuth2AccessToken> login(@Validated @RequestBody HLoginParam loginParam){
+    public ApiResult<Map<String,Object>> login(@Validated @RequestBody HLoginParam loginParam){
 
 
         //去请求原有的逻辑获取用户信息
@@ -67,10 +67,7 @@ public class AppAuthController
         }
 
         //然后根据移动端用户信息账号密码去手动发起oauth2
-        OAuth2AccessToken auth2AccessToken = this.getOauth2AccessToken(loginParam.getUsername(),loginParam.getPassword());
-        //保存在线用户信息
-        remoteMemberUserService.saveLoginOnUser(yxUserApiResult.getData(),auth2AccessToken.getValue());
-        return ApiResult.ok(auth2AccessToken).setMsg("登陆成功");
+        return getMapApiResult(yxUserApiResult);
 
     }
 
@@ -97,6 +94,9 @@ public class AppAuthController
      * @return
      */
     private ApiResult<Map<String, Object>> getMapApiResult(ApiResult<YxUser> yxUserApiResult) {
+        if(yxUserApiResult.getStatus() != 200){
+            throw new YshopException(yxUserApiResult.getMsg());
+        }
         OAuth2AccessToken auth2AccessToken = this.getOauth2AccessToken(yxUserApiResult.getData().getUsername(),"123456");
         Map<String, Object> map = new LinkedHashMap<>(2);
         //保存在线用户信息
