@@ -74,6 +74,8 @@ security:
         - /logs/save
         - /file/**
         - /upload
+        - /admin/order/detail
+        - /order/paySuccess
 # 文件存储路径
 file:
   path: D:\yshop\file\
