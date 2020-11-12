@@ -1,6 +1,8 @@
+import co.yixiang.monitor.config.WebSecurityConfigurer;
 import de.codecentric.boot.admin.server.config.EnableAdminServer;
 import org.springframework.boot.SpringApplication;
 import org.springframework.cloud.client.SpringCloudApplication;
+import org.springframework.context.annotation.ComponentScan;
 
 /**
  * 监控中心
@@ -9,6 +11,7 @@ import org.springframework.cloud.client.SpringCloudApplication;
  */
 @EnableAdminServer
 @SpringCloudApplication
+@ComponentScan(basePackageClasses = WebSecurityConfigurer.class)
 public class YshopMonitorApplication {
 
     public static void main(String[] args) {
