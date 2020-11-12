@@ -26,9 +26,10 @@ spring:
         shared-configs:
           - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
     sentinel:
+      # 取消控制台懒加载
+      eager: true
       transport:
-        dashboard: 127.0.0.1:8080 #配置Sentinel dashboard地址
-        port: 8719
+        dashboard: 127.0.0.1:8718 #配置Sentinel dashboard地址
       # nacos配置持久化
       datasource:
         ds1:
