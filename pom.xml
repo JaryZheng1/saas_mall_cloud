@@ -301,6 +301,7 @@
         <module>yshop-weixin</module>
         <module>yshop-generator</module>
         <module>yshop-tx-manage</module>
+        <module>yshop-visual</module>
     </modules>
     <packaging>pom</packaging>
 

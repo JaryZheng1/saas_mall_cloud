@@ -47,6 +47,8 @@ yshop
 └── yshop-upms -- 通用用户权限管理模块
      └── yshop-upms-biz -- 通用用户权限管理系统业务处理模块[9201]
      └── yshop-upms-common -- 通用用户权限管理系统公共common模块
+└── yshop-visual -- 图形化管理模块
+     └── yshop-monitor -- 监控中心[8088]
 └── yshop-weixin  --商城微信模块
      └── yshop-weixin-biz -- 微信业务处理模块[8001]
      └── yshop-weixin-common -- 微信公共common模块
