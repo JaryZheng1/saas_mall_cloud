@@ -56,6 +56,10 @@ yshop
 
 ## 文档视频
 
+## 系统架构图
+
+![png](doc/springcloud微服务系统架构图.jpg )
+
 ## 快速开始
 本项目基于springCloud打造的分布式快速开发框架. 需要了解SpringCloud,SpringBoot,SpringSecurity,分布式原理。
 
@@ -80,13 +84,15 @@ yshop
     放到yshop-clould\server\nacos-server\target\nacos-server.jar下面
     + 访问 http://localhost:8848/nacos/index.html 
     + 默认账号密码都是：nacos
-    
+     如图:
+     ![nacos](doc/nacos.png "nacos.png")
+     
  4.  启动Sentinel: 分布式系统的流量防卫兵
      + 访问 http://localhost:8718/#/login 
      + 默认账号密码都是：sentinel
-          
      如图:
-     ![nacos](https://gitee.com/uploads/images/2019/0425/231436_fce24434_791541.png "nacos.png")
+     ![sentinel](doc/sentinel.png "sentinel.png")
+
     
 5. 本地启动(按顺序启动)
      1. [必需]YshopGatewayApplication(网关服务)
@@ -103,12 +109,15 @@ yshop
         访问 http://localhost:8848/nacos
      ```
    
-    [sentinel-dashboard](监控服务器)
+     [sentinel-dashboard](监控服务器)
       ```
           访问 http://localhost:8718
       ```
-      
-    [前端启动 后台管理页面](监控服务器)
+     [Springboot-Admin](监控服务器)
+      ```
+          访问 http://localhost:8088
+      ```
+     [前端启动 后台管理页面](监控服务器)
     ```bush
         npm install 
         npm run dev
