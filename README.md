@@ -76,6 +76,8 @@ yshop
       ...
     
 3.  启动nacos服务发现&配置中心
+    + 因为nacosjar包在target目录下被git忽略自行到官网下载nacos。
+    放到yshop-clould\server\nacos-server\target\nacos-server.jar下面
     + 访问 http://localhost:8848/nacos/index.html 
     + 默认账号密码都是：nacos
     
