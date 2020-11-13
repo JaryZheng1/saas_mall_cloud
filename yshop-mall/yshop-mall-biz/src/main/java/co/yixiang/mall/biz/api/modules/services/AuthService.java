@@ -30,6 +30,7 @@ import co.yixiang.mall.common.shop.domain.YxSystemAttachment;
 import co.yixiang.weixin.common.weixin.feign.RemoteWeixinService;
 import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.codingapi.txlcn.tc.annotation.LcnTransaction;
 import lombok.extern.slf4j.Slf4j;
 import me.chanjar.weixin.mp.bean.result.WxMpUser;
 import org.springframework.beans.factory.annotation.Value;
@@ -77,6 +78,7 @@ public class AuthService {
      * @return long
      */
     @Transactional
+    @LcnTransaction
     public YxUser wxappLogin(LoginParam loginParam) {
         String spread = loginParam.getSpread();
         try {
@@ -163,6 +165,7 @@ public class AuthService {
      * @return uid
      */
     @Transactional
+    @LcnTransaction
     public YxUser wechatLogin(String code,String spread){
         try {
             WxMpUser wxMpUser = weixinService.wxMpOauth(code);

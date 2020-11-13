@@ -16,7 +16,6 @@ import co.yixiang.common.core.enums.OrderInfoEnum;
 import co.yixiang.common.core.enums.OrderLogEnum;
 import co.yixiang.mall.biz.activity.service.YxStoreBargainUserService;
 import co.yixiang.mall.biz.activity.service.YxStorePinkService;
-import co.yixiang.weixin.common.dto.OrderExtendDto;
 import co.yixiang.mall.biz.api.modules.order.param.ComputeOrderParam;
 import co.yixiang.mall.biz.order.service.YxStoreOrderCartInfoService;
 import co.yixiang.mall.biz.order.service.YxStoreOrderService;
@@ -28,9 +27,11 @@ import co.yixiang.mall.common.order.dto.ProductAttrDto;
 import co.yixiang.mall.common.order.dto.ProductDto;
 import co.yixiang.mall.common.order.vo.OrderCartInfoVo;
 import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
+import co.yixiang.weixin.common.dto.OrderExtendDto;
 import co.yixiang.weixin.common.dto.WxPayDto;
 import co.yixiang.weixin.common.weixin.feign.RemoteWeixinService;
 import com.alibaba.fastjson.JSONObject;
+import com.codingapi.txlcn.tc.annotation.LcnTransaction;
 import com.google.common.collect.Maps;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -165,6 +166,7 @@ public class OrderSupplyService {
      * @param orderDTO orderDTO
      * @return map
      */
+    @LcnTransaction
     public Map<String, Object> goPay(Map<String, Object> map, String orderId, Long uid, String payType,
                                      String from, OrderExtendDto orderDTO){
         WxPayDto wxPayDto = new WxPayDto();

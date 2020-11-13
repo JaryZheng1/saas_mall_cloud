@@ -4,6 +4,7 @@ import co.yixiang.common.core.utils.SpringContextHolder;
 import co.yixiang.common.security.annotation.EnableCustomConfig;
 import co.yixiang.common.security.annotation.EnableYxFeignClients;
 import co.yixiang.common.security.annotation.EnableYxResourceServer;
+import com.codingapi.txlcn.tc.config.EnableDistributedTransaction;
 import org.springframework.boot.SpringApplication;
 import org.springframework.cloud.client.SpringCloudApplication;
 import org.springframework.context.annotation.Bean;
@@ -17,6 +18,7 @@ import org.springframework.context.annotation.Bean;
 @EnableYxFeignClients
 @SpringCloudApplication
 @EnableYxResourceServer
+@EnableDistributedTransaction
 public class YshopWeixinApplication
 {
     public static void main(String[] args)

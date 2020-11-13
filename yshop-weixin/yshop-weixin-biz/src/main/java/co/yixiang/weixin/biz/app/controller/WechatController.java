@@ -17,13 +17,14 @@ import co.yixiang.common.core.enums.OrderInfoEnum;
 import co.yixiang.common.core.enums.PayMethodEnum;
 import co.yixiang.common.core.enums.PayTypeEnum;
 import co.yixiang.common.core.utils.BigNum;
-import co.yixiang.mall.common.mall.domain.YxUserRecharge;
 import co.yixiang.mall.common.feign.RemoteOrderService;
+import co.yixiang.mall.common.mall.domain.YxUserRecharge;
 import co.yixiang.mall.common.order.domain.YxStoreOrder;
 import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
 import co.yixiang.weixin.biz.config.WxMaConfiguration;
 import co.yixiang.weixin.biz.config.WxMpConfiguration;
 import co.yixiang.weixin.biz.config.WxPayConfiguration;
+import com.codingapi.txlcn.tc.annotation.LcnTransaction;
 import com.github.binarywang.wxpay.bean.notify.WxPayNotifyResponse;
 import com.github.binarywang.wxpay.bean.notify.WxPayOrderNotifyResult;
 import com.github.binarywang.wxpay.bean.notify.WxPayRefundNotifyResult;
@@ -124,6 +125,7 @@ public class WechatController {
     @AnonymousAccess
     @PostMapping("/wechat/notify")
     @ApiOperation(value = "微信支付充值回调",notes = "微信支付充值回调")
+    @LcnTransaction
     public String renotify(@RequestBody String xmlData) {
         try {
             WxPayService wxPayService = WxPayConfiguration.getPayService(PayMethodEnum.WECHAT);
@@ -172,6 +174,7 @@ public class WechatController {
      */
     @ApiOperation(value = "退款回调通知处理",notes = "退款回调通知处理")
     @PostMapping("/notify/refund")
+    @LcnTransaction
     public String parseRefundNotifyResult(@RequestBody String xmlData) {
         try {
             WxPayService wxPayService = WxPayConfiguration.getPayService(PayMethodEnum.WECHAT);

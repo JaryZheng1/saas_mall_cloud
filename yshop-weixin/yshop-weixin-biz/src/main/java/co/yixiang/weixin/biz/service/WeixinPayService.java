@@ -17,14 +17,15 @@ import co.yixiang.common.core.enums.*;
 import co.yixiang.common.core.utils.IpUtil;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.mall.common.feign.RemoteMemberUserService;
+import co.yixiang.mall.common.feign.RemoteOrderService;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.domain.YxUserRecharge;
 import co.yixiang.mall.common.mall.dto.WechatUserDto;
-import co.yixiang.mall.common.feign.RemoteMemberUserService;
-import co.yixiang.mall.common.feign.RemoteOrderService;
 import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
 import co.yixiang.weixin.biz.config.WxPayConfiguration;
 import co.yixiang.weixin.common.dto.OrderExtendDto;
+import com.codingapi.txlcn.tc.annotation.LcnTransaction;
 import com.github.binarywang.wxpay.bean.entpay.EntPayRequest;
 import com.github.binarywang.wxpay.bean.order.WxPayAppOrderResult;
 import com.github.binarywang.wxpay.bean.order.WxPayMpOrderResult;
@@ -206,6 +207,7 @@ public class WeixinPayService {
 
     }
 
+    @LcnTransaction
     public Map<String, Object> goPay(Map<String, Object> map, String orderId, Long uid, String payType,
                                      String from, OrderExtendDto orderDTO){
         switch (PayTypeEnum.toType(payType)){

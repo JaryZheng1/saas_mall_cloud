@@ -18,11 +18,12 @@ import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.log.annotation.AppLog;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.common.security.utils.SecurityUtils;
-import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.feign.RemoteMemberUserService;
+import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.weixin.biz.app.param.BindPhoneParam;
 import co.yixiang.weixin.biz.app.param.WxPhoneParam;
 import co.yixiang.weixin.biz.config.WxMaConfiguration;
+import com.codingapi.txlcn.tc.annotation.LcnTransaction;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -51,6 +52,7 @@ public class WxMaUserController {
     @AppLog(value = "公众号绑定手机号", type = 1)
     @PostMapping("/binding")
     @ApiOperation(value = "公众号绑定手机号", notes = "公众号绑定手机号")
+    @LcnTransaction
     public ApiResult<String> verify(@Validated @RequestBody BindPhoneParam param) {
         Object codeObj = redisUtils.get("code_" + param.getPhone());
         if(codeObj == null){
@@ -77,6 +79,7 @@ public class WxMaUserController {
     @AppLog(value = "小程序绑定手机号", type = 1)
     @PostMapping("/wxapp/binding")
     @ApiOperation(value = "小程序绑定手机号", notes = "小程序绑定手机号")
+    @LcnTransaction
     public ApiResult<Map<String,Object>> phone(@Validated @RequestBody WxPhoneParam param) {
         Long uid = SecurityUtils.getLoginUser().getId();
         YxUser user = userService.getUserByUid(uid);

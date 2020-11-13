@@ -10,6 +10,7 @@ import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.param.HLoginParam;
 import co.yixiang.mall.common.mall.param.LoginParam;
+import com.codingapi.txlcn.tc.annotation.LcnTransaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.*;
 import org.springframework.security.core.Authentication;
@@ -93,6 +94,7 @@ public class AppAuthController
      * @param yxUserApiResult
      * @return
      */
+    @LcnTransaction
     private ApiResult<Map<String, Object>> getMapApiResult(ApiResult<YxUser> yxUserApiResult) {
         if(yxUserApiResult.getStatus() != 200){
             throw new YshopException(yxUserApiResult.getMsg());
