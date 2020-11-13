@@ -77,24 +77,25 @@ yshop
     
 3.  启动nacos服务发现&配置中心
     + 访问 http://localhost:8848/nacos/index.html 
-    + 账号密码都是：nacos
+    + 默认账号密码都是：nacos
     
  4.  启动Sentinel: 分布式系统的流量防卫兵
      + 访问 http://localhost:8718/#/login 
-     + 账号密码都是：sentinel
+     + 默认账号密码都是：sentinel
           
      如图:
      ![nacos](https://gitee.com/uploads/images/2019/0425/231436_fce24434_791541.png "nacos.png")
     
 5. 本地启动(按顺序启动)
      1. [必需]YshopGatewayApplication(网关服务)
-     2. [必需]YshopAuthApplication(Oathu2鉴权服务)
-     3. [必需]YshopTxManagerApplication(分布式事务控制模块)
+     2. [必需]YshopTxManagerApplication(分布式事务控制模块)
+     3. [必需]YshopAuthApplication(Oathu2鉴权服务)
      4. [必需]YshopUpmsApplication(后台权限管理服务)
      5. [必需]YshopMallApplication(商城业务模块)
      6. [必需]YshopWeixinApplication(微信业务模块)
      7. [非必需]YshopGenApplication(代码生成模块)
-    
+     8. [非必需]YshopMonitorApplication(springbootAdmin监控模块)
+     
      [nacos控制台](监控服务器)
      ```
         访问 http://localhost:8848/nacos
