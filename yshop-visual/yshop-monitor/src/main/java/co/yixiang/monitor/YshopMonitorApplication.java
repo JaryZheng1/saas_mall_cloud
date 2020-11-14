@@ -1,8 +1,11 @@
 package co.yixiang.monitor;
 
+import de.codecentric.boot.admin.server.config.AdminServerNotifierAutoConfiguration;
 import de.codecentric.boot.admin.server.config.EnableAdminServer;
 import org.springframework.boot.SpringApplication;
 import org.springframework.cloud.client.SpringCloudApplication;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.FilterType;
 
 /**
  * 监控中心
@@ -11,6 +14,9 @@ import org.springframework.cloud.client.SpringCloudApplication;
  */
 @EnableAdminServer
 @SpringCloudApplication
+@ComponentScan(
+        excludeFilters= {@ComponentScan.Filter(type= FilterType.ASSIGNABLE_TYPE,
+                classes= {AdminServerNotifierAutoConfiguration.NotifierTriggerConfiguration.class, AdminServerNotifierAutoConfiguration.CompositeNotifierConfiguration.class})})
 public class YshopMonitorApplication {
 
     public static void main(String[] args) {
