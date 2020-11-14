@@ -27,7 +27,7 @@ import java.util.Map;
 @Slf4j
 public class DingDingNotifier extends AbstractStatusChangeNotifier {
 
-    private static final String template = "# <<<%s>>>  \n  ### 【服务名】: %s(%s) \n ### 【状态】: %s(%s) \n ### 【服务ip】: %s \n ### 【详情】: %s";
+    private static final String template = "# <<<%s>>>  \n  ### 【服务名】: %s(%s) \n ### 【状态】: %s(%s) \n ### 【服务ip】: %s \n ### 【详情】: %s  ![](http://name.com/pic.jpg)";
     private final SpelExpressionParser parser = new SpelExpressionParser();
     private RestTemplate restTemplate = new RestTemplate();
     @Nullable
@@ -127,6 +127,7 @@ public class DingDingNotifier extends AbstractStatusChangeNotifier {
         params.put("text", messageText);
         params.put("title", this.title);
         messageJson.put("atMobiles", this.atMobiles);
+        messageJson.put("isAtAll", true);
         messageJson.put("msgtype", this.msgtype);
         messageJson.put(this.msgtype, params);
         HttpHeaders headers = new HttpHeaders();

@@ -43,7 +43,7 @@ yshop
 └── yshop-mall -- 商城业务模块
      └── yshop-upms-biz -- 商城业务处理模块[9202]
      └── yshop-upms-common -- 通用商城业务公共common模块
-└── yshop-tx-manage -- tx-manage分布式事务管理模块[8501]
+    └── yshop-tx-manage -- tx-lcn分布式事务管理模块[8501]
 └── yshop-upms -- 通用用户权限管理模块
      └── yshop-upms-biz -- 通用用户权限管理系统业务处理模块[9201]
      └── yshop-upms-common -- 通用用户权限管理系统公共common模块
