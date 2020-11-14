@@ -102,7 +102,7 @@ yshop
      5. [必需]YshopMallApplication(商城业务模块)
      6. [必需]YshopWeixinApplication(微信业务模块)
      7. [非必需]YshopGenApplication(代码生成模块)
-     8. [非必需]YshopMonitorApplication(springbootAdmin监控模块)
+     8. [非必需]co.yixiang.monitor.YshopMonitorApplication(springbootAdmin监控模块)
      
      [nacos控制台](监控服务器)
      ```
