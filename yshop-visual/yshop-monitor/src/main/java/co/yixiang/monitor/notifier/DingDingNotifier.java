@@ -126,10 +126,12 @@ public class DingDingNotifier extends AbstractStatusChangeNotifier {
         HashMap<String, String> params = new HashMap<>();
         params.put("text", messageText);
         params.put("title", this.title);
-        messageJson.put("atMobiles", this.atMobiles);
-        messageJson.put("isAtAll", true);
+        HashMap<String, Object> paramAt = new HashMap<>();
+        paramAt.put("atMobiles", this.atMobiles);
+        paramAt.put("isAtAll", true);
         messageJson.put("msgtype", this.msgtype);
         messageJson.put(this.msgtype, params);
+        messageJson.put("at", paramAt);
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON_UTF8);
         return new HttpEntity<>(messageJson, headers);
