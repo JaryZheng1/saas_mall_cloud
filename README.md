@@ -1,7 +1,7 @@
 ## 微服务版本
 ## 系统说明
 
-- 基于 Spring Cloud Hoxton 、Spring Boot 2.3.4.RELEASE、SpringSecurity OAuth2 的 RBAC **商城后台权限管理系统**
+- 基于 Spring Cloud Hoxton 、Spring Boot 2.3.4.RELEASE、SpringSecurity OAuth2 的 RBAC **商城系统**
 - 基于数据驱动视图的理念封装 element-ui，即使没有 vue 的使用经验也能快速上手
 - 提供 lambda 、stream api 、webflux 的生产实践
 
@@ -14,7 +14,7 @@
 | Spring Cloud Alibaba   | 2.2.3.RELEASE |
 | Spring Security OAuth2 | 2.3.6.RELEASE |
 | spring-cloud sentinel  | 2.2.3.RELEASE |
-| tx-manage              | 5.0.2.RELEASE |
+| TX-LCN                 | 5.0.2.RELEASE |
 | Mybatis Plus           | 3.3.1         |
 | Vue                    | 全家桶         |
 | Element                |               |
@@ -43,7 +43,7 @@ yshop
 └── yshop-mall -- 商城业务模块
      └── yshop-upms-biz -- 商城业务处理模块[9202]
      └── yshop-upms-common -- 通用商城业务公共common模块
-    └── yshop-tx-manage -- tx-lcn分布式事务管理模块[8501]
+└── yshop-tx-manage -- tx-lcn分布式事务管理模块[8501]
 └── yshop-upms -- 通用用户权限管理模块
      └── yshop-upms-biz -- 通用用户权限管理系统业务处理模块[9201]
      └── yshop-upms-common -- 通用用户权限管理系统公共common模块

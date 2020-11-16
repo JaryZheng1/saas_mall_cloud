@@ -1,4 +1,3 @@
-# Spring
 spring: 
   security:
     user:
@@ -6,6 +5,8 @@ spring:
       password: 123456
   boot:
     admin:
+      client:
+        url: http://localhost:8088
       ui:
         title: yshop服务状态监控
       notify:
