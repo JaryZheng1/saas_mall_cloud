@@ -156,7 +156,7 @@ public class WeixinPayService {
     /**
      * 退款
      * @param orderId orderId
-     * @param refundFee totalFee 单位分
+     * @param refundFee refundFee 单位分
      */
     public void refundOrder(String orderId, Integer refundFee) {
 
