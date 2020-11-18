@@ -1,6 +1,6 @@
 @echo off
 title Sentinel-server
-set ENV_HOME="E:\Sentinel"
+set ENV_HOME="\Sentinel"
 E:
 color 0a
 cd %ENV_HOME%
