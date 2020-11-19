@@ -75,7 +75,7 @@ yshop
 2. 执行创建数据库并执行sql脚本
     + sql/1yshop_schema.sql
     + sql/2yshop_cloud_mall.sql
-    + sql/3yshop_cloud_umps.sql
+    + sql/3yshop_cloud_upms.sql
     + sql/4yshop_cloud_txmanager.sql
     + sql/5yshop_cloud_weixin.sql
     + sql/6yshop_cloud_nacos.sql
