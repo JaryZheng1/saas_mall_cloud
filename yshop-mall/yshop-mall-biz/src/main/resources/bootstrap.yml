@@ -26,4 +26,4 @@ spring:
 
 tx-lcn:
   client:
-    manager-address: 127.0.0.1:8888
+    manager-address: 127.0.0.1:8889
