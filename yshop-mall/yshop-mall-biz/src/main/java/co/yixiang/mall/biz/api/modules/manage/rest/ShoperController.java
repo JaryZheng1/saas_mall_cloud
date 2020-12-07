@@ -10,6 +10,7 @@ package co.yixiang.mall.biz.api.modules.manage.rest;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
+import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.log.annotation.AppLog;
@@ -125,6 +126,7 @@ public class ShoperController {
     /**
      * 快递公司
      */
+    @AnonymousAccess
     @GetMapping("/logistics")
     @ApiOperation(value = "快递公司",notes = "快递公司")
     public ApiResult<Object> express(){

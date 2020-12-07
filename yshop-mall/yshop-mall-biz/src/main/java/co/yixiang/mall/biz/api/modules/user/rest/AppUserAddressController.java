@@ -10,6 +10,7 @@ package co.yixiang.mall.biz.api.modules.user.rest;
 
 import cn.hutool.core.util.NumberUtil;
 import cn.hutool.core.util.StrUtil;
+import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
@@ -54,7 +55,7 @@ public class AppUserAddressController {
     private final YxUserAddressService userAddressService;
     private final YxSystemCityService systemCityService;
 
-
+    @AnonymousAccess
     @Cacheable(cacheNames = ShopConstants.YSHOP_REDIS_CITY_KEY)
     @GetMapping("/city_list")
     @ApiOperation(value = "城市列表",notes = "城市列表")
@@ -82,7 +83,6 @@ public class AppUserAddressController {
     * 添加或修改地址
     */
     @AppLog(value = "添加或修改地址", type = 1)
-
     @PostMapping("/address/edit")
     @ApiOperation(value = "添加或修改地址",notes = "添加或修改地址")
     public ApiResult<Map<String,Object>> addYxUserAddress(@Valid @RequestBody AddressParam param){

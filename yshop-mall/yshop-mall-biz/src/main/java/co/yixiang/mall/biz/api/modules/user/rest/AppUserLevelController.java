@@ -47,7 +47,6 @@ public class AppUserLevelController {
     /**
     * 会员等级列表
     */
-
     @GetMapping("/user/level/grade")
     @ApiOperation(value = "会员等级列表",notes = "会员等级列表")
     public ApiResult<Object> getLevelInfo(){
@@ -58,7 +57,6 @@ public class AppUserLevelController {
     /**
      * 获取等级任务
      */
-
     @GetMapping("/user/level/task/{id}")
     @ApiOperation(value = "获取等级任务",notes = "获取等级任务")
     public ApiResult<Object> getTask(@PathVariable String id){
@@ -72,7 +70,6 @@ public class AppUserLevelController {
     /**
      * 检测用户是否可以成为会员
      */
-
     @GetMapping("/user/level/detection")
     @ApiOperation(value = "检测用户是否可以成为会员",notes = "检测用户是否可以成为会员")
     public ApiResult<Object> detection(){

@@ -95,6 +95,7 @@ public class AppStoreSeckillController {
     /**
      * 秒杀产品时间区间
      */
+    @AnonymousAccess
     @GetMapping("/seckill/index")
     @ApiOperation(value = "秒杀产品时间区间", notes = "秒杀产品时间区间")
     public ApiResult<SeckillConfigVo> getYxStoreSeckillIndex() {

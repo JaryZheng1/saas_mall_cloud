@@ -9,6 +9,7 @@
 package co.yixiang.mall.biz.api.modules.user.rest;
 
 
+import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.enums.BillInfoEnum;
@@ -84,6 +85,7 @@ public class AppUserController {
     /**
      * 获取个人中心菜单
      */
+    @AnonymousAccess
     @GetMapping("/menu/user")
     @ApiOperation(value = "获取个人中心菜单",notes = "获取个人中心菜单")
     public ApiResult<Map<String,Object>> userMenu(){
@@ -98,7 +100,6 @@ public class AppUserController {
      * 订单统计数据
      */
     @AppLog(value = "查看订单统计数据", type = 1)
-
     @GetMapping("/order/data")
     @ApiOperation(value = "订单统计数据",notes = "订单统计数据")
     public ApiResult<UserOrderCountVo> orderData(){
@@ -128,7 +129,6 @@ public class AppUserController {
      * 用户资金统计
      */
     @AppLog(value = "查看用户资金统计", type = 1)
-
     @GetMapping("/user/balance")
     @ApiOperation(value = "用户资金统计",notes = "用户资金统计")
     public ApiResult<Object> userBalance(){
@@ -148,7 +148,6 @@ public class AppUserController {
      * 签到用户信息
      */
     @AppLog(value = "签到用户信息", type = 1)
-
     @PostMapping("/sign/user")
     @ApiOperation(value = "签到用户信息",notes = "签到用户信息")
     public ApiResult<YxUserQueryVo> sign(){
@@ -170,7 +169,6 @@ public class AppUserController {
      * 签到列表
      */
     @AppLog(value = "查看签到列表", type = 1)
-
     @GetMapping("/sign/list")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", value = "页码,默认为1", paramType = "query", dataType = "int"),
@@ -205,7 +203,6 @@ public class AppUserController {
      */
     @AppLog(value = "开始签到", type = 1)
     @NoRepeatSubmit
-
     @PostMapping("/sign/integral")
     @ApiOperation(value = "开始签到",notes = "开始签到")
     public ApiResult<Object> signIntegral(){
@@ -219,7 +216,6 @@ public class AppUserController {
     }
 
     @AppLog(value = "用户修改信息", type = 1)
-
     @PostMapping("/user/edit")
     @ApiOperation(value = "用户修改信息",notes = "用修改信息")
     public ApiResult<Object> edit(@Validated @RequestBody UserEditParam param){

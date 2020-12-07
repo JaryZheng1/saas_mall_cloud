@@ -121,6 +121,7 @@ public class AppStoreBargainController {
     /**
      * 砍价顶部统计
      */
+    @AnonymousAccess
     @PostMapping("/bargain/share")
     @ApiOperation(value = "砍价顶部统计",notes = "砍价顶部统计")
     public ApiResult<TopCountVo> topCount(@Validated @RequestBody BargainShareParam param){
@@ -203,6 +204,7 @@ public class AppStoreBargainController {
     /**
      * 好友帮
      */
+    @AnonymousAccess
     @PostMapping("/bargain/help/list")
     @ApiOperation(value = "好友帮",notes = "好友帮")
     public ApiResult<List<YxStoreBargainUserHelpQueryVo>> helpList(@Validated @RequestBody YxStoreBargainUserHelpQueryParam param){
@@ -215,6 +217,7 @@ public class AppStoreBargainController {
     /**
      * 获取开启砍价用户信息
      */
+    @AnonymousAccess
     @PostMapping("/bargain/start/user")
     @ApiOperation(value = "获取开启砍价用户信息",notes = "获取开启砍价用户信息")
     public ApiResult<Object> startUser(@Validated @RequestBody YxStoreBargainUserQueryParam param){

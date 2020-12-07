@@ -67,7 +67,6 @@ public class AppUserBillController {
      * 推广数据    昨天的佣金   累计提现金额  当前佣金
      */
     @AppLog(value = "查看推广数据", type = 1)
-
     @GetMapping("/commission")
     @ApiOperation(value = "推广数据",notes = "推广数据")
     public ApiResult<Map<String,Object>> commission(){
@@ -91,7 +90,6 @@ public class AppUserBillController {
      * 积分记录
      */
     @AppLog(value = "查看积分记录", type = 1)
-
     @GetMapping("/integral/list")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", value = "页码,默认为1", paramType = "query", dataType = "int"),
@@ -110,7 +108,6 @@ public class AppUserBillController {
      * 分销二维码海报生成
      */
     @AppLog(value = "分销二维码海报生成", type = 1)
-
     @GetMapping("/spread/banner")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "form", value = "来源", paramType = "query", dataType = "string")
@@ -146,7 +143,6 @@ public class AppUserBillController {
      *  推广人统计
      */
     @AppLog(value = "查看推广人统计", type = 1)
-
     @PostMapping("/spread/people")
     @ApiOperation(value = "推广人统计",notes = "推广人统计")
     public ApiResult<Map<String,Object>> spreadPeople(@Valid @RequestBody PromParam param){
@@ -167,7 +163,6 @@ public class AppUserBillController {
      * @return mixed
      */
     @AppLog(value = "查看推广佣金明细", type = 1)
-
     @GetMapping("/spread/commission/{type}")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "page", value = "页码,默认为1", paramType = "query", dataType = "int"),
@@ -191,7 +186,6 @@ public class AppUserBillController {
      * 推广订单
      */
     @AppLog(value = "查看推广订单", type = 1)
-
     @PostMapping("/spread/order")
     @ApiOperation(value = "推广订单",notes = "推广订单")
     public ApiResult<Object> spreadOrder(@RequestBody YxUserBillQueryParam param){

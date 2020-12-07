@@ -60,6 +60,7 @@ public class AuthController {
     /**
      * 小程序登陆接口
      */
+    @AnonymousAccess
     @PostMapping("/wxapp/auth")
     @ApiOperation(value = "小程序登陆", notes = "小程序登陆")
     public ApiResult<YxUser> login(@Validated @RequestBody LoginParam loginParam,
@@ -122,11 +123,12 @@ public class AuthController {
      * 保存用户登录信息远程接口
      * @return
      */
+    @AnonymousAccess
     @PostMapping("/saveLoginOnUser")
     public void saveLoginOnUser(@RequestBody YxUser yxUser,@RequestParam String token, HttpServletRequest request){
         authService.save(yxUser, token, request);
     }
-
+    @AnonymousAccess
     @ApiOperation("H5登录授权")
     @PostMapping(value = "/login")
     public ApiResult<YxUser> login(@RequestBody HLoginParam loginDTO) {
@@ -164,7 +166,7 @@ public class AuthController {
         return ApiResult.ok(yxUser);
     }
 
-
+    @AnonymousAccess
     @PostMapping("/register")
     @ApiOperation(value = "H5/APP注册新用户", notes = "H5/APP注册新用户")
     public ApiResult<String> register(@Validated @RequestBody RegParam param) {
@@ -186,7 +188,7 @@ public class AuthController {
         return ApiResult.ok("","注册成功");
     }
 
-
+    @AnonymousAccess
     @PostMapping("/register/verify")
     @ApiOperation(value = "短信验证码发送", notes = "短信验证码发送")
     public ApiResult<String> verify(@Validated @RequestBody VerityParam param) {
@@ -226,7 +228,7 @@ public class AuthController {
 
 
     }
-
+    @AnonymousAccess
     @ApiOperation(value = "退出登录", notes = "退出登录")
     @PostMapping(value = "/auth/logout")
     public ApiResult<String> logout(HttpServletRequest request) {

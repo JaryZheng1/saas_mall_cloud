@@ -93,7 +93,6 @@ public class AppUserRechargeController {
      * 公众号充值/H5充值
      */
     @AppLog(value = "公众号充值", type = 1)
-
     @PostMapping("/recharge/wechat")
     @ApiOperation(value = "公众号充值/H5充值",notes = "公众号充值/H5充值",response = ApiResult.class)
     public ApiResult<Map<String,Object>> add(@Valid @RequestBody RechargeParam param){

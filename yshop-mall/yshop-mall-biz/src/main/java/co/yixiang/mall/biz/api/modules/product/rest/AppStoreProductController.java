@@ -235,7 +235,6 @@ public class AppStoreProductController {
      */
     @AppLog(value = "取消收藏", type = 1)
     @NoRepeatSubmit
-
     @PostMapping("/collect/del")
     @ApiOperation(value = "取消收藏",notes = "取消收藏")
     public ApiResult<Boolean> collectDel(@Validated @RequestBody YxStoreProductRelationQueryParam param){
