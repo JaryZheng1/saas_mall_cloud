@@ -67,6 +67,7 @@ public class WechatController {
     /**
      * 微信分享配置
      */
+    @AnonymousAccess
     @GetMapping("/share")
     @ApiOperation(value = "微信分享配置",notes = "微信分享配置")
     public ApiResult<Map<String,Object>> share() {
@@ -82,6 +83,7 @@ public class WechatController {
     /**
      * jssdk配置
      */
+    @AnonymousAccess
     @GetMapping("/wechat/config")
     @ApiOperation(value = "jssdk配置",notes = "jssdk配置")
     public ApiResult<Map<String,Object>> jsConfig(HttpServletRequest request) throws WxErrorException {
@@ -105,6 +107,7 @@ public class WechatController {
     /**
      * 微信小程序接口能力配置
      */
+    @AnonymousAccess
     @GetMapping("/wxapp/config")
     @ApiOperation(value = "微信小程序接口能力配置",notes = "微信小程序接口能力配置",produces = "text/plain;charset=utf-8")
     public String wxAppConfig(@RequestParam(value = "signature") String signature,
@@ -172,6 +175,7 @@ public class WechatController {
     /**
      * 微信退款回调
      */
+    @AnonymousAccess
     @ApiOperation(value = "退款回调通知处理",notes = "退款回调通知处理")
     @PostMapping("/notify/refund")
     @LcnTransaction
@@ -207,6 +211,7 @@ public class WechatController {
     /**
      * 微信验证消息
      */
+    @AnonymousAccess
     @GetMapping( value = "/wechat/serve",produces = "text/plain;charset=utf-8")
     @ApiOperation(value = "微信验证消息",notes = "微信验证消息")
     public String authGet(@RequestParam(name = "signature", required = false) String signature,
@@ -229,6 +234,7 @@ public class WechatController {
     /**
      *微信获取消息
      */
+    @AnonymousAccess
     @PostMapping("/wechat/serve")
     @ApiOperation(value = "微信获取消息",notes = "微信获取消息")
     public void post(@RequestBody String requestBody,

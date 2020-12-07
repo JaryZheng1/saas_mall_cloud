@@ -8,6 +8,7 @@
  */
 package co.yixiang.weixin.biz.controller;
 
+import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.weixin.biz.service.YxArticleService;
 import co.yixiang.weixin.common.vo.YxArticleQueryVo;
@@ -41,6 +42,7 @@ public class ArticleController {
     /**
     * 获取文章文章详情
     */
+    @AnonymousAccess
     @GetMapping("/details/{id}")
     @ApiOperation(value = "文章详情",notes = "文章详情")
     public ApiResult<YxArticleQueryVo> getYxArticle(@PathVariable Integer id){
@@ -52,6 +54,7 @@ public class ArticleController {
     /**
      * 文章列表
      */
+    @AnonymousAccess
     @GetMapping("/list")
     @ApiOperation(value = "文章列表",notes = "文章列表")
     public ApiResult<List<YxArticleQueryVo>> getYxArticlePageList(@RequestParam(value = "page",defaultValue = "1") int page,
