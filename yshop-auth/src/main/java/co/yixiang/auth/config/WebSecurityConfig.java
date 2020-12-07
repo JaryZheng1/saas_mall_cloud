@@ -1,14 +1,12 @@
 package co.yixiang.auth.config;
 
 
-import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.security.filter.PhoneLoginAuthenticationFilter;
 import co.yixiang.common.security.provider.PhoneAuthenticationProvider;
 import co.yixiang.common.security.service.PhoneUserDetailService;
 import co.yixiang.common.security.service.UsernameUserDetailService;
 import lombok.SneakyThrows;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
@@ -24,13 +22,6 @@ import org.springframework.security.config.core.GrantedAuthorityDefaults;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.web.method.HandlerMethod;
-import org.springframework.web.servlet.mvc.method.RequestMappingInfo;
-import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
-
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
 
 /**
  * Security 安全认证相关配置
@@ -49,8 +40,6 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter
     private PhoneUserDetailService phoneUserDetailService;
     @Autowired
     private UsernameUserDetailService usernameUserDetailService;
-    @Autowired
-    private ApplicationContext applicationContext;
 
     @Bean
     public PasswordEncoder passwordEncoder()
@@ -77,16 +66,6 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter
     @Override
     protected void configure(HttpSecurity http) throws Exception
     {
-        // 搜寻匿名标记 url： @AnonymousAccess
-        Map<RequestMappingInfo, HandlerMethod> handlerMethodMap = applicationContext.getBean(RequestMappingHandlerMapping.class).getHandlerMethods();
-        Set<String> anonymousUrls = new HashSet<>();
-        for (Map.Entry<RequestMappingInfo, HandlerMethod> infoEntry : handlerMethodMap.entrySet()) {
-            HandlerMethod handlerMethod = infoEntry.getValue();
-            AnonymousAccess anonymousAccess = handlerMethod.getMethodAnnotation(AnonymousAccess.class);
-            if (null != anonymousAccess) {
-                anonymousUrls.addAll(infoEntry.getKey().getPatternsCondition().getPatterns());
-            }
-        }
         http
         .csrf().disable()
         .addFilterBefore(getPhoneLoginAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class)
@@ -101,8 +80,6 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter
                 "/file/**"
                     ).permitAll()
                 .antMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                // 自定义匿名访问所有url放行 ： 允许匿名和带权限以及登录用户访问
-                .antMatchers(anonymousUrls.toArray(new String[0])).permitAll()
         .anyRequest().authenticated();
     }
 
