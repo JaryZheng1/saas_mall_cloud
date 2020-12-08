@@ -14,6 +14,7 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.enums.OrderInfoEnum;
+import co.yixiang.common.core.enums.OrderLogEnum;
 import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.log.annotation.Log;
@@ -24,11 +25,15 @@ import co.yixiang.mall.common.express.ExpressService;
 import co.yixiang.mall.common.express.config.ExpressAutoConfiguration;
 import co.yixiang.mall.common.express.dao.ExpressInfo;
 import co.yixiang.mall.common.order.domain.YxStoreOrder;
+import co.yixiang.mall.common.order.domain.YxStoreOrderStatus;
 import co.yixiang.mall.common.order.dto.OrderCountDto;
 import co.yixiang.mall.common.order.dto.YxStoreOrderDto;
 import co.yixiang.mall.common.order.dto.YxStoreOrderQueryCriteria;
+import co.yixiang.mall.common.order.dto.YxStoreOrderStatusDto;
 import co.yixiang.mall.common.order.param.ExpressParam;
+import co.yixiang.mall.common.order.vo.YxOrderNowOrderStatusDto;
 import com.alibaba.fastjson.JSONArray;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -43,8 +48,11 @@ import org.springframework.web.bind.annotation.*;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.text.ParseException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+
 /**
  * @author hupeng
  * @date 2019-10-14
@@ -117,6 +125,71 @@ public class StoreOrderController {
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_SELECT','YXEXPRESS_SELECT')")
     public ResponseEntity getYxStoreOrders(@PathVariable Long id) {
         return new ResponseEntity<>(yxStoreOrderService.getOrderDetail(id), HttpStatus.OK);
+    }
+
+    @ApiOperation(value = "查询订单当前状态流程")
+    @GetMapping(value = "/getNowOrderStatus/{id}")
+    public ResponseEntity getNowOrderStatus(@PathVariable Long id) {
+        List<String> statusList = new ArrayList<>();
+        statusList.add(OrderLogEnum.CREATE_ORDER.getValue());
+        statusList.add(OrderLogEnum.PAY_ORDER_SUCCESS.getValue());
+        statusList.add(OrderLogEnum.DELIVERY_GOODS.getValue());
+        statusList.add(OrderLogEnum.TAKE_ORDER_DELIVERY.getValue());
+        statusList.add(OrderLogEnum.EVAL_ORDER.getValue());
+        List<YxStoreOrderStatus> orderStatusLogList = yxStoreOrderStatusService.list(new LambdaQueryWrapper<YxStoreOrderStatus>().eq(YxStoreOrderStatus::getOid, id).in(YxStoreOrderStatus::getChangeType, statusList).orderByDesc(YxStoreOrderStatus::getChangeTime));
+        List<YxStoreOrderStatusDto> dtoList = getOrderStatusDto(orderStatusLogList);
+        YxOrderNowOrderStatusDto yxOrderNowOrderStatusDto = new YxOrderNowOrderStatusDto();
+        yxOrderNowOrderStatusDto.setSize(dtoList.size());
+        dtoList.forEach(dto -> {
+            if (OrderLogEnum.CREATE_ORDER.getDesc().equals(dto.getChangeType())) {
+                yxOrderNowOrderStatusDto.setCacheKeyCreateOrder(dto.getChangeTime());
+            }
+            if (OrderLogEnum.PAY_ORDER_SUCCESS.getDesc().equals(dto.getChangeType())) {
+                yxOrderNowOrderStatusDto.setPaySuccess(dto.getChangeTime());
+            }
+            if (OrderLogEnum.DELIVERY_GOODS.getDesc().equals(dto.getChangeType())) {
+                yxOrderNowOrderStatusDto.setDeliveryGoods(dto.getChangeTime());
+            }
+            if (OrderLogEnum.TAKE_ORDER_DELIVERY.getDesc().equals(dto.getChangeType())) {
+                yxOrderNowOrderStatusDto.setUserTakeDelivery(dto.getChangeTime());
+                yxOrderNowOrderStatusDto.setOrderVerific(dto.getChangeTime());
+            }
+            if (OrderLogEnum.EVAL_ORDER.getDesc().equals(dto.getChangeType())) {
+                yxOrderNowOrderStatusDto.setCheckOrderOver(dto.getChangeTime());
+            }
+        });
+
+        statusList = new ArrayList<>();
+        statusList.add(OrderLogEnum.REFUND_ORDER_APPLY.getValue());
+        statusList.add(OrderLogEnum.REFUND_ORDER_SUCCESS.getValue());
+        orderStatusLogList = yxStoreOrderStatusService.list(new LambdaQueryWrapper<YxStoreOrderStatus>().eq(YxStoreOrderStatus::getOid, id).in(YxStoreOrderStatus::getChangeType, statusList).orderByDesc(YxStoreOrderStatus::getChangeTime));
+        dtoList = getOrderStatusDto(orderStatusLogList);
+        dtoList.forEach(dto -> {
+            if (OrderLogEnum.REFUND_ORDER_APPLY.getDesc().equals(dto.getChangeType())) {
+                yxOrderNowOrderStatusDto.setApplyRefund(dto.getChangeTime());
+            }
+            if (OrderLogEnum.REFUND_ORDER_SUCCESS.getDesc().equals(dto.getChangeType())) {
+                yxOrderNowOrderStatusDto.setRefundOrderSuccess(dto.getChangeTime());
+            }
+
+        });
+
+        return new ResponseEntity(yxOrderNowOrderStatusDto, HttpStatus.OK);
+    }
+
+    /**
+     * 获取订单状态信息
+     * @param orderStatusLogList
+     * @return
+     */
+    public List<YxStoreOrderStatusDto> getOrderStatusDto(List<YxStoreOrderStatus> orderStatusLogList) {
+        List<YxStoreOrderStatusDto> dtoList = orderStatusLogList.stream().map(log -> {
+            YxStoreOrderStatusDto dto = generator.convert(log, YxStoreOrderStatusDto.class);
+            dto.setChangeType(OrderLogEnum.getDesc(dto.getChangeType()));
+            dto.setChangeTime(log.getChangeTime());
+            return dto;
+        }).collect(Collectors.toList());
+        return dtoList;
     }
 
 
@@ -199,7 +272,7 @@ public class StoreOrderController {
 
         yxStoreOrderService.saveOrUpdate(resources);
 
-        yxStoreOrderStatusService.create(resources.getId(),"order_edit",
+        yxStoreOrderStatusService.create(resources.getId(),OrderLogEnum.ORDER_EDIT.getValue(),
                 "修改订单价格为：" + resources.getPayPrice());
         return new ResponseEntity(HttpStatus.OK);
     }
