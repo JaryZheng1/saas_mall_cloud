@@ -5,9 +5,9 @@ spring:
     password: 123456
   redis:
     database: 6
-    host: localhost
+    host: 127.0.0.1
     port: 6379
-    password:
+    password:  
     lettuce:
       pool:
         min-idle: 8
@@ -74,12 +74,13 @@ security:
         - /logs/save
         - /file/**
         - /upload
-        - /admin/order/detail
+        - /admin/order/detail/*
         - /order/paySuccess
+        - /article/**
 # 文件存储路径
 file:
-  path: D:\yshop\file\
-  avatar: D:\yshop\avatar\
+  path: /home/yshop/file/
+  avatar: /home/yshop/avatar/
   # 文件大小 /M
   maxSize: 100
   avatarMaxSize: 5
