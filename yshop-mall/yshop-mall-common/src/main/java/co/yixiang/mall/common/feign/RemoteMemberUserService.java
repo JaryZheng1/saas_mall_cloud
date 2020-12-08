@@ -7,7 +7,11 @@ import co.yixiang.mall.common.hystrix.RemoteMemberUserFallbackFactory;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.param.HLoginParam;
 import co.yixiang.mall.common.mall.param.LoginParam;
+import co.yixiang.mall.common.mall.param.RegParam;
+import co.yixiang.mall.common.mall.param.VerityParam;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -18,8 +22,7 @@ import java.util.Map;
  * @author yshop
  */
 @FeignClient(contextId = "remoteMemberUserService", value = ServiceNameConstants.MALL_SERVICE, fallbackFactory = RemoteMemberUserFallbackFactory.class)
-public interface RemoteMemberUserService
-{
+public interface RemoteMemberUserService {
     /**
      * 通过用户名查询用户信息
      *
@@ -32,10 +35,11 @@ public interface RemoteMemberUserService
 
     /**
      * 保存用户登录信息远程接口
+     *
      * @return
      */
     @PostMapping("/api/auth/saveLoginOnUser")
-    void saveLoginOnUser(@RequestBody YxUser yxUser,@RequestParam(value = "token") String token);
+    void saveLoginOnUser(@RequestBody YxUser yxUser, @RequestParam(value = "token") String token);
 
     /**
      * 微信小程序授权登录
@@ -50,9 +54,25 @@ public interface RemoteMemberUserService
     /**
      * 微信公众号授权
      */
-    @GetMapping("/wechat/auth")
+    @GetMapping("/api/auth/wechat/auth")
     ApiResult<YxUser> authLogin(@RequestParam(value = "code") String code,
-                                       @RequestParam(value = "spread") String spread);
+                                @RequestParam(value = "spread") String spread);
+
+    /**
+     * H5/APP注册新用户
+     * @param param
+     * @return
+     */
+    @PostMapping("/api/auth/register")
+    ApiResult<String> register(@RequestBody RegParam param);
+
+    /**
+     * 短信验证码发送
+     * @param param
+     * @return
+     */
+    @PostMapping("/api/auth/register/verify")
+    ApiResult<String> verify(@RequestBody VerityParam param);
 
     /**
      * 通过用户名查询用户信息
@@ -65,6 +85,7 @@ public interface RemoteMemberUserService
 
     /**
      * 根据用户id获取用户信息
+     *
      * @param uid
      * @return
      */
@@ -73,6 +94,7 @@ public interface RemoteMemberUserService
 
     /**
      * 修改用户
+     *
      * @param yxUser
      */
     @PostMapping("/user/updateById")
@@ -80,10 +102,11 @@ public interface RemoteMemberUserService
 
 
     /**
-     *  查询所有用户信息
-     * @return Map<Long,YxUser>
+     * 查询所有用户信息
+     *
+     * @return Map<Long, YxUser>
      */
     @GetMapping(value = "/yxUser/getAllUserMap")
-    Map<Long,YxUser> getAllUserMap();
+    Map<Long, YxUser> getAllUserMap();
 
 }

@@ -1,6 +1,7 @@
 package co.yixiang.auth;
 
 import co.yixiang.common.security.annotation.EnableYxFeignClients;
+import co.yixiang.common.security.annotation.EnableYxResourceServer;
 import com.codingapi.txlcn.tc.config.EnableDistributedTransaction;
 import org.springframework.boot.SpringApplication;
 import org.springframework.cloud.client.SpringCloudApplication;
@@ -12,6 +13,7 @@ import org.springframework.cloud.client.SpringCloudApplication;
  */
 @EnableYxFeignClients
 @SpringCloudApplication
+@EnableYxResourceServer
 @EnableDistributedTransaction
 public class YshopAuthApplication
 {

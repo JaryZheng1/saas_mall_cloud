@@ -6,6 +6,8 @@ import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.param.HLoginParam;
 import co.yixiang.mall.common.mall.param.LoginParam;
+import co.yixiang.mall.common.mall.param.RegParam;
+import co.yixiang.mall.common.mall.param.VerityParam;
 import feign.hystrix.FallbackFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -46,6 +48,16 @@ public class RemoteMemberUserFallbackFactory implements FallbackFactory<RemoteMe
 
             @Override
             public ApiResult<YxUser> authLogin(String code, String spread) {
+                return null;
+            }
+
+            @Override
+            public ApiResult<String> register(RegParam param) {
+                return null;
+            }
+
+            @Override
+            public ApiResult<String> verify(VerityParam param) {
                 return null;
             }
 
