@@ -8,6 +8,7 @@ package co.yixiang.upms.biz.system.controller;
 import cn.hutool.crypto.asymmetric.KeyType;
 import cn.hutool.crypto.asymmetric.RSA;
 import co.yixiang.common.core.api.ApiResult;
+import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.utils.PageUtil;
 import co.yixiang.common.core.utils.YshopConstant;
@@ -159,7 +160,7 @@ public class SysUserController {
     public ResponseEntity<Object> create(@Validated @RequestBody User resources){
         checkLevel(resources);
         // 默认密码 123456
-       resources.setPassword(passwordEncoder.encode("123456"));
+       resources.setPassword(passwordEncoder.encode(ShopConstants.YSHOP_DEFAULT_PWD));
         return new ResponseEntity<>(userService.create(resources), HttpStatus.CREATED);
     }
 

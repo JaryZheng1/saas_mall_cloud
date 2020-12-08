@@ -236,6 +236,4 @@ public interface ShopConstants {
 	 * AES 加密
 	 */
 	String AES = "aes";
-
-
 }

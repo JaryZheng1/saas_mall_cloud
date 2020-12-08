@@ -12,6 +12,7 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.core.enums.SmsTypeEnum;
 import co.yixiang.common.core.utils.ServletUtils;
+import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.common.security.service.RedisClientDetailsService;
 import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.mall.common.mall.domain.YxUser;
@@ -57,11 +58,12 @@ public class AppAuthController {
     private final AuthorizationServerTokenServices tokenServices;
     private final AuthenticationManager authenticationManager;
     private final OAuth2RequestFactory oAuth2RequestFactory;
-
-    public AppAuthController(AuthorizationServerTokenServices tokenServices, AuthenticationManager authenticationManager, OAuth2RequestFactory oAuth2RequestFactory) {
+    private final RedisUtils redisUtil;
+    public AppAuthController(AuthorizationServerTokenServices tokenServices, AuthenticationManager authenticationManager, OAuth2RequestFactory oAuth2RequestFactory,RedisUtils redisUtil) {
         this.tokenServices = tokenServices;
         this.authenticationManager = authenticationManager;
         this.oAuth2RequestFactory = oAuth2RequestFactory;
+        this.redisUtil=redisUtil;
     }
 
     /**
@@ -83,7 +85,7 @@ public class AppAuthController {
         }
 
         //然后根据移动端用户信息账号密码去手动发起oauth2
-        return getMapApiResult(yxUserApiResult);
+        return getMapApiResult(yxUserApiResult,loginParam.getPassword());
 
     }
 
@@ -102,14 +104,23 @@ public class AppAuthController {
         ApiResult<YxUser> yxUserApiResult = remoteMemberUserService.wxappLogin(loginParam);
 
         //然后根据移动端用户信息账号密码去手动发起oauth2
-        return getMapApiResult(yxUserApiResult);
+        return getMapApiResult(yxUserApiResult,ShopConstants.YSHOP_DEFAULT_PWD);
 
     }
     @AnonymousAccess
     @PostMapping("/register")
     public ApiResult<String> register(@Validated @RequestBody RegParam param) {
+        Object codeObj = redisUtil.get("code_" + param.getAccount());
+        if(codeObj == null){
+            return ApiResult.fail("请先获取验证码");
+        }
+        String code = codeObj.toString();
+        if (!StrUtil.equals(code, param.getCaptcha())) {
+            return ApiResult.fail("验证码错误");
+        }
         return remoteMemberUserService.register(param);
     }
+
     @AnonymousAccess
     @PostMapping("/register/verify")
     public ApiResult<String> verify(@Validated @RequestBody VerityParam param) {
@@ -124,11 +135,11 @@ public class AppAuthController {
      * @return
      */
     @LcnTransaction
-    private ApiResult<Map<String, Object>> getMapApiResult(ApiResult<YxUser> yxUserApiResult) {
+    private ApiResult<Map<String, Object>> getMapApiResult(ApiResult<YxUser> yxUserApiResult,String password) {
         if (yxUserApiResult.getStatus() != 200) {
             throw new YshopException(yxUserApiResult.getMsg());
         }
-        OAuth2AccessToken auth2AccessToken = this.getOauth2AccessToken(yxUserApiResult.getData().getUsername(), "123456");
+        OAuth2AccessToken auth2AccessToken = this.getOauth2AccessToken(yxUserApiResult.getData().getUsername(), password);
         Map<String, Object> map = new LinkedHashMap<>(2);
         //保存在线用户信息
         remoteMemberUserService.saveLoginOnUser(yxUserApiResult.getData(), auth2AccessToken.getValue());
@@ -155,7 +166,7 @@ public class AppAuthController {
         ApiResult<YxUser> yxUserApiResult = remoteMemberUserService.authLogin(code, spread);
 
         //然后根据移动端用户信息账号密码去手动发起oauth2
-        return getMapApiResult(yxUserApiResult);
+        return getMapApiResult(yxUserApiResult,ShopConstants.YSHOP_DEFAULT_PWD);
 
     }
 

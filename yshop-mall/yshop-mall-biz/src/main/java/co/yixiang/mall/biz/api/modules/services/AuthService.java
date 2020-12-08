@@ -110,7 +110,7 @@ public class AuthService {
                         .avatar(wxMpUser.getAvatarUrl())
                         .addIp(ip)
                         .lastIp(ip)
-                        .password(passwordEncoder.encode("123456"))
+                        .password(passwordEncoder.encode(ShopConstants.YSHOP_DEFAULT_PWD))
                         .userType(AppFromEnum.ROUNTINE.getValue())
                         .build();
 
@@ -191,7 +191,7 @@ public class AuthService {
                         .username(openid)
                         .nickname(nickname)
                         .avatar(wxMpUser.getHeadImgUrl())
-                        .password(passwordEncoder.encode("123456"))
+                        .password(passwordEncoder.encode(ShopConstants.YSHOP_DEFAULT_PWD))
                         .addIp(ip)
                         .lastIp(ip)
                         .userType(AppFromEnum.WECHAT.getValue())
@@ -258,7 +258,7 @@ public class AuthService {
         YxUser user = YxUser.builder()
                 .username(account)
                 .nickname(account)
-                .password(SecureUtil.md5(param.getPassword()))
+                .password(passwordEncoder.encode(param.getPassword()))
                 .phone(account)
                 .avatar(ShopConstants.YSHOP_DEFAULT_AVATAR)
                 .addIp(ip)

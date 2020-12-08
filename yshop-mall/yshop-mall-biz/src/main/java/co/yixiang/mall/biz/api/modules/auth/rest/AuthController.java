@@ -136,7 +136,7 @@ public class AuthController {
                 .eq(YxUser::getUsername, loginDTO.getUsername()), false);
 
 
-        System.out.println("aaaa:"+SecurityUtils.encryptPassword(loginDTO.getPassword()));
+        //System.out.println("aaaa:"+SecurityUtils.encryptPassword(loginDTO.getPassword()));
 
         //.eq(YxUser::getPassword, SecurityUtils.encryptPassword(loginDTO.getPassword())),false);
 
@@ -170,14 +170,6 @@ public class AuthController {
     @PostMapping("/register")
     @ApiOperation(value = "H5/APP注册新用户", notes = "H5/APP注册新用户")
     public ApiResult<String> register(@Validated @RequestBody RegParam param) {
-        Object codeObj = redisUtil.get("code_" + param.getAccount());
-        if(codeObj == null){
-            return ApiResult.fail("请先获取验证码");
-        }
-        String code = codeObj.toString();
-        if (!StrUtil.equals(code, param.getCaptcha())) {
-            return ApiResult.fail("验证码错误");
-        }
         YxUser yxUser = userService.getOne(Wrappers.<YxUser>lambdaQuery()
                 .eq(YxUser::getPhone,param.getAccount()),false);
         if (ObjectUtil.isNotNull(yxUser)) {
