@@ -262,7 +262,7 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
         Page<YxStoreProduct> pageModel = new Page<>(productQueryParam.getPage(),
                 productQueryParam.getLimit());
 
-        IPage<YxStoreProduct> pageList = storeProductMapper.selectPage(pageModel, wrapper);
+        IPage<YxStoreProduct> pageList = storeProductMapper.selectPages(pageModel, wrapper);
 
         //处理虚拟销量
         for (YxStoreProduct vo: pageList.getRecords()) {
