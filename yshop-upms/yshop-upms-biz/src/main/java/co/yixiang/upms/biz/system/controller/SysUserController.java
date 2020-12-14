@@ -135,7 +135,7 @@ public class SysUserController {
     @GetMapping(value = "/getInfo")
     public ResponseEntity<Object> getUserInfo(){
         JwtUser jwtUser = SecurityUtils.getLoginUser();
-        return new ResponseEntity<>(userService.getById(jwtUser.getId()),HttpStatus.OK);
+        return new ResponseEntity<>(jwtUser,HttpStatus.OK);
     }
 
     /**
