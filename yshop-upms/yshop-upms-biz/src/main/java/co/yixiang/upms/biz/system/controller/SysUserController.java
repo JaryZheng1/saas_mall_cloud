@@ -7,6 +7,7 @@ package co.yixiang.upms.biz.system.controller;
 
 import cn.hutool.crypto.asymmetric.KeyType;
 import cn.hutool.crypto.asymmetric.RSA;
+import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.exception.BadRequestException;
@@ -58,7 +59,7 @@ import java.util.stream.Collectors;
 @RequestMapping("/user")
 public class SysUserController {
 
-    @Value("${rsa.private_key:11111}")
+    @Value("${rsa.private_key}")
     private String privateKey;
     private final PasswordEncoder passwordEncoder;
     private final UserService userService;
@@ -224,6 +225,7 @@ public class SysUserController {
 
     @ApiOperation("修改头像")
     @PostMapping(value = "/updateAvatar")
+    @AnonymousAccess
     public ResponseEntity<Object> updateAvatar(@RequestParam MultipartFile file){
         userService.updateAvatar(file);
         return new ResponseEntity<>(HttpStatus.OK);

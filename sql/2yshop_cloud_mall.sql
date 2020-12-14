@@ -1,17 +1,17 @@
 /*
  Navicat Premium Data Transfer
 
- Source Server         : xinxin
+ Source Server         : 本地
  Source Server Type    : MySQL
  Source Server Version : 50729
- Source Host           : 182.92.215.81:3306
- Source Schema         : yshopb2c
+ Source Host           : localhost:3306
+ Source Schema         : yshop_cloud_mall
 
  Target Server Type    : MySQL
  Target Server Version : 50729
  File Encoding         : 65001
 
- Date: 15/09/2020 21:20:18
+ Date: 14/12/2020 19:54:57
 */
 
 SET NAMES utf8mb4;
@@ -613,7 +613,6 @@ CREATE TABLE `yx_store_coupon_issue_user`  (
 -- ----------------------------
 -- Records of yx_store_coupon_issue_user
 -- ----------------------------
-INSERT INTO `yx_store_coupon_issue_user` VALUES (5, 43, 6, '2020-09-12 18:08:26', NULL, 0);
 
 -- ----------------------------
 -- Table structure for yx_store_coupon_user
@@ -646,7 +645,6 @@ CREATE TABLE `yx_store_coupon_user`  (
 -- ----------------------------
 -- Records of yx_store_coupon_user
 -- ----------------------------
-INSERT INTO `yx_store_coupon_user` VALUES (5, 7, 43, '多规格商品券', 1.00, 5.00, '2020-09-12 18:08:26', '2020-09-12 18:11:05', '2020-12-21 18:08:26', '2020-09-12 18:11:05', 'get', 1, 0, 0);
 
 -- ----------------------------
 -- Table structure for yx_store_order
@@ -991,58 +989,6 @@ CREATE TABLE `yx_store_product_relation`  (
 -- ----------------------------
 -- Records of yx_store_product_relation
 -- ----------------------------
-INSERT INTO `yx_store_product_relation` VALUES (68, 42, 4, 'foot', NULL, '2020-09-14 10:50:34', '2020-09-14 10:50:34', 0);
-INSERT INTO `yx_store_product_relation` VALUES (69, 42, 6, 'foot', NULL, '2020-09-14 10:59:09', '2020-09-14 10:59:09', 0);
-INSERT INTO `yx_store_product_relation` VALUES (70, 42, 2, 'foot', NULL, '2020-09-12 23:44:09', '2020-09-12 23:44:09', 0);
-INSERT INTO `yx_store_product_relation` VALUES (71, 42, 3, 'foot', NULL, '2020-09-14 11:00:25', '2020-09-14 11:00:25', 0);
-INSERT INTO `yx_store_product_relation` VALUES (72, 43, 8, 'foot', NULL, '2020-09-12 18:18:02', '2020-09-12 18:18:02', 0);
-INSERT INTO `yx_store_product_relation` VALUES (73, 43, 7, 'foot', NULL, '2020-09-12 18:10:23', '2020-09-12 18:10:23', 0);
-INSERT INTO `yx_store_product_relation` VALUES (74, 43, 8, 'collect', NULL, '2020-09-12 18:03:09', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (75, 45, 6, 'foot', NULL, '2020-09-12 18:44:31', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (76, 40, 6, 'foot', NULL, '2020-09-14 10:11:52', '2020-09-14 10:11:52', 0);
-INSERT INTO `yx_store_product_relation` VALUES (77, 40, 2, 'foot', NULL, '2020-09-12 19:10:19', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (78, 47, 6, 'foot', NULL, '2020-09-12 19:22:39', '2020-09-12 19:22:39', 0);
-INSERT INTO `yx_store_product_relation` VALUES (79, 40, 3, 'foot', NULL, '2020-09-12 19:23:41', '2020-09-12 19:23:41', 0);
-INSERT INTO `yx_store_product_relation` VALUES (80, 53, 6, 'foot', NULL, '2020-09-13 20:01:46', '2020-09-13 20:01:46', 0);
-INSERT INTO `yx_store_product_relation` VALUES (81, 53, 8, 'foot', NULL, '2020-09-13 03:54:23', '2020-09-13 03:54:23', 0);
-INSERT INTO `yx_store_product_relation` VALUES (82, 53, 4, 'foot', NULL, '2020-09-13 02:17:59', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (83, 53, 5, 'foot', NULL, '2020-09-13 02:29:13', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (84, 44, 8, 'foot', NULL, '2020-09-13 10:14:08', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (85, 40, 8, 'foot', NULL, '2020-09-13 15:01:42', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (86, 40, 5, 'foot', NULL, '2020-09-13 16:02:33', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (87, 44, 6, 'foot', NULL, '2020-09-13 22:19:37', '2020-09-13 22:19:37', 0);
-INSERT INTO `yx_store_product_relation` VALUES (88, 54, 6, 'foot', NULL, '2020-09-13 22:28:03', '2020-09-13 22:28:03', 0);
-INSERT INTO `yx_store_product_relation` VALUES (89, 55, 6, 'foot', NULL, '2020-09-14 11:30:00', '2020-09-14 11:30:00', 0);
-INSERT INTO `yx_store_product_relation` VALUES (90, 55, 8, 'foot', NULL, '2020-09-13 20:56:32', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (91, 50, 3, 'foot', NULL, '2020-09-13 22:13:16', '2020-09-13 22:13:16', 0);
-INSERT INTO `yx_store_product_relation` VALUES (92, 50, 2, 'foot', NULL, '2020-09-13 22:13:18', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (93, 45, 8, 'foot', NULL, '2020-09-13 23:04:25', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (94, 57, 8, 'foot', NULL, '2020-09-13 23:06:41', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (95, 45, 5, 'foot', NULL, '2020-09-13 23:09:44', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (96, 49, 5, 'foot', NULL, '2020-09-14 00:02:36', '2020-09-14 00:02:36', 0);
-INSERT INTO `yx_store_product_relation` VALUES (97, 45, 2, 'foot', NULL, '2020-09-13 23:28:44', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (98, 61, 8, 'foot', NULL, '2020-09-14 09:08:56', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (99, 62, 8, 'foot', NULL, '2020-09-14 09:09:30', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (100, 63, 8, 'foot', NULL, '2020-09-14 09:11:37', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (101, 61, 2, 'foot', NULL, '2020-09-14 10:01:41', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (102, 42, 1, 'foot', NULL, '2020-09-14 10:18:02', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (103, 59, 2, 'foot', NULL, '2020-09-14 11:20:11', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (104, 49, 6, 'foot', NULL, '2020-09-14 11:29:06', '2020-09-14 11:29:06', 0);
-INSERT INTO `yx_store_product_relation` VALUES (105, 54, 8, 'foot', NULL, '2020-09-14 11:30:00', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (106, 67, 2, 'foot', NULL, '2020-09-14 11:49:46', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (107, 69, 2, 'foot', NULL, '2020-09-14 11:52:59', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (108, 71, 6, 'foot', NULL, '2020-09-14 12:51:59', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (109, 71, 5, 'foot', NULL, '2020-09-14 13:16:42', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (110, 59, 4, 'foot', NULL, '2020-09-14 13:43:15', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (111, 73, 6, 'foot', NULL, '2020-09-14 14:00:08', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (112, 75, 2, 'foot', NULL, '2020-09-14 17:24:37', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (113, 75, 4, 'foot', NULL, '2020-09-14 17:24:58', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (114, 75, 5, 'foot', NULL, '2020-09-14 17:25:18', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (115, 75, 6, 'foot', NULL, '2020-09-14 17:26:11', NULL, 0);
-INSERT INTO `yx_store_product_relation` VALUES (116, 58, 5, 'foot', NULL, '2020-09-14 19:10:29', '2020-09-14 19:10:29', 0);
-INSERT INTO `yx_store_product_relation` VALUES (117, 76, 6, 'foot', NULL, '2020-09-14 22:58:17', '2020-09-14 22:58:17', 0);
-INSERT INTO `yx_store_product_relation` VALUES (118, 54, 3, 'foot', NULL, '2020-09-14 22:34:46', '2020-09-14 22:34:46', 0);
-INSERT INTO `yx_store_product_relation` VALUES (119, 54, 2, 'foot', NULL, '2020-09-14 22:34:51', NULL, 0);
 
 -- ----------------------------
 -- Table structure for yx_store_product_reply

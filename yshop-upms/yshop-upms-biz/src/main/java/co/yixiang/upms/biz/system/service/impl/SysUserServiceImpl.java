@@ -12,21 +12,25 @@ import cn.hutool.core.date.DateUtil;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.exception.EntityExistException;
 import co.yixiang.common.core.utils.FileUtil;
+import co.yixiang.common.core.utils.StringUtils;
 import co.yixiang.common.core.utils.ValidationUtil;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.security.utils.SecurityUtils;
 import co.yixiang.upms.biz.system.mapper.RoleMapper;
 import co.yixiang.upms.biz.system.mapper.SysUserMapper;
 import co.yixiang.upms.biz.system.service.*;
 import co.yixiang.upms.common.system.domain.Role;
 import co.yixiang.upms.common.system.domain.User;
+import co.yixiang.upms.common.system.domain.UserAvatar;
 import co.yixiang.upms.common.system.domain.UsersRoles;
 import co.yixiang.upms.common.system.dto.UserDto;
 import co.yixiang.upms.common.system.dto.UserQueryCriteria;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.github.pagehelper.PageInfo;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -34,6 +38,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.http.HttpServletResponse;
+import java.io.File;
 import java.io.IOException;
 import java.util.*;
 
@@ -52,8 +57,8 @@ import java.util.*;
 @Transactional(propagation = Propagation.SUPPORTS, readOnly = true, rollbackFor = Exception.class)
 public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, User> implements UserService {
 
-//    @Value("${file.avatar}")
-//    private String avatar;
+    @Value("${file.avatar}")
+    private String avatar;
 
     private final IGenerator generator;
     private final SysUserMapper userMapper;
@@ -158,27 +163,27 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, User> imp
      */
     @Override
     public void updateAvatar(MultipartFile multipartFile) {
-//        User user = this.getOne(new LambdaQueryWrapper<User>()
-//                .eq(User::getUsername, SecurityUtils.getUsername()));
-//        UserAvatar userAvatar =  userAvatarService.getOne(new LambdaQueryWrapper<UserAvatar>()
-//                .eq(UserAvatar::getId,user.getAvatarId()));
-//        String oldPath = "";
-//        if(userAvatar != null){
-//            oldPath = userAvatar.getPath();
-//        } else {
-//            userAvatar = new UserAvatar();
-//        }
-//        File file = FileUtil.upload(multipartFile, avatar);
-//        assert file != null;
-//        userAvatar.setRealName(file.getName());
-//        userAvatar.setPath(file.getPath());
-//        userAvatar.setSize(FileUtil.getSize(multipartFile.getSize()));
-//        userAvatarService.saveOrUpdate(userAvatar);
-//        user.setAvatarId(userAvatar.getId());
-//        this.saveOrUpdate(user);
-//        if(StringUtils.isNotBlank(oldPath)){
-//            FileUtil.del(oldPath);
-//        }
+        User user = this.getOne(new LambdaQueryWrapper<User>()
+                .eq(User::getUsername, SecurityUtils.getUsername()));
+        UserAvatar userAvatar =  userAvatarService.getOne(new LambdaQueryWrapper<UserAvatar>()
+                .eq(UserAvatar::getId,user.getAvatarId()));
+        String oldPath = "";
+        if(userAvatar != null){
+            oldPath = userAvatar.getPath();
+        } else {
+            userAvatar = new UserAvatar();
+        }
+        File file = FileUtil.upload(multipartFile, avatar);
+        assert file != null;
+        userAvatar.setRealName(file.getName());
+        userAvatar.setPath(file.getPath());
+        userAvatar.setSize(FileUtil.getSize(multipartFile.getSize()));
+        userAvatarService.saveOrUpdate(userAvatar);
+        user.setAvatarId(userAvatar.getId());
+        this.saveOrUpdate(user);
+        if(StringUtils.isNotBlank(oldPath)){
+            FileUtil.del(oldPath);
+        }
 
     }
 
