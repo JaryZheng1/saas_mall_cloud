@@ -19,6 +19,7 @@ import lombok.Setter;
 
 import javax.validation.constraints.NotBlank;
 import java.sql.Timestamp;
+import java.util.Date;
 import java.util.Objects;
 import java.util.Set;
 
@@ -87,7 +88,7 @@ public class User extends BaseDomain {
 
 
     /** 最后修改密码的日期 */
-    private Timestamp lastPasswordResetTime;
+    private Date lastPasswordResetTime;
 
 
     /** 昵称 */

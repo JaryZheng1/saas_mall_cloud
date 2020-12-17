@@ -14,6 +14,7 @@ import lombok.Data;
 
 import java.io.Serializable;
 import java.sql.Timestamp;
+import java.util.Date;
 import java.util.Set;
 
 /**
@@ -44,8 +45,7 @@ public class UserDto implements Serializable {
     //@JsonIgnore
     private String password;
 
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private Timestamp lastPasswordResetTime;
+    private Date lastPasswordResetTime;
 
     @ApiModelProperty(hidden = true)
     private Set<RoleSmallDto> roles;
@@ -57,6 +57,5 @@ public class UserDto implements Serializable {
 
     private Long deptId;
 
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private Timestamp createTime;
+    private Date createTime;
 }

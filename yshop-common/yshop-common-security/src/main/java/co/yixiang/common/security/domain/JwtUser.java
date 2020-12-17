@@ -52,7 +52,7 @@ public class JwtUser implements UserDetails {
     private final Collection<SimpleGrantedAuthority> authorities;
     private final boolean enabled;
 
-    private Timestamp createTime;
+    private Date createTime;
 
     @JsonIgnore
     private final Date lastPasswordResetDate;
