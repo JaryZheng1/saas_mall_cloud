@@ -14,6 +14,7 @@ import cn.binarywang.wx.miniapp.bean.WxMaPhoneNumberInfo;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
+import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.log.annotation.AppLog;
 import co.yixiang.common.redis.utils.RedisUtils;
@@ -96,17 +97,13 @@ public class WxMaUserController {
         WxMaService wxMaService = WxMaConfiguration.getWxMaService();
         String phone = "";
         try {
-            WxMaJscode2SessionResult session = wxMaService.getUserService()
-                    .getSessionInfo(param.getCode());
-
-            // 解密
-            WxMaPhoneNumberInfo phoneNoInfo = wxMaService.getUserService()
-                    .getPhoneNoInfo(session.getSessionKey(), param.getEncryptedData(), param.getIv());
-
+            String sessionKey = redisUtils.get(ShopConstants.YSHOP_MINI_SESSION_KET+ user.getWxProfile().getRoutineOpenid()).toString();
+            WxMaPhoneNumberInfo  phoneNoInfo = wxMaService.getUserService()
+                    .getPhoneNoInfo(sessionKey, param.getEncryptedData(), param.getIv());
             phone = phoneNoInfo.getPhoneNumber();
             user.setPhone(phone);
             userService.updateById(user);
-        } catch (WxErrorException e) {
+        } catch (Exception e) {
             e.printStackTrace();
             throw new YshopException("绑定失败");
         }

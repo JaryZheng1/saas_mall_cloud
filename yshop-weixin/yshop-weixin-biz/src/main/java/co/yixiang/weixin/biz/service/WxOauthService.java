@@ -3,6 +3,8 @@ package co.yixiang.weixin.biz.service;
 import cn.binarywang.wx.miniapp.api.WxMaService;
 import cn.binarywang.wx.miniapp.bean.WxMaJscode2SessionResult;
 import cn.binarywang.wx.miniapp.bean.WxMaUserInfo;
+import co.yixiang.common.core.constant.ShopConstants;
+import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.common.mall.param.LoginParam;
 import co.yixiang.weixin.biz.config.WxMaConfiguration;
 import co.yixiang.weixin.biz.config.WxMpConfiguration;
@@ -10,11 +12,14 @@ import me.chanjar.weixin.common.error.WxErrorException;
 import me.chanjar.weixin.mp.api.WxMpService;
 import me.chanjar.weixin.mp.bean.result.WxMpOAuth2AccessToken;
 import me.chanjar.weixin.mp.bean.result.WxMpUser;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
 public class WxOauthService {
 
+    @Autowired
+    private RedisUtils redisUtils;
     /**
      * 小程序登录
      * @param loginParam
@@ -35,6 +40,7 @@ public class WxOauthService {
         WxMaUserInfo wxMpUser = wxMaService.getUserService()
                 .getUserInfo(session.getSessionKey(), encryptedData, iv);
 
+        redisUtils.set(ShopConstants.YSHOP_MINI_SESSION_KET + wxMpUser.getOpenId(), session.getSessionKey());
         return wxMpUser;
     }
 

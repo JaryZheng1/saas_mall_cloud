@@ -15,9 +15,6 @@ import javax.validation.constraints.NotBlank;
 @Setter
 public class LoginParam {
 
-    @NotBlank(message = "code参数缺失")
-    private String code;
-
     private String spread;
 
     private String encryptedData;
