@@ -5,7 +5,7 @@ import cn.binarywang.wx.miniapp.bean.WxMaJscode2SessionResult;
 import cn.binarywang.wx.miniapp.bean.WxMaUserInfo;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.redis.utils.RedisUtils;
-import co.yixiang.mall.common.mall.param.LoginParam;
+import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import co.yixiang.weixin.biz.config.WxMaConfiguration;
 import co.yixiang.weixin.biz.config.WxMpConfiguration;
 import me.chanjar.weixin.common.error.WxErrorException;

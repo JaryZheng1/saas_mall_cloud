@@ -68,6 +68,10 @@
             <groupId>com.codingapi.txlcn</groupId>
             <artifactId>txlcn-txmsg-netty</artifactId>
         </dependency>
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-weixin-common</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

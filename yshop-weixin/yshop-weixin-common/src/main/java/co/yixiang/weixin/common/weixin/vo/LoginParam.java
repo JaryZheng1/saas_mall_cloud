@@ -3,9 +3,6 @@ package co.yixiang.weixin.common.weixin.vo;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.validation.constraints.NotBlank;
-
-
 /**
  * @ClassName 登陆LoginDTO
  * @Author hupeng <610796224@qq.com>
@@ -14,6 +11,8 @@ import javax.validation.constraints.NotBlank;
 @Getter
 @Setter
 public class LoginParam {
+
+    private String code;
 
     private String spread;
 

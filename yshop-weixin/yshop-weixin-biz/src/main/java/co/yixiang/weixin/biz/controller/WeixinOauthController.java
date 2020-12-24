@@ -1,7 +1,7 @@
 package co.yixiang.weixin.biz.controller;
 
 import cn.binarywang.wx.miniapp.bean.WxMaUserInfo;
-import co.yixiang.mall.common.mall.param.LoginParam;
+import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import co.yixiang.weixin.biz.service.WxOauthService;
 import me.chanjar.weixin.mp.bean.result.WxMpUser;
 import org.springframework.beans.factory.annotation.Autowired;

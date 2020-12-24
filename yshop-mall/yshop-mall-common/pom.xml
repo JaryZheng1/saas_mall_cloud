@@ -22,6 +22,10 @@
             <groupId>co.yixiang</groupId>
             <artifactId>yshop-common-redis</artifactId>
         </dependency>
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-weixin-common</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

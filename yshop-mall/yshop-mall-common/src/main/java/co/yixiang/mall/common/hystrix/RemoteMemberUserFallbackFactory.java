@@ -5,7 +5,7 @@ import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.param.HLoginParam;
-import co.yixiang.mall.common.mall.param.LoginParam;
+import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import co.yixiang.mall.common.mall.param.RegParam;
 import co.yixiang.mall.common.mall.param.VerityParam;
 import feign.hystrix.FallbackFactory;
