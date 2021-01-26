@@ -1,3 +1,4 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
   co.yixiang.mall.common.hystrix.RemoteMemberUserFallbackFactory,\
-  co.yixiang.mall.common.hystrix.RemoteOrderFallbackFactory
+  co.yixiang.mall.common.hystrix.RemoteOrderFallbackFactory,\
+  co.yixiang.mall.common.express.config.ExpressAutoConfiguration
