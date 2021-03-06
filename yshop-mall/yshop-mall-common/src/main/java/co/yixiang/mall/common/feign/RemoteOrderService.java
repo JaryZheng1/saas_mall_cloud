@@ -68,4 +68,12 @@ public interface RemoteOrderService {
      */
     @PostMapping("/order/updateById")
     void updateById(@RequestBody YxStoreOrder storeOrder);
+
+
+    /**
+     * 退款扣库存
+     * @param orderId
+     */
+    @GetMapping("/order/retrunStock")
+    void retrunStock(@RequestParam(value = "orderId")String orderId);
 }

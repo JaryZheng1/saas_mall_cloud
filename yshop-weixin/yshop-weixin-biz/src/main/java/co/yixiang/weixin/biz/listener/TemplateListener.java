@@ -9,10 +9,14 @@
 package co.yixiang.weixin.biz.listener;
 
 
+import cn.hutool.core.util.StrUtil;
+import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.enums.PayTypeEnum;
 import co.yixiang.common.core.event.TemplateBean;
 import co.yixiang.common.core.event.TemplateEvent;
 import co.yixiang.common.core.event.TemplateListenEnum;
+import co.yixiang.mall.common.customer.domain.YxStoreCustomer;
+import co.yixiang.mall.common.feign.RemoteCustomerService;
 import co.yixiang.weixin.biz.service.WeiXinSubscribeService;
 import co.yixiang.weixin.biz.service.WeixinPayService;
 import co.yixiang.weixin.biz.service.WeixinTemplateService;
@@ -24,6 +28,7 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  * @author hupeng
@@ -39,6 +44,9 @@ public class TemplateListener implements SmartApplicationListener {
 	private WeixinPayService weixinPayService;
 	@Autowired
 	private WeiXinSubscribeService weiXinSubscribeService;
+
+	@Autowired
+	private RemoteCustomerService remoteCustomerService;
 
 	@Override
 	public boolean supportsEventType(Class<? extends ApplicationEvent> aClass) {
@@ -59,6 +67,20 @@ public class TemplateListener implements SmartApplicationListener {
 						,templateBean.getPrice(),templateBean.getUid());
 				weiXinSubscribeService.paySuccessNotice(templateBean.getOrderId()
 						,templateBean.getPrice(),templateBean.getUid());
+				/**************给客服发送消息**************/
+				try {
+					ApiResult<List<YxStoreCustomer>> customers = remoteCustomerService.getCustomers();
+					if(customers.getData().size()>0){
+						customers.getData().forEach(msg -> {
+							if (StrUtil.isNotBlank(msg.getOpenId())) {
+								weixinTemplateService.paySuccessNoticeToKefu(templateBean.getOrderId()
+										, templateBean.getPrice(), msg.getOpenId());
+							}
+						});
+					}
+				} catch (Exception e) {
+					log.error("消息发送失败:{}", e);
+				}
 				break;
 			case TYPE_2:
 				//处理退款与消息
@@ -68,8 +90,8 @@ public class TemplateListener implements SmartApplicationListener {
 					weixinPayService.refundOrder(templateBean.getOrderId(),payPrice);
 				}
 
-				weixinTemplateService.refundSuccessNotice(templateBean.getOrderId(),templateBean.getPrice(),
-						templateBean.getUid(),templateBean.getTime());
+				weixinTemplateService.refundSuccessNotice("您的订单退款申请被通过，钱款将很快还至您的支付账户。",templateBean.getOrderId(), templateBean.getPrice(),
+						templateBean.getUid(), templateBean.getTime());
 				break;
 			case TYPE_3:
 				weixinTemplateService.deliverySuccessNotice(templateBean.getOrderId(),templateBean.getDeliveryName(),
@@ -78,6 +100,25 @@ public class TemplateListener implements SmartApplicationListener {
 			case TYPE_4:
 				weixinTemplateService.rechargeSuccessNotice(templateBean.getTime(),templateBean.getPrice(),
 						templateBean.getUid());
+				break;
+
+			case TYPE_9:
+				weixinTemplateService.refundSuccessNotice("您的订单退款申请已提交,等待审核。",templateBean.getOrderId(), templateBean.getPrice(),
+						templateBean.getUid(), templateBean.getTime());
+				/**************给客服发送消息**************/
+				try {
+					ApiResult<List<YxStoreCustomer>> customers = remoteCustomerService.getCustomers();
+					if(customers.getData().size()>0){
+						customers.getData().forEach(msg -> {
+							if (StrUtil.isNotBlank(msg.getOpenId())) {
+								weixinTemplateService.refundSuccessNoticeToKefu("尊敬的客服,您有新的退款申请待处理!",templateBean.getOrderId()
+										, templateBean.getPrice(), msg.getOpenId(), templateBean.getTime());
+							}
+						});
+					}
+				} catch (Exception e) {
+					log.error("消息发送失败:{}", e);
+				}
 				break;
 			default:
 				//todo

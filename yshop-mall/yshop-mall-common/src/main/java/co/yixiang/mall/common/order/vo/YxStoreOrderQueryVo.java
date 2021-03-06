@@ -1,11 +1,11 @@
 package co.yixiang.mall.common.order.vo;
 
-
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.mall.common.cart.vo.YxStoreCartQueryVo;
 import co.yixiang.mall.common.order.dto.StatusDto;
 import co.yixiang.mall.common.product.vo.YxSystemStoreQueryVo;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -70,6 +70,9 @@ public class YxStoreOrderQueryVo implements Serializable {
 
     @ApiModelProperty(value = "实际支付金额")
     private BigDecimal payPrice;
+
+    @ApiModelProperty(value = "实际支付积分")
+    private BigDecimal payIntegral;
 
     @ApiModelProperty(value = "支付邮费")
     private BigDecimal payPostage;

@@ -6,6 +6,7 @@
 package co.yixiang.mall.common.express;
 
 import cn.hutool.http.HttpUtil;
+import co.yixiang.common.core.enums.ShipperCodeEnum;
 import co.yixiang.mall.common.express.config.ExpressProperties;
 import co.yixiang.mall.common.express.dao.ExpressInfo;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -61,9 +62,9 @@ public class ExpressService implements Serializable {
      * @param ShipperCode
      * @return
      */
-    public ExpressInfo getExpressInfo(String OrderCode, String ShipperCode, String LogisticCode) {
+    public ExpressInfo getExpressInfo(String OrderCode,String ShipperCode, String LogisticCode,String lastFourNumber) {
         try {
-            String result = getOrderTracesByJson(OrderCode,ShipperCode, LogisticCode);
+            String result = getOrderTracesByJson(OrderCode,ShipperCode, LogisticCode,lastFourNumber);
             ObjectMapper objMap = new ObjectMapper();
             ExpressInfo ei = objMap.readValue(result, ExpressInfo.class);
             ei.setShipperName(getVendorName(ShipperCode));
@@ -74,18 +75,23 @@ public class ExpressService implements Serializable {
 
         return null;
     }
-
     /**
      * Json方式 查询订单物流轨迹
      *
      * @throws Exception
      */
-    private String getOrderTracesByJson(String OrderCode,String ShipperCode, String LogisticCode) throws Exception {
+    private String getOrderTracesByJson(String OrderCode,String ShipperCode, String LogisticCode,String lastFourNumber) throws Exception {
         if (!properties.isEnable()) {
             return null;
         }
 
-        String requestData = "{'OrderCode':'"+OrderCode+"','ShipperCode':'" + ShipperCode + "','LogisticCode':'" + LogisticCode + "'}";
+        //处理顺丰查询轨迹需手机号码后4位
+        String requestData;
+        if (ShipperCode.equals(ShipperCodeEnum.SF.getValue())) {
+            requestData = "{'OrderCode':'" + OrderCode + "','ShipperCode':'" + ShipperCode + "','LogisticCode':'" + LogisticCode + "','CustomerName':'" + lastFourNumber + "'}";
+        } else {
+            requestData = "{'OrderCode':'" + OrderCode + "','ShipperCode':'" + ShipperCode + "','LogisticCode':'" + LogisticCode + "'}";
+        }
 
         Map<String, Object> params = new HashMap<>();
         params.put("RequestData", URLEncoder.encode(requestData, "UTF-8"));

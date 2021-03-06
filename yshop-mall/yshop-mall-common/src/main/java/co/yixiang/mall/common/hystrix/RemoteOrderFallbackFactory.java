@@ -61,6 +61,11 @@ public class RemoteOrderFallbackFactory implements FallbackFactory<RemoteOrderSe
             public void updateById(YxStoreOrder storeOrder) {
 
             }
+
+            @Override
+            public void retrunStock(String orderId) {
+
+            }
         };
     }
 }

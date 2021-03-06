@@ -468,6 +468,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         storeOrder.setCouponId(Integer.valueOf(param.getCouponId()));
         storeOrder.setCouponPrice(computeVo.getCouponPrice());
         storeOrder.setPayPrice(computeVo.getPayPrice());
+        storeOrder.setBackIntegral(BigDecimal.ZERO);
         storeOrder.setPayPostage(computeVo.getPayPostage());
         storeOrder.setDeductionPrice(computeVo.getDeductionPrice());
         storeOrder.setPaid(OrderInfoEnum.PAY_STATUS_0.getValue());
@@ -850,11 +851,11 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
             throw new YshopException("订单不存在");
         }
 
-        this.regressionIntegral(order);
+        this.regressionIntegral(order,0);
 
-        this.regressionStock(order);
+        this.regressionStock(order,0);
 
-        this.regressionCoupon(order);
+        this.regressionCoupon(order,0);
 
         yxStoreOrderMapper.deleteById(order.getId());
     }
@@ -1031,7 +1032,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .orderId(order.getOrderId())
                 .price(order.getPayPrice().toString())
                 .uid(order.getUid())
-                .templateType(TemplateListenEnum.TYPE_2.getValue())
+                .templateType(TemplateListenEnum.TYPE_9.getValue())
                 .time(DateUtil.formatTime(new Date()))
                 .build();
         publisher.publishEvent(new TemplateEvent(this,templateBean));
@@ -1646,10 +1647,17 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
      * 退回优惠券
      * @param order 订单
      */
-    private void regressionCoupon(YxStoreOrderQueryVo order) {
-        if(OrderInfoEnum.PAY_STATUS_1.equals(order.getPaid())
-                || OrderStatusEnum.STATUS_MINUS_2.getValue().equals(order.getStatus())){
-            return;
+    private void regressionCoupon(YxStoreOrderQueryVo order,Integer type) {
+        if(type==0){
+            if(OrderInfoEnum.PAY_STATUS_1.getValue().equals(order.getPaid())
+                    || OrderStatusEnum.STATUS_MINUS_2.getValue().equals(order.getStatus())){
+                return;
+            }
+        }else{
+            if(!(OrderInfoEnum.PAY_STATUS_1.getValue().equals(order.getPaid())
+                    && OrderInfoEnum.REFUND_STATUS_2.getValue().equals(order.getRefundStatus()))){
+                return;
+            }
         }
 
         if(order.getCouponId() != null && order.getCouponId() > 0){
@@ -1675,10 +1683,17 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
      * 退回库存
      * @param order 订单
      */
-    private void regressionStock(YxStoreOrderQueryVo order) {
-        if(OrderInfoEnum.PAY_STATUS_1.equals(order.getPaid())
-                || OrderStatusEnum.STATUS_MINUS_2.getValue().equals(order.getStatus())){
-            return;
+    private void regressionStock(YxStoreOrderQueryVo order,Integer type) {
+        if(type==0){
+            if(OrderInfoEnum.PAY_STATUS_1.getValue().equals(order.getPaid())
+                    || OrderStatusEnum.STATUS_MINUS_2.getValue().equals(order.getStatus())){
+                return;
+            }
+        }else{
+            if(!(OrderInfoEnum.PAY_STATUS_1.getValue().equals(order.getPaid())
+                    && OrderInfoEnum.REFUND_STATUS_2.getValue().equals(order.getRefundStatus()))){
+                return;
+            }
         }
         LambdaQueryWrapper<YxStoreOrderCartInfo> wrapper= new LambdaQueryWrapper<>();
         wrapper.in(YxStoreOrderCartInfo::getCartId, Arrays.asList(order.getCartId().split(",")));
@@ -1705,12 +1720,22 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
      * 退回积分
      * @param order 订单
      */
-    private void regressionIntegral(YxStoreOrderQueryVo order) {
-        if(OrderInfoEnum.PAY_STATUS_1.getValue().equals(order.getPaid())
-                || OrderStatusEnum.STATUS_MINUS_2.getValue().equals(order.getStatus())){
-            return;
+    private void regressionIntegral(YxStoreOrderQueryVo order,Integer type) {
+        if(type==0){
+            if(OrderInfoEnum.PAY_STATUS_1.getValue().equals(order.getPaid())
+                    || OrderStatusEnum.STATUS_MINUS_2.getValue().equals(order.getStatus())){
+                return;
+            }
+        }else{
+            if(!(OrderInfoEnum.PAY_STATUS_1.getValue().equals(order.getPaid())
+                    && OrderInfoEnum.REFUND_STATUS_2.getValue().equals(order.getRefundStatus()))){
+                return;
+            }
         }
 
+        if(order.getPayIntegral().compareTo(BigDecimal.ZERO)>0){
+            order.setUseIntegral(order.getPayIntegral());
+        }
         if(order.getUseIntegral().compareTo(BigDecimal.ZERO) <= 0) {
             return;
         }
@@ -2077,6 +2102,13 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         return orderTimeDataDto;
     }
 
+    @Override
+    public void retrunStock(String orderId) {
+        YxStoreOrderQueryVo order = this.getOrderInfo(orderId,null);
+        this.regressionIntegral(order,1);
+        this.regressionStock(order,1);
+        this.regressionCoupon(order,1);
+    }
     /**
      * 返回本月订单金额与数量
      * @return map

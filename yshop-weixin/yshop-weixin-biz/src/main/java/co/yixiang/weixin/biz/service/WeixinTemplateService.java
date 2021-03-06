@@ -30,6 +30,8 @@ import org.springframework.stereotype.Service;
 import java.util.HashMap;
 import java.util.Map;
 
+import static co.yixiang.common.core.config.datasource.DynamicDataSourceContextHolder.log;
+
 /**
  * @ClassName 微信公众号模板通知
  * @Author hupeng <610796224@qq.com>
@@ -107,7 +109,7 @@ public class WeixinTemplateService {
      * @param uid uid
      * @param time 时间
      */
-    public void refundSuccessNotice(String orderId,String price,Long uid,String time){
+    public void refundSuccessNotice(String title,String orderId,String price,Long uid,String time){
 
         String openid = this.getUserOpenid(uid);
 
@@ -116,7 +118,7 @@ public class WeixinTemplateService {
         }
 
         Map<String,String> map = new HashMap<>();
-        map.put("first","您的订单退款申请被通过，钱款将很快还至您的支付账户。");
+        map.put("first",title);
         //订单号
         map.put("keyword1",orderId);
         map.put("keyword2",price);
@@ -125,6 +127,36 @@ public class WeixinTemplateService {
         String tempId = this.getTempId(WechatTempateEnum.REFUND_SUCCESS.getValue());
         if(StrUtil.isNotBlank(tempId)) {
             this.sendWxMpTemplateMessage( openid,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
+        }
+    }
+
+    /**
+     * 发送退款申请给客服
+     * @param orderId 订单号
+     * @param price 金额
+     * @param openId openId
+     * @param time 时间
+     */
+    public void refundSuccessNoticeToKefu(String title,String orderId,String price,String openId,String time){
+
+        Map<String,String> map = new HashMap<>();
+        map.put("first",title);
+        //订单号
+        map.put("keyword1",orderId);
+        map.put("keyword2",price);
+        map.put("keyword3", time);
+        map.put("remark",ShopConstants.YSHOP_WECHAT_PUSH_REMARK);
+        String tempId = this.getTempId(WechatTempateEnum.REFUND_SUCCESS.getValue());
+        String appId=redisUtils.getY(ShopKeyUtils.getWxAppAppId());
+        if(StrUtil.isNotBlank(tempId)) {
+            if(StrUtil.isBlank(appId)){
+                this.sendWxMpTemplateMessage( openId,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
+            }else{
+                WxMpTemplateMessage.MiniProgram miniProgram = new WxMpTemplateMessage.MiniProgram();
+                miniProgram.setAppid(redisUtils.getY(ShopKeyUtils.getWxAppAppId()));
+                miniProgram.setPagePath("pages/orderAdmin/AdminOrder/index?oid=" + orderId);
+                this.sendWxMpTemplateMessageToWx(openId, tempId, miniProgram, map);
+            }
         }
     }
 
@@ -156,6 +188,36 @@ public class WeixinTemplateService {
         }
     }
 
+    /**
+     * 支付成功通知给客服
+     *
+     * @param orderId
+     * @param price
+     * @param openId
+     */
+    public void paySuccessNoticeToKefu(String orderId,String price,String openId) {
+        Map<String, String> map = new HashMap<>();
+        map.put("first", "尊敬的客服,您有新订单了");
+        map.put("keyword1",orderId);
+        map.put("keyword2",price);
+        map.put("remark",ShopConstants.YSHOP_WECHAT_PUSH_REMARK);
+        String tempId = this.getTempId(WechatTempateEnum.PAY_SUCCESS.getValue());
+        String appId=redisUtils.getY(ShopKeyUtils.getWxAppAppId());
+        if(StrUtil.isNotBlank(tempId)) {
+            if(StrUtil.isBlank(appId)){
+                this.sendWxMpTemplateMessage( openId,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
+            }else{
+                WxMpTemplateMessage.MiniProgram miniProgram = new WxMpTemplateMessage.MiniProgram();
+                miniProgram.setAppid(redisUtils.getY(ShopKeyUtils.getWxAppAppId()));
+                miniProgram.setPagePath("pages/orderAdmin/AdminOrder/index?oid=" + orderId);
+                this.sendWxMpTemplateMessageToWx(openId, tempId, miniProgram, map);
+            }
+        }
+
+
+
+    }
+
 
     /**
      * 构建微信模板通知
@@ -182,6 +244,25 @@ public class WeixinTemplateService {
         return msgId;
     }
 
+
+    public String sendWxMpTemplateMessageToWx(String openId, String templateId, WxMpTemplateMessage.MiniProgram miniProgram, Map<String, String> map) {
+        WxMpTemplateMessage templateMessage = WxMpTemplateMessage.builder()
+                .toUser(openId)
+                .templateId(templateId)
+                .miniProgram(miniProgram)
+                .build();
+        map.forEach((k, v) -> {
+            templateMessage.addData(new WxMpTemplateData(k, v, "#000000"));
+        });
+        String msgId = null;
+        WxMpService wxService = WxMpConfiguration.getWxMpService();
+        try {
+            msgId = wxService.getTemplateMsgService().sendTemplateMsg(templateMessage);
+        } catch (WxErrorException e) {
+            log.error(e.getMessage(), e);
+        }
+        return msgId;
+    }
     /**
      * 获取模板消息id
      * @param key 模板key

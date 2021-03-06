@@ -15,6 +15,7 @@ import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.enums.OrderInfoEnum;
 import co.yixiang.common.core.enums.OrderLogEnum;
+import co.yixiang.common.core.enums.ShipperCodeEnum;
 import co.yixiang.common.log.annotation.AppLog;
 import co.yixiang.common.security.utils.SecurityUtils;
 import co.yixiang.mall.biz.api.modules.order.param.*;
@@ -27,6 +28,7 @@ import co.yixiang.mall.common.express.config.ExpressAutoConfiguration;
 import co.yixiang.mall.common.express.dao.ExpressInfo;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.order.domain.YxStoreOrder;
+import co.yixiang.mall.common.order.dto.YxStoreOrderDto;
 import co.yixiang.mall.common.order.param.OrderParam;
 import co.yixiang.mall.common.order.vo.ComputeVo;
 import co.yixiang.mall.common.order.vo.ConfirmOrderVo;
@@ -157,6 +159,7 @@ public class AppStoreOrderController {
         //处理金额为0的情况
         if(order.getPayPrice().compareTo(BigDecimal.ZERO) <= 0){
             storeOrderService.yuePay(orderId,yxUser.getUid());
+            map.put("payMsg","支付成功");
             return ApiResult.ok(map,"支付成功");
         }
 
@@ -374,20 +377,34 @@ public class AppStoreOrderController {
     }
 
 
+
     /**
      * 获取物流信息
      */
     @PostMapping("/order/express")
     @ApiOperation(value = "获取物流信息",notes = "获取物流信息")
-    public ApiResult<ExpressInfo> express(@RequestBody ExpressParam expressInfoDo){
+    public ApiResult<ExpressInfo> express( @RequestBody ExpressParam expressInfoDo){
+
+        //顺丰轨迹查询处理
+        String lastFourNumber = "";
+        if (expressInfoDo.getShipperCode().equals(ShipperCodeEnum.SF.getValue())) {
+            YxStoreOrderDto yxStoreOrderDto;
+            yxStoreOrderDto = storeOrderService.getOrderDetail(Long.valueOf(expressInfoDo.getOrderCode()));
+            lastFourNumber = yxStoreOrderDto.getUserPhone();
+            if (lastFourNumber.length()==11) {
+                lastFourNumber = StrUtil.sub(lastFourNumber,lastFourNumber.length(),-4);
+            }
+        }
+
         ExpressService expressService = ExpressAutoConfiguration.expressService();
         ExpressInfo expressInfo = expressService.getExpressInfo(expressInfoDo.getOrderCode(),
-                expressInfoDo.getShipperCode(), expressInfoDo.getLogisticCode());
+                expressInfoDo.getShipperCode(), expressInfoDo.getLogisticCode(),lastFourNumber);
         if(!expressInfo.isSuccess()) {
             throw new YshopException(expressInfo.getReason());
         }
         return ApiResult.ok(expressInfo);
     }
+
 
     /**
      * 订单核销
@@ -407,6 +424,14 @@ public class AppStoreOrderController {
     }
 
 
+    /**
+     *
+     * @param orderId
+     */
+    @GetMapping("/order/retrunStock")
+    void retrunStock(@RequestParam(value = "orderId")String orderId){
+        storeOrderService.retrunStock(orderId);
+    }
 
 
 

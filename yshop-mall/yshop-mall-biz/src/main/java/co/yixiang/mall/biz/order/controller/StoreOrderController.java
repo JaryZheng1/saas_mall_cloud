@@ -15,6 +15,7 @@ import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.enums.OrderInfoEnum;
 import co.yixiang.common.core.enums.OrderLogEnum;
+import co.yixiang.common.core.enums.ShipperCodeEnum;
 import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.log.annotation.Log;
@@ -313,9 +314,21 @@ public class StoreOrderController {
     @PostMapping("/yxStoreOrder/express")
     @ApiOperation(value = "获取物流信息",notes = "获取物流信息",response = ExpressParam.class)
     public ResponseEntity express( @RequestBody ExpressParam expressInfoDo){
+
+        //顺丰轨迹查询处理
+        String lastFourNumber = "";
+        if (expressInfoDo.getShipperCode().equals(ShipperCodeEnum.SF.getValue())) {
+            YxStoreOrderDto yxStoreOrderDto;
+            yxStoreOrderDto = yxStoreOrderService.getOrderDetail(Long.valueOf(expressInfoDo.getOrderCode()));
+            lastFourNumber = yxStoreOrderDto.getUserPhone();
+            if (lastFourNumber.length()==11) {
+                lastFourNumber = StrUtil.sub(lastFourNumber,lastFourNumber.length(),-4);
+            }
+        }
+
         ExpressService expressService = ExpressAutoConfiguration.expressService();
         ExpressInfo expressInfo = expressService.getExpressInfo(expressInfoDo.getOrderCode(),
-                expressInfoDo.getShipperCode(), expressInfoDo.getLogisticCode());
+                expressInfoDo.getShipperCode(), expressInfoDo.getLogisticCode(),lastFourNumber);
         if(!expressInfo.isSuccess()) {
             throw new BadRequestException(expressInfo.getReason());
         }
