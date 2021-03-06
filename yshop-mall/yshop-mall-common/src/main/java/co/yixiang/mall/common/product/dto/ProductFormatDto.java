@@ -23,6 +23,8 @@ import java.util.Map;
 @Setter
 public class ProductFormatDto {
 
+    private String sku = "";
+
     @JsonProperty("bar_code")
     private String barCode = "";
 
@@ -39,6 +41,8 @@ public class ProductFormatDto {
     private Double cost = 0d;
 
     private Integer stock = 0;
+
+    private Integer integral = 0;
 
     private String pic = "";
 

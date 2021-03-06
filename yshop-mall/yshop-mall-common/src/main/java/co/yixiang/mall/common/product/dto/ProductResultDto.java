@@ -20,4 +20,7 @@ public class ProductResultDto {
     private Double minCost;
 
     private Integer stock;
+
+
+    private Integer minIntegral;
 }

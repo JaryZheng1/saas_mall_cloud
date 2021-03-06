@@ -48,6 +48,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
@@ -444,6 +445,11 @@ public class StoreOrderController {
                 case "5":
                     criteria.setShippingType(2);
                     break;
+
+                case "6":
+                    criteria.setPayIntegral(new BigDecimal("0.00"));
+                    break;
+                default:
             }
         }
 

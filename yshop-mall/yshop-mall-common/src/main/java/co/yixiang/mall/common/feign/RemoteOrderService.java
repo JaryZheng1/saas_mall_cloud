@@ -76,4 +76,14 @@ public interface RemoteOrderService {
      */
     @GetMapping("/order/retrunStock")
     void retrunStock(@RequestParam(value = "orderId")String orderId);
+
+    /**
+     * 积分支付
+     * @param orderId
+     * @param uid
+     */
+    @GetMapping("/order/retrunStock")
+    void integralPay(@RequestParam(value = "orderId")String orderId,@RequestParam(value = "uid") Long uid);
+
+
 }

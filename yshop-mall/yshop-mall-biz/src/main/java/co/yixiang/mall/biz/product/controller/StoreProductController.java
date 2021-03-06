@@ -215,6 +215,7 @@ public class StoreProductController {
                 .brokerage(Double.valueOf(mapAttr.get("brokerage").toString()))
                 .brokerageTwo(Double.valueOf(mapAttr.get("brokerageTwo").toString()))
                 .pinkPrice(Double.valueOf(mapAttr.get("pinkPrice").toString()))
+                .integral(mapAttr.get("integral") !=null ? Integer.valueOf(mapAttr.get("integral").toString()) : 0)
                 .pinkStock(Integer.valueOf(mapAttr.get("pinkStock").toString()))
                 .seckillPrice(Double.valueOf(mapAttr.get("seckillPrice").toString()))
                 .seckillStock(Integer.valueOf(mapAttr.get("seckillStock").toString()))

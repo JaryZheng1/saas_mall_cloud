@@ -11,6 +11,7 @@ import co.yixiang.common.mproot.domain.BaseDomain;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -231,6 +232,9 @@ public class YxStoreOrder extends BaseDomain {
 
 
     private Integer isSystemDel;
+
+    @ApiModelProperty(value = "实际支付积分")
+    private BigDecimal payIntegral;
 
 
     public void copy(YxStoreOrder source){

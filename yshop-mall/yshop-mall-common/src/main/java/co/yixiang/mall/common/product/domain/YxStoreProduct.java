@@ -129,6 +129,9 @@ public class YxStoreProduct extends BaseDomain {
     @Min(message = "库存不能小于0",value = 1)
     private Integer stock;
 
+    /** 需要多少积分兑换 */
+    @ApiModelProperty(value = "需要多少积分兑换 只在开启积分兑换时生效")
+    private Integer integral;
 
     /** 状态（0：未上架，1：上架） */
     @ApiModelProperty(value = "状态（0：未上架，1：上架）")
@@ -223,6 +226,9 @@ public class YxStoreProduct extends BaseDomain {
 
     @ApiModelProperty(value = "是否单独分佣")
     private Integer isSub;
+
+    @ApiModelProperty(value = "是否开启积分兑换")
+    private Integer isIntegral;
 
     @TableField(exist = false)
     private YxStoreCategory storeCategory;

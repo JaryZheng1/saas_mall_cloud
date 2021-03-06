@@ -213,13 +213,17 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
 
         LambdaQueryWrapper<YxStoreProduct> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(YxStoreProduct::getIsShow, CommonEnum.SHOW_STATUS_1.getValue());
+        wrapper.eq(YxStoreProduct::getIsDel, CommonEnum.DEL_STATUS_0.getValue());
+//        wrapper.eq(YxStoreProduct::getIsIntegral, CommonEnum.SHOW_STATUS_1.getValue());
 
+        if(productQueryParam.getIsIntegral()!=null){
+            wrapper.eq(YxStoreProduct::getIsIntegral, productQueryParam.getIsIntegral());
+        }
         //多字段模糊查询分类搜索
         if (StrUtil.isNotBlank(productQueryParam.getSid()) &&
                 !ShopConstants.YSHOP_ZERO.equals(productQueryParam.getSid())) {
             wrapper.eq(YxStoreProduct::getCateId, productQueryParam.getSid());
         }
-
         //关键字搜索
         if (StrUtil.isNotEmpty(productQueryParam.getKeyword())) {
             wrapper.and(wrapper1 -> {
@@ -231,7 +235,6 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
                 wrapper1.like(YxStoreProduct::getKeyword, productQueryParam.getKeyword());
             });
         }
-
         //新品搜索
         if (StrUtil.isNotBlank(productQueryParam.getNews()) &&
                 !ShopConstants.YSHOP_ZERO.equals(productQueryParam.getNews())) {
@@ -253,18 +256,17 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
         }
 
         wrapper.orderByDesc(YxStoreProduct::getSort);
-
         //无其他排序条件时,防止因为商品排序导致商品重复
         if (StringUtils.isNullOrEmpty(productQueryParam.getPriceOrder()) && StringUtils.isNullOrEmpty(productQueryParam.getSalesOrder())) {
             wrapper.orderByDesc(YxStoreProduct::getId);
         }
-
         Page<YxStoreProduct> pageModel = new Page<>(productQueryParam.getPage(),
                 productQueryParam.getLimit());
 
+        //分页处理
         wrapper.last("limit "+(productQueryParam.getPage()-1)*productQueryParam.getLimit()+","+productQueryParam.getLimit());
 
-        IPage<YxStoreProduct> pageList = storeProductMapper.selectPages(pageModel, wrapper);
+        IPage<YxStoreProduct> pageList = storeProductMapper.selectPage(pageModel, wrapper);
 
         //处理虚拟销量
         for (YxStoreProduct vo: pageList.getRecords()) {
@@ -533,6 +535,7 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
         yxStoreProduct.setPrice(BigDecimal.valueOf(resultDTO.getMinPrice()));
         yxStoreProduct.setOtPrice(BigDecimal.valueOf(resultDTO.getMinOtPrice()));
         yxStoreProduct.setCost(BigDecimal.valueOf(resultDTO.getMinCost()));
+        yxStoreProduct.setIntegral(resultDTO.getMinIntegral());
         yxStoreProduct.setStock(resultDTO.getStock());
         yxStoreProduct.setSliderImage(String.join(",", storeProductDto.getSliderImage()));
 
@@ -642,6 +645,7 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
 //            private Integer seckillStock;
             valueMap.put("detail", detail);
             valueMap.put("pic", "");
+            valueMap.put("sku", "");
             valueMap.put("price", 0);
             valueMap.put("cost", 0);
             valueMap.put("ot_price", 0);
@@ -655,12 +659,14 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
             valueMap.put("seckill_price", 0);
             valueMap.put("pink_stock", 0);
             valueMap.put("seckill_stock", 0);
+            valueMap.put("integral", 0);
             if (id > 0) {
                 YxStoreProductAttrValue storeProductAttrValue = yxStoreProductAttrValueService
                         .getOne(Wrappers.<YxStoreProductAttrValue>lambdaQuery()
                                 .eq(YxStoreProductAttrValue::getProductId, id)
                                 .eq(YxStoreProductAttrValue::getSku, sku));
                 if (storeProductAttrValue != null) {
+                    valueMap.put("sku",storeProductAttrValue.getSku());
                     valueMap.put("pic", storeProductAttrValue.getImage());
                     valueMap.put("price", storeProductAttrValue.getPrice());
                     valueMap.put("cost", storeProductAttrValue.getCost());
@@ -675,6 +681,7 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
                     valueMap.put("seckill_price", storeProductAttrValue.getSeckillPrice());
                     valueMap.put("pink_stock", storeProductAttrValue.getPinkStock());
                     valueMap.put("seckill_stock", storeProductAttrValue.getSeckillStock());
+                    valueMap.put("integral", storeProductAttrValue.getIntegral());
                 }
             }
 
@@ -707,6 +714,13 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
                 .min(Comparator.naturalOrder())
                 .orElse(0d);
 
+        //取最小积分
+        Integer minIntegral = attrs
+                .stream()
+                .map(ProductFormatDto::getIntegral)
+                .min(Comparator.naturalOrder())
+                .orElse(0);
+
         Double minOtPrice = attrs
                 .stream()
                 .map(ProductFormatDto::getOtPrice)
@@ -733,6 +747,7 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
                 .minPrice(minPrice)
                 .minOtPrice(minOtPrice)
                 .minCost(minCost)
+                .minIntegral(minIntegral)
                 .stock(stock)
                 .build();
     }
@@ -806,6 +821,13 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
         headerMap.put("slot", "volume");
         headerMap.put("align", align);
         headerMap.put("minWidth", 140);
+        headerMapList.add(ObjectUtil.clone(headerMap));
+
+        headerMap.put("title", "所需兑换积分");
+        headerMap.put("slot", "integral");
+        headerMap.put("align", align);
+        headerMap.put("minWidth", 140);
+        headerMapList.add(ObjectUtil.clone(headerMap));
 
         if (isActivity) {
             headerMap.put("title", "拼团价");

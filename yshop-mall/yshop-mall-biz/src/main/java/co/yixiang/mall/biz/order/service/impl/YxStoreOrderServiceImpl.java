@@ -379,6 +379,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .couponPrice(couponPrice)
                 .deductionPrice(deductionPrice)
                 .usedIntegral(usedIntegral)
+                .payIntegral(cacheDTO.getPriceGroup().getPayIntegral())
                 .build();
     }
 
@@ -430,6 +431,9 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         Long seckillId = 0L;
         Long bargainId = 0L;
 
+        Boolean isIntegral=false;
+        BigDecimal integral=BigDecimal.ZERO;
+
         CacheDto cacheDTO = this.getCacheOrderInfo(uid,key);
         List<YxStoreCartQueryVo> cartInfo = cacheDTO.getCartInfo();
 
@@ -445,12 +449,20 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
 
             cartIds.add(cart.getId().toString());
             totalNum += cart.getCartNum();
+            if(cart.getProductInfo().getIsIntegral() != null
+                    && cart.getProductInfo().getIsIntegral()==1){
+                integral = NumberUtil.add(integral,
+                        NumberUtil.mul(cart.getCartNum(),cart.getProductInfo().getAttrInfo().getIntegral()));
+            }
         }
 
 
         //计算奖励积分
         BigDecimal gainIntegral = this.getGainIntegral(cartInfo);
-
+        if(PayTypeEnum.INTEGRAL.getValue().equals(param.getPayType())){
+            gainIntegral=BigDecimal.ZERO;
+            isIntegral=true;
+        }
         //生成分布式唯一值
         String orderSn = IdUtil.getSnowflake(0,0).nextIdStr();
         //组合数据
@@ -473,6 +485,9 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         storeOrder.setDeductionPrice(computeVo.getDeductionPrice());
         storeOrder.setPaid(OrderInfoEnum.PAY_STATUS_0.getValue());
         storeOrder.setPayType(param.getPayType());
+        if(isIntegral){
+            storeOrder.setPayIntegral(integral);
+        }
         storeOrder.setUseIntegral(BigDecimal.valueOf(computeVo.getUsedIntegral()));
         storeOrder.setGainIntegral(gainIntegral);
         storeOrder.setMark(param.getMark());
@@ -660,10 +675,17 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                     price.doubleValue(),
                     NumberUtil.add(price,userQueryVo.getNowMoney()).doubleValue(),
                     "订单退款到余额"+price+"元",orderQueryVo.getId().toString());
+            this.retrunStock(orderQueryVo.getOrderId());
+        }else if(PayTypeEnum.INTEGRAL.getValue().equals(orderQueryVo.getPayType())){
+            storeOrder.setRefundStatus(OrderInfoEnum.REFUND_STATUS_2.getValue());
+            storeOrder.setRefundPrice(price);
+            yxStoreOrderMapper.updateById(storeOrder);
 
-
-            orderStatusService.create(orderQueryVo.getId(),OrderLogEnum.REFUND_ORDER_SUCCESS.getValue(),"退款给用户："+price +"元");
+            orderStatusService.create(orderQueryVo.getId(),"order_edit","退款给用户："+orderQueryVo.getPayIntegral() +"分");
+            this.retrunStock(orderQueryVo.getOrderId());
         }
+
+        orderStatusService.create(orderQueryVo.getId(),OrderLogEnum.REFUND_ORDER_SUCCESS.getValue(),"退款给用户："+price +"元");
 
         TemplateBean templateBean = TemplateBean.builder()
                 .orderId(orderQueryVo.getOrderId())
@@ -1408,8 +1430,10 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
 
         if(PayTypeEnum.WEIXIN.getValue().equals(order.getPayType())){
             statusDTO.set_payType("微信支付");
-        }else{
+        }else if(PayTypeEnum.YUE.getValue().equals(order.getPayType())){
             statusDTO.set_payType("余额支付");
+        }else{
+            statusDTO.set_payType("积分支付");
         }
 
         order.set_status(statusDTO);
@@ -1534,12 +1558,39 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         userService.decPrice(uid,orderInfo.getPayPrice());
 
         //支付成功后处理
-        this.paySuccess(orderInfo.getOrderId(),PayTypeEnum.YUE.getValue());
+        this.paySuccess(orderInfo.getOrderId(),PayTypeEnum.INTEGRAL.getValue());
     }
 
 
 
+    /**
+     * 积分兑换
+     * @param orderId 订单号
+     * @param uid 用户id
+     */
+    @Override
+    public void integralPay(String orderId, Long uid) {
+        YxStoreOrderQueryVo orderInfo = getOrderInfo(orderId,uid);
+        if(ObjectUtil.isNull(orderInfo)) {
+            throw new YshopException("订单不存在");
+        }
 
+        if(OrderInfoEnum.PAY_STATUS_1.getValue().equals(orderInfo.getPaid())) {
+            throw new YshopException("该订单已支付");
+        }
+
+        YxUserQueryVo userInfo = userService.getYxUserById(uid);
+
+        if(userInfo.getIntegral().compareTo(orderInfo.getPayIntegral()) < 0){
+            throw new YshopException("积分不足");
+        }
+
+        //扣除积分
+        userService.decIntegral(uid,orderInfo.getPayIntegral().doubleValue());
+
+        //支付成功后处理
+        this.paySuccess(orderInfo.getOrderId(),PayTypeEnum.YUE.getValue());
+    }
 
     /**
      * 订单信息
@@ -1836,6 +1887,11 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         //如果设置满包邮0 表示全局包邮，如果设置大于0表示满这价格包邮，否则走运费模板算法
         if(storeFreePostage.compareTo(BigDecimal.ZERO) != 0 && totalPrice.compareTo(storeFreePostage) <= 0){
             storePostage =  this.handlePostage(cartInfo,userAddress);
+        }
+
+        if(cartInfo.size()==1 && cartInfo.get(0).getProductInfo().getIsIntegral() != null
+                && cartInfo.get(0).getProductInfo().getIsIntegral()==1){
+            totalPrice=BigDecimal.ZERO;
         }
 
 
@@ -2260,15 +2316,15 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         String payTypeName = OrderUtil.payTypeName(yxStoreOrder.getPayType()
                 ,yxStoreOrder.getPaid());
         yxStoreOrderDto.setPayTypeName(payTypeName);
-
+        //订单类型处理
         yxStoreOrderDto.setPinkName(this.orderType(yxStoreOrder.getId()
                 ,yxStoreOrder.getPinkId(),yxStoreOrder.getCombinationId()
                 ,yxStoreOrder.getSeckillId(),yxStoreOrder.getBargainId(),
-                yxStoreOrder.getShippingType()));
+                yxStoreOrder.getShippingType(),yxStoreOrder.getPayIntegral()));
 
         //添加订单状态
         List<YxStoreOrderStatus> storeOrderStatuses = orderStatusService.list(new LambdaQueryWrapper<YxStoreOrderStatus>()
-        .eq(YxStoreOrderStatus::getOid,yxStoreOrder.getId()));
+                .eq(YxStoreOrderStatus::getOid,yxStoreOrder.getId()));
         List<YxStoreOrderStatusDto> orderStatusDtos = generator.convert(storeOrderStatuses, YxStoreOrderStatusDto.class);
         yxStoreOrderDto.setStoreOrderStatusList(orderStatusDtos);
         //添加购物车详情
@@ -2342,10 +2398,11 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 ,yxStoreOrder.getPaid());
         yxStoreOrderDto.setPayTypeName(payTypeName);
 
+        //订单类型处理
         yxStoreOrderDto.setPinkName(this.orderType(yxStoreOrder.getId()
                 ,yxStoreOrder.getPinkId(),yxStoreOrder.getCombinationId()
                 ,yxStoreOrder.getSeckillId(),yxStoreOrder.getBargainId(),
-                yxStoreOrder.getShippingType()));
+                yxStoreOrder.getShippingType(),yxStoreOrder.getPayIntegral()));
 
         List<YxStoreOrderCartInfo> cartInfos = storeOrderCartInfoService.list(
                 new LambdaQueryWrapper<YxStoreOrderCartInfo>().eq(YxStoreOrderCartInfo::getOid,yxStoreOrder.getId()));
@@ -2366,19 +2423,18 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
 
 
 
-
     /**
      * 订单状态处理
      * @param id 订单id
      * @param pinkId 拼团id
-     * @param combinationId 拼团产品id
+     * @param combinationId 拼团产品id2
      * @param seckillId 秒杀id
      * @param bargainId 砍价id
      * @param shippingType  发货类型
      * @return string
      */
     private String orderType(Long id,Long pinkId, Long combinationId,Long seckillId,
-                             Long bargainId,Integer shippingType) {
+                             Long bargainId,Integer shippingType,BigDecimal payIntegral) {
         String str = "[普通订单]";
         if(pinkId > 0 || combinationId > 0){
             YxStorePink storePink = storePinkService.getOne(new LambdaQueryWrapper<YxStorePink>()
@@ -2406,6 +2462,9 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
 
         if(OrderInfoEnum.SHIPPIING_TYPE_2.getValue().equals(shippingType)) {
             str = "[核销订单]";
+        }
+        if(payIntegral.compareTo(new BigDecimal("0.00")) == 1) {
+            str = "[积分兑换]";
         }
         return str;
     }

@@ -135,6 +135,10 @@ public class StoreProductDto
     @JsonProperty("spec_type")
     private Integer specType;
 
+    /** 是否开启积分兑换 */
+    @JsonProperty("is_integral")
+    private Integer isIntegral;
+
     //属性项目
     private List<FromatDetailDto> items;
 

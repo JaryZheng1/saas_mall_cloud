@@ -104,6 +104,7 @@ public class YxStoreProductAttrServiceImpl extends BaseServiceImpl<StoreProductA
                     .weight(BigDecimal.valueOf(productFormatDto.getWeight()))
                     .volume(BigDecimal.valueOf(productFormatDto.getVolume()))
                     .brokerage(BigDecimal.valueOf(productFormatDto.getBrokerage()))
+                    .integral(productFormatDto.getIntegral())
                     .brokerageTwo(BigDecimal.valueOf(productFormatDto.getBrokerageTwo()))
                     .stock(productFormatDto.getStock())
                     .pinkPrice(BigDecimal.valueOf(productFormatDto.getPinkPrice()==null?0:productFormatDto.getPinkPrice()))

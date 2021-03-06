@@ -35,7 +35,7 @@ public interface StoreProductMapper extends CoreMapper<YxStoreProduct> {
      */
     @Update("update yx_store_product set stock=stock-#{num}, sales=sales+#{num}" +
             " where id=#{productId} and stock >= #{num}")
-    int decStockIncSales(@Param("num") int num,@Param("productId") Long productId);
+    int decStockIncSales(@Param("num") Integer num,@Param("productId") Long productId);
 
     /**
      * 正常商品库存 加库存 减销量
@@ -45,7 +45,7 @@ public interface StoreProductMapper extends CoreMapper<YxStoreProduct> {
      */
     @Update("update yx_store_product set stock=stock+#{num}, sales=sales-#{num}" +
             " where id=#{productId}")
-    int incStockDecSales(@Param("num") int num,@Param("productId") Long productId);
+    int incStockDecSales(@Param("num") Integer num,@Param("productId") Long productId);
 
 
     @Update("update yx_store_product set is_show = #{status} where id = #{id}")
@@ -60,7 +60,7 @@ public interface StoreProductMapper extends CoreMapper<YxStoreProduct> {
      */
     @Update("update yx_store_combination set stock=stock-#{num}, sales=sales+#{num}" +
             " where id=#{activityId} and stock >= #{num}")
-    int decCombinationStockIncSales(int num, Long productId,Long activityId);
+    int decCombinationStockIncSales(@Param("num") Integer num, @Param("productId") Long productId,@Param("activityId") Long activityId);
 
     /**
      * 秒杀产品库存 减库存，加销量
@@ -71,7 +71,7 @@ public interface StoreProductMapper extends CoreMapper<YxStoreProduct> {
      */
     @Update("update yx_store_seckill set stock=stock-#{num}, sales=sales+#{num}" +
             " where id=#{activityId} and stock >= #{num}")
-    int decSeckillStockIncSales(int num, Long productId,Long activityId);
+    int decSeckillStockIncSales(@Param("num") Integer num, @Param("productId") Long productId,@Param("activityId") Long activityId);
 
     /**
      * 拼团商品库存，加库存 减销量
@@ -81,7 +81,7 @@ public interface StoreProductMapper extends CoreMapper<YxStoreProduct> {
      */
     @Update("update yx_store_combination set stock=stock+#{num}, sales=sales-#{num}" +
             " where id=#{activityId} and stock >= #{num}")
-    void incCombinationStockIncSales(Integer num, Long productId, Long activityId);
+    void incCombinationStockIncSales(@Param("num") Integer num, @Param("productId") Long productId,@Param("activityId") Long activityId);
 
     /**
      * 秒杀产品库存 加库存，减销量
@@ -92,7 +92,8 @@ public interface StoreProductMapper extends CoreMapper<YxStoreProduct> {
      */
     @Update("update yx_store_seckill set stock=stock+#{num}, sales=sales-#{num}" +
             " where id=#{activityId} and stock >= #{num}")
-    void incSeckillStockIncSales(Integer num, Long productId, Long activityId);
+    void incSeckillStockIncSales(@Param("num") Integer num, @Param("productId") Long productId,@Param("activityId") Long activityId);
+
 
     /**
      * 商品浏览量
@@ -107,6 +108,7 @@ public interface StoreProductMapper extends CoreMapper<YxStoreProduct> {
     void deleteForwardImg(@Param("id") Long id,@Param("name") String name);
 
 
-    @Select("SELECT id,spec_type,ot_price,mer_use,description,is_postage,is_sub,is_best,(sales+ficti) as sales,price,is_bargain,vip_price,store_name,stock,keyword,image,cost,is_good,unit_name,is_benefit,update_time,give_integral,is_new,sort,slider_image,is_show,bar_code,postage,code_path,create_time,cate_id,is_seckill,mer_id,temp_id,ficti,store_info,is_del,is_hot,browse FROM yx_store_product ${ew.customSqlSegment}")
-    IPage<YxStoreProduct> selectPages(IPage<YxStoreProduct> page, @Param(Constants.WRAPPER) Wrapper<YxStoreProduct> queryWrapper);
+    @Override
+    @Select("SELECT id,spec_type,ot_price,mer_use,description,is_postage,is_sub,is_best,(sales+ficti) as sales,price,is_bargain,vip_price,store_name,stock,keyword,image,cost,is_good,unit_name,is_benefit,update_time,give_integral,is_new,sort,slider_image,is_show,bar_code,postage,code_path,create_time,cate_id,is_seckill,mer_id,temp_id,ficti,store_info,is_del,is_hot,is_integral,integral,browse FROM yx_store_product ${ew.customSqlSegment}")
+    <E extends IPage<YxStoreProduct>> E selectPage(E page, @Param(Constants.WRAPPER) Wrapper<YxStoreProduct> queryWrapper);
 }

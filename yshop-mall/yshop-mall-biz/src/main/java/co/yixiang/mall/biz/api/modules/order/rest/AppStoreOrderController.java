@@ -15,6 +15,7 @@ import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.enums.OrderInfoEnum;
 import co.yixiang.common.core.enums.OrderLogEnum;
+import co.yixiang.common.core.enums.PayTypeEnum;
 import co.yixiang.common.core.enums.ShipperCodeEnum;
 import co.yixiang.common.log.annotation.AppLog;
 import co.yixiang.common.security.utils.SecurityUtils;
@@ -197,7 +198,7 @@ public class AppStoreOrderController {
         map.put("result",orderDTO);
 
 
-        if(storeOrder.getPayPrice().compareTo(BigDecimal.ZERO) <= 0){
+        if(storeOrder.getPayPrice().compareTo(BigDecimal.ZERO) <= 0&&!param.getPaytype().equals(PayTypeEnum.INTEGRAL.getValue())){
             storeOrderService.yuePay(orderId,uid);
             return ApiResult.ok(map,"支付成功");
         }
