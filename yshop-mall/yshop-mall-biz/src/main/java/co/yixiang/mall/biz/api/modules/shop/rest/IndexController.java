@@ -22,18 +22,23 @@ import co.yixiang.mall.biz.activity.service.YxStoreCombinationService;
 import co.yixiang.mall.biz.activity.service.YxStoreSeckillService;
 import co.yixiang.mall.biz.api.modules.shop.param.YxSystemStoreQueryParam;
 import co.yixiang.mall.biz.api.modules.shop.vo.IndexVo;
+import co.yixiang.mall.biz.canvas.domain.StoreCanvas;
+import co.yixiang.mall.biz.canvas.service.StoreCanvasService;
 import co.yixiang.mall.biz.product.service.YxStoreProductService;
 import co.yixiang.mall.biz.shop.service.YxSystemGroupDataService;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreService;
 import co.yixiang.mall.common.product.vo.YxSystemStoreQueryVo;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -63,6 +68,16 @@ public class IndexController {
     private final YxStoreCombinationService storeCombinationService;
     private final YxStoreSeckillService storeSeckillService;
     private final  RedisUtils redisUtils;
+    private final StoreCanvasService storeCanvasService;
+
+    @GetMapping("/getCanvas")
+    @ApiOperation(value = "读取画布数据")
+    public ResponseEntity<StoreCanvas> getCanvas(StoreCanvas storeCanvas){
+        StoreCanvas canvas = storeCanvasService.getOne(new LambdaQueryWrapper<StoreCanvas>()
+                .eq(StoreCanvas::getTerminal, storeCanvas.getTerminal())
+                .orderByDesc(StoreCanvas::getCanvasId).last("limit 1"));
+        return new ResponseEntity<>(canvas, HttpStatus.OK);
+    }
     //todo 微信模块远程调用
 //    private final YxWechatLiveService wechatLiveService;
     @AnonymousAccess

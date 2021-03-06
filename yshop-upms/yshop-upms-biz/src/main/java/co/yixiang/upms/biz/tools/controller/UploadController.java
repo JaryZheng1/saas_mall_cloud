@@ -7,6 +7,8 @@ package co.yixiang.upms.biz.tools.controller;
 
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.YshopException;
+import co.yixiang.common.core.constant.ShopConstants;
+import co.yixiang.common.core.constant.SystemConfigConstants;
 import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.upms.biz.tools.service.LocalStorageService;
@@ -88,5 +90,42 @@ public class UploadController {
         return new ResponseEntity(map, HttpStatus.CREATED);
     }
 
+
+    @ApiOperation("上传文件")
+    @PostMapping("/upload")
+    public ResponseEntity<Object> create(@RequestParam(defaultValue = "") String name,
+                                         @RequestParam(defaultValue = "") String type,
+                                         @RequestParam("file") MultipartFile file) {
+
+        String localUrl = redisUtils.getY(ShopConstants.ADMIN_API_URL);
+        if(StrUtil.isBlank(type)){
+            localUrl = redisUtils.getY(SystemConfigConstants.API_URL) + "/api";
+        }
+        String mode = redisUtils.getY(SystemConfigConstants.FILE_STORE_MODE);
+        StringBuilder url = new StringBuilder();
+        if (ShopCommonEnum.STORE_MODE_1.getValue().toString().equals(mode)) { //存在走本地
+            if(StrUtil.isBlank(localUrl)){
+                throw new YshopException("本地上传,请先登陆系统配置后台/移动端API地址");
+            }
+            LocalStorageDto localStorageDTO = localStorageService.create(name, file);
+            if ("".equals(url.toString())) {
+                url = url.append(localUrl + "/file/" + localStorageDTO.getType() + "/" + localStorageDTO.getRealName());
+            } else {
+                url = url.append(","+localUrl + "/file/" + localStorageDTO.getType() + "/" + localStorageDTO.getRealName());
+            }
+        } else {//走七牛云
+            QiniuContent qiniuContent = qiNiuService.upload(file, qiNiuService.find());
+            if ("".equals(url.toString())) {
+                url = url.append(qiniuContent.getUrl());
+            }else{
+                url = url.append(","+qiniuContent.getUrl());
+            }
+        }
+
+        Map<String, Object> map = new HashMap<>(2);
+        map.put("errno", 0);
+        map.put("link", url);
+        return new ResponseEntity(map, HttpStatus.CREATED);
+    }
 
 }
