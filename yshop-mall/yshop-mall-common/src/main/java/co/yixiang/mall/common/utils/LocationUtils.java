@@ -21,8 +21,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 public class LocationUtils {
 
     private static double EARTH_RADIUS = 6378.137;
-    @Autowired
-    private static RedisUtils redisUtils;
     private static double rad(double d) {
         return d * Math.PI / 180.0;
     }
@@ -59,12 +57,11 @@ public class LocationUtils {
     }
 
 
-    public static GetTencentLocationVO getLocation(String addr) {
-        String key = redisUtils.getY(ShopKeyUtils.getTengXunMapKey());
-        if (StrUtil.isBlank(key)) {
+    public static GetTencentLocationVO getLocation(String addr,String mapKey) {
+        if (StrUtil.isBlank(mapKey)) {
             throw new BadRequestException("请先配置腾讯地图key");
         }
-        String url = StrUtil.format("?address={}&key={}", addr, key);
+        String url = StrUtil.format("?address={}&key={}", addr, mapKey);
         String json = HttpUtil.get(QQ_MAP_URL + url);
         return JSONObject.parseObject(json, GetTencentLocationVO.class);
     }

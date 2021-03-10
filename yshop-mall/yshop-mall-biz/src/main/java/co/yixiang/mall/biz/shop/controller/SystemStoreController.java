@@ -6,9 +6,11 @@
 package co.yixiang.mall.biz.shop.controller;
 
 import co.yixiang.common.core.exception.BadRequestException;
+import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.core.utils.location.GetTencentLocationVO;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
+import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreService;
 import co.yixiang.mall.common.shop.domain.YxSystemStore;
 import co.yixiang.mall.common.shop.dto.YxSystemStoreDto;
@@ -18,6 +20,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -38,11 +41,13 @@ import java.util.Arrays;
 @RequestMapping("/yxSystemStore")
 public class SystemStoreController {
 
+    private final RedisUtils redisUtils;
     private final YxSystemStoreService yxSystemStoreService;
     private final IGenerator generator;
-    public SystemStoreController(YxSystemStoreService yxSystemStoreService, IGenerator generator) {
+    public SystemStoreController(YxSystemStoreService yxSystemStoreService, IGenerator generator,RedisUtils redisUtils) {
         this.yxSystemStoreService = yxSystemStoreService;
         this.generator = generator;
+        this.redisUtils=redisUtils;
     }
 
 
@@ -77,7 +82,8 @@ public class SystemStoreController {
     public ResponseEntity<GetTencentLocationVO> create(@Validated @RequestBody String jsonStr) {
         JSONObject jsonObject = JSON.parseObject(jsonStr);
         String addr = jsonObject.getString("addr");
-        GetTencentLocationVO locationVO = LocationUtils.getLocation(addr);
+        String key = redisUtils.getY(ShopKeyUtils.getTengXunMapKey());
+        GetTencentLocationVO locationVO = LocationUtils.getLocation(addr,key);
         if(locationVO.getStatus()!=0){
             throw new BadRequestException(locationVO.getMessage());
         }
