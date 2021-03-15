@@ -426,7 +426,7 @@ public class AppStoreOrderController {
 
 
     /**
-     *
+     * 回退库存，远程调用接口
      * @param orderId
      */
     @GetMapping("/order/retrunStock")

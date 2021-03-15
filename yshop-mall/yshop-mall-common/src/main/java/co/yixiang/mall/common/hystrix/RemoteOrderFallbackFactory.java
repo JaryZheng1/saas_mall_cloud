@@ -66,6 +66,11 @@ public class RemoteOrderFallbackFactory implements FallbackFactory<RemoteOrderSe
             public void retrunStock(String orderId) {
 
             }
+
+            @Override
+            public void integralPay(String orderId, Long uid) {
+
+            }
         };
     }
 }

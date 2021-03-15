@@ -20,7 +20,7 @@ import co.yixiang.mall.common.mall.param.HLoginParam;
 import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import co.yixiang.mall.common.mall.param.RegParam;
 import co.yixiang.mall.common.mall.param.VerityParam;
-import com.codingapi.txlcn.tc.annotation.LcnTransaction;
+import io.seata.spring.annotation.GlobalTransactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.*;
 import org.springframework.security.core.Authentication;
@@ -130,7 +130,8 @@ public class AppAuthController {
      * @param yxUserApiResult
      * @return
      */
-    @LcnTransaction
+//    @LcnTransaction
+    @GlobalTransactional
     private ApiResult<Map<String, Object>> getMapApiResult(ApiResult<YxUser> yxUserApiResult,String password) {
         if (yxUserApiResult.getStatus() != 200) {
             throw new YshopException(yxUserApiResult.getMsg());

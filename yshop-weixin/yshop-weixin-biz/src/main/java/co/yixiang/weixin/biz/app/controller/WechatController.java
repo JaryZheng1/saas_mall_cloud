@@ -24,12 +24,12 @@ import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
 import co.yixiang.weixin.biz.config.WxMaConfiguration;
 import co.yixiang.weixin.biz.config.WxMpConfiguration;
 import co.yixiang.weixin.biz.config.WxPayConfiguration;
-import com.codingapi.txlcn.tc.annotation.LcnTransaction;
 import com.github.binarywang.wxpay.bean.notify.WxPayNotifyResponse;
 import com.github.binarywang.wxpay.bean.notify.WxPayOrderNotifyResult;
 import com.github.binarywang.wxpay.bean.notify.WxPayRefundNotifyResult;
 import com.github.binarywang.wxpay.exception.WxPayException;
 import com.github.binarywang.wxpay.service.WxPayService;
+import io.seata.spring.annotation.GlobalTransactional;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -128,7 +128,8 @@ public class WechatController {
     @AnonymousAccess
     @PostMapping("/wechat/notify")
     @ApiOperation(value = "微信支付充值回调",notes = "微信支付充值回调")
-    @LcnTransaction
+//    @LcnTransaction
+    @GlobalTransactional
     public String renotify(@RequestBody String xmlData) {
         try {
             WxPayService wxPayService = WxPayConfiguration.getPayService(PayMethodEnum.WECHAT);
@@ -178,7 +179,8 @@ public class WechatController {
     @AnonymousAccess
     @ApiOperation(value = "退款回调通知处理",notes = "退款回调通知处理")
     @PostMapping("/notify/refund")
-    @LcnTransaction
+//    @LcnTransaction
+    @GlobalTransactional
     public String parseRefundNotifyResult(@RequestBody String xmlData) {
         try {
             WxPayService wxPayService = WxPayConfiguration.getPayService(PayMethodEnum.WECHAT);

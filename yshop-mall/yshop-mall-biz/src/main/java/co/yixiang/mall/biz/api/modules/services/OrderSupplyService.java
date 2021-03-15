@@ -31,8 +31,8 @@ import co.yixiang.weixin.common.dto.OrderExtendDto;
 import co.yixiang.weixin.common.dto.WxPayDto;
 import co.yixiang.weixin.common.weixin.feign.RemoteWeixinService;
 import com.alibaba.fastjson.JSONObject;
-import com.codingapi.txlcn.tc.annotation.LcnTransaction;
 import com.google.common.collect.Maps;
+import io.seata.spring.annotation.GlobalTransactional;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -166,7 +166,8 @@ public class OrderSupplyService {
      * @param orderDTO orderDTO
      * @return map
      */
-    @LcnTransaction
+//    @LcnTransaction
+    @GlobalTransactional
     public Map<String, Object> goPay(Map<String, Object> map, String orderId, Long uid, String payType,
                                      String from, OrderExtendDto orderDTO){
         WxPayDto wxPayDto = new WxPayDto();

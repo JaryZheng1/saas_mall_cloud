@@ -36,7 +36,7 @@ import java.util.Arrays;
 @AllArgsConstructor
 @Api(tags = "画布管理")
 @RestController
-@RequestMapping("/api/canvas")
+@RequestMapping("/canvas")
 public class StoreCanvasController {
 
     private final StoreCanvasService storeCanvasService;

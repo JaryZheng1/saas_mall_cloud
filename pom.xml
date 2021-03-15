@@ -20,7 +20,7 @@
         <spring-boot.version>2.3.4.RELEASE</spring-boot.version>
         <spring-cloud.version>Hoxton.SR8</spring-cloud.version>
 		<spring-boot-admin.version>2.3.1</spring-boot-admin.version>
-        <nacos.version>1.3.0</nacos.version>
+        <nacos.version>1.4.1</nacos.version>
         <swagger.fox.version>2.9.2</swagger.fox.version>
         <swagger.core.version>1.5.24</swagger.core.version>
         <swagger.version>2.9.2</swagger.version>
@@ -70,6 +70,24 @@
 			    <artifactId>nacos-client</artifactId>
 			    <version>${nacos.version}</version>
 			</dependency>
+
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-starter-alibaba-seata</artifactId>
+                <version>2.2.3.RELEASE</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>io.seata</groupId>
+                        <artifactId>seata-spring-boot-starter</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+            <dependency>
+                <groupId>io.seata</groupId>
+                <artifactId>seata-spring-boot-starter</artifactId>
+                <version>${nacos.version}</version>
+            </dependency>
+
 
             <!-- SpringBoot 依赖配置 -->
             <dependency>
@@ -266,21 +284,6 @@
                 <artifactId>yshop-weixin-common</artifactId>
                 <version>${yshop.version}</version>
             </dependency>
-            <dependency>
-                <groupId>com.codingapi.txlcn</groupId>
-                <artifactId>txlcn-tc</artifactId>
-                <version>${codingapi.txlcn.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.codingapi.txlcn</groupId>
-                <artifactId>txlcn-tm</artifactId>
-                <version>${codingapi.txlcn.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.codingapi.txlcn</groupId>
-                <artifactId>txlcn-txmsg-netty</artifactId>
-                <version>${codingapi.txlcn.version}</version>
-            </dependency>
 
             <!-- https://mvnrepository.com/artifact/com.github.jsqlparser/jsqlparser -->
             <dependency>
@@ -300,7 +303,6 @@
         <module>yshop-mall</module>
         <module>yshop-weixin</module>
         <module>yshop-generator</module>
-        <module>yshop-tx-manage</module>
         <module>yshop-visual</module>
     </modules>
     <packaging>pom</packaging>

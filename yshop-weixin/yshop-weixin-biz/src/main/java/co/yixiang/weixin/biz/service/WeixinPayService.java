@@ -26,7 +26,6 @@ import co.yixiang.mall.common.mall.dto.WechatUserDto;
 import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
 import co.yixiang.weixin.biz.config.WxPayConfiguration;
 import co.yixiang.weixin.common.dto.OrderExtendDto;
-import com.codingapi.txlcn.tc.annotation.LcnTransaction;
 import com.github.binarywang.wxpay.bean.entpay.EntPayRequest;
 import com.github.binarywang.wxpay.bean.order.WxPayAppOrderResult;
 import com.github.binarywang.wxpay.bean.order.WxPayMpOrderResult;
@@ -35,6 +34,7 @@ import com.github.binarywang.wxpay.bean.request.WxPayRefundRequest;
 import com.github.binarywang.wxpay.bean.request.WxPayUnifiedOrderRequest;
 import com.github.binarywang.wxpay.exception.WxPayException;
 import com.github.binarywang.wxpay.service.WxPayService;
+import io.seata.spring.annotation.GlobalTransactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -213,7 +213,8 @@ public class WeixinPayService {
 
     }
 
-    @LcnTransaction
+//    @LcnTransaction
+    @GlobalTransactional
     public Map<String, Object> goPay(Map<String, Object> map, String orderId, Long uid, String payType,
                                      String from, OrderExtendDto orderDTO){
         switch (PayTypeEnum.toType(payType)){
