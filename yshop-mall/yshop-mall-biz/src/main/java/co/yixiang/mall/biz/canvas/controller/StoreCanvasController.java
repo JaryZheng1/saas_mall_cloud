@@ -8,17 +8,9 @@
 */
 package co.yixiang.mall.biz.canvas.controller;
 
-import cn.hutool.core.util.StrUtil;
-import co.yixiang.common.core.api.YshopException;
-import co.yixiang.common.core.constant.ShopConstants;
-import co.yixiang.common.core.constant.SystemConfigConstants;
-import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.log.annotation.Log;
-import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.biz.canvas.domain.StoreCanvas;
 import co.yixiang.mall.biz.canvas.service.StoreCanvasService;
-import co.yixiang.upms.common.tools.domain.QiniuContent;
-import co.yixiang.upms.common.tools.dto.LocalStorageDto;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
@@ -40,7 +32,6 @@ import java.util.Arrays;
 public class StoreCanvasController {
 
     private final StoreCanvasService storeCanvasService;
-    private final RedisUtils redisUtils;
 
 
     @PostMapping("/saveCanvas")

@@ -61,17 +61,13 @@ public class UploadController {
         }
         String mode = redisUtils.getY("file_store_mode");
         StringBuilder url = new StringBuilder();
-        if (ShopCommonEnum.STORE_MODE_1.getValue().toString().equals(mode)) { //存在走本地
+        //存在走本地
+        if (ShopCommonEnum.STORE_MODE_1.getValue().toString().equals(mode)) {
             if(StrUtil.isBlank(localUrl)){
                 throw new YshopException("本地上传,请先登陆系统配置后台/移动端API地址");
             }
             for (MultipartFile file : files) {
-                LocalStorageDto localStorageDTO = localStorageService.create(name, file);
-                if ("".equals(url.toString())) {
-                    url = url.append(localUrl + "/file/" + localStorageDTO.getType() + "/" + localStorageDTO.getRealName());
-                } else {
-                    url = url.append(","+localUrl + "/file/" + localStorageDTO.getType() + "/" + localStorageDTO.getRealName());
-                }
+                url = getStringBuilder(name, localUrl, url, file);
             }
         } else {//走七牛云
             for (MultipartFile file : files) {
@@ -88,6 +84,24 @@ public class UploadController {
         map.put("errno", 0);
         map.put("link", url);
         return new ResponseEntity(map, HttpStatus.CREATED);
+    }
+
+    /**
+     * 公共方法提取
+     * @param name
+     * @param localUrl
+     * @param url
+     * @param file
+     * @return
+     */
+    private StringBuilder getStringBuilder(@RequestParam(defaultValue = "") String name, String localUrl, StringBuilder url, MultipartFile file) {
+        LocalStorageDto localStorageDTO = localStorageService.create(name, file);
+        if ("".equals(url.toString())) {
+            url = url.append(localUrl + "/file/" + localStorageDTO.getType() + "/" + localStorageDTO.getRealName());
+        } else {
+            url = url.append(","+localUrl + "/file/" + localStorageDTO.getType() + "/" + localStorageDTO.getRealName());
+        }
+        return url;
     }
 
 
@@ -107,12 +121,7 @@ public class UploadController {
             if(StrUtil.isBlank(localUrl)){
                 throw new YshopException("本地上传,请先登陆系统配置后台/移动端API地址");
             }
-            LocalStorageDto localStorageDTO = localStorageService.create(name, file);
-            if ("".equals(url.toString())) {
-                url = url.append(localUrl + "/file/" + localStorageDTO.getType() + "/" + localStorageDTO.getRealName());
-            } else {
-                url = url.append(","+localUrl + "/file/" + localStorageDTO.getType() + "/" + localStorageDTO.getRealName());
-            }
+            url = getStringBuilder(name, localUrl, url, file);
         } else {//走七牛云
             QiniuContent qiniuContent = qiNiuService.upload(file, qiNiuService.find());
             if ("".equals(url.toString())) {
