@@ -397,26 +397,32 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
 
         LambdaQueryWrapper<YxStoreProduct> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(YxStoreProduct::getIsShow, ShopCommonEnum.SHOW_1.getValue())
+                .eq(YxStoreProduct::getIsDel,ShopCommonEnum.DELETE_0.getValue())
                 .orderByDesc(YxStoreProduct::getSort);
-
+        wrapper.eq(YxStoreProduct::getIsIntegral,0);
         // order
         switch (ProductEnum.toType(order)) {
+            //精品推荐
             case TYPE_1:
                 wrapper.eq(YxStoreProduct::getIsBest,
-                        ShopCommonEnum.IS_STATUS_1.getValue()); //精品推荐
+                        ShopCommonEnum.IS_STATUS_1.getValue());
                 break;
+            //首发新品
             case TYPE_3:
                 wrapper.eq(YxStoreProduct::getIsNew,
-                        ShopCommonEnum.IS_STATUS_1.getValue());//// 首发新品
+                        ShopCommonEnum.IS_STATUS_1.getValue());
                 break;
+            // 猜你喜欢
             case TYPE_4:
                 wrapper.eq(YxStoreProduct::getIsBenefit,
-                        ShopCommonEnum.IS_STATUS_1.getValue()); //// 猜你喜欢
+                        ShopCommonEnum.IS_STATUS_1.getValue());
                 break;
+            // 热门榜单
             case TYPE_2:
                 wrapper.eq(YxStoreProduct::getIsHot,
-                        ShopCommonEnum.IS_STATUS_1.getValue());//// 热门榜单
+                        ShopCommonEnum.IS_STATUS_1.getValue());
                 break;
+            default:
         }
         Page<YxStoreProduct> pageModel = new Page<>(page, limit);
 

@@ -9,7 +9,7 @@
 package co.yixiang.mall.biz.canvas.mapper;
 
 import co.yixiang.common.mproot.common.mapper.CoreMapper;
-import co.yixiang.mall.biz.canvas.domain.StoreCanvas;
+import co.yixiang.mall.common.canvas.domain.StoreCanvas;
 import org.springframework.stereotype.Repository;
 
 /**

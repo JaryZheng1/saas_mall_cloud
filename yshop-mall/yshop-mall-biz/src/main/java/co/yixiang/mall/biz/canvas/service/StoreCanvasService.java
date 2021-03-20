@@ -10,9 +10,9 @@ package co.yixiang.mall.biz.canvas.service;
 
 import co.yixiang.common.mproot.common.service.BaseService;
 import co.yixiang.common.mproot.domain.PageResult;
-import co.yixiang.mall.biz.canvas.domain.StoreCanvas;
-import co.yixiang.mall.biz.canvas.service.dto.StoreCanvasDto;
-import co.yixiang.mall.biz.canvas.service.dto.StoreCanvasQueryCriteria;
+import co.yixiang.mall.common.canvas.domain.StoreCanvas;
+import co.yixiang.mall.common.canvas.dto.StoreCanvasDto;
+import co.yixiang.mall.common.canvas.dto.StoreCanvasQueryCriteria;
 import org.springframework.data.domain.Pageable;
 
 import javax.servlet.http.HttpServletResponse;

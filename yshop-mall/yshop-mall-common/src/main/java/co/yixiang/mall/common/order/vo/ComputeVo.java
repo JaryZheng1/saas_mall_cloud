@@ -36,8 +36,9 @@ public class ComputeVo implements Serializable {
     @JsonSerialize(using = BigDecimalSerializer.class)
     private BigDecimal totalPrice;
 
-    private Double usedIntegral; //使用了多少积分
+    private Double usedIntegral;
 
+    //使用了多少积分
     @JsonSerialize(using = BigDecimalSerializer.class)
     private BigDecimal payIntegral;
 }

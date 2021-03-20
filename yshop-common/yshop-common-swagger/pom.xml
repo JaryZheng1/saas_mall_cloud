@@ -5,18 +5,18 @@
     <parent>
         <groupId>co.yixiang</groupId>
         <artifactId>yshop-common</artifactId>
-        <version>1.0.0</version>
+        <version>1.1</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
-    
+
     <artifactId>yshop-common-swagger</artifactId>
-	
+
     <description>
         yshop-common-swagger系统接口
     </description>
 
 	<dependencies>
-	    
+
         <!-- SpringBoot Web -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -27,7 +27,7 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis</artifactId>
         </dependency>
-		
+
         <!-- Swagger-->
 
         <!-- RESTful APIs swagger2 -->

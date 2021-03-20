@@ -1882,7 +1882,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         BigDecimal totalPrice = this.getOrderSumPrice(cartInfo, "truePrice");//获取订单总金额
         BigDecimal costPrice = this.getOrderSumPrice(cartInfo, "costPrice");//获取订单成本价
         BigDecimal vipPrice = this.getOrderSumPrice(cartInfo, "vipTruePrice");//获取订单会员优惠金额
-
+        BigDecimal payIntegral =  this.getOrderSumPrice(cartInfo, "payIntegral");//获取订单需要的积分
 
         //如果设置满包邮0 表示全局包邮，如果设置大于0表示满这价格包邮，否则走运费模板算法
         if(storeFreePostage.compareTo(BigDecimal.ZERO) != 0 && totalPrice.compareTo(storeFreePostage) <= 0){
@@ -1900,6 +1900,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         priceGroupDTO.setStoreFreePostage(storeFreePostage);
         priceGroupDTO.setTotalPrice(totalPrice);
         priceGroupDTO.setCostPrice(costPrice);
+        priceGroupDTO.setPayIntegral(payIntegral);
         priceGroupDTO.setVipPrice(vipPrice);
 
         return priceGroupDTO;
@@ -2093,6 +2094,11 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
             for (YxStoreCartQueryVo storeCart : cartInfo) {
                 sumPrice = NumberUtil.add(sumPrice,
                         NumberUtil.mul(storeCart.getCartNum(),storeCart.getVipTruePrice()));
+            }
+        }else if("payIntegral".equals(key)){
+            for (YxStoreCartQueryVo storeCart : cartInfo) {
+                sumPrice = NumberUtil.add(sumPrice,
+                        NumberUtil.mul(storeCart.getCartNum(), storeCart.getProductInfo().getAttrInfo().getIntegral()));
             }
         }
 

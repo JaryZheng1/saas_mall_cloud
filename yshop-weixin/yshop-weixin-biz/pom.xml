@@ -5,7 +5,7 @@
     <parent>
         <artifactId>yshop-weixin</artifactId>
         <groupId>co.yixiang</groupId>
-        <version>1.0.0</version>
+        <version>1.1</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
     <artifactId>yshop-weixin-biz</artifactId>
@@ -104,13 +104,6 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>repackage</goal>
-                        </goals>
-                    </execution>
-                </executions>
             </plugin>
         </plugins>
     </build>

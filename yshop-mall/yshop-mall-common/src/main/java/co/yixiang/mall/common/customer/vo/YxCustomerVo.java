@@ -17,7 +17,7 @@ import java.util.Date;
  */
 @Data
 @ApiModel(description = "订单通知用户表")
-public class YzCustomerVo implements Serializable {
+public class YxCustomerVo implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @ApiModelProperty(value = "id")
