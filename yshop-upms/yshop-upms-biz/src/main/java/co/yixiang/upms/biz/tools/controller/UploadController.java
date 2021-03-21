@@ -11,6 +11,7 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.constant.SystemConfigConstants;
 import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.upms.biz.tools.service.LocalStorageService;
 import co.yixiang.upms.biz.tools.service.QiNiuService;
 import co.yixiang.upms.common.tools.domain.QiniuContent;
@@ -52,6 +53,7 @@ public class UploadController {
 
     @ApiOperation("上传文件")
     @PostMapping
+    @ForbidSubmit
     public ResponseEntity<Object> create(@RequestParam(defaultValue = "") String name,
                                          @RequestParam(defaultValue = "") String type,
                                          @RequestParam("file") MultipartFile[] files) {

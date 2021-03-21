@@ -11,6 +11,7 @@ package co.yixiang.mall.biz.shop.controller;
 
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.shop.service.YxMaterialGroupService;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxMaterialGroup;
 import co.yixiang.mall.common.shop.dto.YxMaterialGroupQueryCriteria;
 import io.swagger.annotations.Api;
@@ -52,6 +53,7 @@ public class MaterialGroupController {
     }
 
     @PostMapping
+    @ForbidSubmit
     @Log("新增素材分组")
     @ApiOperation("新增素材分组")
     public ResponseEntity<Object> create(@Validated @RequestBody YxMaterialGroup resources){
@@ -60,6 +62,7 @@ public class MaterialGroupController {
 
 
     @PutMapping
+@ForbidSubmit
     @Log("修改素材分组")
     @ApiOperation("修改素材分组")
     public ResponseEntity<Object> update(@Validated @RequestBody YxMaterialGroup resources){

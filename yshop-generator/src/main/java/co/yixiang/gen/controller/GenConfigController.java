@@ -7,6 +7,7 @@ package co.yixiang.gen.controller;
 
 import co.yixiang.gen.domain.GenConfig;
 import co.yixiang.gen.service.GenConfigService;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.http.HttpStatus;
@@ -37,6 +38,7 @@ public class GenConfigController {
 
     @ApiOperation("修改")
     @PutMapping
+    @ForbidSubmit
     public ResponseEntity<Object> emailConfig(@Validated @RequestBody GenConfig genConfig){
         return new ResponseEntity<>(genConfigService.update(genConfig.getTableName(), genConfig),HttpStatus.OK);
     }

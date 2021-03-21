@@ -8,6 +8,7 @@ package co.yixiang.upms.biz.quartz.controller;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.upms.biz.quartz.service.QuartzJobService;
 import co.yixiang.upms.biz.quartz.service.QuartzLogService;
 import co.yixiang.upms.common.quartz.domain.QuartzJob;
@@ -90,6 +91,7 @@ public class QuartzJobController {
     @Log("新增定时任务")
     @ApiOperation("新增定时任务")
     @PostMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('admin','timing:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody QuartzJob resources){
         if (resources.getId() != null) {
@@ -102,6 +104,7 @@ public class QuartzJobController {
     @Log("修改定时任务")
     @ApiOperation("修改定时任务")
     @PutMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('admin','timing:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody QuartzJob resources){
         quartzJobService.updateById(resources);

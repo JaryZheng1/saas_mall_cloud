@@ -8,6 +8,7 @@ package co.yixiang.upms.biz.system.controller;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.common.security.utils.SecurityUtils;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.upms.biz.system.service.MenuService;
 import co.yixiang.upms.biz.system.service.RoleService;
 import co.yixiang.upms.biz.system.service.UserService;
@@ -95,6 +96,7 @@ public class MenuController {
     @Log("新增菜单")
     @ApiOperation("新增菜单")
     @PostMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('menu:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody Menu resources){
         if (resources.getId() != null) {
@@ -108,6 +110,7 @@ public class MenuController {
     @Log("修改菜单")
     @ApiOperation("修改菜单")
     @PutMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('menu:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody Menu resources){
         menuService.update(resources);

@@ -11,6 +11,7 @@ import java.util.Arrays;
 import co.yixiang.dozer.service.IGenerator;
 import lombok.AllArgsConstructor;
 import co.yixiang.logging.aop.log.Log;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import ${package}.domain.${className};
 import ${package}.service.${className}Service;
 import ${package}.service.dto.${className}QueryCriteria;
@@ -64,6 +65,7 @@ public class ${className}Controller {
     }
 
     @PutMapping
+    @ForbidSubmit
     @Log("修改${apiAlias}")
     @ApiOperation("修改${apiAlias}")
     @PreAuthorize("hasAnyAuthority('admin','${changeClassName}:edit')")

@@ -7,6 +7,7 @@ package co.yixiang.upms.biz.tools.controller;
 
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.upms.biz.tools.service.LocalStorageService;
 import co.yixiang.upms.common.tools.dto.LocalStorageDto;
 import co.yixiang.upms.common.tools.dto.LocalStorageQueryCriteria;
@@ -56,6 +57,7 @@ public class LocalStorageController {
     }
 
     @PostMapping
+    @ForbidSubmit
     @Log("新增文件")
     @ApiOperation("新增文件")
     @PreAuthorize("hasAnyAuthority('admin','storage:add')")
@@ -64,6 +66,7 @@ public class LocalStorageController {
     }
 
     @PutMapping
+    @ForbidSubmit
     @Log("修改文件")
     @ApiOperation("修改文件")
     @PreAuthorize("hasAnyAuthority('admin','storage:edit')")

@@ -12,6 +12,7 @@ import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreService;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreStaffService;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxSystemStore;
 import co.yixiang.mall.common.shop.domain.YxSystemStoreStaff;
 import co.yixiang.mall.common.shop.dto.YxSystemStoreStaffDto;
@@ -68,6 +69,7 @@ public class SystemStoreStaffController {
     }
 
     @PostMapping
+    @ForbidSubmit
     @Log("新增门店店员")
     @ApiOperation("新增门店店员")
     @PreAuthorize("hasAnyAuthority('yxSystemStoreStaff:add')")
@@ -79,6 +81,7 @@ public class SystemStoreStaffController {
     }
 
     @PutMapping
+@ForbidSubmit
     @Log("修改门店店员")
     @ApiOperation("修改门店店员")
     @PreAuthorize("hasAnyAuthority('yxSystemStoreStaff:edit')")

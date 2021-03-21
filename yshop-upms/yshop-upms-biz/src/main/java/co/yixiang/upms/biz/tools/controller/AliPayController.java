@@ -7,6 +7,7 @@ package co.yixiang.upms.biz.tools.controller;
 
 import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.log.annotation.Log;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.upms.biz.tools.service.AlipayConfigService;
 import co.yixiang.upms.biz.tools.utils.AliPayStatusEnum;
 import co.yixiang.upms.biz.tools.utils.AlipayUtils;
@@ -53,6 +54,7 @@ public class AliPayController {
    // @Log("配置支付宝")
     @ApiOperation("配置支付宝")
     @PutMapping
+    @ForbidSubmit
     public ResponseEntity<Object> payConfig(@Validated @RequestBody AlipayConfig alipayConfig){
         alipayConfig.setId(1L);
         alipayService.update(alipayConfig);

@@ -60,6 +60,7 @@ public class YxStoreProductRelationController {
     }
 
     @PostMapping
+    @ForbidSubmit
     @Log("新增ProductRelation")
     @ApiOperation("新增ProductRelation")
     @PreAuthorize("hasAnyAuthority('admin','yxStoreProductRelation:add')")
@@ -68,6 +69,7 @@ public class YxStoreProductRelationController {
     }
 
     @PutMapping
+@ForbidSubmit
     @Log("修改ProductRelation")
     @ApiOperation("修改ProductRelation")
     @PreAuthorize("hasAnyAuthority('admin','yxStoreProductRelation:edit')")

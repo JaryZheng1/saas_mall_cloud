@@ -8,6 +8,7 @@ package co.yixiang.upms.biz.system.controller;
 
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.upms.biz.config.DataScope;
 import co.yixiang.upms.biz.system.service.JobService;
 import co.yixiang.upms.common.system.domain.Job;
@@ -70,6 +71,7 @@ public class JobController {
     @Log("新增岗位")
     @ApiOperation("新增岗位")
     @PostMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('admin','job:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody Job resources){
         if (resources.getId() != null) {
@@ -83,6 +85,7 @@ public class JobController {
    // @Log("修改岗位")
     @ApiOperation("修改岗位")
     @PutMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('admin','job:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody Job resources){
         resources.setDeptId(resources.getDept().getId());

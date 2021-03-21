@@ -20,7 +20,6 @@ import co.yixiang.mall.common.customer.dto.YxStoreCustomerDto;
 import co.yixiang.mall.common.customer.dto.YxStoreCustomerQueryCriteria;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import io.swagger.annotations.Api;
-import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Pageable;
@@ -75,6 +74,7 @@ public class YxStoreCustomerController {
     }
 
     @PostMapping
+    @ForbidSubmit
     @Log("新增customer")
     @ApiOperation("新增customer")
     @PreAuthorize("hasAnyAuthority('admin','yxStoreCustomer:add')")
@@ -87,6 +87,7 @@ public class YxStoreCustomerController {
     }
 
     @PutMapping
+    @ForbidSubmit
     @Log("修改customer")
     @ApiOperation("修改customer")
     @PreAuthorize("hasAnyAuthority('admin','yxStoreCustomer:edit')")

@@ -10,6 +10,7 @@ import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.utils.ValidationUtil;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.upms.biz.config.DataScope;
 import co.yixiang.upms.biz.system.service.DeptService;
 import co.yixiang.upms.common.system.domain.Dept;
@@ -75,6 +76,7 @@ public class DeptController {
     @Log("新增部门")
     @ApiOperation("新增部门")
     @PostMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('admin','dept:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody Dept resources){
         if (resources.getId() != null) {
@@ -86,6 +88,7 @@ public class DeptController {
     @Log("修改部门")
     @ApiOperation("修改部门")
     @PutMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('admin','dept:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody Dept resources){
         if(resources.getId().equals(resources.getPid())) {

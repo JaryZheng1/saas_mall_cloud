@@ -10,6 +10,7 @@ import co.yixiang.common.core.utils.PageUtil;
 import co.yixiang.gen.domain.ColumnConfig;
 import co.yixiang.gen.service.GenConfigService;
 import co.yixiang.gen.service.GeneratorService;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Value;
@@ -65,6 +66,7 @@ public class GeneratorController {
 
     @ApiOperation("保存字段数据")
     @PutMapping
+    @ForbidSubmit
     public ResponseEntity<HttpStatus> save(@RequestBody List<ColumnConfig> columnInfos){
         generatorService.save(columnInfos);
         return new ResponseEntity<>(HttpStatus.OK);

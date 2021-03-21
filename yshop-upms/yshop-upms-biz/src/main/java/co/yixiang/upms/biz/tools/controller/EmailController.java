@@ -6,6 +6,7 @@
 package co.yixiang.upms.biz.tools.controller;
 
 import co.yixiang.common.log.annotation.Log;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.upms.biz.tools.service.EmailConfigService;
 import co.yixiang.upms.common.tools.domain.EmailConfig;
 import co.yixiang.upms.common.tools.vo.EmailVo;
@@ -39,6 +40,7 @@ public class EmailController {
 
     @Log("配置邮件")
     @PutMapping
+    @ForbidSubmit
     @ApiOperation("配置邮件")
     public ResponseEntity<Object> emailConfig(@Validated @RequestBody EmailConfig emailConfig){
         emailService.update(emailConfig,emailService.find());
@@ -47,6 +49,7 @@ public class EmailController {
 
     @Log("发送邮件")
     @PostMapping
+    @ForbidSubmit
     @ApiOperation("发送邮件")
     public ResponseEntity<Object> send(@Validated @RequestBody EmailVo emailVo) throws Exception {
         emailService.send(emailVo,emailService.find());

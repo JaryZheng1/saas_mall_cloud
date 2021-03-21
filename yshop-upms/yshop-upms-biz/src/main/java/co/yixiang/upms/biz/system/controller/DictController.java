@@ -9,6 +9,7 @@ package co.yixiang.upms.biz.system.controller;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.upms.biz.system.service.DictService;
 import co.yixiang.upms.common.system.domain.Dict;
 import co.yixiang.upms.common.system.dto.DictDto;
@@ -71,6 +72,7 @@ public class DictController {
     @Log("新增字典")
     @ApiOperation("新增字典")
     @PostMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('admin','dict:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody Dict resources){
         if (resources.getId() != null) {
@@ -82,6 +84,7 @@ public class DictController {
    // @Log("修改字典")
     @ApiOperation("修改字典")
     @PutMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('admin','dict:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody Dict resources){
         dictService.saveOrUpdate(resources);

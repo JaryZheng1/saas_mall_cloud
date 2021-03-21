@@ -17,6 +17,7 @@ import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.common.security.domain.JwtUser;
 import co.yixiang.common.security.utils.SecurityUtils;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.upms.biz.config.DataScope;
 import co.yixiang.upms.biz.system.service.DeptService;
 import co.yixiang.upms.biz.system.service.RoleService;
@@ -157,6 +158,7 @@ public class SysUserController {
     @Log("新增用户")
     @ApiOperation("新增用户")
     @PostMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('admin','user:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody User resources){
         checkLevel(resources);
@@ -168,6 +170,7 @@ public class SysUserController {
     @Log("修改用户")
     @ApiOperation("修改用户")
     @PutMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('admin','user:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody User resources){
         checkLevel(resources);

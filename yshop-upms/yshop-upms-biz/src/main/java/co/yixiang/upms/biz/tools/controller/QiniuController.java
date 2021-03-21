@@ -6,6 +6,7 @@
 package co.yixiang.upms.biz.tools.controller;
 
 import co.yixiang.common.log.annotation.Log;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.upms.biz.tools.service.QiNiuService;
 import co.yixiang.upms.common.tools.domain.QiniuConfig;
 import co.yixiang.upms.common.tools.domain.QiniuContent;
@@ -72,6 +73,7 @@ public class QiniuController {
     @Log("上传文件")
     @ApiOperation("上传文件")
     @PostMapping
+    @ForbidSubmit
     public ResponseEntity<Object> upload(@RequestParam MultipartFile file){
         QiniuContent qiniuContent = qiNiuService.upload(file,qiNiuService.find());
         Map<String,Object> map = new HashMap<>(3);

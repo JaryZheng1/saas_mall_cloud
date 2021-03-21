@@ -12,6 +12,7 @@ import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreService;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxSystemStore;
 import co.yixiang.mall.common.shop.dto.YxSystemStoreDto;
 import co.yixiang.mall.common.shop.dto.YxSystemStoreQueryCriteria;
@@ -92,6 +93,7 @@ public class SystemStoreController {
 
 
     @PostMapping
+    @ForbidSubmit
     @Log("新增门店")
     @ApiOperation("新增门店")
     @PreAuthorize("hasAnyAuthority('yxSystemStore:add')")
@@ -101,6 +103,7 @@ public class SystemStoreController {
 
 
     @PutMapping
+@ForbidSubmit
     @Log("修改门店")
     @ApiOperation("修改门店")
     @PreAuthorize("hasAnyAuthority('yxSystemStore:edit')")
