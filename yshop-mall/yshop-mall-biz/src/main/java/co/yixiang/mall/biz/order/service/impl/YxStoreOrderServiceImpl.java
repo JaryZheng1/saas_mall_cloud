@@ -1578,18 +1578,31 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         if(OrderInfoEnum.PAY_STATUS_1.getValue().equals(orderInfo.getPaid())) {
             throw new YshopException("该订单已支付");
         }
-
-        YxUserQueryVo userInfo = userService.getYxUserById(uid);
+        orderInfo=handleOrder(orderInfo);
+        orderInfo.getCartInfo().forEach(cart->{
+            if(cart.getProductInfo().getIsIntegral()==0){
+                throw new YshopException("该商品不为积分商品");
+            }
+        });
+        YxUser userInfo = userService.getById(uid);
 
         if(userInfo.getIntegral().compareTo(orderInfo.getPayIntegral()) < 0){
             throw new YshopException("积分不足");
         }
 
         //扣除积分
-        userService.decIntegral(uid,orderInfo.getPayIntegral().doubleValue());
-
+        //userService.decIntegral(uid,orderInfo.getPayIntegral().doubleValue());
+        BigDecimal newIntegral = NumberUtil.sub(userInfo.getIntegral(), orderInfo.getPayIntegral());
+        userInfo.setIntegral(newIntegral);
+        userService.updateById(userInfo);
+        //增加流水
+        billService.expend(userInfo.getUid(), "兑换商品", BillDetailEnum.CATEGORY_2.getValue(),
+                BillDetailEnum.TYPE_8.getValue(),
+                orderInfo.getPayIntegral().doubleValue(),
+                newIntegral.doubleValue(),
+                "兑换商品扣除" +  orderInfo.getPayIntegral().doubleValue() + "积分");
         //支付成功后处理
-        this.paySuccess(orderInfo.getOrderId(),PayTypeEnum.YUE.getValue());
+        this.paySuccess(orderInfo.getOrderId(),PayTypeEnum.INTEGRAL.getValue());
     }
 
     /**

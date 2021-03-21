@@ -158,7 +158,7 @@ public class AppStoreOrderController {
 
         //开始处理支付
         //处理金额为0的情况
-        if(order.getPayPrice().compareTo(BigDecimal.ZERO) <= 0){
+        if(order.getPayPrice().compareTo(BigDecimal.ZERO) <= 0 && !param.getPayType().equals(PayTypeEnum.INTEGRAL.getValue())){
             storeOrderService.yuePay(orderId,yxUser.getUid());
             map.put("payMsg","支付成功");
             return ApiResult.ok(map,"支付成功");
