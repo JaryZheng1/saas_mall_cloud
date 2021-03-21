@@ -10,6 +10,7 @@ package co.yixiang.mall.biz.canvas.controller;
 
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.canvas.service.StoreCanvasService;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.canvas.domain.StoreCanvas;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -36,6 +37,7 @@ public class StoreCanvasController {
 
     @PostMapping("/saveCanvas")
     @Log("新增或修改画布")
+    @ForbidSubmit
     @ApiOperation("新增或修改画布")
     public ResponseEntity<Object> create(@Validated @RequestBody StoreCanvas resources){
         return new ResponseEntity<>(storeCanvasService.saveOrUpdate(resources),HttpStatus.CREATED);
@@ -51,6 +53,7 @@ public class StoreCanvasController {
 
     @Log("删除画布")
     @ApiOperation("删除画布")
+    @ForbidSubmit
     @DeleteMapping
     public ResponseEntity<Object> deleteAll(@RequestBody Long[] ids) {
         Arrays.asList(ids).forEach(id->{

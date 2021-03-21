@@ -76,6 +76,7 @@ public class StoreSeckillController {
     }
 
 
+    @ForbidSubmit
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
     @Log("发布")
     @ApiOperation(value = "发布")
@@ -90,7 +91,7 @@ public class StoreSeckillController {
         }
     }
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
-
+    @ForbidSubmit
     @Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreSeckill/{id}")
@@ -101,6 +102,7 @@ public class StoreSeckillController {
     }
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
     @Log("新增秒杀")
+    @ForbidSubmit
     @ApiOperation(value = "新增秒杀")
     @PostMapping(value = "/yxStoreSeckill")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORESECKILL_ALL','YXSTORESECKILL_EDIT')")

@@ -11,6 +11,7 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.shop.service.YxSystemGroupDataService;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxSystemGroupData;
 import co.yixiang.mall.common.shop.dto.YxSystemGroupDataQueryCriteria;
 import com.alibaba.fastjson.JSON;
@@ -54,6 +55,7 @@ public class SystemGroupDataController {
     }
 
 
+    @ForbidSubmit
     @Log("新增数据配置")
     @ApiOperation(value = "新增数据配置")
     @PostMapping(value = "/yxSystemGroupData")
@@ -75,6 +77,7 @@ public class SystemGroupDataController {
     }
 
 
+    @ForbidSubmit
     @Log("修改数据配置")
     @ApiOperation(value = "修改数据配置")
     @PutMapping(value = "/yxSystemGroupData")
@@ -107,7 +110,7 @@ public class SystemGroupDataController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
-
+    @ForbidSubmit
     @Log("删除数据配置")
     @ApiOperation(value = "删除数据配置")
     @DeleteMapping(value = "/yxSystemGroupData/{id}")

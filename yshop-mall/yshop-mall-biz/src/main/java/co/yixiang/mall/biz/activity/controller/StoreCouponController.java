@@ -12,6 +12,7 @@ import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.activity.service.YxStoreCouponService;
 import co.yixiang.mall.common.activity.domain.YxStoreCoupon;
 import co.yixiang.mall.common.activity.dto.YxStoreCouponQueryCriteria;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.data.domain.Pageable;
@@ -44,6 +45,7 @@ public class StoreCouponController {
     }
 
     @Log("新增")
+    @ForbidSubmit
     @ApiOperation(value = "新增")
     @PostMapping(value = "/yxStoreCoupon")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_CREATE')")
@@ -59,6 +61,7 @@ public class StoreCouponController {
     }
 
     @Log("修改")
+    @ForbidSubmit
     @ApiOperation(value = "修改")
     @PutMapping(value = "/yxStoreCoupon")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_EDIT')")
@@ -76,6 +79,7 @@ public class StoreCouponController {
 
 
     @Log("删除")
+    @ForbidSubmit
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreCoupon/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_DELETE')")

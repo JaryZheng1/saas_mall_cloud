@@ -93,6 +93,7 @@ public class StoreProductController {
         return new ResponseEntity<>(queryAll,HttpStatus.OK);
     }
 
+    @ForbidSubmit
     @Log("新增/修改商品")
     @ApiOperation(value = "新增/修改商品")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
@@ -103,7 +104,7 @@ public class StoreProductController {
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
-
+    @ForbidSubmit
     @Log("删除商品")
     @ApiOperation(value = "删除商品")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
@@ -115,7 +116,7 @@ public class StoreProductController {
     }
 
 
-
+    @ForbidSubmit
     @ApiOperation(value = "商品上架/下架")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
     @PostMapping(value = "/yxStoreProduct/onsale/{id}")

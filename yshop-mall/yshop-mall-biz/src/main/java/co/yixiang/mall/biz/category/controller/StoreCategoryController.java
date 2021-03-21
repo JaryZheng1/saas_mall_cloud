@@ -14,6 +14,7 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.category.service.YxStoreCategoryService;
 import co.yixiang.mall.biz.product.service.YxStoreProductService;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.category.domain.YxStoreCategory;
 import co.yixiang.mall.common.category.dto.YxStoreCategoryDto;
 import co.yixiang.mall.common.category.dto.YxStoreCategoryQueryCriteria;
@@ -70,6 +71,7 @@ public class StoreCategoryController {
     }
 
 
+    @ForbidSubmit
     @Log("新增商品分类")
     @ApiOperation(value = "新增商品分类")
     @PostMapping(value = "/yxStoreCategory")
@@ -89,6 +91,7 @@ public class StoreCategoryController {
     }
 
 
+    @ForbidSubmit
     @Log("修改商品分类")
     @ApiOperation(value = "修改商品分类")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
@@ -114,6 +117,7 @@ public class StoreCategoryController {
     }
 
 
+    @ForbidSubmit
     @Log("删除商品分类")
     @ApiOperation(value = "删除商品分类")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)

@@ -10,6 +10,7 @@ package co.yixiang.mall.biz.shop.controller;
 
 import co.yixiang.mall.biz.order.service.YxExpressService;
 import co.yixiang.common.log.annotation.Log;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.order.domain.YxExpress;
 import co.yixiang.mall.common.order.dto.YxExpressQueryCriteria;
 import io.swagger.annotations.Api;
@@ -45,7 +46,7 @@ public class ExpressController {
         return new ResponseEntity<>(yxExpressService.queryAll(criteria,pageable),HttpStatus.OK);
     }
 
-
+    @ForbidSubmit
     @Log("新增快递")
     @ApiOperation(value = "新增快递")
     @PostMapping(value = "/yxExpress")
@@ -55,6 +56,7 @@ public class ExpressController {
     }
 
 
+    @ForbidSubmit
     @Log("修改快递")
     @ApiOperation(value = "修改快递")
     @PutMapping(value = "/yxExpress")
@@ -65,6 +67,7 @@ public class ExpressController {
     }
 
 
+    @ForbidSubmit
     @Log("删除快递")
     @ApiOperation(value = "删除快递")
     @DeleteMapping(value = "/yxExpress/{id}")

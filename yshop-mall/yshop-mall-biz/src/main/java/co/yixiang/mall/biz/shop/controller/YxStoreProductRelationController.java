@@ -69,7 +69,7 @@ public class YxStoreProductRelationController {
     }
 
     @PutMapping
-@ForbidSubmit
+    @ForbidSubmit
     @Log("修改ProductRelation")
     @ApiOperation("修改ProductRelation")
     @PreAuthorize("hasAnyAuthority('admin','yxStoreProductRelation:edit')")

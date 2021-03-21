@@ -93,6 +93,7 @@ public class DictController {
 
    // @Log("删除字典")
     @ApiOperation("删除字典")
+    @ForbidSubmit
     @DeleteMapping(value = "/{id}")
     @PreAuthorize("hasAnyAuthority('admin','dict:del')")
     public ResponseEntity<Object> delete(@PathVariable Long id){

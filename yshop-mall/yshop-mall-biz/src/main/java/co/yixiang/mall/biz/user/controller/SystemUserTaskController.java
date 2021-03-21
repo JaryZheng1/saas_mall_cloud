@@ -6,6 +6,7 @@
 package co.yixiang.mall.biz.user.controller;
 
 import co.yixiang.mall.biz.user.service.YxSystemUserTaskService;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.mall.domain.YxSystemUserTask;
 import co.yixiang.mall.common.mall.dto.YxSystemUserTaskQueryCriteria;
 import io.swagger.annotations.Api;
@@ -47,7 +48,7 @@ public class SystemUserTaskController {
         return new ResponseEntity(yxSystemUserTaskService.queryAll(criteria,pageableT),
                 HttpStatus.OK);
     }
-
+    @ForbidSubmit
     @Log("新增")
     @ApiOperation(value = "新增")
     @PostMapping(value = "/yxSystemUserTask")
@@ -55,7 +56,7 @@ public class SystemUserTaskController {
     public ResponseEntity create(@Validated @RequestBody YxSystemUserTask resources){
         return new ResponseEntity(yxSystemUserTaskService.save(resources),HttpStatus.CREATED);
     }
-
+    @ForbidSubmit
     @Log("修改")
     @ApiOperation(value = "修改")
     @PutMapping(value = "/yxSystemUserTask")
@@ -65,7 +66,7 @@ public class SystemUserTaskController {
         yxSystemUserTaskService.saveOrUpdate(resources);
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
-
+    @ForbidSubmit
     @Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxSystemUserTask/{id}")

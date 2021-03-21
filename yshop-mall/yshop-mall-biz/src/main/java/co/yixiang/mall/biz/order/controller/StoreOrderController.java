@@ -22,6 +22,7 @@ import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.order.service.YxStoreOrderService;
 import co.yixiang.mall.biz.order.service.YxStoreOrderStatusService;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.express.ExpressService;
 import co.yixiang.mall.common.express.config.ExpressAutoConfiguration;
 import co.yixiang.mall.common.express.dao.ExpressInfo;
@@ -260,6 +261,8 @@ public class StoreOrderController {
 
 
     @Log("删除")
+    @ForbidSubmit
+
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreOrder/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_DELETE')")
@@ -270,6 +273,7 @@ public class StoreOrderController {
 
 
     @Log("修改订单")
+    @ForbidSubmit
     @ApiOperation(value = "修改订单")
     @PostMapping(value = "/yxStoreOrder/edit")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_EDIT')")
@@ -295,6 +299,8 @@ public class StoreOrderController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
+
+    @ForbidSubmit
 
     @Log("修改订单备注")
     @ApiOperation(value = "修改订单备注")

@@ -74,8 +74,8 @@ public class YxStoreCustomerController {
     }
 
     @PostMapping
-    @ForbidSubmit
     @Log("新增customer")
+    @ForbidSubmit
     @ApiOperation("新增customer")
     @PreAuthorize("hasAnyAuthority('admin','yxStoreCustomer:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody YxStoreCustomer resources){
@@ -87,8 +87,8 @@ public class YxStoreCustomerController {
     }
 
     @PutMapping
-    @ForbidSubmit
     @Log("修改customer")
+    @ForbidSubmit
     @ApiOperation("修改customer")
     @PreAuthorize("hasAnyAuthority('admin','yxStoreCustomer:edit')")
     public ResponseEntity<Object> update(@Validated @RequestBody YxStoreCustomer resources){
@@ -97,6 +97,7 @@ public class YxStoreCustomerController {
     }
 
     @Log("删除customer")
+    @ForbidSubmit
     @ApiOperation("删除customer")
     @PreAuthorize("hasAnyAuthority('admin','yxStoreCustomer:del')")
     @DeleteMapping

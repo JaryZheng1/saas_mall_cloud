@@ -106,6 +106,7 @@ public class DeptController {
    // @Log("删除部门")
     @ApiOperation("删除部门")
     @DeleteMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('admin','dept:del')")
     public ResponseEntity<Object> delete(@RequestBody Set<Long> ids){
         List<Long> deptIds = new ArrayList<>();

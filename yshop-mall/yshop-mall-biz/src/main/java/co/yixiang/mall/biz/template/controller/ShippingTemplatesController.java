@@ -15,6 +15,7 @@ import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.product.service.YxStoreProductService;
 import co.yixiang.mall.biz.template.service.YxShippingTemplatesService;
 import co.yixiang.mall.biz.template.service.YxSystemCityService;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.product.domain.YxStoreProduct;
 import co.yixiang.mall.common.template.domain.YxSystemCity;
 import co.yixiang.mall.common.template.dto.ShippingTemplatesDto;
@@ -69,7 +70,7 @@ public class ShippingTemplatesController {
         return new ResponseEntity<>(yxShippingTemplatesService.queryAll(criteria,pageable),HttpStatus.OK);
     }
 
-
+    @ForbidSubmit
     @PostMapping("/save/{id}")
     @Log("新增/保存运费模板")
     @ApiOperation("新增/保存运费模板")
@@ -81,7 +82,7 @@ public class ShippingTemplatesController {
     }
 
 
-
+    @ForbidSubmit
     @Log("删除运费模板")
     @ApiOperation("删除运费模板")
     @PreAuthorize("hasAnyAuthority('admin','yxShippingTemplates:del')")

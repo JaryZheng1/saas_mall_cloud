@@ -97,6 +97,7 @@ public class RoleController {
     @Log("新增角色")
     @ApiOperation("新增角色")
     @PostMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('roles:add')")
     public ResponseEntity<Object> create(@Validated @RequestBody Role resources){
         if (resources.getId() != null) {
@@ -122,6 +123,7 @@ public class RoleController {
     @Log("修改角色菜单")
     @ApiOperation("修改角色菜单")
     @PutMapping(value = "/menu")
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('roles:edit')")
     public ResponseEntity<Object> updateMenu(@RequestBody Role resources){
         RoleDto role = roleService.findById(resources.getId());
@@ -131,6 +133,7 @@ public class RoleController {
     }
 
 
+    @ForbidSubmit
     @Log("删除角色")
     @ApiOperation("删除角色")
     @DeleteMapping

@@ -121,6 +121,7 @@ public class MenuController {
     @Log("删除菜单")
     @ApiOperation("删除菜单")
     @DeleteMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('menu:del')")
     public ResponseEntity<Object> delete(@RequestBody Set<Long> ids){
         Set<Menu> menuSet = new HashSet<>();

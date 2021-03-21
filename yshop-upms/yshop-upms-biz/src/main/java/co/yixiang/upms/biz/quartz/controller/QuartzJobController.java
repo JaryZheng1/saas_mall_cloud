@@ -114,6 +114,7 @@ public class QuartzJobController {
 
     @Log("更改定时任务状态")
     @ApiOperation("更改定时任务状态")
+    @ForbidSubmit
     @PutMapping(value = "/{id}")
     @PreAuthorize("hasAnyAuthority('admin','timing:edit')")
     public ResponseEntity<Object> updateIsPause(@PathVariable Long id){
@@ -123,6 +124,7 @@ public class QuartzJobController {
     }
 
 
+    @ForbidSubmit
     @Log("执行定时任务")
     @ApiOperation("执行定时任务")
     @PutMapping(value = "/exec/{id}")
@@ -133,6 +135,7 @@ public class QuartzJobController {
     }
 
 
+    @ForbidSubmit
     @Log("删除定时任务")
     @ApiOperation("删除定时任务")
     @DeleteMapping

@@ -11,6 +11,7 @@ package co.yixiang.mall.biz.product.controller;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.product.service.YxStoreProductRuleService;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.product.domain.YxStoreProductRule;
 import co.yixiang.mall.common.product.dto.YxStoreProductRuleDto;
 import co.yixiang.mall.common.product.dto.YxStoreProductRuleQueryCriteria;
@@ -59,6 +60,7 @@ public class StoreProductRuleController {
     }
 
 
+    @ForbidSubmit
     @PostMapping("/save/{id}")
     @Log("新增/修改sku规则")
     @ApiOperation("新增/修改sku规则")
@@ -75,7 +77,7 @@ public class StoreProductRuleController {
     }
 
 
-
+    @ForbidSubmit
     @Log("删除sku规则")
     @ApiOperation("删除sku规则")
     @PreAuthorize("hasAnyAuthority('admin','yxStoreProductRule:del')")

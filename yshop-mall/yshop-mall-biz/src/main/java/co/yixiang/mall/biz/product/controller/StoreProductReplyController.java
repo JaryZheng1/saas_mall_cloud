@@ -51,6 +51,7 @@ public class StoreProductReplyController {
 
 
     @Log("修改")
+    @ForbidSubmit
     @ApiOperation(value = "修改")
     @PutMapping(value = "/yxStoreProductReply")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREPRODUCTREPLY_ALL','YXSTOREPRODUCTREPLY_EDIT')")
@@ -63,6 +64,7 @@ public class StoreProductReplyController {
 
 
     @Log("删除")
+    @ForbidSubmit
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreProductReply/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREPRODUCTREPLY_ALL','YXSTOREPRODUCTREPLY_DELETE')")

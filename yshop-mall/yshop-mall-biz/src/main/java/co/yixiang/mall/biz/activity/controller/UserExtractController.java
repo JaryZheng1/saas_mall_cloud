@@ -11,6 +11,7 @@ package co.yixiang.mall.biz.activity.controller;
 import co.yixiang.mall.biz.activity.service.YxUserExtractService;
 import co.yixiang.mall.common.activity.domain.YxUserExtract;
 import co.yixiang.mall.common.activity.dto.YxUserExtractQueryCriteria;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.data.domain.Pageable;
@@ -48,6 +49,7 @@ public class UserExtractController {
 
 
     @Log("修改审核")
+    @ForbidSubmit
     @ApiOperation(value = "修改审核")
     @PutMapping(value = "/yxUserExtract")
     @PreAuthorize("hasAnyAuthority('admin','YXUSEREXTRACT_ALL','YXUSEREXTRACT_EDIT')")

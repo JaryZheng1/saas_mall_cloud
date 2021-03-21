@@ -103,7 +103,7 @@ public class SystemStoreController {
 
 
     @PutMapping
-@ForbidSubmit
+    @ForbidSubmit
     @Log("修改门店")
     @ApiOperation("修改门店")
     @PreAuthorize("hasAnyAuthority('yxSystemStore:edit')")
@@ -112,7 +112,7 @@ public class SystemStoreController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-
+    @ForbidSubmit
     @Log("删除门店")
     @ApiOperation("删除门店")
     @PreAuthorize("hasAnyAuthority('yxSystemStore:del')")

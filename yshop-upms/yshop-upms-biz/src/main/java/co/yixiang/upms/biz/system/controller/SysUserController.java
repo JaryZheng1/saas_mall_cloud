@@ -154,7 +154,6 @@ public class SysUserController {
         return ApiResult.ok(userInfo);
     }
 
-   // @ForbidSubmit
     @Log("新增用户")
     @ApiOperation("新增用户")
     @PostMapping
@@ -178,6 +177,7 @@ public class SysUserController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
+    @ForbidSubmit
     @Log("修改用户：个人中心")
     @ApiOperation("修改用户：个人中心")
     @PutMapping(value = "center")
@@ -190,6 +190,7 @@ public class SysUserController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
+    @ForbidSubmit
     @Log("删除用户")
     @ApiOperation("删除用户")
     @DeleteMapping
@@ -207,6 +208,7 @@ public class SysUserController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
+    @ForbidSubmit
     @ApiOperation("修改密码")
     @PostMapping(value = "/updatePass")
     public ResponseEntity<Object> updatePass(@RequestBody UserPassVo passVo){
@@ -226,6 +228,7 @@ public class SysUserController {
     }
 
 
+    @ForbidSubmit
     @ApiOperation("修改头像")
     @PostMapping(value = "/updateAvatar")
     @AnonymousAccess
@@ -234,6 +237,7 @@ public class SysUserController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
+    @ForbidSubmit
     @Log("修改邮箱")
     @ApiOperation("修改邮箱")
     @PostMapping(value = "/updateEmail/{code}")

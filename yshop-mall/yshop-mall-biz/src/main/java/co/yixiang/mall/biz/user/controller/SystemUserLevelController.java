@@ -7,6 +7,7 @@ package co.yixiang.mall.biz.user.controller;
 
 import co.yixiang.mall.biz.user.service.YxSystemUserLevelService;
 import co.yixiang.common.log.annotation.Log;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxSystemUserLevel;
 import co.yixiang.mall.common.mall.dto.YxSystemUserLevelQueryCriteria;
 import io.swagger.annotations.Api;
@@ -41,7 +42,7 @@ public class SystemUserLevelController {
         return new ResponseEntity<>(yxSystemUserLevelService.queryAll(criteria,pageable),HttpStatus.OK);
     }
 
-
+    @ForbidSubmit
     @Log("新增")
     @ApiOperation(value = "新增")
     @PostMapping(value = "/yxSystemUserLevel")
@@ -50,7 +51,7 @@ public class SystemUserLevelController {
         return new ResponseEntity<>(yxSystemUserLevelService.save(resources),HttpStatus.CREATED);
     }
 
-
+    @ForbidSubmit
     @Log("修改")
     @ApiOperation(value = "修改")
     @PutMapping(value = "/yxSystemUserLevel")
@@ -60,7 +61,7 @@ public class SystemUserLevelController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
-
+    @ForbidSubmit
     @Log("删除")
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxSystemUserLevel/{id}")

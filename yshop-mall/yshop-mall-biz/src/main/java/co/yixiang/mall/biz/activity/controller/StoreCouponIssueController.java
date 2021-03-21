@@ -9,6 +9,7 @@ import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.activity.service.YxStoreCouponIssueService;
 import co.yixiang.mall.common.activity.domain.YxStoreCouponIssue;
 import co.yixiang.mall.common.activity.dto.YxStoreCouponIssueQueryCriteria;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.data.domain.Pageable;
@@ -41,6 +42,7 @@ public class StoreCouponIssueController {
     }
 
     @Log("发布")
+    @ForbidSubmit
     @ApiOperation(value = "发布")
     @PostMapping(value = "/yxStoreCouponIssue")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPONISSUE_ALL','YXSTORECOUPONISSUE_CREATE')")
@@ -52,6 +54,7 @@ public class StoreCouponIssueController {
     }
 
     @Log("修改状态")
+    @ForbidSubmit
     @ApiOperation(value = "修改状态")
     @PutMapping(value = "/yxStoreCouponIssue")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPONISSUE_ALL','YXSTORECOUPONISSUE_EDIT')")
@@ -62,6 +65,7 @@ public class StoreCouponIssueController {
 
 
     @Log("删除")
+    @ForbidSubmit
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreCouponIssue/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPONISSUE_ALL','YXSTORECOUPONISSUE_DELETE')")

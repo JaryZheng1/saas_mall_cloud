@@ -97,6 +97,7 @@ public class JobController {
     @Log("删除岗位")
     @ApiOperation("删除岗位")
     @DeleteMapping
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('admin','job:del')")
     public ResponseEntity<Object> delete(@RequestBody Set<Long> ids){
         try {

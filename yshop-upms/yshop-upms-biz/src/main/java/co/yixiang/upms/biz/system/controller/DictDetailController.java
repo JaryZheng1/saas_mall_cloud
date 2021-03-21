@@ -90,6 +90,7 @@ public class DictDetailController {
     @Log("删除字典详情")
     @ApiOperation("删除字典详情")
     @DeleteMapping(value = "/{id}")
+    @ForbidSubmit
     @PreAuthorize("hasAnyAuthority('admin','dict:del')")
     public ResponseEntity<Object> delete(@PathVariable Long id){
         dictDetailService.removeById(id);

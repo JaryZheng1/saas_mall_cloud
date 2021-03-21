@@ -14,6 +14,7 @@ import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.activity.service.YxStoreBargainService;
 import co.yixiang.mall.common.activity.domain.YxStoreBargain;
 import co.yixiang.mall.common.activity.dto.YxStoreBargainQueryCriteria;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.data.domain.Pageable;
@@ -48,6 +49,7 @@ public class StoreBargainController {
 
 
     @Log("修改砍价")
+    @ForbidSubmit
     @ApiOperation(value = "修改砍价")
     @PutMapping(value = "/yxStoreBargain")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREBARGAIN_ALL','YXSTOREBARGAIN_EDIT')")
@@ -67,6 +69,7 @@ public class StoreBargainController {
     }
 
 
+    @ForbidSubmit
     @Log("删除砍价")
     @ApiOperation(value = "删除砍价")
     @DeleteMapping(value = "/yxStoreBargain/{id}")

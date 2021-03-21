@@ -10,6 +10,7 @@ package co.yixiang.mall.biz.user.controller;
 
 import co.yixiang.mall.biz.user.service.YxUserService;
 import co.yixiang.common.log.annotation.Log;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.dto.UserMoneyDto;
 import co.yixiang.mall.common.mall.dto.YxUserQueryCriteria;
@@ -60,7 +61,7 @@ public class MemberController {
         return new ResponseEntity<>(yxUserService.queryAll(criteria,pageable),HttpStatus.OK);
     }
 
-
+    @ForbidSubmit
     @Log("修改用户")
     @ApiOperation(value = "修改用户")
     @PutMapping(value = "/yxUser")
@@ -70,7 +71,7 @@ public class MemberController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
-
+    @ForbidSubmit
     @Log("删除用户")
     @ApiOperation(value = "删除用户")
     @DeleteMapping(value = "/yxUser/{uid}")
@@ -80,7 +81,7 @@ public class MemberController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
-
+    @ForbidSubmit
     @ApiOperation(value = "用户禁用启用")
     @PostMapping(value = "/yxUser/onStatus/{id}")
     public ResponseEntity onStatus(@PathVariable Long id,@RequestBody String jsonStr){
@@ -90,6 +91,7 @@ public class MemberController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
+    @ForbidSubmit
     @ApiOperation(value = "修改余额")
     @PostMapping(value = "/yxUser/money")
     @PreAuthorize("hasAnyAuthority('admin','YXUSER_ALL','YXUSER_EDIT')")

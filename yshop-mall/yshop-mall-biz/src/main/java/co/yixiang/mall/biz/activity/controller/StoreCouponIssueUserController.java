@@ -12,6 +12,7 @@ package co.yixiang.mall.biz.activity.controller;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.activity.service.YxStoreCouponIssueUserService;
 import co.yixiang.mall.common.activity.dto.YxStoreCouponIssueUserQueryCriteria;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.data.domain.Pageable;
@@ -45,6 +46,7 @@ public class StoreCouponIssueUserController {
 
 
     @Log("删除")
+    @ForbidSubmit
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreCouponIssueUser/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPONISSUEUSER_ALL','YXSTORECOUPONISSUEUSER_DELETE')")

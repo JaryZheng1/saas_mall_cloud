@@ -19,6 +19,7 @@ import co.yixiang.mall.biz.template.service.YxShippingTemplatesService;
 import co.yixiang.mall.common.activity.domain.YxStoreCombination;
 import co.yixiang.mall.common.activity.dto.YxStoreCombinationDto;
 import co.yixiang.mall.common.activity.dto.YxStoreCombinationQueryCriteria;
+import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.mall.common.product.domain.YxStoreProductAttrResult;
 import co.yixiang.mall.common.product.domain.YxStoreProductAttrValue;
 import co.yixiang.mall.common.product.dto.ProductFormatDto;
@@ -73,6 +74,7 @@ public class StoreCombinationController {
         return new ResponseEntity<>(yxStoreCombinationService.queryAll(criteria,pageable),HttpStatus.OK);
     }
 
+    @ForbidSubmit
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
     @Log("新增拼团")
     @ApiOperation(value = "新增拼团")
@@ -155,6 +157,7 @@ public class StoreCombinationController {
         productDto.setAttr(productFormatDto);
     }
 
+    @ForbidSubmit
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
     @Log("修改拼团")
     @ApiOperation(value = "新增/修改拼团")
@@ -170,7 +173,7 @@ public class StoreCombinationController {
 
     }
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
-
+    @ForbidSubmit
     @ApiOperation(value = "开启关闭")
     @PostMapping(value = "/yxStoreCombination/onsale/{id}")
     public ResponseEntity onSale(@PathVariable Long id,@RequestBody String jsonStr){
@@ -182,6 +185,7 @@ public class StoreCombinationController {
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
 
     @Log("删除拼团")
+    @ForbidSubmit
     @ApiOperation(value = "删除拼团")
     @DeleteMapping(value = "/yxStoreCombination/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECOMBINATION_ALL','YXSTORECOMBINATION_DELETE')")
