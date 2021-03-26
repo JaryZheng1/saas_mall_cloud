@@ -162,17 +162,7 @@ public class OrderSupplyService {
         return map;
     }
 
-    /**
-     * 支付
-     * @param map     map
-     * @param orderId 订单号
-     * @param uid     uid
-     * @param payType 支付方式
-     * @param from 来源
-     * @param orderDTO orderDTO
-     * @return map
-     */
-//    @LcnTransaction
+
     /**
      * 支付
      * @param map     map
