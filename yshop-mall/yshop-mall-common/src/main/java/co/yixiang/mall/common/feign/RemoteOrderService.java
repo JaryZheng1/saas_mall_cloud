@@ -2,7 +2,6 @@ package co.yixiang.mall.common.feign;
 
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.constant.ServiceNameConstants;
-import co.yixiang.mall.common.hystrix.RemoteOrderFallbackFactory;
 import co.yixiang.mall.common.mall.domain.YxUserRecharge;
 import co.yixiang.mall.common.order.domain.YxStoreOrder;
 import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
@@ -12,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 /**
  * 订单服务
  */
-@FeignClient(contextId = "remoteOrderService", value = ServiceNameConstants.MALL_SERVICE ,fallbackFactory = RemoteOrderFallbackFactory.class)
+@FeignClient(contextId = "remoteOrderService", value = ServiceNameConstants.MALL_SERVICE )
 public interface RemoteOrderService {
 
     /**

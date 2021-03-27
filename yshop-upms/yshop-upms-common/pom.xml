@@ -25,6 +25,11 @@
         </dependency>
 
         <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-common-feign</artifactId>
+        </dependency>
+
+        <dependency>
             <groupId>org.apache.velocity</groupId>
             <artifactId>velocity</artifactId>
         </dependency>

@@ -4,7 +4,6 @@ package co.yixiang.weixin.common.weixin.feign;
 import cn.binarywang.wx.miniapp.bean.WxMaUserInfo;
 import co.yixiang.common.core.constant.ServiceNameConstants;
 import co.yixiang.weixin.common.dto.WxPayDto;
-import co.yixiang.weixin.common.weixin.hystrix.RemoteWexinFallbackFactory;
 import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import me.chanjar.weixin.mp.bean.result.WxMpUser;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -20,7 +19,7 @@ import java.util.Map;
  *
  * @author yshop
  */
-@FeignClient(contextId = "remoteWeinxinService", value = ServiceNameConstants.WEIXIN_SERVICE ,fallbackFactory = RemoteWexinFallbackFactory.class)
+@FeignClient(contextId = "remoteWeinxinService", value = ServiceNameConstants.WEIXIN_SERVICE )
 public interface RemoteWeixinService {
 
      /**

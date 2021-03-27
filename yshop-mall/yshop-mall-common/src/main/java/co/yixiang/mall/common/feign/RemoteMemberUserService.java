@@ -1,9 +1,7 @@
 package co.yixiang.mall.common.feign;
 
-
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.constant.ServiceNameConstants;
-import co.yixiang.mall.common.hystrix.RemoteMemberUserFallbackFactory;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.param.HLoginParam;
 import co.yixiang.weixin.common.weixin.vo.LoginParam;
@@ -23,7 +21,7 @@ import java.util.Map;
  *
  * @author yshop
  */
-@FeignClient(contextId = "remoteMemberUserService", value = ServiceNameConstants.MALL_SERVICE, fallbackFactory = RemoteMemberUserFallbackFactory.class)
+@FeignClient(contextId = "remoteMemberUserService", value = ServiceNameConstants.MALL_SERVICE)
 public interface RemoteMemberUserService {
     /**
      * 通过用户名查询用户信息

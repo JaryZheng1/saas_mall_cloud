@@ -1,18 +1,20 @@
 package co.yixiang.auth;
 
-import co.yixiang.common.security.annotation.EnableYxFeignClients;
+import co.yixiang.common.security.annotation.EnableYshopFeignClients;
 import co.yixiang.common.security.annotation.EnableYxResourceServer;
 import org.springframework.boot.SpringApplication;
-import org.springframework.cloud.client.SpringCloudApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
 /**
  * 认证授权中心
  *
  * @author yshop
  */
-@EnableYxFeignClients
-@SpringCloudApplication
 @EnableYxResourceServer
+@EnableYshopFeignClients
+@EnableDiscoveryClient
+@SpringBootApplication
 public class YshopAuthApplication
 {
     public static void main(String[] args)

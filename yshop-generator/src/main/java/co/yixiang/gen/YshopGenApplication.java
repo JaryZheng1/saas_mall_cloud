@@ -1,10 +1,11 @@
 package co.yixiang.gen;
 
+import co.yixiang.common.security.annotation.EnableYshopFeignClients;
 import co.yixiang.common.security.annotation.EnableCustomConfig;
-import co.yixiang.common.security.annotation.EnableYxFeignClients;
 import co.yixiang.common.security.annotation.EnableYxResourceServer;
 import org.springframework.boot.SpringApplication;
-import org.springframework.cloud.client.SpringCloudApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
 /**
  * @author yshop
@@ -13,9 +14,10 @@ import org.springframework.cloud.client.SpringCloudApplication;
  */
 
 @EnableCustomConfig
-@EnableYxFeignClients
-@SpringCloudApplication
 @EnableYxResourceServer
+@EnableYshopFeignClients
+@EnableDiscoveryClient
+@SpringBootApplication
 public class YshopGenApplication {
 
 	public static void main(String[] args) {

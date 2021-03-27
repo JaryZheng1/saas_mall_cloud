@@ -4,7 +4,6 @@ package co.yixiang.upms.common.logging.feign;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.constant.ServiceNameConstants;
 import co.yixiang.upms.common.logging.domain.Log;
-import co.yixiang.upms.common.logging.hystix.RemoteLoggingFallbackFactory;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -13,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
  *
  * @author yshop
  */
-@FeignClient(contextId = "remoteLoggingService", value = ServiceNameConstants.SYSTEM_SERVICE, fallbackFactory = RemoteLoggingFallbackFactory.class)
+@FeignClient(contextId = "remoteLoggingService", value = ServiceNameConstants.SYSTEM_SERVICE)
 public interface RemoteLoggingService
 {
     /**

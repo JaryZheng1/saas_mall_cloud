@@ -1,11 +1,12 @@
 package co.yixiang.upms.biz;
 
 import co.yixiang.common.core.utils.SpringContextHolder;
+import co.yixiang.common.security.annotation.EnableYshopFeignClients;
 import co.yixiang.common.security.annotation.EnableCustomConfig;
-import co.yixiang.common.security.annotation.EnableYxFeignClients;
 import co.yixiang.common.security.annotation.EnableYxResourceServer;
 import org.springframework.boot.SpringApplication;
-import org.springframework.cloud.client.SpringCloudApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.web.context.request.RequestContextListener;
 
@@ -15,8 +16,9 @@ import org.springframework.web.context.request.RequestContextListener;
  * @author yshop
  */
 @EnableCustomConfig
-@EnableYxFeignClients
-@SpringCloudApplication
+@EnableYshopFeignClients
+@EnableDiscoveryClient
+@SpringBootApplication
 @EnableYxResourceServer
 public class YshopUpmsApplication
 {

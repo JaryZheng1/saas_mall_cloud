@@ -28,16 +28,15 @@
             <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
         </dependency>
 
-        <!-- SpringCloud Netflix Hystrix -->
-        <dependency>
-            <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-netflix-hystrix</artifactId>
-        </dependency>
-
         <!-- SpringBoot Web -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-undertow</artifactId>
         </dependency>
 
         <!-- Mysql Connector -->
@@ -52,11 +51,17 @@
             <artifactId>yshop-common-security</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-common-feign</artifactId>
+        </dependency>
+
         <!-- yshop Common Redis-->
         <dependency>
             <groupId>co.yixiang</groupId>
             <artifactId>yshop-common-redis</artifactId>
         </dependency>
+
 
         <dependency>
             <groupId>com.alibaba.cloud</groupId>
@@ -75,10 +80,6 @@
         <dependency>
             <groupId>io.seata</groupId>
             <artifactId>seata-spring-boot-starter</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>co.yixiang</groupId>
-            <artifactId>yshop-weixin-common</artifactId>
         </dependency>
     </dependencies>
 

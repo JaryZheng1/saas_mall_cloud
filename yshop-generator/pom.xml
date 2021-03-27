@@ -23,11 +23,6 @@
             <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
         </dependency>
 
-        <!-- SpringCloud Ailibaba Sentinel -->
-        <dependency>
-            <groupId>com.alibaba.cloud</groupId>
-            <artifactId>spring-cloud-starter-alibaba-sentinel</artifactId>
-        </dependency>
         <!--mybatis-->
         <dependency>
             <groupId>com.baomidou</groupId>
@@ -50,6 +45,11 @@
         <dependency>
             <groupId>co.yixiang</groupId>
             <artifactId>yshop-common-security</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-common-feign</artifactId>
         </dependency>
         <!--swagger-->
         <dependency>
@@ -80,6 +80,17 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-freemarker</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>commons-configuration</groupId>
+            <artifactId>commons-configuration</artifactId>
+            <version>1.9</version>
+        </dependency>
+        <!-- commons-configuration 自动加载的是2.1的版本，编译时会报错，所以再加上这个 -->
+        <dependency>
+            <groupId>commons-lang</groupId>
+            <artifactId>commons-lang</artifactId>
+            <version>2.6</version>
         </dependency>
     </dependencies>
 

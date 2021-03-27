@@ -34,6 +34,11 @@
             <groupId>com.github.binarywang</groupId>
             <artifactId>weixin-java-miniapp</artifactId>
         </dependency>
+
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-common-feign</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

@@ -26,6 +26,10 @@
             <groupId>co.yixiang</groupId>
             <artifactId>yshop-weixin-common</artifactId>
         </dependency>
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-common-feign</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

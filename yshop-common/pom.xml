@@ -15,6 +15,7 @@
         <module>yshop-common-swagger</module>
         <module>yshop-common-security</module>
         <module>yshop-common-mproot</module>
+        <module>yshop-common-feign</module>
     </modules>
 
     <artifactId>yshop-common</artifactId>

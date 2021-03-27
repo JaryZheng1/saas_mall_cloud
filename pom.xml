@@ -18,8 +18,10 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
-        <spring-boot.version>2.3.4.RELEASE</spring-boot.version>
-        <spring-cloud.version>Hoxton.SR8</spring-cloud.version>
+        <spring-boot.version>2.4.4</spring-boot.version>
+        <spring-cloud.version>2020.0.2</spring-cloud.version>
+        <spring-cloud-alibaba.version>2020.0.RC1</spring-cloud-alibaba.version>
+        <spring-cloud-alibaba-seata.version>2020.0.RC1</spring-cloud-alibaba-seata.version>
 		<spring-boot-admin.version>2.3.1</spring-boot-admin.version>
         <nacos.version>2.0.0</nacos.version>
         <seata.version>1.4.1</seata.version>
@@ -41,7 +43,6 @@
         <druid.version>1.1.10</druid.version>
         <jedis.version>2.9.1</jedis.version>
         <aliyun.java.sdk.core.version>4.0.3</aliyun.java.sdk.core.version>
-        <codingapi.txlcn.version>5.0.2.RELEASE</codingapi.txlcn.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -61,7 +62,7 @@
             <dependency>
                 <groupId>com.alibaba.cloud</groupId>
                 <artifactId>spring-cloud-alibaba-dependencies</artifactId>
-                <version>2.2.3.RELEASE</version>
+                <version>${spring-cloud-alibaba.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -72,12 +73,10 @@
 			    <artifactId>nacos-client</artifactId>
 			    <version>${nacos.version}</version>
 			</dependency>
-
-            <!-- Alibaba seata 配置 -->
             <dependency>
                 <groupId>com.alibaba.cloud</groupId>
                 <artifactId>spring-cloud-starter-alibaba-seata</artifactId>
-                <version>2.2.3.RELEASE</version>
+                <version>${spring-cloud-alibaba-seata.version}</version>
                 <exclusions>
                     <exclusion>
                         <groupId>io.seata</groupId>
@@ -90,8 +89,6 @@
                 <artifactId>seata-spring-boot-starter</artifactId>
                 <version>${seata.version}</version>
             </dependency>
-
-
             <!-- SpringBoot 依赖配置 -->
             <dependency>
                 <groupId>org.springframework.boot</groupId>
@@ -288,6 +285,13 @@
                 <version>${yshop.version}</version>
             </dependency>
 
+            <!--feign 工具类-->
+            <dependency>
+                <groupId>co.yixiang</groupId>
+                <artifactId>yshop-common-feign</artifactId>
+                <version>${yshop.version}</version>
+            </dependency>
+
             <!-- https://mvnrepository.com/artifact/com.github.jsqlparser/jsqlparser -->
             <dependency>
                 <groupId>com.github.jsqlparser</groupId>
@@ -310,6 +314,16 @@
     </modules>
 
     <dependencies>
+        <!--springboot2.4.0之后默认不开启bootstrap.yml需引入依赖手动开启-->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-bootstrap</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
         <!--Lombok-->
         <dependency>
             <groupId>org.projectlombok</groupId>
