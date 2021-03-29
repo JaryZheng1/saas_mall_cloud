@@ -13,10 +13,10 @@ transport.threadFactory.bossThreadSize=1
 transport.threadFactory.workerThreadSize=default
 transport.shutdown.wait=3
 
-service.vgroupMapping.auth_service_group=default
-service.vgroupMapping.upms_service_group=default
-service.vgroupMapping.mall_service_group=default
-service.vgroupMapping.weixin_service_group=default
+service.vgroupMapping.auth_service_group_dev=default
+service.vgroupMapping.upms_service_group_dev=default
+service.vgroupMapping.mall_service_group_dev=default
+service.vgroupMapping.weixin_service_group_dev=default
 
 service.default.grouplist=127.0.0.1:8091
 service.enableDegrade=false

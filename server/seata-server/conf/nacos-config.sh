@@ -59,7 +59,7 @@ if [[ -z ${port} ]]; then
     port=8848
 fi
 if [[ -z ${group} ]]; then
-    group="SEATA_GROUP"
+    group="SEATA_GROUP_DEV"
 fi
 if [[ -z ${tenant} ]]; then
     tenant=""

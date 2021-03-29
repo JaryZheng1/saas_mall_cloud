@@ -27,26 +27,3 @@ spring:
     allow-bean-definition-overriding: true
 
 
-seata:
-  enabled: true
-  application-id: ${spring.application.name}
-  tx-service-group: mall_service_group
-  config:
-    type: nacos
-    nacos:
-      namespace:
-      serverAddr: 127.0.0.1:8848
-      group: SEATA_GROUP
-      userName: "nacos"
-      password: "nacos"
-  registry:
-    type: nacos
-    nacos:
-      application: seata-server
-      serverAddr: 127.0.0.1:8848
-      group: SEATA_GROUP
-      namespace:
-      userName: "nacos"
-      password: "nacos"
-
-
