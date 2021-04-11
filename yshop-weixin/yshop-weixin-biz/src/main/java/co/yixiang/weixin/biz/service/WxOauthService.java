@@ -39,8 +39,9 @@ public class WxOauthService {
         }
         WxMaUserInfo wxMpUser = wxMaService.getUserService()
                 .getUserInfo(session.getSessionKey(), encryptedData, iv);
-
-        redisUtils.set(ShopConstants.YSHOP_MINI_SESSION_KET + wxMpUser.getOpenId(), session.getSessionKey());
+        wxMpUser.setOpenId(session.getOpenid());
+        wxMpUser.setUnionId(session.getUnionid());
+        redisUtils.set(ShopConstants.YSHOP_MINI_SESSION_KET + session.getOpenid(), session.getSessionKey());
         return wxMpUser;
     }
 

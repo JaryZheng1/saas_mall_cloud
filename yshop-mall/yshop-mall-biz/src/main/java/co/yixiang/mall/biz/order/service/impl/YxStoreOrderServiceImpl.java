@@ -20,11 +20,11 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.constant.SystemConfigConstants;
 import co.yixiang.common.core.enums.*;
 import co.yixiang.common.core.event.TemplateBean;
-import co.yixiang.common.core.event.TemplateEvent;
 import co.yixiang.common.core.event.TemplateListenEnum;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.exception.EntityExistException;
 import co.yixiang.common.core.exception.ErrorRequestException;
+import co.yixiang.mall.biz.order.service.NoticeMessageService;
 import co.yixiang.common.core.utils.FileUtil;
 import co.yixiang.common.core.utils.OrderUtil;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
@@ -81,7 +81,6 @@ import com.github.pagehelper.PageInfo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
-import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -179,7 +178,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
     private RedisTemplate<String, String> redisTemplate;
 
     @Autowired
-    private ApplicationEventPublisher publisher;
+    private NoticeMessageService noticeMessageService;
 
 
 
@@ -695,9 +694,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .time(DateUtil.formatTime(new Date()))
                 .payType(orderQueryVo.getPayType())
                 .build();
-        publisher.publishEvent(new TemplateEvent(this,templateBean));
-
-
+        noticeMessageService.orderNoticeSend("weixinNotice-in-0",templateBean);
     }
 
 
@@ -756,7 +753,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .uid(orderQueryVo.getUid())
                 .templateType(TemplateListenEnum.TYPE_3.getValue())
                 .build();
-        publisher.publishEvent(new TemplateEvent(this,templateBean));
+        noticeMessageService.orderNoticeSend("weixinNotice-in-0",templateBean);
 
 
 
@@ -1057,7 +1054,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .templateType(TemplateListenEnum.TYPE_9.getValue())
                 .time(DateUtil.formatTime(new Date()))
                 .build();
-        publisher.publishEvent(new TemplateEvent(this,templateBean));
+        noticeMessageService.orderNoticeSend("weixinNotice-in-0",templateBean);
 
     }
 
@@ -1496,7 +1493,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .uid(orderInfo.getUid())
                 .templateType(TemplateListenEnum.TYPE_1.getValue())
                 .build();
-        publisher.publishEvent(new TemplateEvent(this,templateBean));
+        noticeMessageService.orderNoticeSend("weixinNotice-in-0",templateBean);
 
     }
 

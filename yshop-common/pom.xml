@@ -4,7 +4,7 @@
     <parent>
         <groupId>co.yixiang</groupId>
         <artifactId>yshop</artifactId>
-        <version>1.1</version>
+        <version>1.2.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -16,6 +16,8 @@
         <module>yshop-common-security</module>
         <module>yshop-common-mproot</module>
         <module>yshop-common-feign</module>
+        <module>yshop-common-xxljob</module>
+        <module>yshop-common-oss</module>
     </modules>
 
     <artifactId>yshop-common</artifactId>

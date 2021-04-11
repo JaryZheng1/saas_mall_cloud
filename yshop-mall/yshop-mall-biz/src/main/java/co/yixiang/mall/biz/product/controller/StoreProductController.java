@@ -9,11 +9,15 @@
 package co.yixiang.mall.biz.product.controller;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.date.DateUtil;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.core.enums.SpecTypeEnum;
+import co.yixiang.common.core.event.TemplateBean;
+import co.yixiang.common.core.event.TemplateListenEnum;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.category.service.YxStoreCategoryService;
+import co.yixiang.mall.biz.order.service.NoticeMessageService;
 import co.yixiang.mall.biz.product.service.YxStoreProductAttrResultService;
 import co.yixiang.mall.biz.product.service.YxStoreProductAttrValueService;
 import co.yixiang.mall.biz.product.service.YxStoreProductRuleService;
@@ -40,6 +44,7 @@ import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.integration.support.MessageBuilder;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -67,7 +72,7 @@ public class StoreProductController {
                                   YxStoreCategoryService yxStoreCategoryService,
                                   YxShippingTemplatesService yxShippingTemplatesService,
                                   YxStoreProductRuleService yxStoreProductRuleService,
-                                  YxStoreProductAttrResultService yxStoreProductAttrResultService, YxStoreProductAttrValueService storeProductAttrValueService, IGenerator generator) {
+                                  YxStoreProductAttrResultService yxStoreProductAttrResultService, YxStoreProductAttrValueService storeProductAttrValueService, IGenerator generator, NoticeMessageService noticeMessageService) {
         this.yxStoreProductService = yxStoreProductService;
         this.yxStoreCategoryService = yxStoreCategoryService;
         this.yxShippingTemplatesService = yxShippingTemplatesService;

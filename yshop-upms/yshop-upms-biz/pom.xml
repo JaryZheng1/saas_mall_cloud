@@ -5,7 +5,7 @@
     <parent>
         <artifactId>yshop-upms</artifactId>
         <groupId>co.yixiang</groupId>
-        <version>1.1</version>
+        <version>1.2.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -107,6 +107,10 @@
             <artifactId>yshop-common-redis</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-common-oss</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

@@ -1,3 +1,7 @@
+management:
+  health:
+    rabbit:
+      enabled: false
 # Tomcat
 server:
   port: 8001
@@ -23,5 +27,17 @@ spring:
         # 共享配置
         shared-configs:
           - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+    stream:
+      binders:
+        yshop-rabbit-binder:
+          type: rabbit
+          environment:
+            spring:
+              rabbitmq:
+                host: 106.15.109.193
+                port: 5672
+                username: admin
+                password: admin@123456
+                virtual-host: /
   main:
     allow-bean-definition-overriding: true

@@ -25,4 +25,10 @@ spring:
           - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
   main:
     allow-bean-definition-overriding: true
-
+#文件系统
+oss:
+  endpoint: http://oss-cn-shanghai.aliyuncs.com
+  custom-domain: http://xxx-xxx.oss-cn-shanghai.aliyuncs.com/%s
+  access-key:
+  secret-key:
+  bucket-name: xxx-xxx

@@ -119,10 +119,10 @@
 
     <appender name="naming-event"
               class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>${LOG_HOME}/naming-co.yixiang.common.base.event.log</file>
+        <file>${LOG_HOME}/naming-event.log</file>
         <append>true</append>
         <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
-            <fileNamePattern>${LOG_HOME}/naming-co.yixiang.common.base.event.log.%d{yyyy-MM-dd}.%i</fileNamePattern>
+            <fileNamePattern>${LOG_HOME}/naming-event.log.%d{yyyy-MM-dd}.%i</fileNamePattern>
             <maxFileSize>1GB</maxFileSize>
             <maxHistory>7</maxHistory>
             <totalSizeCap>3GB</totalSizeCap>
@@ -476,7 +476,113 @@
             <charset>UTF-8</charset>
         </encoder>
     </appender>
-
+    
+    
+    <!--TPS control -->
+    <appender name="tps-control"
+        class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/tps-control.log</file>
+        <append>true</append>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/tps-control.log.%d{yyyy-MM-dd}.%i</fileNamePattern>
+            <maxFileSize>2GB</maxFileSize>
+            <maxHistory>7</maxHistory>
+            <totalSizeCap>7GB</totalSizeCap>
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
+        <encoder>
+            <Pattern>%date %level %msg%n%n</Pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+    
+    <appender name="tps-control-digest"
+        class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/tps-control-digest.log</file>
+        <append>true</append>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/tps-control-digest.log.%d{yyyy-MM-dd}.%i</fileNamePattern>
+            <maxFileSize>2GB</maxFileSize>
+            <maxHistory>7</maxHistory>
+            <totalSizeCap>7GB</totalSizeCap>
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
+        <encoder>
+            <Pattern>%date %level %msg%n%n</Pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+    
+    <appender name="tps-control-detail"
+        class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/tps-control-detail.log</file>
+        <append>true</append>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/tps-control-detail.log.%d{yyyy-MM-dd}.%i</fileNamePattern>
+            <maxFileSize>2GB</maxFileSize>
+            <maxHistory>7</maxHistory>
+            <totalSizeCap>7GB</totalSizeCap>
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
+        <encoder>
+            <Pattern>%date %level %msg%n%n</Pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+    
+    
+    <appender name="remote"
+        class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/remote.log</file>
+        <append>true</append>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/remote.log.%d{yyyy-MM-dd}.%i</fileNamePattern>
+            <maxFileSize>2GB</maxFileSize>
+            <maxHistory>7</maxHistory>
+            <totalSizeCap>7GB</totalSizeCap>
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
+        <encoder>
+            <Pattern>%date %level %msg%n%n</Pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+    
+    <appender name="remote-digest"
+        class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/remote-digest.log</file>
+        <append>true</append>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/remote-digest.log.%d{yyyy-MM-dd}.%i</fileNamePattern>
+            <maxFileSize>2GB</maxFileSize>
+            <maxHistory>7</maxHistory>
+            <totalSizeCap>7GB</totalSizeCap>
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
+        <encoder>
+            <Pattern>%date %level %msg%n%n</Pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+    
+    <appender name="remote-push"
+        class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/remote-push.log</file>
+        <append>true</append>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/remote-push.log.%d{yyyy-MM-dd}.%i</fileNamePattern>
+            <maxFileSize>2GB</maxFileSize>
+            <maxHistory>7</maxHistory>
+            <totalSizeCap>7GB</totalSizeCap>
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
+        <encoder>
+            <Pattern>%date %level %msg%n%n</Pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+    
+    
     <logger name="com.alibaba.nacos.address.main" additivity="false">
         <level value="INFO"/>
         <appender-ref ref="nacos-address"/>
@@ -486,7 +592,37 @@
         <level value="INFO"/>
         <appender-ref ref="cmdb-main"/>
     </logger>
-
+    
+    <logger name="com.alibaba.nacos.core.remote" additivity="false">
+        <level value="DEBUG"/>
+        <appender-ref ref="remote"/>
+    </logger>
+    <logger name="com.alibaba.nacos.core.remote.push" additivity="false">
+        <level value="DEBUG"/>
+        <appender-ref ref="remote-push"/>
+    </logger>
+    
+    <logger name="com.alibaba.nacos.core.remote.digest" additivity="false">
+        <level value="DEBUG"/>
+        <appender-ref ref="remote-digest"/>
+    </logger>
+    
+    <!-- TPS Control-->
+    <logger name="com.alibaba.nacos.core.remote.control.digest" additivity="false">
+        <level value="DEBUG"/>
+        <appender-ref ref="tps-control-digest"/>
+    </logger>
+    
+    <logger name="com.alibaba.nacos.core.remote.control.detail" additivity="false">
+        <level value="DEBUG"/>
+        <appender-ref ref="tps-control-detail"/>
+    </logger>
+    
+    <logger name="com.alibaba.nacos.core.remote.control" additivity="false">
+        <level value="DEBUG"/>
+        <appender-ref ref="tps-control"/>
+    </logger>
+    
     <logger name="com.alibaba.nacos.naming.main" additivity="false">
         <level value="INFO"/>
         <appender-ref ref="async-naming-server"/>
@@ -516,43 +652,43 @@
         <appender-ref ref="naming-performance"/>
     </logger>
 
-    <logger name="com.alibaba.nacos.co.yixiang.common.base.config.dumpLog" additivity="false">
+    <logger name="com.alibaba.nacos.config.dumpLog" additivity="false">
         <level value="INFO"/>
         <appender-ref ref="dumpFile"/>
     </logger>
-    <logger name="com.alibaba.nacos.co.yixiang.common.base.config.pullLog" additivity="false">
+    <logger name="com.alibaba.nacos.config.pullLog" additivity="false">
         <level value="INFO"/>
         <appender-ref ref="pullFile"/>
     </logger>
-    <logger name="com.alibaba.nacos.co.yixiang.common.base.config.pullCheckLog" additivity="false">
+    <logger name="com.alibaba.nacos.config.pullCheckLog" additivity="false">
         <level value="INFO"/>
         <appender-ref ref="pullCheckFile"/>
     </logger>
-    <logger name="com.alibaba.nacos.co.yixiang.common.base.config.fatal" additivity="false">
+    <logger name="com.alibaba.nacos.config.fatal" additivity="false">
         <level value="INFO"/>
         <appender-ref ref="fatalFile"/>
     </logger>
-    <logger name="com.alibaba.nacos.co.yixiang.common.base.config.monitorLog" additivity="false">
+    <logger name="com.alibaba.nacos.config.monitorLog" additivity="false">
         <level value="INFO"/>
         <appender-ref ref="memoryFile"/>
     </logger>
 
-    <logger name="com.alibaba.nacos.co.yixiang.common.base.config.clientLog" additivity="false">
+    <logger name="com.alibaba.nacos.config.clientLog" additivity="false">
         <level value="info"/>
         <appender-ref ref="clientLog"/>
     </logger>
 
-    <logger name="com.alibaba.nacos.co.yixiang.common.base.config.notifyLog" additivity="false">
+    <logger name="com.alibaba.nacos.config.notifyLog" additivity="false">
         <level value="INFO"/>
         <appender-ref ref="notifyLog"/>
     </logger>
 
-    <logger name="com.alibaba.nacos.co.yixiang.common.base.config.traceLog" additivity="false">
+    <logger name="com.alibaba.nacos.config.traceLog" additivity="false">
         <level value="info"/>
         <appender-ref ref="traceLog"/>
     </logger>
 
-    <logger name="com.alibaba.nacos.co.yixiang.common.base.config.startLog" additivity="false">
+    <logger name="com.alibaba.nacos.config.startLog" additivity="false">
         <level value="INFO"/>
         <appender-ref ref="startLog"/>
     </logger>
@@ -614,17 +750,17 @@
         </logger>
     </springProfile>
 
-    <logger name="com.alibaba.nacos.core.code.StartingSpringApplicationRunListener">
+    <logger name="com.alibaba.nacos.core.listener.StartingApplicationListener">
         <appender-ref ref="CONSOLE"/>
         <level value="INFO"/>
     </logger>
 
-    <logger name="com.alibaba.nacos.core.notify.NotifyCenter">
+    <logger name="com.alibaba.nacos.common.notify.NotifyCenter">
         <appender-ref ref="CONSOLE"/>
         <level value="INFO"/>
     </logger>
 
-    <logger name="com.alibaba.nacos.core.file.WatchFileCenter">
+    <logger name="com.alibaba.nacos.sys.file.WatchFileCenter">
         <appender-ref ref="CONSOLE"/>
         <level value="INFO"/>
     </logger>

@@ -5,15 +5,18 @@
  */
 package co.yixiang.upms.biz.tools.controller;
 
+import cn.hutool.core.io.FileUtil;
+import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.constant.SystemConfigConstants;
 import co.yixiang.common.core.enums.ShopCommonEnum;
+import co.yixiang.common.oss.OssProperties;
+import co.yixiang.common.oss.service.OssTemplate;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.common.aop.ForbidSubmit;
 import co.yixiang.upms.biz.tools.service.LocalStorageService;
-import co.yixiang.upms.biz.tools.service.QiNiuService;
 import co.yixiang.upms.common.tools.domain.QiniuContent;
 import co.yixiang.upms.common.tools.dto.LocalStorageDto;
 import io.swagger.annotations.Api;
@@ -40,14 +43,16 @@ import java.util.Map;
 public class UploadController {
 
     private final LocalStorageService localStorageService;
-    private final QiNiuService qiNiuService;
     private final RedisUtils redisUtils;
+    private final OssProperties ossProperties;
+    private final OssTemplate minioTemplate;
 
-    public UploadController(LocalStorageService localStorageService, QiNiuService qiNiuService,
-                            RedisUtils redisUtils) {
+    public UploadController(LocalStorageService localStorageService, RedisUtils redisUtils,
+                            OssProperties ossProperties, OssTemplate minioTemplate) {
         this.localStorageService = localStorageService;
-        this.qiNiuService = qiNiuService;
         this.redisUtils = redisUtils;
+        this.ossProperties = ossProperties;
+        this.minioTemplate = minioTemplate;
     }
 
 
@@ -57,31 +62,38 @@ public class UploadController {
     public ResponseEntity<Object> create(@RequestParam(defaultValue = "") String name,
                                          @RequestParam(defaultValue = "") String type,
                                          @RequestParam("file") MultipartFile[] files) {
+
         String localUrl = redisUtils.getY("admin_api_url")+ "/system";
         if(StrUtil.isBlank(type)){
             localUrl = redisUtils.getY("api_url") + "/system";
         }
         String mode = redisUtils.getY("file_store_mode");
         StringBuilder url = new StringBuilder();
-        //存在走本地
-        if (ShopCommonEnum.STORE_MODE_1.getValue().toString().equals(mode)) {
-            if(StrUtil.isBlank(localUrl)){
-                throw new YshopException("本地上传,请先登陆系统配置后台/移动端API地址");
-            }
-            for (MultipartFile file : files) {
-                url = getStringBuilder(name, localUrl, url, file);
-            }
-        } else {//走七牛云
-            for (MultipartFile file : files) {
-                QiniuContent qiniuContent = qiNiuService.upload(file, qiNiuService.find());
-                if ("".equals(url.toString())) {
-                    url = url.append(qiniuContent.getUrl());
-                }else{
-                    url = url.append(","+qiniuContent.getUrl());
+        try {
+            //存在走本地
+            if (ShopCommonEnum.STORE_MODE_1.getValue().toString().equals(mode)) {
+                if(StrUtil.isBlank(localUrl)){
+                    throw new YshopException("本地上传,请先登陆系统配置后台/移动端API地址");
+                }
+                for (MultipartFile file : files) {
+                    url = getStringBuilder(name, localUrl, url, file);
+                }
+            } else {//走七牛云
+                for (MultipartFile file : files) {
+                    String fileName = ossProperties.getBucketName() + IdUtil.simpleUUID() + StrUtil.DOT + FileUtil.extName(file.getOriginalFilename());
+                    minioTemplate.putObject(ossProperties.getBucketName(), fileName, file.getInputStream());
+                    String fileUrl = String.format(ossProperties.getCustomDomain(), fileName);
+
+                    if ("".equals(url)) {
+                        url = url.append(fileUrl);
+                    }else{
+                        url = url.append(","+fileUrl);
+                    }
                 }
             }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-
         Map<String, Object> map = new HashMap<>(2);
         map.put("errno", 0);
         map.put("link", url);
@@ -113,24 +125,32 @@ public class UploadController {
                                          @RequestParam(defaultValue = "") String type,
                                          @RequestParam("file") MultipartFile file) {
 
-        String localUrl = redisUtils.getY(ShopConstants.ADMIN_API_URL);
+        String localUrl = redisUtils.getY("admin_api_url")+ "/system";
         if(StrUtil.isBlank(type)){
-            localUrl = redisUtils.getY(SystemConfigConstants.API_URL) + "/api";
+            localUrl = redisUtils.getY("api_url") + "/system";
         }
-        String mode = redisUtils.getY(SystemConfigConstants.FILE_STORE_MODE);
+        String mode = redisUtils.getY("file_store_mode");
         StringBuilder url = new StringBuilder();
-        if (ShopCommonEnum.STORE_MODE_1.getValue().toString().equals(mode)) { //存在走本地
-            if(StrUtil.isBlank(localUrl)){
-                throw new YshopException("本地上传,请先登陆系统配置后台/移动端API地址");
+        try {
+            //存在走本地
+            if (ShopCommonEnum.STORE_MODE_1.getValue().toString().equals(mode)) {
+                if(StrUtil.isBlank(localUrl)){
+                    throw new YshopException("本地上传,请先登陆系统配置后台/移动端API地址");
+                }
+                    url = getStringBuilder(name, localUrl, url, file);
+            } else {//走七牛云
+                String fileName = ossProperties.getBucketName() + IdUtil.simpleUUID() + StrUtil.DOT + FileUtil.extName(file.getOriginalFilename());
+                minioTemplate.putObject(ossProperties.getBucketName(), fileName, file.getInputStream());
+                String fileUrl = String.format(ossProperties.getCustomDomain(), fileName);
+
+                if ("".equals(url)) {
+                    url = url.append(fileUrl);
+                }else{
+                    url = url.append(","+fileUrl);
+                }
             }
-            url = getStringBuilder(name, localUrl, url, file);
-        } else {//走七牛云
-            QiniuContent qiniuContent = qiNiuService.upload(file, qiNiuService.find());
-            if ("".equals(url.toString())) {
-                url = url.append(qiniuContent.getUrl());
-            }else{
-                url = url.append(","+qiniuContent.getUrl());
-            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
 
         Map<String, Object> map = new HashMap<>(2);

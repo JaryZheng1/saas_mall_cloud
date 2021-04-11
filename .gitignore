@@ -8,6 +8,7 @@ logs/
 target/
 !.mvn/wrapper/maven-wrapper.jar
 .txlcn
+server/nacos-server/data/*
 ######################################################################
 # IDE
 

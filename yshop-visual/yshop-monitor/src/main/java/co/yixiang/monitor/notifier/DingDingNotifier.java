@@ -18,7 +18,6 @@ import org.springframework.http.MediaType;
 import org.springframework.web.client.RestTemplate;
 import reactor.core.publisher.Mono;
 
-import javax.annotation.Nullable;
 import java.net.URI;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -30,7 +29,6 @@ public class DingDingNotifier extends AbstractStatusChangeNotifier {
     private static final String template = "# <<<%s>>>  \n  ### 【服务名】: %s(%s) \n ### 【状态】: %s(%s) \n ### 【服务ip】: %s \n ### 【详情】: %s  ![](http://name.com/pic.jpg)";
     private final SpelExpressionParser parser = new SpelExpressionParser();
     private RestTemplate restTemplate = new RestTemplate();
-    @Nullable
     private URI webhookToken;
     private String atMobiles;
     private String msgtype = "markdown";
