@@ -80,15 +80,7 @@ public class UploadController {
                 }
             } else {//走七牛云
                 for (MultipartFile file : files) {
-                    String fileName = ossProperties.getBucketName() + IdUtil.simpleUUID() + StrUtil.DOT + FileUtil.extName(file.getOriginalFilename());
-                    minioTemplate.putObject(ossProperties.getBucketName(), fileName, file.getInputStream());
-                    String fileUrl = String.format(ossProperties.getCustomDomain(), fileName);
-
-                    if ("".equals(url)) {
-                        url = url.append(fileUrl);
-                    }else{
-                        url = url.append(","+fileUrl);
-                    }
+                    url = getStringBuilder(file, url);
                 }
             }
         } catch (Exception e) {
@@ -139,15 +131,7 @@ public class UploadController {
                 }
                     url = getStringBuilder(name, localUrl, url, file);
             } else {//走七牛云
-                String fileName = ossProperties.getBucketName() + IdUtil.simpleUUID() + StrUtil.DOT + FileUtil.extName(file.getOriginalFilename());
-                minioTemplate.putObject(ossProperties.getBucketName(), fileName, file.getInputStream());
-                String fileUrl = String.format(ossProperties.getCustomDomain(), fileName);
-
-                if ("".equals(url)) {
-                    url = url.append(fileUrl);
-                }else{
-                    url = url.append(","+fileUrl);
-                }
+                url = getStringBuilder(file, url);
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -157,6 +141,26 @@ public class UploadController {
         map.put("errno", 0);
         map.put("link", url);
         return new ResponseEntity(map, HttpStatus.CREATED);
+    }
+
+    /**
+     * 公共方法提取
+     * @param file
+     * @param url
+     * @return
+     * @throws Exception
+     */
+    private StringBuilder getStringBuilder(@RequestParam("file") MultipartFile file, StringBuilder url) throws Exception {
+        String fileName = ossProperties.getBucketName() + IdUtil.simpleUUID() + StrUtil.DOT + FileUtil.extName(file.getOriginalFilename());
+        minioTemplate.putObject(ossProperties.getBucketName(), fileName, file.getInputStream());
+        String fileUrl = String.format(ossProperties.getCustomDomain(), fileName);
+
+        if ("".equals(url)) {
+            url = url.append(fileUrl);
+        }else{
+            url = url.append(","+fileUrl);
+        }
+        return url;
     }
 
 }

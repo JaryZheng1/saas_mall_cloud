@@ -8,6 +8,7 @@
  */
 package co.yixiang.mall.biz.user.controller;
 
+import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.mall.biz.user.service.YxUserService;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.common.aop.ForbidSubmit;
@@ -106,6 +107,7 @@ public class MemberController {
      * @param uid
      * @return
      */
+    @AnonymousAccess
     @GetMapping(value = "/yxUser/getUserByUid")
     public YxUser getUserByUid(@RequestParam Long uid){
         return yxUserService.getById(uid);

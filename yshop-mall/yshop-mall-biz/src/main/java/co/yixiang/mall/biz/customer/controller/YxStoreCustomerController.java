@@ -8,6 +8,7 @@
 */
 package co.yixiang.mall.biz.customer.controller;
 
+import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.log.annotation.Log;
@@ -68,8 +69,12 @@ public class YxStoreCustomerController {
     @Log("远程查询")
     @ApiOperation("查询customer")
     @GetMapping("/getCustomers")
+    @AnonymousAccess
     public ResponseEntity<List<YxStoreCustomer>> getCustomers(){
         List<YxStoreCustomer> yxStoreCustomers = yxStoreCustomerService.list(new LambdaQueryWrapper<YxStoreCustomer>().eq(YxStoreCustomer::getIsEnable, ShopConstants.YSHOP_ONE_NUM));
+        if (yxStoreCustomers.size() == 0) {
+            throw new BadRequestException("推送商家不存在");
+        }
        return new ResponseEntity<>(yxStoreCustomers,HttpStatus.OK);
     }
 
