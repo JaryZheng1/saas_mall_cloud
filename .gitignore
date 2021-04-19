@@ -8,7 +8,8 @@ logs/
 target/
 !.mvn/wrapper/maven-wrapper.jar
 .txlcn
-server/nacos-server/data/
+DEFAULT_GROUP/
+SEATA_GREOP/
 ######################################################################
 # IDE
 
