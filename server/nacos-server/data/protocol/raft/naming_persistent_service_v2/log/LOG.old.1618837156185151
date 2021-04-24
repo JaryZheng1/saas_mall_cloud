@@ -1,0 +1,84 @@
+2021/04/19-20:53:08.004346 48e4 RocksDB version: 5.18.4
+2021/04/19-20:53:08.004451 48e4 Git sha rocksdb_build_git_sha:@b9a4a10659969c71e6f6eab4e4bae8c36ede919f@
+2021/04/19-20:53:08.004465 48e4 Compile date Mar 11 2020
+2021/04/19-20:53:08.004481 48e4 DB SUMMARY
+2021/04/19-20:53:08.004635 48e4 CURRENT file:  CURRENT
+2021/04/19-20:53:08.004649 48e4 IDENTITY file:  IDENTITY
+2021/04/19-20:53:08.004743 48e4 MANIFEST file:  MANIFEST-000097 size: 337 Bytes
+2021/04/19-20:53:08.004789 48e4 SST files in D:\workplace\yshop-cloud\yshop-clould\server\nacos-server\data\protocol\raft\naming_persistent_service_v2\log dir, Total Num: 4, files: 000093.sst 000094.sst 000096.sst 000098.sst 
+2021/04/19-20:53:08.004812 48e4 Write Ahead Log file in D:\workplace\yshop-cloud\yshop-clould\server\nacos-server\data\protocol\raft\naming_persistent_service_v2\log: 000099.log size: 329 ; 
+2021/04/19-20:53:08.005015 48e4                         Options.error_if_exists: 0
+2021/04/19-20:53:08.005049 48e4                       Options.create_if_missing: 1
+2021/04/19-20:53:08.005057 48e4                         Options.paranoid_checks: 1
+2021/04/19-20:53:08.005065 48e4                                     Options.env: 00000000013F8F10
+2021/04/19-20:53:08.005072 48e4                                Options.info_log: 0000000020E6AE70
+2021/04/19-20:53:08.005080 48e4                Options.max_file_opening_threads: 16
+2021/04/19-20:53:08.005095 48e4                              Options.statistics: 0000000020E550B0
+2021/04/19-20:53:08.005107 48e4                               Options.use_fsync: 0
+2021/04/19-20:53:08.005117 48e4                       Options.max_log_file_size: 0
+2021/04/19-20:53:08.005124 48e4                  Options.max_manifest_file_size: 1073741824
+2021/04/19-20:53:08.005131 48e4                   Options.log_file_time_to_roll: 0
+2021/04/19-20:53:08.005138 48e4                       Options.keep_log_file_num: 1000
+2021/04/19-20:53:08.005145 48e4                    Options.recycle_log_file_num: 0
+2021/04/19-20:53:08.005152 48e4                         Options.allow_fallocate: 1
+2021/04/19-20:53:08.005159 48e4                        Options.allow_mmap_reads: 0
+2021/04/19-20:53:08.005166 48e4                       Options.allow_mmap_writes: 0
+2021/04/19-20:53:08.005173 48e4                        Options.use_direct_reads: 0
+2021/04/19-20:53:08.005180 48e4                        Options.use_direct_io_for_flush_and_compaction: 0
+2021/04/19-20:53:08.005187 48e4          Options.create_missing_column_families: 1
+2021/04/19-20:53:08.005194 48e4                              Options.db_log_dir: 
+2021/04/19-20:53:08.005204 48e4                                 Options.wal_dir: D:\workplace\yshop-cloud\yshop-clould\server\nacos-server\data\protocol\raft\naming_persistent_service_v2\log
+2021/04/19-20:53:08.005212 48e4                Options.table_cache_numshardbits: 6
+2021/04/19-20:53:08.005219 48e4                      Options.max_subcompactions: 1
+2021/04/19-20:53:08.005226 48e4                  Options.max_background_flushes: 1
+2021/04/19-20:53:08.005233 48e4                         Options.WAL_ttl_seconds: 0
+2021/04/19-20:53:08.005240 48e4                       Options.WAL_size_limit_MB: 0
+2021/04/19-20:53:08.005246 48e4             Options.manifest_preallocation_size: 4194304
+2021/04/19-20:53:08.005253 48e4                     Options.is_fd_close_on_exec: 1
+2021/04/19-20:53:08.005260 48e4                   Options.advise_random_on_open: 1
+2021/04/19-20:53:08.005267 48e4                    Options.db_write_buffer_size: 0
+2021/04/19-20:53:08.005275 48e4                    Options.write_buffer_manager: 0000000020E66C70
+2021/04/19-20:53:08.005282 48e4         Options.access_hint_on_compaction_start: 1
+2021/04/19-20:53:08.005288 48e4  Options.new_table_reader_for_compaction_inputs: 0
+2021/04/19-20:53:08.005295 48e4           Options.random_access_max_buffer_size: 1048576
+2021/04/19-20:53:08.005302 48e4                      Options.use_adaptive_mutex: 0
+2021/04/19-20:53:08.005309 48e4                            Options.rate_limiter: 0000000000000000
+2021/04/19-20:53:08.005317 48e4     Options.sst_file_manager.rate_bytes_per_sec: 0
+2021/04/19-20:53:08.005382 48e4                       Options.wal_recovery_mode: 2
+2021/04/19-20:53:08.005388 48e4                  Options.enable_thread_tracking: 0
+2021/04/19-20:53:08.005391 48e4                  Options.enable_pipelined_write: 0
+2021/04/19-20:53:08.005394 48e4         Options.allow_concurrent_memtable_write: 1
+2021/04/19-20:53:08.005397 48e4      Options.enable_write_thread_adaptive_yield: 1
+2021/04/19-20:53:08.005400 48e4             Options.write_thread_max_yield_usec: 100
+2021/04/19-20:53:08.005403 48e4            Options.write_thread_slow_yield_usec: 3
+2021/04/19-20:53:08.005407 48e4                               Options.row_cache: None
+2021/04/19-20:53:08.005410 48e4                              Options.wal_filter: None
+2021/04/19-20:53:08.005413 48e4             Options.avoid_flush_during_recovery: 0
+2021/04/19-20:53:08.005416 48e4             Options.allow_ingest_behind: 0
+2021/04/19-20:53:08.005419 48e4             Options.preserve_deletes: 0
+2021/04/19-20:53:08.005422 48e4             Options.two_write_queues: 0
+2021/04/19-20:53:08.005425 48e4             Options.manual_wal_flush: 0
+2021/04/19-20:53:08.005428 48e4             Options.max_background_jobs: 2
+2021/04/19-20:53:08.005431 48e4             Options.max_background_compactions: 4
+2021/04/19-20:53:08.005434 48e4             Options.avoid_flush_during_shutdown: 0
+2021/04/19-20:53:08.005438 48e4           Options.writable_file_max_buffer_size: 1048576
+2021/04/19-20:53:08.005441 48e4             Options.delayed_write_rate : 16777216
+2021/04/19-20:53:08.005444 48e4             Options.max_total_wal_size: 0
+2021/04/19-20:53:08.005447 48e4             Options.delete_obsolete_files_period_micros: 21600000000
+2021/04/19-20:53:08.005450 48e4                   Options.stats_dump_period_sec: 600
+2021/04/19-20:53:08.005453 48e4                          Options.max_open_files: -1
+2021/04/19-20:53:08.005458 48e4                          Options.bytes_per_sync: 0
+2021/04/19-20:53:08.005461 48e4                      Options.wal_bytes_per_sync: 0
+2021/04/19-20:53:08.005465 48e4       Options.compaction_readahead_size: 0
+2021/04/19-20:53:08.005468 48e4 Compression algorithms supported:
+2021/04/19-20:53:08.005472 48e4 	kZSTD supported: 1
+2021/04/19-20:53:08.005475 48e4 	kSnappyCompression supported: 1
+2021/04/19-20:53:08.005479 48e4 	kBZip2Compression supported: 0
+2021/04/19-20:53:08.005482 48e4 	kZlibCompression supported: 1
+2021/04/19-20:53:08.005485 48e4 	kLZ4Compression supported: 1
+2021/04/19-20:53:08.005488 48e4 	kXpressCompression supported: 0
+2021/04/19-20:53:08.005491 48e4 	kLZ4HCCompression supported: 1
+2021/04/19-20:53:08.005494 48e4 	kZSTDNotFinalCompression supported: 1
+2021/04/19-20:53:08.005506 48e4 Fast CRC32 supported: Supported on x86
+2021/04/19-20:53:08.006246 48e4 [db\db_impl.cc:388] Shutdown: canceling all background work
+2021/04/19-20:53:08.006308 48e4 [db\db_impl.cc:562] Shutdown complete
