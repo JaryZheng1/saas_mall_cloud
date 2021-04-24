@@ -1,5 +1,6 @@
 package co.yixiang.gateway.filter;
 
+import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.utils.StringUtils;
 import co.yixiang.common.core.web.domain.AjaxResult;
 import co.yixiang.gateway.service.ValidateCodeService;
@@ -44,18 +45,14 @@ public class ValidateCodeFilter extends AbstractGatewayFilterFactory<Object>
             ServerHttpRequest request = exchange.getRequest();
 
             // 非登录请求，不处理
-            if (!StringUtils.containsIgnoreCase(request.getURI().getPath(), AUTH_URL))
+            if (!StrUtil.containsAnyIgnoreCase(request.getURI().getPath(), AUTH_URL,APP_TOKEN))
             {
                 return chain.filter(exchange);
             }
-            // 非登录请求，不处理
-            if (!StringUtils.containsIgnoreCase(request.getURI().getPath(), APP_TOKEN))
-            {
-                return chain.filter(exchange);
-            }
+
             // 刷新token请求，不处理
             String grantType = request.getQueryParams().getFirst(GRANT_TYPE);
-            if (StringUtils.containsIgnoreCase(request.getURI().getPath(), AUTH_URL) && StringUtils.containsIgnoreCase(grantType, REFRESH_TOKEN))
+            if (StrUtil.containsAnyIgnoreCase(request.getURI().getPath(), AUTH_URL) && StrUtil.containsAnyIgnoreCase(grantType, REFRESH_TOKEN))
             {
                 return chain.filter(exchange);
             }
