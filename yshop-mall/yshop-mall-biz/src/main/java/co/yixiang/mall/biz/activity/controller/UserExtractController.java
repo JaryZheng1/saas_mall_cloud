@@ -11,7 +11,7 @@ package co.yixiang.mall.biz.activity.controller;
 import co.yixiang.mall.biz.activity.service.YxUserExtractService;
 import co.yixiang.mall.common.activity.domain.YxUserExtract;
 import co.yixiang.mall.common.activity.dto.YxUserExtractQueryCriteria;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.data.domain.Pageable;

@@ -11,7 +11,7 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.shop.service.YxSystemGroupDataService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxSystemGroupData;
 import co.yixiang.mall.common.shop.dto.YxSystemGroupDataQueryCriteria;
 import com.alibaba.fastjson.JSON;

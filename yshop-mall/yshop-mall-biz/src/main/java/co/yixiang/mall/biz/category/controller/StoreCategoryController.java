@@ -14,7 +14,7 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.category.service.YxStoreCategoryService;
 import co.yixiang.mall.biz.product.service.YxStoreProductService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.category.domain.YxStoreCategory;
 import co.yixiang.mall.common.category.dto.YxStoreCategoryDto;
 import co.yixiang.mall.common.category.dto.YxStoreCategoryQueryCriteria;

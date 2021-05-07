@@ -6,7 +6,7 @@
 package co.yixiang.weixin.biz.controller;
 
 import cn.hutool.core.util.ObjectUtil;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.weixin.biz.service.YxWechatReplyService;
 import co.yixiang.weixin.common.domain.YxWechatReply;
 import com.alibaba.fastjson.JSON;

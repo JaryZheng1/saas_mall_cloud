@@ -10,7 +10,7 @@ import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.utils.ValidationUtil;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.upms.biz.config.DataScope;
 import co.yixiang.upms.biz.system.service.DeptService;
 import co.yixiang.upms.common.system.domain.Dept;

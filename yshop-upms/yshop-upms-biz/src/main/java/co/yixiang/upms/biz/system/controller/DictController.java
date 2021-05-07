@@ -9,7 +9,7 @@ package co.yixiang.upms.biz.system.controller;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.upms.biz.system.service.DictService;
 import co.yixiang.upms.common.system.domain.Dict;
 import co.yixiang.upms.common.system.dto.DictDto;

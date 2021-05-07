@@ -14,7 +14,7 @@ import co.yixiang.common.core.constant.SystemConfigConstants;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.biz.shop.service.YxSystemConfigService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxSystemConfig;
 import co.yixiang.mall.common.shop.dto.YxSystemConfigQueryCriteria;
 import co.yixiang.weixin.common.weixin.feign.RemoteWeixinService;

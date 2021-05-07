@@ -5,7 +5,7 @@
  */
 package co.yixiang.weixin.biz.controller;
 
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.weixin.biz.service.WechatArticleService;
 import co.yixiang.weixin.biz.service.YxArticleService;
 import co.yixiang.weixin.common.domain.YxArticle;

@@ -17,7 +17,7 @@ import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.common.security.domain.JwtUser;
 import co.yixiang.common.security.utils.SecurityUtils;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.upms.biz.config.DataScope;
 import co.yixiang.upms.biz.system.service.DeptService;
 import co.yixiang.upms.biz.system.service.RoleService;

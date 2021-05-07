@@ -11,7 +11,7 @@ package co.yixiang.mall.biz.user.controller;
 import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.mall.biz.user.service.YxUserService;
 import co.yixiang.common.log.annotation.Log;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.dto.UserMoneyDto;
 import co.yixiang.mall.common.mall.dto.YxUserQueryCriteria;

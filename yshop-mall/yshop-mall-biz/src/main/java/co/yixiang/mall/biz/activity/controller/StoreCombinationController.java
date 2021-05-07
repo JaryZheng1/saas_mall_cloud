@@ -19,7 +19,7 @@ import co.yixiang.mall.biz.template.service.YxShippingTemplatesService;
 import co.yixiang.mall.common.activity.domain.YxStoreCombination;
 import co.yixiang.mall.common.activity.dto.YxStoreCombinationDto;
 import co.yixiang.mall.common.activity.dto.YxStoreCombinationQueryCriteria;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.product.domain.YxStoreProductAttrResult;
 import co.yixiang.mall.common.product.domain.YxStoreProductAttrValue;
 import co.yixiang.mall.common.product.dto.ProductFormatDto;

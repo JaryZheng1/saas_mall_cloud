@@ -6,9 +6,11 @@
  * 购买后可获得全部源代码（禁止转卖、分享、上传到码云、github等开源平台）
  * 一经发现盗用、分享等行为，将追究法律责任，后果自负
  */
-package co.yixiang.mall.common.aop;
+package co.yixiang.common.core.aspect;
 
 
+import co.yixiang.common.core.annotation.ForbidSubmit;
+import co.yixiang.common.core.api.YshopException;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -37,7 +39,7 @@ public class ForbidSubmitAspect {
     public Object around(ProceedingJoinPoint pjp, ForbidSubmit forbidSubmit) throws Throwable {
 
         //用于拦截演示环境一些禁止操作
-        //throw new YshopException("演示环境禁止操作");
+//        throw new YshopException("演示环境禁止操作");
         return pjp.proceed();
 
 

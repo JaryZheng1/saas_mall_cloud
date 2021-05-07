@@ -8,7 +8,7 @@ package co.yixiang.upms.biz.system.controller;
 
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.log.annotation.Log;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.upms.biz.system.service.DictDetailService;
 import co.yixiang.upms.common.system.domain.DictDetail;
 import co.yixiang.upms.common.system.dto.DictDetailQueryCriteria;

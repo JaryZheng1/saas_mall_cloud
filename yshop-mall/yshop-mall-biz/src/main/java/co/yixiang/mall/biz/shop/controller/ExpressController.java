@@ -10,7 +10,7 @@ package co.yixiang.mall.biz.shop.controller;
 
 import co.yixiang.mall.biz.order.service.YxExpressService;
 import co.yixiang.common.log.annotation.Log;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.order.domain.YxExpress;
 import co.yixiang.mall.common.order.dto.YxExpressQueryCriteria;
 import io.swagger.annotations.Api;

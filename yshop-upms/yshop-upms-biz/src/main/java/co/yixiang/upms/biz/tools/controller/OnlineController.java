@@ -6,7 +6,7 @@
 package co.yixiang.upms.biz.tools.controller;
 
 import co.yixiang.common.log.annotation.Log;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.upms.biz.tools.service.OnlineUserService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

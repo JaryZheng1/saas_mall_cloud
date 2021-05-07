@@ -12,7 +12,7 @@ package co.yixiang.mall.biz.shop.controller;
 import co.yixiang.common.security.utils.SecurityUtils;
 import co.yixiang.mall.biz.shop.service.YxMaterialService;
 import co.yixiang.common.log.annotation.Log;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxMaterial;
 import co.yixiang.mall.common.shop.dto.YxMaterialQueryCriteria;
 import io.swagger.annotations.Api;

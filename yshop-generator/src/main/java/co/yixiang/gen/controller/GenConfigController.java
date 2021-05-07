@@ -7,7 +7,7 @@ package co.yixiang.gen.controller;
 
 import co.yixiang.gen.domain.GenConfig;
 import co.yixiang.gen.service.GenConfigService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.http.HttpStatus;

@@ -11,7 +11,7 @@ package co.yixiang.mall.biz.shop.controller;
 
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.shop.service.YxMaterialGroupService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxMaterialGroup;
 import co.yixiang.mall.common.shop.dto.YxMaterialGroupQueryCriteria;
 import io.swagger.annotations.Api;

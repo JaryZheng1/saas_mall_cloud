@@ -10,7 +10,7 @@ import cn.hutool.core.lang.Dict;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.common.security.utils.SecurityUtils;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.upms.biz.system.service.RoleService;
 import co.yixiang.upms.biz.system.service.UserService;
 import co.yixiang.upms.common.system.domain.Role;

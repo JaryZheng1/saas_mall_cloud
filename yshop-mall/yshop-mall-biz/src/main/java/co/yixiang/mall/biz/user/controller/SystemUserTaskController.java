@@ -6,7 +6,7 @@
 package co.yixiang.mall.biz.user.controller;
 
 import co.yixiang.mall.biz.user.service.YxSystemUserTaskService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.mall.domain.YxSystemUserTask;
 import co.yixiang.mall.common.mall.dto.YxSystemUserTaskQueryCriteria;
 import io.swagger.annotations.Api;

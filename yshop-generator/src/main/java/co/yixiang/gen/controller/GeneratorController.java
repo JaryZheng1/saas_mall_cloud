@@ -10,7 +10,7 @@ import co.yixiang.common.core.utils.PageUtil;
 import co.yixiang.gen.domain.ColumnConfig;
 import co.yixiang.gen.service.GenConfigService;
 import co.yixiang.gen.service.GeneratorService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Value;

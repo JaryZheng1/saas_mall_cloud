@@ -12,7 +12,7 @@ import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreService;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreStaffService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxSystemStore;
 import co.yixiang.mall.common.shop.domain.YxSystemStoreStaff;
 import co.yixiang.mall.common.shop.dto.YxSystemStoreStaffDto;

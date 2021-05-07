@@ -9,7 +9,7 @@ package co.yixiang.weixin.biz.controller;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.utils.OrderUtil;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.weixin.biz.config.WxMpConfiguration;
 import co.yixiang.weixin.biz.service.YxWechatMenuService;
 import co.yixiang.weixin.common.domain.YxWechatMenu;

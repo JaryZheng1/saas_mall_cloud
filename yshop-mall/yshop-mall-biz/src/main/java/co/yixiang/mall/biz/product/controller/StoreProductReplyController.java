@@ -10,7 +10,7 @@ package co.yixiang.mall.biz.product.controller;
 
 import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.mall.biz.product.service.YxStoreProductReplyService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.product.domain.YxStoreProductReply;
 import co.yixiang.mall.common.product.dto.YxStoreProductReplyQueryCriteria;
 import io.swagger.annotations.Api;

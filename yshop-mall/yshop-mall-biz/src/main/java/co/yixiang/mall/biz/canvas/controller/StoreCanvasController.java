@@ -10,7 +10,7 @@ package co.yixiang.mall.biz.canvas.controller;
 
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.mall.biz.canvas.service.StoreCanvasService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.canvas.domain.StoreCanvas;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;

@@ -15,7 +15,7 @@ import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.domain.PageResult;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.customer.service.YxStoreCustomerService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.customer.domain.YxStoreCustomer;
 import co.yixiang.mall.common.customer.dto.YxStoreCustomerDto;
 import co.yixiang.mall.common.customer.dto.YxStoreCustomerQueryCriteria;

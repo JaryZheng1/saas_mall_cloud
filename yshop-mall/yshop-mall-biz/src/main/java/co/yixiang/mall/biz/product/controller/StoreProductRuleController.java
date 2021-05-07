@@ -11,7 +11,7 @@ package co.yixiang.mall.biz.product.controller;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.product.service.YxStoreProductRuleService;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.product.domain.YxStoreProductRule;
 import co.yixiang.mall.common.product.dto.YxStoreProductRuleDto;
 import co.yixiang.mall.common.product.dto.YxStoreProductRuleQueryCriteria;

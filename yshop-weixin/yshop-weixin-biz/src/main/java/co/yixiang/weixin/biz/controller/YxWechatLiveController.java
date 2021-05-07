@@ -10,7 +10,7 @@ package co.yixiang.weixin.biz.controller;
 
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
-import co.yixiang.mall.common.aop.ForbidSubmit;
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.weixin.biz.service.YxWechatLiveService;
 import co.yixiang.weixin.common.domain.YxWechatLive;
 import co.yixiang.weixin.common.dto.UpdateGoodsDto;
