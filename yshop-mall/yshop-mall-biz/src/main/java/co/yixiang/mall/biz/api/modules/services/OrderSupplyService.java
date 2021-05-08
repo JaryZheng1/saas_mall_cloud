@@ -33,6 +33,7 @@ import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
 import co.yixiang.weixin.common.dto.OrderExtendDto;
 import co.yixiang.weixin.common.weixin.feign.RemoteWeixinService;
 import com.alibaba.fastjson.JSONObject;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.binarywang.wxpay.bean.order.WxPayAppOrderResult;
 import com.github.binarywang.wxpay.bean.order.WxPayMpOrderResult;
 import com.github.binarywang.wxpay.bean.order.WxPayMwebOrderResult;
@@ -180,9 +181,9 @@ public class OrderSupplyService {
             case WEIXIN:
                 Map<String,String> jsConfig = new HashMap<>();
                 if(AppFromEnum.WEIXIN_H5.getValue().equals(from)){
-                    WxPayMwebOrderResult wxPayMwebOrderResult = (WxPayMwebOrderResult)weixinPayService
-                            .unifyPay(orderId,from, BillDetailEnum.TYPE_3.getValue(),"H5商品购买");
-
+                    Object unifyPay = weixinPayService.unifyPay(orderId, from, BillDetailEnum.TYPE_3.getValue(), "H5商品购买");
+                    ObjectMapper mapper = new ObjectMapper();
+                    WxPayMwebOrderResult wxPayMwebOrderResult  = mapper.convertValue(unifyPay,WxPayMwebOrderResult.class);
                     log.info("wxPayMwebOrderResult:{}",wxPayMwebOrderResult);
                     jsConfig.put("mweb_url",wxPayMwebOrderResult.getMwebUrl());
                     orderDTO.setJsConfig(jsConfig);
@@ -192,8 +193,10 @@ public class OrderSupplyService {
                     return map;
                 } else if(AppFromEnum.ROUNTINE.getValue().equals(from)){
                     map.put("status","WECHAT_PAY");
-                    WxPayMpOrderResult wxPayMpOrderResult = (WxPayMpOrderResult)weixinPayService
-                            .unifyPay(orderId,from, BillDetailEnum.TYPE_3.getValue(),"小程序商品购买");
+                    Object unifyPay = weixinPayService
+                            .unifyPay(orderId, from, BillDetailEnum.TYPE_3.getValue(), "小程序商品购买");
+                    ObjectMapper mapper = new ObjectMapper();
+                    WxPayMpOrderResult wxPayMpOrderResult  = mapper.convertValue(unifyPay,WxPayMpOrderResult.class);
                     jsConfig.put("appId",wxPayMpOrderResult.getAppId());
                     jsConfig.put("timeStamp",wxPayMpOrderResult.getTimeStamp());
                     jsConfig.put("paySign",wxPayMpOrderResult.getPaySign());
@@ -206,8 +209,9 @@ public class OrderSupplyService {
                     return map;
                 }else if(AppFromEnum.APP.getValue().equals(from)){//app支付
                     map.put("status","WECHAT_APP_PAY");
-                    WxPayAppOrderResult wxPayAppOrderResult = (WxPayAppOrderResult)weixinPayService
-                            .unifyPay(orderId,from, BillDetailEnum.TYPE_3.getValue(),"APP商品购买");
+                    Object unifyPay = weixinPayService.unifyPay(orderId, from, BillDetailEnum.TYPE_3.getValue(), "APP商品购买");
+                    ObjectMapper mapper = new ObjectMapper();
+                    WxPayAppOrderResult wxPayAppOrderResult  = mapper.convertValue(unifyPay,WxPayAppOrderResult.class);
                     jsConfig.put("appid",wxPayAppOrderResult.getAppId());
                     jsConfig.put("partnerid",wxPayAppOrderResult.getPartnerId());
                     jsConfig.put("prepayid",wxPayAppOrderResult.getPrepayId());
@@ -221,9 +225,9 @@ public class OrderSupplyService {
                     return map;
                 }else{//公众号
                     map.put("status","WECHAT_PAY");
-                    WxPayMpOrderResult wxPayMpOrderResult = (WxPayMpOrderResult)weixinPayService
-                            .unifyPay(orderId,from, BillDetailEnum.TYPE_3.getValue(),"公众号商品购买");
-
+                    Object unifyPay = weixinPayService.unifyPay(orderId, from, BillDetailEnum.TYPE_3.getValue(), "公众号商品购买");
+                    ObjectMapper mapper = new ObjectMapper();
+                    WxPayMpOrderResult wxPayMpOrderResult  = mapper.convertValue(unifyPay,WxPayMpOrderResult.class);
                     log.info("WxPayMpOrderResult:{}",wxPayMpOrderResult);
 
                     jsConfig.put("appId",wxPayMpOrderResult.getAppId());
