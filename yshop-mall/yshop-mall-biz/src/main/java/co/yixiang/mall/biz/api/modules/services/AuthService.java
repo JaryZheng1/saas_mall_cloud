@@ -31,6 +31,7 @@ import co.yixiang.weixin.common.weixin.feign.RemoteWeixinService;
 import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.extern.slf4j.Slf4j;
+import me.chanjar.weixin.common.bean.WxOAuth2UserInfo;
 import me.chanjar.weixin.mp.bean.result.WxMpUser;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -167,8 +168,8 @@ public class AuthService {
 //    @LcnTransaction
     public YxUser wechatLogin(String code,String spread){
         try {
-            WxMpUser wxMpUser = weixinService.wxMpOauth(code);
-            String openid = wxMpUser.getOpenId();
+            WxOAuth2UserInfo wxMpUser = weixinService.wxMpOauth(code);
+            String openid = wxMpUser.getOpenid();
 
             //如果开启了UnionId
             if (StrUtil.isNotBlank(wxMpUser.getUnionId())) {
@@ -199,16 +200,13 @@ public class AuthService {
                 //构建微信用户
                 WechatUserDto wechatUserDTO = WechatUserDto.builder()
                         .nickname(nickname)
-                        .openid(wxMpUser.getOpenId())
+                        .openid(wxMpUser.getOpenid())
                         .unionId(wxMpUser.getUnionId())
                         .sex(wxMpUser.getSex())
-                        .language(wxMpUser.getLanguage())
                         .city(wxMpUser.getCity())
                         .province(wxMpUser.getProvince())
                         .country(wxMpUser.getCountry())
                         .headimgurl(wxMpUser.getHeadImgUrl())
-                        .subscribe(wxMpUser.getSubscribe())
-                        .subscribeTime(wxMpUser.getSubscribeTime())
                         .build();
 
                 user.setWxProfile(wechatUserDTO);
@@ -218,9 +216,9 @@ public class AuthService {
             }else{
                 returnUser = yxUser;
                 WechatUserDto wechatUser = yxUser.getWxProfile();
-                if((StrUtil.isBlank(wechatUser.getOpenid()) && StrUtil.isNotBlank(wxMpUser.getOpenId()))
+                if((StrUtil.isBlank(wechatUser.getOpenid()) && StrUtil.isNotBlank(wxMpUser.getOpenid()))
                         || (StrUtil.isBlank(wechatUser.getUnionId()) && StrUtil.isNotBlank(wxMpUser.getUnionId()))){
-                    wechatUser.setOpenid(wxMpUser.getOpenId());
+                    wechatUser.setOpenid(wxMpUser.getOpenid());
                     wechatUser.setUnionId(wxMpUser.getUnionId());
 
                     yxUser.setWxProfile(wechatUser);

@@ -8,7 +8,7 @@
 */
 package co.yixiang.weixin.biz.service;
 
-import cn.binarywang.wx.miniapp.bean.WxMaLiveResult;
+import cn.binarywang.wx.miniapp.bean.live.WxMaLiveResult;
 import co.yixiang.common.mproot.common.service.BaseService;
 import co.yixiang.weixin.common.domain.YxWechatLive;
 import co.yixiang.weixin.common.dto.UpdateGoodsDto;

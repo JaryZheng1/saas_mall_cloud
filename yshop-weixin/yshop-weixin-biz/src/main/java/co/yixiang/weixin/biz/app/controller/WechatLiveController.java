@@ -8,7 +8,7 @@
 */
 package co.yixiang.weixin.biz.app.controller;
 
-import cn.binarywang.wx.miniapp.bean.WxMaLiveResult;
+import cn.binarywang.wx.miniapp.bean.live.WxMaLiveResult;
 import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.weixin.biz.service.YxWechatLiveService;

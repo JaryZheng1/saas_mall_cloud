@@ -5,6 +5,7 @@ import cn.binarywang.wx.miniapp.bean.WxMaUserInfo;
 import co.yixiang.common.core.constant.ServiceNameConstants;
 import co.yixiang.weixin.common.dto.WxPayDto;
 import co.yixiang.weixin.common.weixin.vo.LoginParam;
+import me.chanjar.weixin.common.bean.WxOAuth2UserInfo;
 import me.chanjar.weixin.mp.bean.result.WxMpUser;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -58,7 +59,7 @@ public interface RemoteWeixinService {
       * @return
       */
      @GetMapping("/weixinOauth/wxMaOauth")
-     WxMpUser wxMpOauth(@RequestParam("code") String code);
+     WxOAuth2UserInfo wxMpOauth(@RequestParam("code") String code);
 
      /**
       * 统一支付远程调用接口

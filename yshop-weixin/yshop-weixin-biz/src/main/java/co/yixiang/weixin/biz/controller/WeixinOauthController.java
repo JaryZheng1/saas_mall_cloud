@@ -3,6 +3,7 @@ package co.yixiang.weixin.biz.controller;
 import cn.binarywang.wx.miniapp.bean.WxMaUserInfo;
 import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import co.yixiang.weixin.biz.service.WxOauthService;
+import me.chanjar.weixin.common.bean.WxOAuth2UserInfo;
 import me.chanjar.weixin.mp.bean.result.WxMpUser;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -30,7 +31,7 @@ public class WeixinOauthController {
      * @return
      */
     @GetMapping("/wxMaOauth")
-    public WxMpUser wxMpOauth(@RequestParam String code){
+    public WxOAuth2UserInfo wxMpOauth(@RequestParam String code){
         return wxOauthService.wxMpOauthService(code);
     }
 }

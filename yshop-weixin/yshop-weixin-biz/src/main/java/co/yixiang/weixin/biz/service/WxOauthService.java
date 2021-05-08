@@ -8,9 +8,10 @@ import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import co.yixiang.weixin.biz.config.WxMaConfiguration;
 import co.yixiang.weixin.biz.config.WxMpConfiguration;
+import me.chanjar.weixin.common.bean.WxOAuth2UserInfo;
+import me.chanjar.weixin.common.bean.oauth2.WxOAuth2AccessToken;
 import me.chanjar.weixin.common.error.WxErrorException;
 import me.chanjar.weixin.mp.api.WxMpService;
-import me.chanjar.weixin.mp.bean.result.WxMpOAuth2AccessToken;
 import me.chanjar.weixin.mp.bean.result.WxMpUser;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -50,10 +51,10 @@ public class WxOauthService {
      * @param code
      * @return
      */
-    public WxMpUser wxMpOauthService(String code){
+    public WxOAuth2UserInfo wxMpOauthService(String code){
         WxMpService wxService = WxMpConfiguration.getWxMpService();
-        WxMpOAuth2AccessToken wxMpOAuth2AccessToken;
-        WxMpUser wxMpUser = new WxMpUser();
+        WxOAuth2AccessToken wxMpOAuth2AccessToken;
+        WxOAuth2UserInfo wxMpUser = new WxOAuth2UserInfo();
         try {
             wxMpOAuth2AccessToken = wxService.getOAuth2Service().getAccessToken(code);
             wxMpUser = wxService.getOAuth2Service().getUserInfo(wxMpOAuth2AccessToken, null);
