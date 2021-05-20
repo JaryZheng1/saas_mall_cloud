@@ -196,6 +196,7 @@
                 <version>${common-pool.version}</version>
             </dependency>
 
+            <!-- weixin-java相关sdk -->
             <dependency>
                 <groupId>com.github.binarywang</groupId>
                 <artifactId>weixin-java-mp</artifactId>
