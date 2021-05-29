@@ -45,7 +45,6 @@ public class StoreCouponController {
     }
 
     @Log("新增")
-    @ForbidSubmit
     @ApiOperation(value = "新增")
     @PostMapping(value = "/yxStoreCoupon")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_CREATE')")
@@ -61,7 +60,6 @@ public class StoreCouponController {
     }
 
     @Log("修改")
-    @ForbidSubmit
     @ApiOperation(value = "修改")
     @PutMapping(value = "/yxStoreCoupon")
     @PreAuthorize("hasAnyAuthority('admin','YXSTORECOUPON_ALL','YXSTORECOUPON_EDIT')")

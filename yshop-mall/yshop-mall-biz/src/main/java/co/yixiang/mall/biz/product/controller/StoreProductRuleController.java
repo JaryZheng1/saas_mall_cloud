@@ -60,7 +60,6 @@ public class StoreProductRuleController {
     }
 
 
-    @ForbidSubmit
     @PostMapping("/save/{id}")
     @Log("新增/修改sku规则")
     @ApiOperation("新增/修改sku规则")

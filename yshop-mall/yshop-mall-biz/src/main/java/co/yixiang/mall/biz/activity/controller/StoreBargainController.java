@@ -49,7 +49,6 @@ public class StoreBargainController {
 
 
     @Log("修改砍价")
-    @ForbidSubmit
     @ApiOperation(value = "修改砍价")
     @PutMapping(value = "/yxStoreBargain")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREBARGAIN_ALL','YXSTOREBARGAIN_EDIT')")

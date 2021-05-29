@@ -48,7 +48,6 @@ public class MaterialController {
     }
 
     @PostMapping
-    @ForbidSubmit
     @Log("新增素材管理")
     @ApiOperation("新增素材管理")
     public ResponseEntity<Object> create(@Validated @RequestBody YxMaterial resources){
@@ -57,7 +56,6 @@ public class MaterialController {
     }
 
     @PutMapping
-@ForbidSubmit
     @Log("修改素材管理")
     @ApiOperation("修改素材管理")
     public ResponseEntity<Object> update(@Validated @RequestBody YxMaterial resources){
@@ -65,7 +63,7 @@ public class MaterialController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-
+    @ForbidSubmit
     @Log("删除素材管理")
     @ApiOperation("删除素材管理")
     @DeleteMapping(value = "/{id}")

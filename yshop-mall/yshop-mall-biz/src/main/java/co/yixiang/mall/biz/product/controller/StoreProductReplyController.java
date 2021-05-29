@@ -51,7 +51,6 @@ public class StoreProductReplyController {
 
 
     @Log("修改")
-    @ForbidSubmit
     @ApiOperation(value = "修改")
     @PutMapping(value = "/yxStoreProductReply")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREPRODUCTREPLY_ALL','YXSTOREPRODUCTREPLY_EDIT')")

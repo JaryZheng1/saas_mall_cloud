@@ -69,7 +69,6 @@ public class SystemStoreStaffController {
     }
 
     @PostMapping
-    @ForbidSubmit
     @Log("新增门店店员")
     @ApiOperation("新增门店店员")
     @PreAuthorize("hasAnyAuthority('yxSystemStoreStaff:add')")
@@ -81,7 +80,6 @@ public class SystemStoreStaffController {
     }
 
     @PutMapping
-    @ForbidSubmit
     @Log("修改门店店员")
     @ApiOperation("修改门店店员")
     @PreAuthorize("hasAnyAuthority('yxSystemStoreStaff:edit')")

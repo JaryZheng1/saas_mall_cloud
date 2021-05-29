@@ -262,7 +262,6 @@ public class StoreOrderController {
 
     @Log("删除")
     @ForbidSubmit
-
     @ApiOperation(value = "删除")
     @DeleteMapping(value = "/yxStoreOrder/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_DELETE')")
@@ -273,7 +272,6 @@ public class StoreOrderController {
 
 
     @Log("修改订单")
-    @ForbidSubmit
     @ApiOperation(value = "修改订单")
     @PostMapping(value = "/yxStoreOrder/edit")
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_EDIT')")
@@ -299,8 +297,6 @@ public class StoreOrderController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
-
-    @ForbidSubmit
 
     @Log("修改订单备注")
     @ApiOperation(value = "修改订单备注")
@@ -374,7 +370,6 @@ public class StoreOrderController {
                                              Pageable pageable,
                                              String orderStatus,
                                              String orderType){
-
         YxStoreOrderQueryCriteria newCriteria = this.handleQuery(criteria,orderStatus,orderType);
         return yxStoreOrderService.queryAll(newCriteria, pageable);
     }
@@ -390,8 +385,6 @@ public class StoreOrderController {
      */
     private YxStoreOrderQueryCriteria handleQuery(YxStoreOrderQueryCriteria criteria,String orderStatus,
                                                   String orderType){
-
-
         criteria.setShippingType(OrderInfoEnum.SHIPPIING_TYPE_1.getValue());//默认查询所有快递订单
         //订单状态查询
         if (StrUtil.isNotEmpty(orderStatus)) {

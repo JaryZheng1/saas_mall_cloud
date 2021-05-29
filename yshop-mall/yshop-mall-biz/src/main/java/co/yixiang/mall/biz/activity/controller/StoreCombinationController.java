@@ -74,7 +74,6 @@ public class StoreCombinationController {
         return new ResponseEntity<>(yxStoreCombinationService.queryAll(criteria,pageable),HttpStatus.OK);
     }
 
-    @ForbidSubmit
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
     @Log("新增拼团")
     @ApiOperation(value = "新增拼团")
@@ -157,7 +156,6 @@ public class StoreCombinationController {
         productDto.setAttr(productFormatDto);
     }
 
-    @ForbidSubmit
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
     @Log("修改拼团")
     @ApiOperation(value = "新增/修改拼团")

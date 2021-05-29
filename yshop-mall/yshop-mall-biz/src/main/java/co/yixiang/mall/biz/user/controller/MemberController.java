@@ -62,7 +62,6 @@ public class MemberController {
         return new ResponseEntity<>(yxUserService.queryAll(criteria,pageable),HttpStatus.OK);
     }
 
-    @ForbidSubmit
     @Log("修改用户")
     @ApiOperation(value = "修改用户")
     @PutMapping(value = "/yxUser")
@@ -92,7 +91,6 @@ public class MemberController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
-    @ForbidSubmit
     @ApiOperation(value = "修改余额")
     @PostMapping(value = "/yxUser/money")
     @PreAuthorize("hasAnyAuthority('admin','YXUSER_ALL','YXUSER_EDIT')")

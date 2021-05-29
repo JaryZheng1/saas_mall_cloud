@@ -5,6 +5,7 @@
  */
 package co.yixiang.mall.biz.user.controller;
 
+import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.mall.biz.user.service.YxUserRechargeService;
@@ -58,9 +59,7 @@ public class UserRechargeController {
     }
 
 
-
-
-
+    @ForbidSubmit
     @Log("删除充值管理")
     @ApiOperation("删除充值管理")
     @PreAuthorize("hasAnyAuthority('yxUserRecharge:del')")

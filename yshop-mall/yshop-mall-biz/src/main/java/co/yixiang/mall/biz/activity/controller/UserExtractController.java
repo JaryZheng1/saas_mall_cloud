@@ -49,7 +49,6 @@ public class UserExtractController {
 
 
     @Log("修改审核")
-    @ForbidSubmit
     @ApiOperation(value = "修改审核")
     @PutMapping(value = "/yxUserExtract")
     @PreAuthorize("hasAnyAuthority('admin','YXUSEREXTRACT_ALL','YXUSEREXTRACT_EDIT')")

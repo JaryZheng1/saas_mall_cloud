@@ -35,8 +35,8 @@ public class SystemUserTaskController {
         this.yxSystemUserTaskService = yxSystemUserTaskService;
     }
 
-    @Log("查询")
-    @ApiOperation(value = "查询")
+    @Log("查询用户任务")
+    @ApiOperation(value = "查询用户任务")
     @GetMapping(value = "/yxSystemUserTask")
     @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMUSERTASK_ALL','YXSYSTEMUSERTASK_SELECT')")
     public ResponseEntity getYxSystemUserTasks(YxSystemUserTaskQueryCriteria criteria,
@@ -48,31 +48,30 @@ public class SystemUserTaskController {
         return new ResponseEntity(yxSystemUserTaskService.queryAll(criteria,pageableT),
                 HttpStatus.OK);
     }
-    @ForbidSubmit
-    @Log("新增")
-    @ApiOperation(value = "新增")
+
+    @Log("新增用户任务")
+    @ApiOperation(value = "新增用户任务")
     @PostMapping(value = "/yxSystemUserTask")
     @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMUSERTASK_ALL','YXSYSTEMUSERTASK_CREATE')")
     public ResponseEntity create(@Validated @RequestBody YxSystemUserTask resources){
         return new ResponseEntity(yxSystemUserTaskService.save(resources),HttpStatus.CREATED);
     }
+
     @ForbidSubmit
-    @Log("修改")
-    @ApiOperation(value = "修改")
+    @Log("修改用户任务")
+    @ApiOperation(value = "修改用户任务")
     @PutMapping(value = "/yxSystemUserTask")
     @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMUSERTASK_ALL','YXSYSTEMUSERTASK_EDIT')")
     public ResponseEntity update(@Validated @RequestBody YxSystemUserTask resources){
-        //if(StrUtil.isNotEmpty("22")) throw new BadRequestException("演示环境禁止操作");
         yxSystemUserTaskService.saveOrUpdate(resources);
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
     @ForbidSubmit
-    @Log("删除")
-    @ApiOperation(value = "删除")
+    @Log("删除用户任务")
+    @ApiOperation(value = "删除用户任务")
     @DeleteMapping(value = "/yxSystemUserTask/{id}")
     @PreAuthorize("hasAnyAuthority('admin','YXSYSTEMUSERTASK_ALL','YXSYSTEMUSERTASK_DELETE')")
     public ResponseEntity delete(@PathVariable Integer id){
-        //if(StrUtil.isNotEmpty("22")) throw new BadRequestException("演示环境禁止操作");
         yxSystemUserTaskService.removeById(id);
         return new ResponseEntity(HttpStatus.OK);
     }

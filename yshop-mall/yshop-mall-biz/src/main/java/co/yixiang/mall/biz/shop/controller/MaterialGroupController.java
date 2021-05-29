@@ -53,7 +53,6 @@ public class MaterialGroupController {
     }
 
     @PostMapping
-    @ForbidSubmit
     @Log("新增素材分组")
     @ApiOperation("新增素材分组")
     public ResponseEntity<Object> create(@Validated @RequestBody YxMaterialGroup resources){
@@ -62,7 +61,6 @@ public class MaterialGroupController {
 
 
     @PutMapping
-@ForbidSubmit
     @Log("修改素材分组")
     @ApiOperation("修改素材分组")
     public ResponseEntity<Object> update(@Validated @RequestBody YxMaterialGroup resources){
@@ -70,7 +68,7 @@ public class MaterialGroupController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-
+    @ForbidSubmit
     @Log("删除素材分组")
     @ApiOperation("删除素材分组")
     @DeleteMapping(value = "/{id}")
