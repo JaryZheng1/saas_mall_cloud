@@ -10,7 +10,6 @@ import co.yixiang.upms.biz.quartz.utils.QuartzManage;
 import co.yixiang.upms.common.quartz.domain.QuartzJob;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
-import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -20,7 +19,6 @@ import java.util.List;
  * @date 2019-01-07
  */
 @Component
-@Order(99)
 public class JobRunner implements ApplicationRunner {
 
     private final QuartzJobService quartzJobService;

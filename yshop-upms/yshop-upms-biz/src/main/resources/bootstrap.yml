@@ -1,10 +1,7 @@
 # Tomcat
 server:
-  port: 8963
-yshop:
-  tenant:
-    tenantIdColumn: tenant_id
-    enabled: true
+  port: 9201
+
 # Spring
 spring:
   application:
