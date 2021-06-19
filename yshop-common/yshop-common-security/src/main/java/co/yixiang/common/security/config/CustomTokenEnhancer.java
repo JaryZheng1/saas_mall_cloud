@@ -28,10 +28,8 @@ public class CustomTokenEnhancer implements TokenEnhancer {
 	public OAuth2AccessToken enhance(OAuth2AccessToken accessToken, OAuth2Authentication authentication) {
 		JwtUser user = (JwtUser) authentication.getPrincipal();
 		final Map<String, Object> additionalInfo = new HashMap<>();
-		Map<String, Object> userDetails = new HashMap<>();
-		userDetails.put(DETAILS_USER_ID, user.getId());
-		userDetails.put(DETAILS_USERNAME, user.getUsername());
 		additionalInfo.put(DETAILS_USER, user);
+		additionalInfo.put(DETAILS_TENANT_ID, user.getTenantId());
 		// Set additional information in token for retriving in #org.springframework.security.oauth2.provider.endpoint.CheckTokenEndpoint
 		((DefaultOAuth2AccessToken) accessToken).setAdditionalInformation(additionalInfo);
 		return accessToken;

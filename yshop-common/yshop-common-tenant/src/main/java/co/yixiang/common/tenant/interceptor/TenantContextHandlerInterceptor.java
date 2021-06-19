@@ -38,7 +38,7 @@ public class TenantContextHandlerInterceptor implements HandlerInterceptor {
             log.info("未映射到方法,url:{}", request.getRequestURL());
             return preHandle(request, response, handler);
         }
-        String tenantId = request.getParameter("tenantId");
+        String tenantId = request.getHeader("tenantId");
 
         if (StringUtils.isBlank(tenantId)) {
             throw new BadRequestException("租户信息不存在");

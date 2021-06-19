@@ -28,6 +28,8 @@ public class UserDto implements Serializable {
     @ApiModelProperty(hidden = true)
     private Long id;
 
+    /** 租户 */
+    private String tenantId;
     private String username;
 
     private String nickName;

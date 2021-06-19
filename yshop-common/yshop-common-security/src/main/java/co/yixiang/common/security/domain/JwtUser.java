@@ -29,6 +29,8 @@ public class JwtUser implements UserDetails {
 
     private final Long id;
 
+    private final String tenantId;
+
     private final String username;
 
     private final String nickName;

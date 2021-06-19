@@ -58,6 +58,7 @@ public abstract class BaseUserDetailService implements UserDetailsService {
     private UserDetails createJwtUser(UserDto user, Collection<SimpleGrantedAuthority> simpleGrantedAuthorities) {
         return new JwtUser(
                 user.getId(),
+                user.getTenantId(),
                 user.getUsername(),
                 user.getNickName(),
                 user.getSex(),
