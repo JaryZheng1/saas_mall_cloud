@@ -241,4 +241,10 @@ public interface ShopConstants {
 	 * AES 加密
 	 */
 	String AES = "aes";
+
+
+	/**
+	 * 默认租户ID
+	 */
+	String DEFAULT_TENANT_ID = "0000";
 }

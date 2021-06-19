@@ -18,6 +18,7 @@
         <module>yshop-common-feign</module>
         <module>yshop-common-xxljob</module>
         <module>yshop-common-oss</module>
+        <module>yshop-common-tenant</module>
     </modules>
 
     <artifactId>yshop-common</artifactId>

@@ -11,6 +11,7 @@ package co.yixiang.upms.biz.system.mapper;
 
 import co.yixiang.common.mproot.common.mapper.CoreMapper;
 import co.yixiang.upms.common.system.domain.User;
+import com.baomidou.mybatisplus.annotation.SqlParser;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
@@ -44,6 +45,7 @@ public interface SysUserMapper extends CoreMapper<User> {
      * 根据用户名查询用户信息
      * @param userName 用户名
      */
+    @SqlParser(filter = true)
     @Select("SELECT u.id,u.nick_name,u.sex,u.dept_id,u.enabled,u.create_time,u.phone,u.email,u.job_id ,u.`password` ,u.username,ua.real_name avatar FROM `user` " +
             " u LEFT JOIN user_avatar ua ON u.avatar_id = ua.id  WHERE u.username = #{username}")
     User findByName(String userName);
