@@ -47,8 +47,8 @@ public class InitTenantConfig {
 
     @Bean
     @ConditionalOnClass
-    public TenantRunner tenantRunner(InitTenantMapper testMapper, TenantConfig tenantConfig) {
-        return new TenantRunner(testMapper, tenantConfig);
+    public TenantRunner tenantRunner(InitTenantMapper initTenantMapper, TenantConfig tenantConfig) {
+        return new TenantRunner(initTenantMapper, tenantConfig);
     }
 
 
