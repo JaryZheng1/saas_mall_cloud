@@ -11,6 +11,8 @@ import org.springframework.web.servlet.HandlerInterceptor;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.util.Arrays;
+import java.util.List;
 
 
 /**
@@ -24,12 +26,13 @@ import javax.servlet.http.HttpServletResponse;
 public class TenantContextHandlerInterceptor implements HandlerInterceptor {
     //获取用户信息
     private final static String USER_INFO_URL = "/user/info";
+    private final static List<String> WHITELIST_URL= Arrays.asList("/logs/save");
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String requestUrl=request.getRequestURI();
         log.info("requestUrl:{}",requestUrl);
         // 获取用户信息请求，不处理
-        if (requestUrl.contains(USER_INFO_URL))
+        if (requestUrl.contains(USER_INFO_URL)||WHITELIST_URL.contains(requestUrl))
         {
             return true;
         }

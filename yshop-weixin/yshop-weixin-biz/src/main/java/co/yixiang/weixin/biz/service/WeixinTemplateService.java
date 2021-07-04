@@ -137,7 +137,7 @@ public class WeixinTemplateService {
      * @param openId openId
      * @param time 时间
      */
-    public void refundSuccessNoticeToKefu(String title,String orderId,String price,String openId,String time){
+    public void refundSuccessNoticeToKefu(String title,String orderId,String price,String openId,String time,String tenantId){
 
         Map<String,String> map = new HashMap<>();
         map.put("first",title);
@@ -147,13 +147,13 @@ public class WeixinTemplateService {
         map.put("keyword3", time);
         map.put("remark",ShopConstants.YSHOP_WECHAT_PUSH_REMARK);
         String tempId = this.getTempId(WechatTempateEnum.REFUND_SUCCESS.getValue());
-        String appId=redisUtils.getY(ShopKeyUtils.getWxAppAppId());
+        String appId=redisUtils.getY(ShopKeyUtils.getWxAppAppId(tenantId));
         if(StrUtil.isNotBlank(tempId)) {
             if(StrUtil.isBlank(appId)){
                 this.sendWxMpTemplateMessage( openId,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
             }else{
                 WxMpTemplateMessage.MiniProgram miniProgram = new WxMpTemplateMessage.MiniProgram();
-                miniProgram.setAppid(redisUtils.getY(ShopKeyUtils.getWxAppAppId()));
+                miniProgram.setAppid(redisUtils.getY(ShopKeyUtils.getWxAppAppId(tenantId)));
                 miniProgram.setPagePath("pages/orderAdmin/AdminOrder/index?oid=" + orderId);
                 this.sendWxMpTemplateMessageToWx(openId, tempId, miniProgram, map);
             }
@@ -195,20 +195,20 @@ public class WeixinTemplateService {
      * @param price
      * @param openId
      */
-    public void paySuccessNoticeToKefu(String orderId,String price,String openId) {
+    public void paySuccessNoticeToKefu(String orderId,String price,String openId,String tenantId) {
         Map<String, String> map = new HashMap<>();
         map.put("first", "尊敬的客服,您有新订单了");
         map.put("keyword1",orderId);
         map.put("keyword2",price);
         map.put("remark",ShopConstants.YSHOP_WECHAT_PUSH_REMARK);
         String tempId = this.getTempId(WechatTempateEnum.PAY_SUCCESS.getValue());
-        String appId=redisUtils.getY(ShopKeyUtils.getWxAppAppId());
+        String appId=redisUtils.getY(ShopKeyUtils.getWxAppAppId(tenantId));
         if(StrUtil.isNotBlank(tempId)) {
             if(StrUtil.isBlank(appId)){
                 this.sendWxMpTemplateMessage( openId,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
             }else{
                 WxMpTemplateMessage.MiniProgram miniProgram = new WxMpTemplateMessage.MiniProgram();
-                miniProgram.setAppid(redisUtils.getY(ShopKeyUtils.getWxAppAppId()));
+                miniProgram.setAppid(redisUtils.getY(ShopKeyUtils.getWxAppAppId(tenantId)));
                 miniProgram.setPagePath("pages/orderAdmin/AdminOrder/index?oid=" + orderId);
                 this.sendWxMpTemplateMessageToWx(openId, tempId, miniProgram, map);
             }

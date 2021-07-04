@@ -22,4 +22,7 @@ public class TemplateBean {
     private String payType;
     private Long uid;
 
+
+    private String tenantId;
+
 }

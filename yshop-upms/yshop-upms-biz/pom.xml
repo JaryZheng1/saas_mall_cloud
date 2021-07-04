@@ -114,7 +114,6 @@
         <dependency>
             <groupId>co.yixiang</groupId>
             <artifactId>yshop-common-tenant</artifactId>
-            <version>1.2.0</version>
         </dependency>
     </dependencies>
 

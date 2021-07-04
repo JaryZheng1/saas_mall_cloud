@@ -45,4 +45,9 @@ public interface YshopTenantService  extends BaseService<YshopTenant> {
     * @throws IOException /
     */
     void download(List<YshopTenantDto> all, HttpServletResponse response) throws IOException;
+
+    /**
+     * 新增租户信息
+     */
+    void saveTenantInfo(YshopTenantDto tenantInfo);
 }

@@ -19,6 +19,7 @@ import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.log.annotation.AppLog;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.common.security.utils.SecurityUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.weixin.biz.app.param.BindPhoneParam;
@@ -84,6 +85,7 @@ public class WxMaUserController {
 //    @LcnTransaction
     @GlobalTransactional
     public ApiResult<Map<String,Object>> phone(@Validated @RequestBody WxPhoneParam param) {
+        String tenantId= TenantContextHandler.getTenantId();
         Long uid = SecurityUtils.getLoginUser().getId();
         YxUser user = userService.getUserByUid(uid);
         if(StrUtil.isNotBlank(user.getPhone())){
@@ -91,8 +93,8 @@ public class WxMaUserController {
         }
 
         //读取redis配置
-        String appId = redisUtils.getY(ShopKeyUtils.getWxAppAppId());
-        String secret = redisUtils.getY(ShopKeyUtils.getWxAppSecret());
+        String appId = redisUtils.getY(ShopKeyUtils.getWxAppAppId(tenantId));
+        String secret = redisUtils.getY(ShopKeyUtils.getWxAppSecret(tenantId));
         if (StrUtil.isBlank(appId) || StrUtil.isBlank(secret)) {
             throw new YshopException("请先配置小程序");
         }

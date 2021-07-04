@@ -8,14 +8,22 @@
 */
 package co.yixiang.upms.biz.tenant.service.impl;
 
+import co.yixiang.common.core.exception.BadRequestException;
+import co.yixiang.common.core.exception.EntityExistException;
 import co.yixiang.common.core.utils.FileUtil;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.domain.PageResult;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
+import co.yixiang.upms.biz.system.mapper.RolesDeptsMapper;
+import co.yixiang.upms.biz.system.mapper.RolesMenusMapper;
+import co.yixiang.upms.biz.system.mapper.SysUserMapper;
+import co.yixiang.upms.biz.system.mapper.UsersRolesMapper;
+import co.yixiang.upms.common.system.domain.*;
 import co.yixiang.upms.common.tenant.domain.YshopTenant;
 import co.yixiang.upms.common.tenant.dto.YshopTenantDto;
 import co.yixiang.upms.common.tenant.dto.YshopTenantQueryCriteria;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import lombok.AllArgsConstructor;
 import com.github.pagehelper.PageInfo;
 import co.yixiang.upms.biz.tenant.service.YshopTenantService;
@@ -28,12 +36,12 @@ import org.springframework.transaction.annotation.Transactional;
 //import org.springframework.cache.annotation.CacheEvict;
 //import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Pageable;
-import java.util.List;
-import java.util.Map;
+
+import java.util.*;
 import java.io.IOException;
 import javax.servlet.http.HttpServletResponse;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import java.util.stream.Collectors;
+
 /**
 * @author Bug
 * @date 2021-07-03
@@ -45,7 +53,10 @@ import java.util.LinkedHashMap;
 public class YshopTenantServiceImpl extends BaseServiceImpl<YshopTenantMapper, YshopTenant> implements YshopTenantService {
 
     private final IGenerator generator;
-
+    private final RolesDeptsMapper rolesDeptsMapper;
+    private final RolesMenusMapper rolesMenusMapper;
+    private final SysUserMapper sysUserMapper;
+    private final UsersRolesMapper usersRolesMapper;
     @Override
     //@Cacheable
     public PageResult<YshopTenantDto> queryAll(YshopTenantQueryCriteria criteria, Pageable pageable) {
@@ -72,9 +83,60 @@ public class YshopTenantServiceImpl extends BaseServiceImpl<YshopTenantMapper, Y
             map.put("描述", yshopTenant.getRemark());
             map.put("创建日期", yshopTenant.getCreateTime());
             map.put(" updateTime",  yshopTenant.getUpdateTime());
-            map.put(" isDel",  yshopTenant.getIsDel());
             list.add(map);
         }
         FileUtil.downloadExcel(list, response);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void saveTenantInfo(YshopTenantDto tenantInfoDto) {
+        int count=this.count(new LambdaQueryWrapper<YshopTenant>().eq(YshopTenant::getTenantCode,tenantInfoDto.getTenantCode()));
+        if(count>0){
+            throw new BadRequestException("当前租户编码已存在，请确认");
+        }
+        YshopTenant tenantInfo=generator.convert(tenantInfoDto,YshopTenant.class);
+        this.save(tenantInfo);
+        String tenantId = tenantInfo.getTenantCode();
+        //新增菜单信息
+        baseMapper.inserTenantMenu(tenantId);
+        List<Long> menuIdList = baseMapper.getMenuIdListByTenantId(tenantId);
+        //新增部门信息
+        baseMapper.insertTenantDept(tenantId,tenantInfo.getTenantName());
+        Long initDeptId = baseMapper.getDeptIdByTenantId(tenantId);
+        //新增岗位信息
+        baseMapper.insertTenantJob(tenantId,initDeptId);
+        Long jobId = baseMapper.getJobIdByTenantId(tenantId);
+        //新增角色信息
+        baseMapper.insertTenantRole(tenantId);
+        Long roleId = baseMapper.getRoleIdByTenantId(tenantId);
+
+        //角色部门关联
+        RolesDepts roleDept=new RolesDepts();
+        roleDept.setRoleId(roleId);
+        roleDept.setDeptId(initDeptId);
+        rolesDeptsMapper.insert(roleDept);
+
+        //角色菜单关联
+        menuIdList.stream().forEach(menuId -> {
+            RolesMenus rolesMenus = new RolesMenus();
+            rolesMenus.setRoleId(roleId);
+            rolesMenus.setMenuId(menuId);
+            rolesMenusMapper.insert(rolesMenus);
+        });
+
+        //创建用户
+        User tenantUserInfo = sysUserMapper.findByName(tenantInfoDto.getUserName());
+        if(tenantUserInfo != null){
+            throw new EntityExistException(User.class,"username",tenantInfoDto.getUserName());
+        }
+        baseMapper.insertTenantUserInfo(tenantInfoDto.getEmail(),tenantInfoDto.getPwd(),tenantInfoDto.getUserName(),initDeptId,jobId,tenantId);
+
+        UsersRoles usersRoles = new UsersRoles();
+        usersRoles.setUserId(baseMapper.getUserIdByTenant(tenantId));
+        usersRoles.setRoleId(roleId);
+        usersRolesMapper.insert(usersRoles);
+
+
     }
 }

@@ -67,7 +67,7 @@ public class TemplateMqListener  {
 							customers.getData().forEach(msg -> {
 								if (StrUtil.isNotBlank(msg.getOpenId())) {
 									weixinTemplateService.paySuccessNoticeToKefu(templateBean.getOrderId()
-											, templateBean.getPrice(), msg.getOpenId());
+											, templateBean.getPrice(), msg.getOpenId(),templateBean.getTenantId());
 								}
 							});
 						}
@@ -105,7 +105,7 @@ public class TemplateMqListener  {
 							customers.getData().forEach(msg -> {
 								if (StrUtil.isNotBlank(msg.getOpenId())) {
 									weixinTemplateService.refundSuccessNoticeToKefu("尊敬的客服,您有新的退款申请待处理!",templateBean.getOrderId()
-											, templateBean.getPrice(), msg.getOpenId(), templateBean.getTime());
+											, templateBean.getPrice(), msg.getOpenId(), templateBean.getTime(),templateBean.getTenantId());
 								}
 							});
 						}

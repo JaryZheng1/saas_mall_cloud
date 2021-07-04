@@ -20,6 +20,7 @@ import co.yixiang.common.core.utils.IpUtil;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.core.utils.StringUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.biz.shop.service.YxSystemAttachmentService;
 import co.yixiang.mall.biz.user.service.YxUserService;
 import co.yixiang.mall.common.mall.domain.YxUser;
@@ -80,11 +81,12 @@ public class AuthService {
     @Transactional
 //    @LcnTransaction
     public YxUser wxappLogin(LoginParam loginParam) {
+        String tenantId= TenantContextHandler.getTenantId();
         String spread = loginParam.getSpread();
         try {
             //读取redis配置
-            String appId = redisUtils.getY(ShopKeyUtils.getWxAppAppId());
-            String secret = redisUtils.getY(ShopKeyUtils.getWxAppSecret());
+            String appId = redisUtils.getY(ShopKeyUtils.getWxAppAppId(tenantId));
+            String secret = redisUtils.getY(ShopKeyUtils.getWxAppSecret(tenantId));
             if (StrUtil.isBlank(appId) || StrUtil.isBlank(secret)) {
                 throw new YshopException("请先配置小程序");
             }

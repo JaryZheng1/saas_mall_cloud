@@ -10,6 +10,7 @@ package co.yixiang.upms.biz.tenant.controller;
 import java.util.Arrays;
 
 import co.yixiang.common.core.annotation.ForbidSubmit;
+import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.domain.PageResult;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
@@ -22,6 +23,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import io.swagger.annotations.*;
@@ -37,6 +39,7 @@ import javax.servlet.http.HttpServletResponse;
 @RequestMapping("/yshopTenant")
 public class YshopTenantController {
 
+    private final PasswordEncoder passwordEncoder;
     private final YshopTenantService yshopTenantService;
     private final IGenerator generator;
 
@@ -61,8 +64,10 @@ public class YshopTenantController {
     @Log("新增租户管理")
     @ApiOperation("新增租户管理")
     @PreAuthorize("hasAnyAuthority('admin','yshopTenant:add')")
-    public ResponseEntity<Object> create(@Validated @RequestBody YshopTenant resources){
-        return new ResponseEntity<>(yshopTenantService.save(resources),HttpStatus.CREATED);
+    public ResponseEntity<Object> create(@Validated @RequestBody YshopTenantDto resources){
+        resources.setPwd(passwordEncoder.encode(resources.getPwd()));
+        yshopTenantService.saveTenantInfo(resources);
+        return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
     @PutMapping

@@ -158,6 +158,10 @@ public class RedisUtils {
 
     // ============================String=============================
 
+    public String getTenantRedisKey(String tenantId,String redisKey){
+        return tenantId+":"+redisKey;
+    }
+
     /**
      * 普通缓存获取
      * @param key 键

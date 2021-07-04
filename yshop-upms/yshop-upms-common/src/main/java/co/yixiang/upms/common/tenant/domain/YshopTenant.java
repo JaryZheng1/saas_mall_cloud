@@ -38,6 +38,9 @@ public class YshopTenant implements Serializable {
     /** 租户代码 */
     private String tenantCode;
 
+    /** 管理员账号 */
+    private String userName;
+
 
     /** 描述 */
     private String remark;

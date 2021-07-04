@@ -89,6 +89,10 @@
             <artifactId>yshop-common-redis</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-common-tenant</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>com.alibaba.cloud</groupId>

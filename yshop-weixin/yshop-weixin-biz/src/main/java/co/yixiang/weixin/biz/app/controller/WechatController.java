@@ -17,6 +17,7 @@ import co.yixiang.common.core.enums.OrderInfoEnum;
 import co.yixiang.common.core.enums.PayMethodEnum;
 import co.yixiang.common.core.enums.PayTypeEnum;
 import co.yixiang.common.core.utils.BigNum;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.common.feign.RemoteOrderService;
 import co.yixiang.mall.common.mall.domain.YxUserRecharge;
 import co.yixiang.mall.common.order.domain.YxStoreOrder;
@@ -87,6 +88,7 @@ public class WechatController {
     @GetMapping("/wechat/config")
     @ApiOperation(value = "jssdk配置",notes = "jssdk配置")
     public ApiResult<Map<String,Object>> jsConfig(HttpServletRequest request) throws WxErrorException {
+
         WxMpService wxService = WxMpConfiguration.getWxMpService();
         String url = request.getParameter("url");
         log.info("url:"+url);

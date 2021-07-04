@@ -7,6 +7,7 @@ package co.yixiang.weixin.biz.config;
 
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.weixin.biz.handler.*;
 import com.google.common.collect.Maps;
 import me.chanjar.weixin.common.api.WxConsts;
@@ -71,40 +72,45 @@ public class WxMpConfiguration {
      * @return
      */
     public static WxMpService getWxMpService() {
+        String tenantId= TenantContextHandler.getTenantId();
 
-        WxMpService wxMpService = mpServices.get(ShopKeyUtils.getYshopWeiXinMpSevice());
+        WxMpService wxMpService = mpServices.get(ShopKeyUtils.getYshopWeiXinMpSevice(tenantId));
         //增加一个redis标识
-        if(wxMpService == null || redisUtils.get(ShopKeyUtils.getYshopWeiXinMpSevice()) == null) {
+        if(wxMpService == null || redisUtils.get(ShopKeyUtils.getYshopWeiXinMpSevice(tenantId)) == null) {
             WxMpDefaultConfigImpl configStorage = new WxMpDefaultConfigImpl();
-            configStorage.setAppId(redisUtils.getY(ShopKeyUtils.getWechatAppId()));
-            configStorage.setSecret(redisUtils.getY(ShopKeyUtils.getWechatAppSecret()));
-            configStorage.setToken(redisUtils.getY(ShopKeyUtils.getWechatToken()));
-            configStorage.setAesKey(redisUtils.getY(ShopKeyUtils.getWechatEncodingAESKey()));
+            configStorage.setAppId(redisUtils.getY(ShopKeyUtils.getWechatAppId(tenantId)));
+            configStorage.setSecret(redisUtils.getY(ShopKeyUtils.getWechatAppSecret(tenantId)));
+            configStorage.setToken(redisUtils.getY(ShopKeyUtils.getWechatToken(tenantId)));
+            configStorage.setAesKey(redisUtils.getY(ShopKeyUtils.getWechatEncodingAESKey(tenantId)));
             wxMpService = new WxMpServiceImpl();
             wxMpService.setWxMpConfigStorage(configStorage);
-            mpServices.put(ShopKeyUtils.getYshopWeiXinMpSevice(), wxMpService);
-            routers.put(ShopKeyUtils.getYshopWeiXinMpSevice(), newRouter(wxMpService));
+            mpServices.put(ShopKeyUtils.getYshopWeiXinMpSevice(tenantId), wxMpService);
+            routers.put(ShopKeyUtils.getYshopWeiXinMpSevice(tenantId), newRouter(wxMpService));
 
             //增加标识
-            redisUtils.set(ShopKeyUtils.getYshopWeiXinMpSevice(),"yshop");
+            redisUtils.set(ShopKeyUtils.getYshopWeiXinMpSevice(tenantId),"yshop");
         }
         return wxMpService;
     }
+
+
 
     /**
      * 移除WxMpService
      */
     public static void removeWxMpService(){
-        redisUtils.del(ShopKeyUtils.getYshopWeiXinMpSevice());
-        mpServices.remove(ShopKeyUtils.getYshopWeiXinMpSevice());
-        routers.remove(ShopKeyUtils.getYshopWeiXinMpSevice());
+        String tenantId=TenantContextHandler.getTenantId();
+        redisUtils.del(ShopKeyUtils.getYshopWeiXinMpSevice(tenantId));
+        mpServices.remove(ShopKeyUtils.getYshopWeiXinMpSevice(tenantId));
+        routers.remove(ShopKeyUtils.getYshopWeiXinMpSevice(tenantId));
     }
 
     /**
      *  获取WxMpMessageRouter
      */
     public static WxMpMessageRouter getWxMpMessageRouter() {
-        WxMpMessageRouter wxMpMessageRouter = routers.get(ShopKeyUtils.getYshopWeiXinMpSevice());
+        String tenantId=TenantContextHandler.getTenantId();
+        WxMpMessageRouter wxMpMessageRouter = routers.get(ShopKeyUtils.getYshopWeiXinMpSevice(tenantId));
         return wxMpMessageRouter;
     }
 

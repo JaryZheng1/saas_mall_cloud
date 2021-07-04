@@ -42,7 +42,7 @@ public class RedisKeyInitialization  implements CommandLineRunner {
         try {
             List<YxSystemConfig> systemConfigs = systemConfigService.list();
             for (YxSystemConfig systemConfig : systemConfigs) {
-                redisUtils.set(systemConfig.getMenuName(),systemConfig.getValue());
+                redisUtils.set(systemConfig.getTenantId()+":"+systemConfig.getMenuName(),systemConfig.getValue());
             }
 
             log.info("---------------redisKey初始化成功---------------");

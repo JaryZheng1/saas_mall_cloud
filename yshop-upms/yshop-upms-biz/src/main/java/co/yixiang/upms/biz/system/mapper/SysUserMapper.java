@@ -12,6 +12,7 @@ package co.yixiang.upms.biz.system.mapper;
 import co.yixiang.common.mproot.common.mapper.CoreMapper;
 import co.yixiang.upms.common.system.domain.User;
 import com.baomidou.mybatisplus.annotation.SqlParser;
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
