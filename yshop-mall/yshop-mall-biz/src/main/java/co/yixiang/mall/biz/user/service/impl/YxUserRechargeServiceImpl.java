@@ -23,6 +23,7 @@ import co.yixiang.common.core.utils.FileUtil;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.biz.user.mapper.UserMapper;
 import co.yixiang.mall.biz.user.mapper.UserRechargeMapper;
 import co.yixiang.mall.biz.user.service.YxUserBillService;
@@ -100,6 +101,7 @@ public class YxUserRechargeServiceImpl extends BaseServiceImpl<UserRechargeMappe
                 .orderId(userRecharge.getOrderId())
                 .uid(userRecharge.getUid())
                 .templateType(TemplateListenEnum.TYPE_4.getValue())
+                .tenantId(TenantContextHandler.getTenantId())
                 .build();
         publisher.publishEvent(new TemplateEvent(this, templateBean));
 

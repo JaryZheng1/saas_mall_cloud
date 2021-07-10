@@ -14,11 +14,14 @@ import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.enums.PayTypeEnum;
 import co.yixiang.common.core.event.TemplateBean;
 import co.yixiang.common.core.event.TemplateListenEnum;
+import co.yixiang.common.core.exception.BadRequestException;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.common.customer.domain.YxStoreCustomer;
 import co.yixiang.mall.common.feign.RemoteCustomerService;
 import co.yixiang.weixin.biz.service.WeiXinSubscribeService;
 import co.yixiang.weixin.biz.service.WeixinPayService;
 import co.yixiang.weixin.biz.service.WeixinTemplateService;
+import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -53,6 +56,10 @@ public class TemplateMqListener  {
 	@Bean
 	public Consumer<TemplateBean> weixinNotice() {
 		return templateBean -> {
+			if (StringUtils.isBlank(templateBean.getTenantId())) {
+				throw new BadRequestException("租户信息不存在");
+			}
+			TenantContextHandler.setTenant(templateBean.getTenantId());
 			log.info("模板事件类型：{}",templateBean.getTemplateType());
 			switch (TemplateListenEnum.toType(templateBean.getTemplateType())){
 				case TYPE_1:

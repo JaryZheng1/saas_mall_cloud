@@ -12,6 +12,7 @@ import co.yixiang.common.mproot.common.mapper.CoreMapper;
 import co.yixiang.mall.common.order.domain.YxStoreOrder;
 import co.yixiang.mall.common.order.dto.ChartDataDto;
 import co.yixiang.mall.common.order.vo.OrderDataVo;
+import com.baomidou.mybatisplus.annotation.SqlParser;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.toolkit.Constants;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -42,6 +43,10 @@ public interface StoreOrderMapper extends CoreMapper<YxStoreOrder> {
             " FROM yx_store_order ${ew.customSqlSegment}")
     Double todayPrice(@Param(Constants.WRAPPER) Wrapper<YxStoreOrder> wrapper);
 
+
+    @SqlParser(filter = true)
+    @Select("SELECT *  FROM yx_store_order ${ew.customSqlSegment}")
+    YxStoreOrder getOneByWrapper(@Param(Constants.WRAPPER) Wrapper<YxStoreOrder> wrapper);
 
 
     @Select("select IFNULL(sum(pay_price),0) from yx_store_order " +

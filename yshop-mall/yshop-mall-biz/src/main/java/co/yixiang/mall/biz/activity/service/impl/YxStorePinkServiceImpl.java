@@ -38,6 +38,7 @@ import co.yixiang.mall.common.order.domain.YxStoreOrder;
 import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.vo.YxUserQueryVo;
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.github.pagehelper.PageInfo;
@@ -678,5 +679,10 @@ public class YxStorePinkServiceImpl extends BaseServiceImpl<YxStorePinkMapper, Y
             list.add(map);
         }
         FileUtil.downloadExcel(list, response);
+    }
+
+    @Override
+    public YxStorePink getOneByWrapper(Wrapper<YxStorePink> wrapper){
+       return baseMapper.getOneByWrapper(wrapper);
     }
 }

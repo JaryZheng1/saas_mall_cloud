@@ -24,6 +24,7 @@ import co.yixiang.common.core.event.TemplateListenEnum;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.exception.EntityExistException;
 import co.yixiang.common.core.exception.ErrorRequestException;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.biz.order.service.NoticeMessageService;
 import co.yixiang.common.core.utils.FileUtil;
 import co.yixiang.common.core.utils.OrderUtil;
@@ -73,6 +74,7 @@ import co.yixiang.mall.common.mall.dto.YxUserDto;
 import co.yixiang.mall.common.mall.vo.YxUserQueryVo;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
@@ -693,6 +695,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .templateType(TemplateListenEnum.TYPE_2.getValue())
                 .time(DateUtil.formatTime(new Date()))
                 .payType(orderQueryVo.getPayType())
+                .tenantId(TenantContextHandler.getTenantId())
                 .build();
         noticeMessageService.orderNoticeSend("weixinNotice-in-0",templateBean);
     }
@@ -752,6 +755,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .deliveryName(expressQueryVo.getName())
                 .uid(orderQueryVo.getUid())
                 .templateType(TemplateListenEnum.TYPE_3.getValue())
+                .tenantId(TenantContextHandler.getTenantId())
                 .build();
         noticeMessageService.orderNoticeSend("weixinNotice-in-0",templateBean);
 
@@ -1053,6 +1057,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .uid(order.getUid())
                 .templateType(TemplateListenEnum.TYPE_9.getValue())
                 .time(DateUtil.formatTime(new Date()))
+                .tenantId(TenantContextHandler.getTenantId())
                 .build();
         noticeMessageService.orderNoticeSend("weixinNotice-in-0",templateBean);
 
@@ -1492,6 +1497,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .price(orderInfo.getPayPrice().toString())
                 .uid(orderInfo.getUid())
                 .templateType(TemplateListenEnum.TYPE_1.getValue())
+                .tenantId(TenantContextHandler.getTenantId())
                 .build();
         noticeMessageService.orderNoticeSend("weixinNotice-in-0",templateBean);
 
@@ -2485,6 +2491,9 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         return str;
     }
 
-
+    @Override
+    public YxStoreOrder getOneByWrapper(Wrapper<YxStoreOrder> wrapper){
+        return baseMapper.getOneByWrapper(wrapper);
+    }
 
 }

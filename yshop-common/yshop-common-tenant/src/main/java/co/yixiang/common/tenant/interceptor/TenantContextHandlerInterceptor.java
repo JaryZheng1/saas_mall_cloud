@@ -42,7 +42,9 @@ public class TenantContextHandlerInterceptor implements HandlerInterceptor {
             return preHandle(request, response, handler);
         }
         String tenantId = request.getHeader("tenantId");
-
+        if (StringUtils.isBlank(tenantId)) {
+            tenantId = request.getParameter("tenantId");
+        }
         if (StringUtils.isBlank(tenantId)) {
             throw new BadRequestException("租户信息不存在");
         }

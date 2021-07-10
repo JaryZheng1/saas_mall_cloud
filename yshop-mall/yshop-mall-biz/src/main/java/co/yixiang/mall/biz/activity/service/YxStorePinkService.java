@@ -14,7 +14,9 @@ import co.yixiang.mall.common.activity.dto.PinkAllDto;
 import co.yixiang.mall.common.activity.dto.YxStorePinkDto;
 import co.yixiang.mall.common.activity.dto.YxStorePinkQueryCriteria;
 import co.yixiang.mall.common.activity.vo.PinkInfoVo;
+import co.yixiang.mall.common.order.domain.YxStoreOrder;
 import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import org.springframework.data.domain.Pageable;
 
 import javax.servlet.http.HttpServletResponse;
@@ -118,4 +120,7 @@ public interface YxStorePinkService  extends BaseService<YxStorePink> {
     * @throws IOException /
     */
     void download(List<YxStorePinkDto> all, HttpServletResponse response) throws IOException;
+
+
+    YxStorePink getOneByWrapper(Wrapper<YxStorePink> wrapper);
 }

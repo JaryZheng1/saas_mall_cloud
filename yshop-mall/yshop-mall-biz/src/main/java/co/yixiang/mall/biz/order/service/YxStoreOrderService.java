@@ -17,6 +17,9 @@ import co.yixiang.mall.common.order.dto.YxStoreOrderQueryCriteria;
 import co.yixiang.mall.common.order.param.OrderParam;
 import co.yixiang.mall.common.order.vo.*;
 import co.yixiang.mall.common.mall.domain.YxUser;
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
+import com.baomidou.mybatisplus.core.toolkit.Constants;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.data.domain.Pageable;
 
 import javax.servlet.http.HttpServletResponse;
@@ -296,4 +299,6 @@ public interface YxStoreOrderService  extends BaseService<YxStoreOrder> {
      * @param orderId
      */
     void retrunStock(String orderId);
+
+    YxStoreOrder getOneByWrapper(Wrapper<YxStoreOrder> wrapper);
 }

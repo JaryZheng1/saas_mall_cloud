@@ -18,6 +18,7 @@ import co.yixiang.common.core.enums.*;
 import co.yixiang.common.core.utils.IpUtil;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.mall.common.feign.RemoteOrderService;
 import co.yixiang.mall.common.mall.domain.YxUser;
@@ -124,7 +125,7 @@ public class WeixinPayService {
         orderRequest.setOutTradeNo(orderId);
         orderRequest.setTotalFee(payPrice);
         orderRequest.setSpbillCreateIp(IpUtil.getLocalIP());
-        orderRequest.setNotifyUrl(this.getApiUrl() + "/weixin/wechat/notify");
+        orderRequest.setNotifyUrl(this.getApiUrl() + "/weixin/wechat/notify?tenantId="+ TenantContextHandler.getTenantId());
         orderRequest.setBody(body);
         orderRequest.setAttach(attach);
 
@@ -180,7 +181,7 @@ public class WeixinPayService {
         wxPayRefundRequest.setOutRefundNo(orderSn);
         //退款金额
         wxPayRefundRequest.setRefundFee(refundFee);
-        wxPayRefundRequest.setNotifyUrl(this.getApiUrl() + "/weixin/notify/refund");
+        wxPayRefundRequest.setNotifyUrl(this.getApiUrl() + "/weixin/notify/refund?tenantId="+TenantContextHandler.getTenantId());
 
         try {
             wxPayService.refundV2(wxPayRefundRequest);
