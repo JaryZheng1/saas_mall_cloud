@@ -117,7 +117,6 @@ public class StoreProductController {
     }
 
 
-    @ForbidSubmit
     @ApiOperation(value = "商品上架/下架")
     @CacheEvict(cacheNames = ShopConstants.YSHOP_REDIS_INDEX_KEY,allEntries = true)
     @PostMapping(value = "/yxStoreProduct/onsale/{id}")
@@ -127,6 +126,7 @@ public class StoreProductController {
         yxStoreProductService.onSale(id,status);
         return new ResponseEntity(HttpStatus.OK);
     }
+
     @ApiOperation(value = "生成属性（添加活动产品专用）")
     @PostMapping(value = "/yxStoreProduct/isFormatAttrForActivity/{id}")
     public ResponseEntity isFormatAttrForActivity(@PathVariable Long id,@RequestBody String jsonStr){

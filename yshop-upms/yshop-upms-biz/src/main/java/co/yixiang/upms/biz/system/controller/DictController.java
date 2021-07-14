@@ -6,6 +6,7 @@
 package co.yixiang.upms.biz.system.controller;
 
 
+import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
@@ -53,10 +54,11 @@ public class DictController {
         dictService.download(generator.convert(dictService.queryAll(criteria), DictDto.class), response);
     }
 
-    @Log("查询字典")
+    @AnonymousAccess
+    //@Log("查询字典")
     @ApiOperation("查询字典")
     @GetMapping(value = "/all")
-    @PreAuthorize("hasAnyAuthority('admin','dict:list')")
+    //@PreAuthorize("hasAnyAuthority('admin','dict:list')")
     public ResponseEntity<Object> all(){
         return new ResponseEntity<>(dictService.queryAll(new DictQueryCriteria()), HttpStatus.OK);
     }
