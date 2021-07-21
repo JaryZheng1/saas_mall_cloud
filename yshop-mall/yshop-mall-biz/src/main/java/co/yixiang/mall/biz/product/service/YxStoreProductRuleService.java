@@ -10,7 +10,6 @@ package co.yixiang.mall.biz.product.service;
 
 import co.yixiang.common.mproot.common.service.BaseService;
 import co.yixiang.mall.common.product.domain.YxStoreProductRule;
-import co.yixiang.mall.common.product.dto.YxStoreProductRuleDto;
 import co.yixiang.mall.common.product.dto.YxStoreProductRuleQueryCriteria;
 import org.springframework.data.domain.Pageable;
 
@@ -46,5 +45,5 @@ public interface YxStoreProductRuleService  extends BaseService<YxStoreProductRu
     * @param response /
     * @throws IOException /
     */
-    void download(List<YxStoreProductRuleDto> all, HttpServletResponse response) throws IOException;
+    void download(List<YxStoreProductRule> all, HttpServletResponse response) throws IOException;
 }

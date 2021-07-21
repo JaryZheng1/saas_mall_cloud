@@ -40,15 +40,13 @@ import java.util.Arrays;
 public class StoreProductRuleController {
 
     private final YxStoreProductRuleService yxStoreProductRuleService;
-    private final IGenerator generator;
-
 
     @Log("导出数据")
     @ApiOperation("导出数据")
     @GetMapping(value = "/download")
     @PreAuthorize("hasAnyAuthority('admin','yxStoreProductRule:list')")
     public void download(HttpServletResponse response, YxStoreProductRuleQueryCriteria criteria) throws IOException {
-        yxStoreProductRuleService.download(generator.convert(yxStoreProductRuleService.queryAll(criteria), YxStoreProductRuleDto.class), response);
+        yxStoreProductRuleService.download(yxStoreProductRuleService.queryAll(criteria), response);
     }
 
     @GetMapping

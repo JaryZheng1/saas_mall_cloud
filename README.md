@@ -1,7 +1,7 @@
 ## 微服务版本
 ## 系统说明
 
-- 基于 Spring Cloud Alibaba 、Spring Boot 2.4.6、xxl-job、Spring-cloud-stream、SpringSecurity OAuth2 的 RBAC **商城系统**
+- 基于 Spring Cloud Alibaba 、Spring Boot 2.4.8、xxl-job、Spring-cloud-stream、SpringSecurity OAuth2 的 RBAC **商城系统**
 - 基于数据驱动视图的理念封装 element-ui，即使没有 vue 的使用经验也能快速上手
 - 提供 lambda 、stream api 、webflux 的生产实践
 
@@ -9,10 +9,10 @@
 
 | 依赖                   | 版本          |
 | ---------------------- | ----------- |
-| Spring Boot            | 2.4.6       |
-| Spring Cloud           | 2020.0.2    |
+| Spring Boot            | 2.4.8       |
+| Spring Cloud           | 2020.0.3    |
 | Spring Cloud Alibaba   | 2021.1      |
-| Spring Security OAuth2 | 2.4.6       |
+| Spring Security OAuth2 | 2.4.8       |
 | Spring-cloud sentinel  | 2021.1      |
 | xxl-job                | 2.3.0       |
 | Spring-cloud-stream    | 3.1.2       |
@@ -70,7 +70,7 @@ yshop
 
 1. 准备环境
     + Java1.8  (v1.8.0_131+)
-    + Nacos服务注册和配置中心(v2.0.0) <a href="https://nacos.io/zh-cn/">阿里巴巴nacos.io</a>
+    + Nacos服务注册和配置中心(v2.0.2) <a href="https://nacos.io/zh-cn/">阿里巴巴nacos.io</a>
     + Redis (v3.2.0+)
     + sentinel-dashboard
     + seata（v1.4.1）

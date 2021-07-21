@@ -67,7 +67,7 @@ public class YxStoreProductAttrServiceImpl extends BaseServiceImpl<StoreProductA
      * @param productId 商品id
      */
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void insertYxStoreProductAttr(List<FromatDetailDto> items, List<ProductFormatDto> attrs,
                                          Long productId)
     {
@@ -81,7 +81,6 @@ public class YxStoreProductAttrServiceImpl extends BaseServiceImpl<StoreProductA
 
             attrGroup.add(yxStoreProductAttr);
         }
-
 
         List<YxStoreProductAttrValue> valueGroup = new ArrayList<>();
         for (ProductFormatDto productFormatDto : attrs) {

@@ -15,6 +15,7 @@ import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
+import co.yixiang.common.core.enums.CommonEnum;
 import co.yixiang.common.core.utils.OrderUtil;
 import co.yixiang.common.log.annotation.AppLog;
 import co.yixiang.common.security.utils.SecurityUtils;
@@ -105,6 +106,7 @@ public class AppStoreSeckillController {
 
         YxSystemGroupDataQueryCriteria queryCriteria = new YxSystemGroupDataQueryCriteria();
         queryCriteria.setGroupName(ShopConstants.YSHOP_SECKILL_TIME);
+        queryCriteria.setStatus(CommonEnum.SHOW_STATUS_1.getValue());
         List<YxSystemGroupData> yxSystemGroupDataList = yxSystemGroupDataService.queryAll(queryCriteria);
 
         List<SeckillTimeDto> list = new ArrayList<>();

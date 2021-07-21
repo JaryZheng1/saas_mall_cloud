@@ -176,10 +176,9 @@ public class AuthService {
                 openid = wxMpUser.getUnionId();
             }
 
-            YxUser yxUser = userService.getOne(Wrappers.<YxUser>lambdaQuery()
+            YxUser yxUser = this.userService.getOne(Wrappers.<YxUser>lambdaQuery()
                     .eq(YxUser::getUsername,openid),false);
 
-            //long uid = 0;
             YxUser returnUser = null;
             if(yxUser == null){
                 //过滤掉表情
@@ -210,7 +209,7 @@ public class AuthService {
                         .build();
 
                 user.setWxProfile(wechatUserDTO);
-                userService.save(user);
+                this.userService.save(user);
 
                 returnUser = user;
             }else{
@@ -225,11 +224,11 @@ public class AuthService {
                 }
 
                 yxUser.setUserType(AppFromEnum.WECHAT.getValue());
-                userService.updateById(yxUser);
+                this.userService.updateById(yxUser);
 
             }
 
-            userService.setSpread(spread,returnUser.getUid());
+            this.userService.setSpread(spread,returnUser.getUid());
 
             log.error("spread:{}",spread);
 
@@ -247,7 +246,7 @@ public class AuthService {
      * 注册
      * @param param RegDTO
      */
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void register(RegParam param){
 
         String account = param.getAccount();
@@ -263,13 +262,13 @@ public class AuthService {
                 .userType(AppFromEnum.H5.getValue())
                 .build();
 
-        userService.save(user);
+        this.userService.save(user);
 
         //设置推广关系
         if (StrUtil.isNotBlank(param.getInviteCode())) {
             YxSystemAttachment systemAttachment = systemAttachmentService.getByCode(param.getInviteCode());
             if(systemAttachment != null){
-                userService.setSpread(String.valueOf(systemAttachment.getUid()),
+                this.userService.setSpread(String.valueOf(systemAttachment.getUid()),
                         user.getUid());
             }
         }
@@ -279,9 +278,9 @@ public class AuthService {
 
     /**
      * 保存在线用户信息
-     * @param yxUser /
-     * @param token /
-     * @param request /
+     * @param yxUser
+     * @param token
+     * @param request
      */
     public void save(YxUser yxUser, String token, HttpServletRequest request){
         String job = "yshop开发工程师";

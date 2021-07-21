@@ -7,6 +7,7 @@ package co.yixiang.mall.biz.shop.controller;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
+import cn.hutool.json.JSONUtil;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.log.annotation.Log;
@@ -16,6 +17,7 @@ import co.yixiang.mall.common.shop.domain.YxSystemGroupData;
 import co.yixiang.mall.common.shop.dto.YxSystemGroupDataQueryCriteria;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.cache.annotation.CacheEvict;
@@ -26,6 +28,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
+
+import static co.yixiang.common.core.constant.ShopConstants.YSHOP_SECKILL_TIME;
+
 /**
 * @author hupeng
 * @date 2019-10-18
@@ -72,6 +80,8 @@ public class SystemGroupDataController {
         yxSystemGroupData.setStatus(jsonObject.getInteger("status"));
         yxSystemGroupData.setSort(jsonObject.getInteger("sort"));
 
+        getGroupDataList(jsonObject, yxSystemGroupData);
+
 
         return new ResponseEntity<>(yxSystemGroupDataService.save(yxSystemGroupData),HttpStatus.CREATED);
     }
@@ -92,6 +102,9 @@ public class SystemGroupDataController {
         yxSystemGroupData.setGroupName(jsonObject.get("groupName").toString());
         jsonObject.remove("groupName");
         yxSystemGroupData.setValue(jsonObject.toJSONString());
+
+        getGroupDataList(jsonObject, yxSystemGroupData);
+
         if(jsonObject.getInteger("status") == null){
             yxSystemGroupData.setStatus(1);
         }else{
@@ -108,6 +121,24 @@ public class SystemGroupDataController {
         yxSystemGroupData.setId(Integer.valueOf(jsonObject.get("id").toString()));
         yxSystemGroupDataService.saveOrUpdate(yxSystemGroupData);
         return new ResponseEntity(HttpStatus.NO_CONTENT);
+    }
+
+    /**
+     * 判断秒杀配置同一时间
+     * @param jsonObject
+     * @param yxSystemGroupData
+     */
+    private void getGroupDataList(JSONObject jsonObject, YxSystemGroupData yxSystemGroupData) {
+        List<YxSystemGroupData> systemGroupDataList = yxSystemGroupDataService.list(Wrappers.<YxSystemGroupData>lambdaQuery()
+                .eq(YxSystemGroupData::getGroupName, YSHOP_SECKILL_TIME));
+        if (yxSystemGroupData.getStatus() == 1 && ObjectUtil.isNotEmpty(jsonObject.getInteger("time"))) {
+            systemGroupDataList.forEach(item -> {
+                Map map = JSONUtil.toBean(item.getValue(), Map.class);
+                if (jsonObject.getInteger("time").equals(map.get("time"))) {
+                    throw new BadRequestException("不能同时开启同一时间点");
+                }
+            });
+        }
     }
 
     @ForbidSubmit
