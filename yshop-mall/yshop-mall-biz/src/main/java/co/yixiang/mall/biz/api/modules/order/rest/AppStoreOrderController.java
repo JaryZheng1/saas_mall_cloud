@@ -11,6 +11,7 @@ package co.yixiang.mall.biz.api.modules.order.rest;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
+import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.enums.OrderInfoEnum;
@@ -278,6 +279,7 @@ public class AppStoreOrderController {
      * 修改订单远程调用
      * @param storeOrder
      */
+    @AnonymousAccess
     @PostMapping("/order/updateById")
     public void updateById(@RequestBody YxStoreOrder storeOrder){
         storeOrderService.updateById(storeOrder);
