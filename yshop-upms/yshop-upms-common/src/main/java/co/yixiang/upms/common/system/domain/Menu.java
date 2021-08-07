@@ -81,6 +81,9 @@ public class Menu extends BaseDomain {
     /** 权限 */
     private String permission;
 
+    /** 租户id */
+    private String tenantId;
+
 
     /** 类型，目录、菜单、按钮 */
     private Integer type;

@@ -9,10 +9,11 @@
 package co.yixiang.upms.biz.tenant.mapper;
 
 import co.yixiang.common.mproot.common.mapper.CoreMapper;
-import co.yixiang.upms.common.system.domain.User;
+import co.yixiang.upms.common.system.domain.Menu;
 import co.yixiang.upms.common.tenant.domain.YshopTenant;
 import com.baomidou.mybatisplus.annotation.SqlParser;
 import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Options;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 import org.springframework.stereotype.Repository;
@@ -35,6 +36,19 @@ public interface YshopTenantMapper extends CoreMapper<YshopTenant> {
     @Insert("INSERT INTO `menu` ( `i_frame`, `name`, `component`, `pid`, `sort`, `icon`, `path`, `cache`, `hidden`, `component_name`, `create_time`, `permission`, `type`, `update_time`, `is_del`, `tenant_id`) \n" +
             " SELECT `i_frame`, `name`, `component`, `pid`, `sort`, `icon`, `path`, `cache`, `hidden`, `component_name`, `create_time`, `permission`, `type`, `update_time`, `is_del`, #{tenantId} FROM menu WHERE tenant_id='0000';")
     int inserTenantMenu(@Param("tenantId")String tenantId);
+
+
+    /**
+     * 给租户设置菜单
+     * @param menu
+     * @return
+     */
+    @SqlParser(filter = true)
+    @Options(useGeneratedKeys = true, keyProperty = "id", keyColumn = "id")
+    @Insert("INSERT INTO `menu` ( `i_frame`, `name`, `component`, `pid`, `sort`, `icon`, `path`, `cache`, `hidden`, `component_name`, `create_time`, `permission`, `type`, `is_del`, `tenant_id`) \n" +
+            " VALUES (#{iFrame}, #{name}, #{component}, #{pid},#{sort},#{icon},#{path},#{cache},#{hidden},#{componentName},now(),#{permission},#{type}, 0,#{tenantId});")
+    Long insertTenantMenus(Menu menu);
+
 
     /**
      * 根据租户ID获取所有菜单ID
@@ -93,7 +107,7 @@ public interface YshopTenantMapper extends CoreMapper<YshopTenant> {
      */
     @SqlParser(filter = true)
     @Insert("INSERT INTO `job` ( `name`, `enabled`, `sort`, `dept_id`, `create_time`, `update_time`, `is_del`, `tenant_id`)\n" +
-            " VALUES ('初始话岗位', b'1', 1, #{deptId}, now(), NULL, 0,#{tenantId});")
+            " VALUES ('初始化岗位', b'1', 1, #{deptId}, now(), NULL, 0,#{tenantId});")
     int insertTenantJob(@Param("tenantId")String tenantId,@Param("deptId")Long deptId);
 
     /**

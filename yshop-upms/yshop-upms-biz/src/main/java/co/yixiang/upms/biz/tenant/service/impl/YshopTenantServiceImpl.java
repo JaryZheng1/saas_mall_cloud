@@ -8,6 +8,7 @@
 */
 package co.yixiang.upms.biz.tenant.service.impl;
 
+import cn.hutool.core.collection.CollUtil;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.exception.EntityExistException;
 import co.yixiang.common.core.utils.FileUtil;
@@ -19,15 +20,19 @@ import co.yixiang.upms.biz.system.mapper.RolesDeptsMapper;
 import co.yixiang.upms.biz.system.mapper.RolesMenusMapper;
 import co.yixiang.upms.biz.system.mapper.SysUserMapper;
 import co.yixiang.upms.biz.system.mapper.UsersRolesMapper;
+import co.yixiang.upms.biz.system.service.MenuService;
 import co.yixiang.upms.common.system.domain.*;
+import co.yixiang.upms.common.system.dto.MenuTreeDto;
 import co.yixiang.upms.common.tenant.domain.YshopTenant;
 import co.yixiang.upms.common.tenant.dto.YshopTenantDto;
 import co.yixiang.upms.common.tenant.dto.YshopTenantQueryCriteria;
+import co.yixiang.upms.common.tools.utils.TreeUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import lombok.AllArgsConstructor;
 import com.github.pagehelper.PageInfo;
 import co.yixiang.upms.biz.tenant.service.YshopTenantService;
 import co.yixiang.upms.biz.tenant.mapper.YshopTenantMapper;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -57,6 +62,9 @@ public class YshopTenantServiceImpl extends BaseServiceImpl<YshopTenantMapper, Y
     private final RolesMenusMapper rolesMenusMapper;
     private final SysUserMapper sysUserMapper;
     private final UsersRolesMapper usersRolesMapper;
+    private final MenuService menuService;
+
+
     @Override
     //@Cacheable
     public PageResult<YshopTenantDto> queryAll(YshopTenantQueryCriteria criteria, Pageable pageable) {
@@ -99,7 +107,13 @@ public class YshopTenantServiceImpl extends BaseServiceImpl<YshopTenantMapper, Y
         this.save(tenantInfo);
         String tenantId = tenantInfo.getTenantCode();
         //新增菜单信息
-        baseMapper.inserTenantMenu(tenantId);
+        //baseMapper.inserTenantMenu(tenantId);
+
+        List<Menu> menuList = menuService.list();
+
+        saveTenantMenu(TreeUtil.buildTree(menuList, 0L),
+                0L,tenantId);
+
         List<Long> menuIdList = baseMapper.getMenuIdListByTenantId(tenantId);
         //新增部门信息
         baseMapper.insertTenantDept(tenantId,tenantInfo.getTenantName());
@@ -138,5 +152,26 @@ public class YshopTenantServiceImpl extends BaseServiceImpl<YshopTenantMapper, Y
         usersRolesMapper.insert(usersRoles);
 
 
+    }
+
+    /**
+     * 保存新的租户菜单，维护成新的菜单
+     * @param nodeList 节点树
+     * @param parent 上级
+     */
+    private void saveTenantMenu(List<MenuTreeDto> nodeList, Long parent, String tenantId) {
+        for (MenuTreeDto node : nodeList) {
+            Menu menu = new Menu();
+            BeanUtils.copyProperties(node, menu, "pid,tenantId");
+            menu.setPid(parent);
+            menu.setTenantId(tenantId);
+            // 插入菜单并返回id
+            baseMapper.insertTenantMenus(menu);
+            if (CollUtil.isNotEmpty(node.getChildren())) {
+                List<MenuTreeDto> childrenList = node.getChildren().stream().map(treeNode -> (MenuTreeDto) treeNode)
+                        .collect(Collectors.toList());
+                saveTenantMenu(childrenList, menu.getId(),tenantId);
+            }
+        }
     }
 }
