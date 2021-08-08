@@ -22,6 +22,7 @@ import co.yixiang.upms.biz.system.mapper.SysUserMapper;
 import co.yixiang.upms.biz.system.mapper.UsersRolesMapper;
 import co.yixiang.upms.biz.system.service.MenuService;
 import co.yixiang.upms.common.system.domain.*;
+import co.yixiang.upms.common.system.dto.MenuDto;
 import co.yixiang.upms.common.system.dto.MenuTreeDto;
 import co.yixiang.upms.common.tenant.domain.YshopTenant;
 import co.yixiang.upms.common.tenant.dto.YshopTenantDto;
@@ -109,10 +110,16 @@ public class YshopTenantServiceImpl extends BaseServiceImpl<YshopTenantMapper, Y
         //新增菜单信息
         //baseMapper.inserTenantMenu(tenantId);
 
-        List<Menu> menuList = menuService.list();
+        List<Menu> menuList = menuService.list(new LambdaQueryWrapper<Menu>().ne(Menu::getId,269));
 
-        saveTenantMenu(TreeUtil.buildTree(menuList, 0L),
-                0L,tenantId);
+
+        List<MenuDto> menuDtoList = generator.convert(menuList, MenuDto.class);
+        List<MenuDto> newMenuDtoList = menuDtoList.stream().filter(menuDto -> Objects.equals(0L, menuDto.getPid())).map(menuDto -> {
+            buildMenuTree(menuDto, menuDtoList);
+            return menuDto;
+        }).collect(Collectors.toList());
+
+        saveTenantMenu(newMenuDtoList,0L,tenantId);
 
         List<Long> menuIdList = baseMapper.getMenuIdListByTenantId(tenantId);
         //新增部门信息
@@ -159,8 +166,9 @@ public class YshopTenantServiceImpl extends BaseServiceImpl<YshopTenantMapper, Y
      * @param nodeList 节点树
      * @param parent 上级
      */
-    private void saveTenantMenu(List<MenuTreeDto> nodeList, Long parent, String tenantId) {
-        for (MenuTreeDto node : nodeList) {
+    private void saveTenantMenu(List<MenuDto> menuList, Long parent, String tenantId) {
+
+        for (MenuDto node : menuList) {
             Menu menu = new Menu();
             BeanUtils.copyProperties(node, menu, "pid,tenantId");
             menu.setPid(parent);
@@ -168,10 +176,17 @@ public class YshopTenantServiceImpl extends BaseServiceImpl<YshopTenantMapper, Y
             // 插入菜单并返回id
             baseMapper.insertTenantMenus(menu);
             if (CollUtil.isNotEmpty(node.getChildren())) {
-                List<MenuTreeDto> childrenList = node.getChildren().stream().map(treeNode -> (MenuTreeDto) treeNode)
-                        .collect(Collectors.toList());
-                saveTenantMenu(childrenList, menu.getId(),tenantId);
+                saveTenantMenu(node.getChildren(), menu.getId(),tenantId);
             }
         }
+    }
+
+   void buildMenuTree(MenuDto menu,List<MenuDto> menuList){
+        List<MenuDto> childrenList = menuList.stream().filter(menuDto->Objects.equals(menu.getId(),menuDto.getPid()))
+                .map(menuDto -> {
+                    buildMenuTree(menuDto,menuList);
+                    return menuDto;
+                }).collect(Collectors.toList());
+        menu.setChildren(childrenList);
     }
 }
