@@ -23,11 +23,9 @@ import co.yixiang.upms.biz.system.mapper.UsersRolesMapper;
 import co.yixiang.upms.biz.system.service.MenuService;
 import co.yixiang.upms.common.system.domain.*;
 import co.yixiang.upms.common.system.dto.MenuDto;
-import co.yixiang.upms.common.system.dto.MenuTreeDto;
 import co.yixiang.upms.common.tenant.domain.YshopTenant;
 import co.yixiang.upms.common.tenant.dto.YshopTenantDto;
 import co.yixiang.upms.common.tenant.dto.YshopTenantQueryCriteria;
-import co.yixiang.upms.common.tools.utils.TreeUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import lombok.AllArgsConstructor;
 import com.github.pagehelper.PageInfo;
@@ -163,7 +161,7 @@ public class YshopTenantServiceImpl extends BaseServiceImpl<YshopTenantMapper, Y
 
     /**
      * 保存新的租户菜单，维护成新的菜单
-     * @param nodeList 节点树
+     * @param menuList 节点树
      * @param parent 上级
      */
     private void saveTenantMenu(List<MenuDto> menuList, Long parent, String tenantId) {
