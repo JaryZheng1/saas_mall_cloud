@@ -19,6 +19,7 @@ import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.common.security.utils.SecurityUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.upms.biz.system.mapper.RoleMapper;
 import co.yixiang.upms.biz.system.mapper.SysUserMapper;
 import co.yixiang.upms.biz.system.service.*;
@@ -138,6 +139,7 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, User> imp
         if(user == null) {
             throw new YshopException("当前用户不存在");
         }
+        TenantContextHandler.setTenant(user.getTenantId());
         //用户所属岗位
         user.setJob(jobService.getById(user.getJobId()));
         //用户所属部门
