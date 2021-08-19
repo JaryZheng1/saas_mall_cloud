@@ -26,13 +26,16 @@ import java.util.List;
 public class TenantContextHandlerInterceptor implements HandlerInterceptor {
     //获取用户信息
     private final static String USER_INFO_URL = "/user/info";
+    private final static String DOC_URL = "/v2/api-docs";
     private final static List<String> WHITELIST_URL= Arrays.asList("/logs/save");
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String requestUrl=request.getRequestURI();
         log.info("requestUrl:{}",requestUrl);
         // 获取用户信息请求，不处理
-        if (requestUrl.contains(USER_INFO_URL)||WHITELIST_URL.contains(requestUrl))
+        if (requestUrl.contains(USER_INFO_URL)||
+                WHITELIST_URL.contains(requestUrl)||
+                DOC_URL.contains(requestUrl))
         {
             return true;
         }
