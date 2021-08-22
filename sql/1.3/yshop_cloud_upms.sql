@@ -448,6 +448,7 @@ CREATE TABLE `dict` (
   `create_time` datetime DEFAULT NULL COMMENT '创建日期',
   `update_time` datetime DEFAULT NULL,
   `is_del` tinyint(1) DEFAULT '0',
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='数据字典';
 
@@ -455,10 +456,10 @@ CREATE TABLE `dict` (
 -- Records of dict
 -- ----------------------------
 BEGIN;
-INSERT INTO `dict` VALUES (1, 'user_status', '用户状态', '2019-10-27 20:31:36', NULL, 0);
-INSERT INTO `dict` VALUES (4, 'dept_status', '部门状态', '2019-10-27 20:31:36', NULL, 0);
-INSERT INTO `dict` VALUES (5, 'job_status', '岗位状态', '2019-10-27 20:31:36', NULL, 0);
-INSERT INTO `dict` VALUES (6, '33', '3', '2020-05-18 19:55:49', NULL, 0);
+INSERT INTO `dict` VALUES (1, 'user_status', '用户状态', '2019-10-27 20:31:36', NULL, 0,'0000');
+INSERT INTO `dict` VALUES (4, 'dept_status', '部门状态', '2019-10-27 20:31:36', NULL, 0,'0000');
+INSERT INTO `dict` VALUES (5, 'job_status', '岗位状态', '2019-10-27 20:31:36', NULL, 0,'0000');
+INSERT INTO `dict` VALUES (6, '33', '3', '2020-05-18 19:55:49', NULL, 0,'0000');
 COMMIT;
 
 -- ----------------------------
@@ -474,6 +475,7 @@ CREATE TABLE `dict_detail` (
   `create_time` datetime DEFAULT NULL COMMENT '创建日期',
   `update_time` datetime DEFAULT NULL,
   `is_del` tinyint(1) DEFAULT '0',
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`id`) USING BTREE,
   KEY `FK5tpkputc6d9nboxojdbgnpmyb` (`dict_id`) USING BTREE,
   CONSTRAINT `FK5tpkputc6d9nboxojdbgnpmyb` FOREIGN KEY (`dict_id`) REFERENCES `dict` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
@@ -483,17 +485,17 @@ CREATE TABLE `dict_detail` (
 -- Records of dict_detail
 -- ----------------------------
 BEGIN;
-INSERT INTO `dict_detail` VALUES (1, '激活', 'true', '1', 1, '2019-10-27 20:31:36', NULL, 0);
-INSERT INTO `dict_detail` VALUES (2, '禁用', 'false', '2', 1, NULL, NULL, 0);
-INSERT INTO `dict_detail` VALUES (3, '启用', 'true', '1', 4, NULL, NULL, 0);
-INSERT INTO `dict_detail` VALUES (4, '停用', 'false', '2', 4, '2019-10-27 20:31:36', NULL, 0);
-INSERT INTO `dict_detail` VALUES (5, '启用2', 'true', '1', 5, NULL, NULL, 0);
-INSERT INTO `dict_detail` VALUES (6, '停用', 'false', '2', 5, '2019-10-27 20:31:36', NULL, 0);
-INSERT INTO `dict_detail` VALUES (7, '8', '8', '999', NULL, '2020-05-18 19:44:05', NULL, 0);
-INSERT INTO `dict_detail` VALUES (8, '99', '999', '999', NULL, '2020-05-18 19:44:31', NULL, 0);
-INSERT INTO `dict_detail` VALUES (9, '1', '1', '999', 6, '2021-04-05 23:46:40', NULL, 0);
-INSERT INTO `dict_detail` VALUES (10, '2', '2', '999', 6, '2021-04-05 23:46:44', NULL, 0);
-INSERT INTO `dict_detail` VALUES (11, '3', '3', '999', 6, '2021-04-05 23:46:48', NULL, 0);
+INSERT INTO `dict_detail` VALUES (1, '激活', 'true', '1', 1, '2019-10-27 20:31:36', NULL, 0,'0000');
+INSERT INTO `dict_detail` VALUES (2, '禁用', 'false', '2', 1, NULL, NULL, 0,'0000');
+INSERT INTO `dict_detail` VALUES (3, '启用', 'true', '1', 4, NULL, NULL, 0,'0000');
+INSERT INTO `dict_detail` VALUES (4, '停用', 'false', '2', 4, '2019-10-27 20:31:36', NULL, 0,'0000');
+INSERT INTO `dict_detail` VALUES (5, '启用2', 'true', '1', 5, NULL, NULL, 0,'0000');
+INSERT INTO `dict_detail` VALUES (6, '停用', 'false', '2', 5, '2019-10-27 20:31:36', NULL, 0,'0000');
+INSERT INTO `dict_detail` VALUES (7, '8', '8', '999', NULL, '2020-05-18 19:44:05', NULL, 0,'0000');
+INSERT INTO `dict_detail` VALUES (8, '99', '999', '999', NULL, '2020-05-18 19:44:31', NULL, 0,'0000');
+INSERT INTO `dict_detail` VALUES (9, '1', '1', '999', 6, '2021-04-05 23:46:40', NULL, 0,'0000');
+INSERT INTO `dict_detail` VALUES (10, '2', '2', '999', 6, '2021-04-05 23:46:44', NULL, 0,'0000');
+INSERT INTO `dict_detail` VALUES (11, '3', '3', '999', 6, '2021-04-05 23:46:48', NULL, 0,'0000');
 COMMIT;
 
 -- ----------------------------
@@ -507,6 +509,7 @@ CREATE TABLE `email_config` (
   `pass` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '密码',
   `port` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '端口',
   `user` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '发件者用户名',
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='邮箱配置';
 
@@ -514,7 +517,7 @@ CREATE TABLE `email_config` (
 -- Records of email_config
 -- ----------------------------
 BEGIN;
-INSERT INTO `email_config` VALUES (1, '111@qq.com', '111', '111', '111', '1');
+INSERT INTO `email_config` VALUES (1, '111@qq.com', '111', '111', '111', '1','0000');
 COMMIT;
 
 -- ----------------------------
@@ -532,29 +535,13 @@ CREATE TABLE `gen_config` (
   `api_path` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '前端Api文件路径',
   `prefix` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '表前缀',
   `api_alias` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '接口名称',
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='代码生成器配置';
 
 -- ----------------------------
 -- Records of gen_config
 -- ----------------------------
-BEGIN;
-INSERT INTO `gen_config` VALUES (3, 'gen_test', 'Zheng Jie', b'1', 'eladmin-system', 'me.zhengjie.gen', 'E:\\workspace\\me\\front\\eladmin-web\\src\\views\\gen', 'E:\\workspace\\me\\front\\eladmin-web\\src\\api', NULL, '测试生成');
-INSERT INTO `gen_config` VALUES (4, 'yx_material_group', 'hupeng', b'0', 'yshop-shop', 'co.yixiang.modules.shop', 'E:\\output', 'E:\\output\\', NULL, '素材');
-INSERT INTO `gen_config` VALUES (5, 'yx_material', 'hupeng', b'0', 'yshop-shop', 'co.yixiang.modules.shop', 'E:\\output', 'E:\\output\\', NULL, '素材管理');
-INSERT INTO `gen_config` VALUES (6, 'yx_user', 'hupeng', b'0', 'yshop-system', 'co.yixiang.modules', 'aa', 'aa\\', NULL, '用户');
-INSERT INTO `gen_config` VALUES (7, 'yx_wechat_media', 'hupeng', b'0', 'yshop-system', 'co.yixiang.modules', 'E:\\book\\img', 'E:\\book\\img\\', NULL, 'ceshi');
-INSERT INTO `gen_config` VALUES (8, 'yx_user_recharge', 'hupeng', b'0', 'yshop-shop', 'co.yixiang.modules.shop', 'E:\\java\\yxshop-private\\yshop-web\\src\\views\\shop\\recharge', 'E:\\java\\yxshop-private\\yshop-web\\src\\api', '', '充值管理');
-INSERT INTO `gen_config` VALUES (9, 'yx_system_store', 'hupeng', b'0', 'yshop-shop', 'co.yixiang.modules.shop', 'E:\\java\\yxshop-private\\yshop-web\\src\\views\\shop\\store', 'E:\\java\\yxshop-private\\yshop-web\\src\\api', NULL, '门店');
-INSERT INTO `gen_config` VALUES (10, 'yx_system_store_staff', 'hupeng', b'1', 'yshop-shop', 'co.yixiang.modules.shop', 'E:\\java\\yxshop-private\\yshop-web\\src\\views\\shop\\storestaff', 'E:\\java\\yxshop-private\\yshop-web\\src\\api', NULL, '门店店员');
-INSERT INTO `gen_config` VALUES (11, 'yx_store_product_rule', 'hupeng', b'0', 'yshop-mall', 'co.yixiang.modules', 'product', 'product\\', NULL, 'sku规则');
-INSERT INTO `gen_config` VALUES (12, 'yx_shipping_templates', 'hupeng', b'0', 'yshop-mall', 'co.yixiang.modules', 'product', 'product\\', NULL, '运费模板');
-INSERT INTO `gen_config` VALUES (13, 'yx_shipping_templates_region', 'hupeng', b'0', 'yshop-mall', 'co.yixiang.modules', 'product', 'product\\', NULL, '运费模板区域');
-INSERT INTO `gen_config` VALUES (14, 'yx_shipping_templates_free', 'hupeng', b'0', 'yshop-mall', 'co.yixiang.modules', 'product', 'product\\', NULL, '运费模板免费');
-INSERT INTO `gen_config` VALUES (15, 'yx_system_city', 'hupeng', b'0', 'yshop-mall', 'co.yixiang.modules', 'product', 'product\\', NULL, '城市');
-INSERT INTO `gen_config` VALUES (16, 'visits', 'hupeng', b'0', 'yshop-mall', 'co.yixiang.modules', '/', '/\\', NULL, 'mall');
-INSERT INTO `gen_config` VALUES (17, 'yshop_tenant', 'Bug', b'0', 'yshop-upms', 'co.yixiang.modules.tenant', 'system/tenant', 'system/tenant\\', NULL, '租户管理');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for gen_test
@@ -621,106 +608,13 @@ CREATE TABLE `local_storage` (
   `size` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '大小',
   `operate` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '操作人',
   `create_time` datetime DEFAULT NULL COMMENT '创建日期',
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=94 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='本地存储';
 
 -- ----------------------------
 -- Records of local_storage
 -- ----------------------------
-BEGIN;
-INSERT INTO `local_storage` VALUES (1, 'list_30-20200107120524671.png', 'list_30', 'png', 'E:\\yshop\\file\\图片\\list_30-20200107120524671.png', '图片', '28.57KB   ', 'admin', '2020-01-07 12:05:25');
-INSERT INTO `local_storage` VALUES (2, 'list_34-20200109071140374.png', 'list_34', 'png', 'E:\\yshop\\file\\图片\\list_34-20200109071140374.png', '图片', '27.05KB   ', 'admin', '2020-01-09 19:11:40');
-INSERT INTO `local_storage` VALUES (3, 'list_22-20200109072256534.png', 'list_22', 'png', 'E:\\yshop\\file\\pic\\list_22-20200109072256534.png', 'pic', '28.23KB   ', 'admin', '2020-01-09 19:22:57');
-INSERT INTO `local_storage` VALUES (4, 'list_32-20200109093407741.png', 'list_32', 'png', 'E:\\yshop\\file\\pic\\list_32-20200109093407741.png', 'pic', '27.65KB   ', 'admin', '2020-01-09 21:34:08');
-INSERT INTO `local_storage` VALUES (5, 'list_32-20200109094223500.png', 'list_32', 'png', 'E:\\yshop\\file\\pic\\list_32-20200109094223500.png', 'pic', '27.65KB   ', 'admin', '2020-01-09 21:42:24');
-INSERT INTO `local_storage` VALUES (6, 'list_32-20200109094413459.png', 'list_32', 'png', 'E:\\yshop\\file\\pic\\list_32-20200109094413459.png', 'pic', '27.65KB   ', 'admin', '2020-01-09 21:44:13');
-INSERT INTO `local_storage` VALUES (7, 'list_32-20200109094652138.png', 'list_32', 'png', 'E:\\yshop\\file\\pic\\list_32-20200109094652138.png', 'pic', '27.65KB   ', 'admin', '2020-01-09 21:46:52');
-INSERT INTO `local_storage` VALUES (8, 'list_34-20200109095146476.png', 'list_34', 'png', 'E:\\yshop\\file\\pic\\list_34-20200109095146476.png', 'pic', '27.05KB   ', 'admin', '2020-01-09 21:51:47');
-INSERT INTO `local_storage` VALUES (9, 'list_32-20200109095700685.png', 'list_32', 'png', 'E:\\yshop\\file\\pic\\list_32-20200109095700685.png', 'pic', '27.65KB   ', 'admin', '2020-01-09 21:57:01');
-INSERT INTO `local_storage` VALUES (10, 'list_20-20200109095936988.png', 'list_20', 'png', 'E:\\yshop\\file\\pic\\list_20-20200109095936988.png', 'pic', '22.92KB   ', 'admin', '2020-01-09 21:59:37');
-INSERT INTO `local_storage` VALUES (11, 'list_32-20200109100213309.png', 'list_32', 'png', 'E:\\yshop\\file\\pic\\list_32-20200109100213309.png', 'pic', '27.65KB   ', 'admin', '2020-01-09 22:02:13');
-INSERT INTO `local_storage` VALUES (12, 'list_30-20200109104513493.png', 'list_30', 'png', 'E:\\yshop\\file\\pic\\list_30-20200109104513493.png', 'pic', '28.57KB   ', 'admin', '2020-01-09 22:45:13');
-INSERT INTO `local_storage` VALUES (13, 'list_16-20200110120838173.png', 'list_16', 'png', 'E:\\yshop\\file\\pic\\list_16-20200110120838173.png', 'pic', '28.93KB   ', 'admin', '2020-01-10 12:08:38');
-INSERT INTO `local_storage` VALUES (14, 'list_32-20200110035831202.png', 'list_32', 'png', 'E:\\yshop\\file\\pic\\list_32-20200110035831202.png', 'pic', '27.65KB   ', 'admin', '2020-01-10 15:58:31');
-INSERT INTO `local_storage` VALUES (15, 'list_32-2020011004054091.png', 'list_32', 'png', 'E:\\yshop\\file\\pic\\list_32-2020011004054091.png', 'pic', '27.65KB   ', 'admin', '2020-01-10 16:05:40');
-INSERT INTO `local_storage` VALUES (16, 'list_30-20200110053337209.png', 'list_30', 'png', 'E:\\yshop\\file\\pic\\list_30-20200110053337209.png', 'pic', '28.57KB   ', 'admin', '2020-01-10 17:33:37');
-INSERT INTO `local_storage` VALUES (17, 'list_32-20200110064436937.png', 'list_32', 'png', 'E:\\yshop\\file\\pic\\list_32-20200110064436937.png', 'pic', '27.65KB   ', 'admin', '2020-01-10 18:44:37');
-INSERT INTO `local_storage` VALUES (18, 'list_22-20200110104217508.png', 'list_22', 'png', 'E:\\yshop\\file\\pic\\list_22-20200110104217508.png', 'pic', '28.23KB   ', 'admin', '2020-01-10 22:42:18');
-INSERT INTO `local_storage` VALUES (19, 'list_18-20200111051038569.png', 'list_18', 'png', 'E:\\yshop\\file\\pic\\list_18-20200111051038569.png', 'pic', '29.62KB   ', '15136175246', '2020-01-11 17:10:39');
-INSERT INTO `local_storage` VALUES (20, 'list_30-2020011105115469.png', 'list_30', 'png', 'E:\\yshop\\file\\pic\\list_30-2020011105115469.png', 'pic', '28.57KB   ', '15136175246', '2020-01-11 17:11:54');
-INSERT INTO `local_storage` VALUES (21, 'list_30-20200111051343335.png', 'list_30', 'png', 'E:\\yshop\\file\\pic\\list_30-20200111051343335.png', 'pic', '28.57KB   ', '15136175246', '2020-01-11 17:13:43');
-INSERT INTO `local_storage` VALUES (22, 'list_16-20200111051622984.png', 'list_16', 'png', 'E:\\yshop\\file\\pic\\list_16-20200111051622984.png', 'pic', '28.93KB   ', '15136175246', '2020-01-11 17:16:23');
-INSERT INTO `local_storage` VALUES (23, 'list_24-20200111051630227.png', 'list_24', 'png', 'E:\\yshop\\file\\pic\\list_24-20200111051630227.png', 'pic', '27.31KB   ', '15136175246', '2020-01-11 17:16:30');
-INSERT INTO `local_storage` VALUES (24, 'logo-20200131103905417.png', 'logo', 'png', 'E:\\yshop\\file\\pic\\logo-20200131103905417.png', 'pic', '48.39KB   ', 'admin', '2020-01-31 10:39:05');
-INSERT INTO `local_storage` VALUES (25, 'avatar-20200131103928688.png', 'avatar', 'png', 'E:\\yshop\\file\\pic\\avatar-20200131103928688.png', 'pic', '1.82KB   ', 'admin', '2020-01-31 10:39:29');
-INSERT INTO `local_storage` VALUES (26, 'list_13-2020013110394473.png', 'list_13', 'png', 'E:\\yshop\\file\\pic\\list_13-2020013110394473.png', 'pic', '23.05KB   ', 'admin', '2020-01-31 10:39:44');
-INSERT INTO `local_storage` VALUES (27, 'list_18-2020013110394988.png', 'list_18', 'png', 'E:\\yshop\\file\\pic\\list_18-2020013110394988.png', 'pic', '29.62KB   ', 'admin', '2020-01-31 10:39:49');
-INSERT INTO `local_storage` VALUES (28, 'list_22-20200131103952926.png', 'list_22', 'png', 'E:\\yshop\\file\\pic\\list_22-20200131103952926.png', 'pic', '28.23KB   ', 'admin', '2020-01-31 10:39:53');
-INSERT INTO `local_storage` VALUES (29, 'list_26-20200131103956836.png', 'list_26', 'png', 'E:\\yshop\\file\\pic\\list_26-20200131103956836.png', 'pic', '28.36KB   ', 'admin', '2020-01-31 10:39:57');
-INSERT INTO `local_storage` VALUES (30, 'list_28-20200131104001169.png', 'list_28', 'png', 'E:\\yshop\\file\\pic\\list_28-20200131104001169.png', 'pic', '28.38KB   ', 'admin', '2020-01-31 10:40:01');
-INSERT INTO `local_storage` VALUES (31, 'list_16-20200207061544740.png', 'list_16', 'png', 'E:\\yshop\\file\\pic\\list_16-20200207061544740.png', 'pic', '28.93KB   ', 'hupeng', '2020-02-07 18:15:45');
-INSERT INTO `local_storage` VALUES (32, 'list_30-2020020706162996.png', 'list_30', 'png', 'E:\\yshop\\file\\pic\\list_30-2020020706162996.png', 'pic', '28.57KB   ', 'hupeng', '2020-02-07 18:16:29');
-INSERT INTO `local_storage` VALUES (33, 'list_16-20200207061714702.png', 'list_16', 'png', 'E:\\yshop\\file\\pic\\list_16-20200207061714702.png', 'pic', '28.93KB   ', 'hupeng', '2020-02-07 18:17:15');
-INSERT INTO `local_storage` VALUES (34, 'list_18-20200207061743361.png', 'list_18', 'png', 'E:\\yshop\\file\\pic\\list_18-20200207061743361.png', 'pic', '29.62KB   ', 'hupeng', '2020-02-07 18:17:43');
-INSERT INTO `local_storage` VALUES (35, 'list_30-20200207062920744.png', 'list_30', 'png', 'E:\\yshop\\file\\pic\\list_30-20200207062920744.png', 'pic', '28.57KB   ', 'hupeng', '2020-02-07 18:29:21');
-INSERT INTO `local_storage` VALUES (36, '05ea40b831858a8cf423aa709840507c-20200228083801500.png', '05ea40b831858a8cf423aa709840507c', 'png', 'E:\\yshop\\file\\pic\\05ea40b831858a8cf423aa709840507c-20200228083801500.png', 'pic', '5.19KB   ', 'admin', '2020-02-28 20:38:02');
-INSERT INTO `local_storage` VALUES (37, '05ea40b831858a8cf423aa709840507c-20200311043711341.png', '05ea40b831858a8cf423aa709840507c', 'png', 'E:\\yshop\\file\\pic\\05ea40b831858a8cf423aa709840507c-20200311043711341.png', 'pic', '5.19KB   ', 'admin', '2020-03-11 16:37:11');
-INSERT INTO `local_storage` VALUES (38, '秒杀-2020031104371672.png', '秒杀', 'png', 'E:\\yshop\\file\\pic\\秒杀-2020031104371672.png', 'pic', '6.07KB   ', 'admin', '2020-03-11 16:37:16');
-INSERT INTO `local_storage` VALUES (39, '砍价-20200311043720679.png', '砍价', 'png', 'E:\\yshop\\file\\pic\\砍价-20200311043720679.png', 'pic', '6.13KB   ', 'admin', '2020-03-11 16:37:21');
-INSERT INTO `local_storage` VALUES (40, '优惠券-20200311043724709.png', '优惠券', 'png', 'E:\\yshop\\file\\pic\\优惠券-20200311043724709.png', 'pic', '5.45KB   ', 'admin', '2020-03-11 16:37:25');
-INSERT INTO `local_storage` VALUES (41, '资讯-20200311043727918.png', '资讯', 'png', 'E:\\yshop\\file\\pic\\资讯-20200311043727918.png', 'pic', '5.19KB   ', 'admin', '2020-03-11 16:37:28');
-INSERT INTO `local_storage` VALUES (42, 'list_16-20200322071324803.png', 'list_16', 'png', 'E:\\yshop\\file\\pic\\list_16-20200322071324803.png', 'pic', '28.93KB   ', 'admin', '2020-03-22 19:13:25');
-INSERT INTO `local_storage` VALUES (43, 'list_22-20200322071348844.png', 'list_22', 'png', 'E:\\yshop\\file\\pic\\list_22-20200322071348844.png', 'pic', '28.23KB   ', 'admin', '2020-03-22 19:13:49');
-INSERT INTO `local_storage` VALUES (44, 'list_34-2020032207154023.png', 'list_34', 'png', 'E:\\yshop\\file\\pic\\list_34-2020032207154023.png', 'pic', '27.05KB   ', 'admin', '2020-03-22 19:15:40');
-INSERT INTO `local_storage` VALUES (45, '钻石-20200328094531898.jpg', '钻石', 'jpg', 'E:\\yshop\\file\\pic\\钻石-20200328094531898.jpg', 'pic', '32.42KB   ', 'admin', '2020-03-28 21:45:32');
-INSERT INTO `local_storage` VALUES (46, '20200527164526793230.png', 'list_13', 'png', 'D:\\yshop\\file\\pic\\20200527164526793230.png', 'pic', '23.05KB   ', 'admin', '2020-05-27 16:45:27');
-INSERT INTO `local_storage` VALUES (47, '20200527164543489004.png', 'list_18', 'png', 'D:\\yshop\\file\\pic\\20200527164543489004.png', 'pic', '29.62KB   ', 'admin', '2020-05-27 16:45:43');
-INSERT INTO `local_storage` VALUES (48, '20200623200105269693.png', 'list_13', 'png', 'D:\\yshop\\file\\pic\\20200623200105269693.png', 'pic', '23.05KB   ', 'yshop', '2020-06-23 20:01:05');
-INSERT INTO `local_storage` VALUES (49, '20200623200118648188.png', 'list_18', 'png', 'D:\\yshop\\file\\pic\\20200623200118648188.png', 'pic', '29.62KB   ', 'yshop', '2020-06-23 20:01:19');
-INSERT INTO `local_storage` VALUES (50, '20200626110808157592.png', 'list_34', 'png', 'D:\\yshop\\file\\pic\\20200626110808157592.png', 'pic', '27.05KB   ', 'yshop', '2020-06-26 11:08:08');
-INSERT INTO `local_storage` VALUES (51, '20200626172220229003.png', 'list_16', 'png', 'D:\\yshop\\file\\pic\\20200626172220229003.png', 'pic', '28.93KB   ', 'yshop', '2020-06-26 17:22:20');
-INSERT INTO `local_storage` VALUES (52, '20200626173520849370.png', 'list_18', 'png', 'D:\\yshop\\file\\pic\\20200626173520849370.png', 'pic', '29.62KB   ', 'yshop', '2020-06-26 17:35:21');
-INSERT INTO `local_storage` VALUES (53, '20200626173943611335.png', 'list_34', 'png', 'D:\\yshop\\file\\pic\\20200626173943611335.png', 'pic', '27.05KB   ', 'yshop', '2020-06-26 17:39:44');
-INSERT INTO `local_storage` VALUES (54, '20201111225311039038.gif', 'TIM图片20200804111256', 'gif', '/home/yshop/file/pic/20201111225311039038.gif', 'pic', '817.95KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (55, '20210324095043064556.jpg', '5aa7cdddd6e3896f', 'jpg', '/home/yshop/file/pic/20210324095043064556.jpg', 'pic', '135.59KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (56, '20210324151540943639.jpg', '5727171351132208489', 'jpg', '/home/yshop/file/pic/20210324151540943639.jpg', 'pic', '335.44KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (57, '20210324152541331330.jpg', 'bmw', 'jpg', '/home/yshop/file/pic/20210324152541331330.jpg', 'pic', '51.05KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (58, '20210325133831544036.jpg', '11', 'jpg', '/home/yshop/file/pic/20210325133831544036.jpg', 'pic', '4.87KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (59, '20210325171022341125.jpg', '11', 'jpg', '/home/yshop/file/pic/20210325171022341125.jpg', 'pic', '4.87KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (60, '20210325171724475618.png', 'logo.2c8ae16b', 'png', '/home/yshop/file/pic/20210325171724475618.png', 'pic', '5.63KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (61, '20210325171744277009.png', 'logo.2c8ae16b', 'png', '/home/yshop/file/pic/20210325171744277009.png', 'pic', '5.63KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (62, '20210408152818640358.png', '20210108153633', 'png', '/home/yshop/file/pic/20210408152818640358.png', 'pic', '41.20KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (63, '20210410094613967774.jpg', '爱车小屋', 'jpg', '/home/yshop/file/pic/20210410094613967774.jpg', 'pic', '22.40KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (64, '20210410094707973263.png', '中小板', 'png', '/home/yshop/file/pic/20210410094707973263.png', 'pic', '114.70KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (65, '20210410104004885949.jpg', '3', 'jpg', '/home/yshop/file/pic/20210410104004885949.jpg', 'pic', '9.77KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (66, '20210413152912481156.jpg', '0f715f99cac948cd949f8e6d720ab03', 'jpg', '/home/yshop/file/pic/20210413152912481156.jpg', 'pic', '121.42KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (67, '20210413153002781063.jpg', '0f715f99cac948cd949f8e6d720ab03', 'jpg', '/home/yshop/file/pic/20210413153002781063.jpg', 'pic', '121.42KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (68, '20210414094223532539.jpeg', '1', 'jpeg', '/home/yshop/file/pic/20210414094223532539.jpeg', 'pic', '57.70KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (69, '20210414094223854592.jpg', '2', 'jpg', '/home/yshop/file/pic/20210414094223854592.jpg', 'pic', '86.76KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (70, '20210414094223939773.jpg', '5efd4bc465f22', 'jpg', '/home/yshop/file/pic/20210414094223939773.jpg', 'pic', '266.65KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (71, '20210414152213533239.jpeg', '1', 'jpeg', '/home/yshop/file/pic/20210414152213533239.jpeg', 'pic', '57.70KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (72, '20210414161943422271.jpg', '33', 'jpg', '/home/yshop/file/pic/20210414161943422271.jpg', 'pic', '15.52KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (73, '20210414162633169069.jpg', 'src=http___c-ssl.duitang.com_uploads_item_201501_28_20150128115054_cvCGT.thumb.400_0.jpeg&refer=http___c-ssl.duitang', 'jpg', '/home/yshop/file/pic/20210414162633169069.jpg', 'pic', '5.65KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (74, '20210414162633206101.jpg', '33', 'jpg', '/home/yshop/file/pic/20210414162633206101.jpg', 'pic', '15.52KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (75, '20210414162633233979.jpg', '44', 'jpg', '/home/yshop/file/pic/20210414162633233979.jpg', 'pic', '62.32KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (76, '20210415182249652409.png', 'QQ截图20210407111625', 'png', '/home/yshop/file/pic/20210415182249652409.png', 'pic', '14.36KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (77, '20210416092906941952.jpg', '海报2', 'jpg', '/home/yshop/file/pic/20210416092906941952.jpg', 'pic', '350.75KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (78, '20210416092906954086.jpg', '海报1', 'jpg', '/home/yshop/file/pic/20210416092906954086.jpg', 'pic', '538.89KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (79, '20210416140748154666.jpg', '海报2', 'jpg', '/home/yshop/file/pic/20210416140748154666.jpg', 'pic', '350.75KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (80, '20210416140748168833.jpg', '海报1', 'jpg', '/home/yshop/file/pic/20210416140748168833.jpg', 'pic', '538.89KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (82, '20210508003201807139.jpeg', '10e258da699b4c318ff59e24f2599420', 'jpeg', '/home/yshop/file/pic/20210508003201807139.jpeg', 'pic', '25.89KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (83, '20210526105804427899.png', '首焦2', 'png', '/home/yshop/file/pic/20210526105804427899.png', 'pic', '780.20KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (84, '20210527141515965076.png', 'bind', 'png', '/home/yshop/file/pic/20210527141515965076.png', 'pic', '526.71KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (85, '20210527142053607197.png', 'bind', 'png', '/home/yshop/file/pic/20210527142053607197.png', 'pic', '526.71KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (86, '20210527143923747565.png', 'cou', 'png', '/home/yshop/file/pic/20210527143923747565.png', 'pic', '8.42KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (87, '20210531101834990563.png', '0f7c0b710a0c4941828ffdfddb885e4d', 'png', '/home/yshop/file/pic/20210531101834990563.png', 'pic', '75.92KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (88, '20210601175159015731.png', 'pc4', 'png', '/home/yshop/file/pic/20210601175159015731.png', 'pic', '2.06KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (89, '20210608110225261649.jpg', '会员招募', 'jpg', '/home/yshop/file/pic/20210608110225261649.jpg', 'pic', '562.68KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (90, '20210608110255453816.jpg', '远程诊疗', 'jpg', '/home/yshop/file/pic/20210608110255453816.jpg', 'pic', '560.96KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (91, '20210608110328432553.jpg', '图怪兽_5a6321174c54cf8fbac125b424e3c598_52952', 'jpg', '/home/yshop/file/pic/20210608110328432553.jpg', 'pic', '285.51KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (92, '20210615140909228919.jpg', 'Good', 'jpg', '/home/yshop/file/pic/20210615140909228919.jpg', 'pic', '39.71KB   ', 'yshop', NULL);
-INSERT INTO `local_storage` VALUES (93, '20210615140924315499.jpg', 'Good', 'jpg', '/home/yshop/file/pic/20210615140924315499.jpg', 'pic', '39.71KB   ', 'yshop', NULL);
-COMMIT;
 
 -- ----------------------------
 -- Table structure for log
@@ -743,6 +637,7 @@ CREATE TABLE `log` (
   `uid` bigint DEFAULT NULL,
   `update_time` datetime DEFAULT NULL,
   `is_del` tinyint(1) DEFAULT '0',
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='系统日志';
 
@@ -1033,6 +928,7 @@ CREATE TABLE `oauth_client_details` (
   `refresh_token_validity` int DEFAULT NULL COMMENT '设定终端的refresh_token的有效时间值（秒）',
   `additional_information` varchar(4096) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '附加信息',
   `autoapprove` tinyint DEFAULT NULL COMMENT '是否登录时跳过授权',
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`client_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC COMMENT='终端配置表';
 
@@ -1040,8 +936,8 @@ CREATE TABLE `oauth_client_details` (
 -- Records of oauth_client_details
 -- ----------------------------
 BEGIN;
-INSERT INTO `oauth_client_details` VALUES ('web', '', '$2a$10$y2hKeELx.z3Sbz.kjQ4wmuiIsv5ZSbUQ1ov4BwFH6ccirP8Knp1uq', 'server', 'password,refresh_token', '', NULL, 3600, 7200, NULL, NULL);
-INSERT INTO `oauth_client_details` VALUES ('yshop', '', '$2a$10$y2hKeELx.z3Sbz.kjQ4wmuiIsv5ZSbUQ1ov4BwFH6ccirP8Knp1uq', 'server', 'password,refresh_token', '', NULL, 3600, 7200, NULL, NULL);
+INSERT INTO `oauth_client_details` VALUES ('web', '', '$2a$10$y2hKeELx.z3Sbz.kjQ4wmuiIsv5ZSbUQ1ov4BwFH6ccirP8Knp1uq', 'server', 'password,refresh_token', '', NULL, 3600, 7200, NULL, NULL,'0000');
+INSERT INTO `oauth_client_details` VALUES ('yshop', '', '$2a$10$y2hKeELx.z3Sbz.kjQ4wmuiIsv5ZSbUQ1ov4BwFH6ccirP8Knp1uq', 'server', 'password,refresh_token', '', NULL, 3600, 7200, NULL, NULL,'0000');
 COMMIT;
 
 -- ----------------------------
@@ -1059,6 +955,7 @@ CREATE TABLE `picture` (
   `username` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '用户名称',
   `width` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '图片宽度',
   `md5code` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '文件的MD5值',
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='Sm.Ms图床';
 
@@ -1155,6 +1052,7 @@ CREATE TABLE `quartz_job` (
   `create_time` datetime DEFAULT NULL COMMENT '创建日期',
   `update_time` datetime DEFAULT NULL,
   `is_del` tinyint(1) DEFAULT '0',
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='定时任务';
 
@@ -1162,9 +1060,9 @@ CREATE TABLE `quartz_job` (
 -- Records of quartz_job
 -- ----------------------------
 BEGIN;
-INSERT INTO `quartz_job` VALUES (1, 'visitsTask', '0 0 0 * * ?', b'0', '更新访客记录', 'run', NULL, '每日0点创建新的访客记录', '2019-01-08 14:53:31', NULL, 0);
-INSERT INTO `quartz_job` VALUES (2, 'testTask', '0/5 * * * * ?', b'1', '测试1', 'run1', 'test', '带参测试，多参使用json', '2019-08-22 14:08:29', '2021-04-29 22:24:20', 0);
-INSERT INTO `quartz_job` VALUES (3, 'testTask', '0/5 * * * * ?', b'1', '测试43', 'run', '44', '不带参测试', '2019-09-26 16:44:39', '2021-05-05 18:49:25', 0);
+INSERT INTO `quartz_job` VALUES (1, 'visitsTask', '0 0 0 * * ?', b'0', '更新访客记录', 'run', NULL, '每日0点创建新的访客记录', '2019-01-08 14:53:31', NULL, 0,'0000');
+INSERT INTO `quartz_job` VALUES (2, 'testTask', '0/5 * * * * ?', b'1', '测试1', 'run1', 'test', '带参测试，多参使用json', '2019-08-22 14:08:29', '2021-04-29 22:24:20', 0,'0000');
+INSERT INTO `quartz_job` VALUES (3, 'testTask', '0/5 * * * * ?', b'1', '测试43', 'run', '44', '不带参测试', '2019-09-26 16:44:39', '2021-05-05 18:49:25', 0,'0000');
 COMMIT;
 
 -- ----------------------------
@@ -1184,6 +1082,7 @@ CREATE TABLE `quartz_log` (
   `time` bigint DEFAULT NULL,
   `update_time` datetime DEFAULT NULL,
   `is_del` tinyint(1) DEFAULT '0',
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='定时任务日志';
 
@@ -1229,6 +1128,7 @@ DROP TABLE IF EXISTS `roles_depts`;
 CREATE TABLE `roles_depts` (
   `role_id` bigint NOT NULL,
   `dept_id` bigint NOT NULL,
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`role_id`,`dept_id`) USING BTREE,
   KEY `FK7qg6itn5ajdoa9h9o78v9ksur` (`dept_id`) USING BTREE,
   CONSTRAINT `FK7qg6itn5ajdoa9h9o78v9ksur` FOREIGN KEY (`dept_id`) REFERENCES `dept` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
@@ -1239,7 +1139,7 @@ CREATE TABLE `roles_depts` (
 -- Records of roles_depts
 -- ----------------------------
 BEGIN;
-INSERT INTO `roles_depts` VALUES (12, 23);
+INSERT INTO `roles_depts` VALUES (12, 23,'0000');
 COMMIT;
 
 -- ----------------------------
@@ -1249,6 +1149,7 @@ DROP TABLE IF EXISTS `roles_menus`;
 CREATE TABLE `roles_menus` (
   `menu_id` bigint NOT NULL COMMENT '菜单ID',
   `role_id` bigint NOT NULL COMMENT '角色ID',
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`menu_id`,`role_id`) USING BTREE,
   KEY `FKcngg2qadojhi3a651a5adkvbq` (`role_id`) USING BTREE,
   CONSTRAINT `FKo7wsmlrrxb2osfaoavp46rv2r` FOREIGN KEY (`menu_id`) REFERENCES `menu` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
@@ -1259,202 +1160,202 @@ CREATE TABLE `roles_menus` (
 -- Records of roles_menus
 -- ----------------------------
 BEGIN;
-INSERT INTO `roles_menus` VALUES (1, 1);
-INSERT INTO `roles_menus` VALUES (2, 1);
-INSERT INTO `roles_menus` VALUES (3, 1);
-INSERT INTO `roles_menus` VALUES (5, 1);
-INSERT INTO `roles_menus` VALUES (6, 1);
-INSERT INTO `roles_menus` VALUES (7, 1);
-INSERT INTO `roles_menus` VALUES (9, 1);
-INSERT INTO `roles_menus` VALUES (14, 1);
-INSERT INTO `roles_menus` VALUES (18, 1);
-INSERT INTO `roles_menus` VALUES (19, 1);
-INSERT INTO `roles_menus` VALUES (28, 1);
-INSERT INTO `roles_menus` VALUES (30, 1);
-INSERT INTO `roles_menus` VALUES (32, 1);
-INSERT INTO `roles_menus` VALUES (35, 1);
-INSERT INTO `roles_menus` VALUES (36, 1);
-INSERT INTO `roles_menus` VALUES (37, 1);
-INSERT INTO `roles_menus` VALUES (39, 1);
-INSERT INTO `roles_menus` VALUES (40, 1);
-INSERT INTO `roles_menus` VALUES (41, 1);
-INSERT INTO `roles_menus` VALUES (45, 1);
-INSERT INTO `roles_menus` VALUES (46, 1);
-INSERT INTO `roles_menus` VALUES (47, 1);
-INSERT INTO `roles_menus` VALUES (48, 1);
-INSERT INTO `roles_menus` VALUES (49, 1);
-INSERT INTO `roles_menus` VALUES (50, 1);
-INSERT INTO `roles_menus` VALUES (51, 1);
-INSERT INTO `roles_menus` VALUES (52, 1);
-INSERT INTO `roles_menus` VALUES (53, 1);
-INSERT INTO `roles_menus` VALUES (54, 1);
-INSERT INTO `roles_menus` VALUES (55, 1);
-INSERT INTO `roles_menus` VALUES (56, 1);
-INSERT INTO `roles_menus` VALUES (57, 1);
-INSERT INTO `roles_menus` VALUES (59, 1);
-INSERT INTO `roles_menus` VALUES (60, 1);
-INSERT INTO `roles_menus` VALUES (61, 1);
-INSERT INTO `roles_menus` VALUES (62, 1);
-INSERT INTO `roles_menus` VALUES (63, 1);
-INSERT INTO `roles_menus` VALUES (64, 1);
-INSERT INTO `roles_menus` VALUES (65, 1);
-INSERT INTO `roles_menus` VALUES (66, 1);
-INSERT INTO `roles_menus` VALUES (68, 1);
-INSERT INTO `roles_menus` VALUES (69, 1);
-INSERT INTO `roles_menus` VALUES (70, 1);
-INSERT INTO `roles_menus` VALUES (72, 1);
-INSERT INTO `roles_menus` VALUES (73, 1);
-INSERT INTO `roles_menus` VALUES (74, 1);
-INSERT INTO `roles_menus` VALUES (75, 1);
-INSERT INTO `roles_menus` VALUES (76, 1);
-INSERT INTO `roles_menus` VALUES (77, 1);
-INSERT INTO `roles_menus` VALUES (78, 1);
-INSERT INTO `roles_menus` VALUES (79, 1);
-INSERT INTO `roles_menus` VALUES (80, 1);
-INSERT INTO `roles_menus` VALUES (81, 1);
-INSERT INTO `roles_menus` VALUES (82, 1);
-INSERT INTO `roles_menus` VALUES (83, 1);
-INSERT INTO `roles_menus` VALUES (84, 1);
-INSERT INTO `roles_menus` VALUES (86, 1);
-INSERT INTO `roles_menus` VALUES (87, 1);
-INSERT INTO `roles_menus` VALUES (88, 1);
-INSERT INTO `roles_menus` VALUES (116, 1);
-INSERT INTO `roles_menus` VALUES (118, 1);
-INSERT INTO `roles_menus` VALUES (119, 1);
-INSERT INTO `roles_menus` VALUES (120, 1);
-INSERT INTO `roles_menus` VALUES (121, 1);
-INSERT INTO `roles_menus` VALUES (123, 1);
-INSERT INTO `roles_menus` VALUES (124, 1);
-INSERT INTO `roles_menus` VALUES (126, 1);
-INSERT INTO `roles_menus` VALUES (127, 1);
-INSERT INTO `roles_menus` VALUES (128, 1);
-INSERT INTO `roles_menus` VALUES (129, 1);
-INSERT INTO `roles_menus` VALUES (130, 1);
-INSERT INTO `roles_menus` VALUES (131, 1);
-INSERT INTO `roles_menus` VALUES (132, 1);
-INSERT INTO `roles_menus` VALUES (133, 1);
-INSERT INTO `roles_menus` VALUES (134, 1);
-INSERT INTO `roles_menus` VALUES (135, 1);
-INSERT INTO `roles_menus` VALUES (136, 1);
-INSERT INTO `roles_menus` VALUES (137, 1);
-INSERT INTO `roles_menus` VALUES (138, 1);
-INSERT INTO `roles_menus` VALUES (139, 1);
-INSERT INTO `roles_menus` VALUES (140, 1);
-INSERT INTO `roles_menus` VALUES (141, 1);
-INSERT INTO `roles_menus` VALUES (142, 1);
-INSERT INTO `roles_menus` VALUES (143, 1);
-INSERT INTO `roles_menus` VALUES (144, 1);
-INSERT INTO `roles_menus` VALUES (147, 1);
-INSERT INTO `roles_menus` VALUES (148, 1);
-INSERT INTO `roles_menus` VALUES (149, 1);
-INSERT INTO `roles_menus` VALUES (150, 1);
-INSERT INTO `roles_menus` VALUES (151, 1);
-INSERT INTO `roles_menus` VALUES (152, 1);
-INSERT INTO `roles_menus` VALUES (153, 1);
-INSERT INTO `roles_menus` VALUES (154, 1);
-INSERT INTO `roles_menus` VALUES (155, 1);
-INSERT INTO `roles_menus` VALUES (156, 1);
-INSERT INTO `roles_menus` VALUES (157, 1);
-INSERT INTO `roles_menus` VALUES (158, 1);
-INSERT INTO `roles_menus` VALUES (159, 1);
-INSERT INTO `roles_menus` VALUES (160, 1);
-INSERT INTO `roles_menus` VALUES (161, 1);
-INSERT INTO `roles_menus` VALUES (162, 1);
-INSERT INTO `roles_menus` VALUES (163, 1);
-INSERT INTO `roles_menus` VALUES (164, 1);
-INSERT INTO `roles_menus` VALUES (165, 1);
-INSERT INTO `roles_menus` VALUES (166, 1);
-INSERT INTO `roles_menus` VALUES (167, 1);
-INSERT INTO `roles_menus` VALUES (168, 1);
-INSERT INTO `roles_menus` VALUES (169, 1);
-INSERT INTO `roles_menus` VALUES (170, 1);
-INSERT INTO `roles_menus` VALUES (171, 1);
-INSERT INTO `roles_menus` VALUES (172, 1);
-INSERT INTO `roles_menus` VALUES (173, 1);
-INSERT INTO `roles_menus` VALUES (174, 1);
-INSERT INTO `roles_menus` VALUES (175, 1);
-INSERT INTO `roles_menus` VALUES (176, 1);
-INSERT INTO `roles_menus` VALUES (177, 1);
-INSERT INTO `roles_menus` VALUES (178, 1);
-INSERT INTO `roles_menus` VALUES (179, 1);
-INSERT INTO `roles_menus` VALUES (180, 1);
-INSERT INTO `roles_menus` VALUES (181, 1);
-INSERT INTO `roles_menus` VALUES (182, 1);
-INSERT INTO `roles_menus` VALUES (183, 1);
-INSERT INTO `roles_menus` VALUES (184, 1);
-INSERT INTO `roles_menus` VALUES (185, 1);
-INSERT INTO `roles_menus` VALUES (186, 1);
-INSERT INTO `roles_menus` VALUES (187, 1);
-INSERT INTO `roles_menus` VALUES (188, 1);
-INSERT INTO `roles_menus` VALUES (189, 1);
-INSERT INTO `roles_menus` VALUES (190, 1);
-INSERT INTO `roles_menus` VALUES (191, 1);
-INSERT INTO `roles_menus` VALUES (192, 1);
-INSERT INTO `roles_menus` VALUES (193, 1);
-INSERT INTO `roles_menus` VALUES (194, 1);
-INSERT INTO `roles_menus` VALUES (195, 1);
-INSERT INTO `roles_menus` VALUES (196, 1);
-INSERT INTO `roles_menus` VALUES (197, 1);
-INSERT INTO `roles_menus` VALUES (198, 1);
-INSERT INTO `roles_menus` VALUES (199, 1);
-INSERT INTO `roles_menus` VALUES (200, 1);
-INSERT INTO `roles_menus` VALUES (201, 1);
-INSERT INTO `roles_menus` VALUES (202, 1);
-INSERT INTO `roles_menus` VALUES (203, 1);
-INSERT INTO `roles_menus` VALUES (204, 1);
-INSERT INTO `roles_menus` VALUES (205, 1);
-INSERT INTO `roles_menus` VALUES (206, 1);
-INSERT INTO `roles_menus` VALUES (208, 1);
-INSERT INTO `roles_menus` VALUES (209, 1);
-INSERT INTO `roles_menus` VALUES (210, 1);
-INSERT INTO `roles_menus` VALUES (211, 1);
-INSERT INTO `roles_menus` VALUES (212, 1);
-INSERT INTO `roles_menus` VALUES (213, 1);
-INSERT INTO `roles_menus` VALUES (214, 1);
-INSERT INTO `roles_menus` VALUES (215, 1);
-INSERT INTO `roles_menus` VALUES (216, 1);
-INSERT INTO `roles_menus` VALUES (217, 1);
-INSERT INTO `roles_menus` VALUES (218, 1);
-INSERT INTO `roles_menus` VALUES (219, 1);
-INSERT INTO `roles_menus` VALUES (220, 1);
-INSERT INTO `roles_menus` VALUES (221, 1);
-INSERT INTO `roles_menus` VALUES (222, 1);
-INSERT INTO `roles_menus` VALUES (223, 1);
-INSERT INTO `roles_menus` VALUES (224, 1);
-INSERT INTO `roles_menus` VALUES (225, 1);
-INSERT INTO `roles_menus` VALUES (226, 1);
-INSERT INTO `roles_menus` VALUES (227, 1);
-INSERT INTO `roles_menus` VALUES (228, 1);
-INSERT INTO `roles_menus` VALUES (229, 1);
-INSERT INTO `roles_menus` VALUES (230, 1);
-INSERT INTO `roles_menus` VALUES (231, 1);
-INSERT INTO `roles_menus` VALUES (232, 1);
-INSERT INTO `roles_menus` VALUES (233, 1);
-INSERT INTO `roles_menus` VALUES (234, 1);
-INSERT INTO `roles_menus` VALUES (235, 1);
-INSERT INTO `roles_menus` VALUES (236, 1);
-INSERT INTO `roles_menus` VALUES (237, 1);
-INSERT INTO `roles_menus` VALUES (238, 1);
-INSERT INTO `roles_menus` VALUES (240, 1);
-INSERT INTO `roles_menus` VALUES (241, 1);
-INSERT INTO `roles_menus` VALUES (242, 1);
-INSERT INTO `roles_menus` VALUES (243, 1);
-INSERT INTO `roles_menus` VALUES (244, 1);
-INSERT INTO `roles_menus` VALUES (245, 1);
-INSERT INTO `roles_menus` VALUES (246, 1);
-INSERT INTO `roles_menus` VALUES (247, 1);
-INSERT INTO `roles_menus` VALUES (248, 1);
-INSERT INTO `roles_menus` VALUES (249, 1);
-INSERT INTO `roles_menus` VALUES (250, 1);
-INSERT INTO `roles_menus` VALUES (251, 1);
-INSERT INTO `roles_menus` VALUES (252, 1);
-INSERT INTO `roles_menus` VALUES (253, 1);
-INSERT INTO `roles_menus` VALUES (256, 1);
-INSERT INTO `roles_menus` VALUES (257, 1);
-INSERT INTO `roles_menus` VALUES (258, 1);
-INSERT INTO `roles_menus` VALUES (264, 1);
-INSERT INTO `roles_menus` VALUES (265, 1);
-INSERT INTO `roles_menus` VALUES (269, 1);
+INSERT INTO `roles_menus` VALUES (1, 1,'0000');
+INSERT INTO `roles_menus` VALUES (2, 1,'0000');
+INSERT INTO `roles_menus` VALUES (3, 1,'0000');
+INSERT INTO `roles_menus` VALUES (5, 1,'0000');
+INSERT INTO `roles_menus` VALUES (6, 1,'0000');
+INSERT INTO `roles_menus` VALUES (7, 1,'0000');
+INSERT INTO `roles_menus` VALUES (9, 1,'0000');
+INSERT INTO `roles_menus` VALUES (14, 1,'0000');
+INSERT INTO `roles_menus` VALUES (18, 1,'0000');
+INSERT INTO `roles_menus` VALUES (19, 1,'0000');
+INSERT INTO `roles_menus` VALUES (28, 1,'0000');
+INSERT INTO `roles_menus` VALUES (30, 1,'0000');
+INSERT INTO `roles_menus` VALUES (32, 1,'0000');
+INSERT INTO `roles_menus` VALUES (35, 1,'0000');
+INSERT INTO `roles_menus` VALUES (36, 1,'0000');
+INSERT INTO `roles_menus` VALUES (37, 1,'0000');
+INSERT INTO `roles_menus` VALUES (39, 1,'0000');
+INSERT INTO `roles_menus` VALUES (40, 1,'0000');
+INSERT INTO `roles_menus` VALUES (41, 1,'0000');
+INSERT INTO `roles_menus` VALUES (45, 1,'0000');
+INSERT INTO `roles_menus` VALUES (46, 1,'0000');
+INSERT INTO `roles_menus` VALUES (47, 1,'0000');
+INSERT INTO `roles_menus` VALUES (48, 1,'0000');
+INSERT INTO `roles_menus` VALUES (49, 1,'0000');
+INSERT INTO `roles_menus` VALUES (50, 1,'0000');
+INSERT INTO `roles_menus` VALUES (51, 1,'0000');
+INSERT INTO `roles_menus` VALUES (52, 1,'0000');
+INSERT INTO `roles_menus` VALUES (53, 1,'0000');
+INSERT INTO `roles_menus` VALUES (54, 1,'0000');
+INSERT INTO `roles_menus` VALUES (55, 1,'0000');
+INSERT INTO `roles_menus` VALUES (56, 1,'0000');
+INSERT INTO `roles_menus` VALUES (57, 1,'0000');
+INSERT INTO `roles_menus` VALUES (59, 1,'0000');
+INSERT INTO `roles_menus` VALUES (60, 1,'0000');
+INSERT INTO `roles_menus` VALUES (61, 1,'0000');
+INSERT INTO `roles_menus` VALUES (62, 1,'0000');
+INSERT INTO `roles_menus` VALUES (63, 1,'0000');
+INSERT INTO `roles_menus` VALUES (64, 1,'0000');
+INSERT INTO `roles_menus` VALUES (65, 1,'0000');
+INSERT INTO `roles_menus` VALUES (66, 1,'0000');
+INSERT INTO `roles_menus` VALUES (68, 1,'0000');
+INSERT INTO `roles_menus` VALUES (69, 1,'0000');
+INSERT INTO `roles_menus` VALUES (70, 1,'0000');
+INSERT INTO `roles_menus` VALUES (72, 1,'0000');
+INSERT INTO `roles_menus` VALUES (73, 1,'0000');
+INSERT INTO `roles_menus` VALUES (74, 1,'0000');
+INSERT INTO `roles_menus` VALUES (75, 1,'0000');
+INSERT INTO `roles_menus` VALUES (76, 1,'0000');
+INSERT INTO `roles_menus` VALUES (77, 1,'0000');
+INSERT INTO `roles_menus` VALUES (78, 1,'0000');
+INSERT INTO `roles_menus` VALUES (79, 1,'0000');
+INSERT INTO `roles_menus` VALUES (80, 1,'0000');
+INSERT INTO `roles_menus` VALUES (81, 1,'0000');
+INSERT INTO `roles_menus` VALUES (82, 1,'0000');
+INSERT INTO `roles_menus` VALUES (83, 1,'0000');
+INSERT INTO `roles_menus` VALUES (84, 1,'0000');
+INSERT INTO `roles_menus` VALUES (86, 1,'0000');
+INSERT INTO `roles_menus` VALUES (87, 1,'0000');
+INSERT INTO `roles_menus` VALUES (88, 1,'0000');
+INSERT INTO `roles_menus` VALUES (116, 1,'0000');
+INSERT INTO `roles_menus` VALUES (118, 1,'0000');
+INSERT INTO `roles_menus` VALUES (119, 1,'0000');
+INSERT INTO `roles_menus` VALUES (120, 1,'0000');
+INSERT INTO `roles_menus` VALUES (121, 1,'0000');
+INSERT INTO `roles_menus` VALUES (123, 1,'0000');
+INSERT INTO `roles_menus` VALUES (124, 1,'0000');
+INSERT INTO `roles_menus` VALUES (126, 1,'0000');
+INSERT INTO `roles_menus` VALUES (127, 1,'0000');
+INSERT INTO `roles_menus` VALUES (128, 1,'0000');
+INSERT INTO `roles_menus` VALUES (129, 1,'0000');
+INSERT INTO `roles_menus` VALUES (130, 1,'0000');
+INSERT INTO `roles_menus` VALUES (131, 1,'0000');
+INSERT INTO `roles_menus` VALUES (132, 1,'0000');
+INSERT INTO `roles_menus` VALUES (133, 1,'0000');
+INSERT INTO `roles_menus` VALUES (134, 1,'0000');
+INSERT INTO `roles_menus` VALUES (135, 1,'0000');
+INSERT INTO `roles_menus` VALUES (136, 1,'0000');
+INSERT INTO `roles_menus` VALUES (137, 1,'0000');
+INSERT INTO `roles_menus` VALUES (138, 1,'0000');
+INSERT INTO `roles_menus` VALUES (139, 1,'0000');
+INSERT INTO `roles_menus` VALUES (140, 1,'0000');
+INSERT INTO `roles_menus` VALUES (141, 1,'0000');
+INSERT INTO `roles_menus` VALUES (142, 1,'0000');
+INSERT INTO `roles_menus` VALUES (143, 1,'0000');
+INSERT INTO `roles_menus` VALUES (144, 1,'0000');
+INSERT INTO `roles_menus` VALUES (147, 1,'0000');
+INSERT INTO `roles_menus` VALUES (148, 1,'0000');
+INSERT INTO `roles_menus` VALUES (149, 1,'0000');
+INSERT INTO `roles_menus` VALUES (150, 1,'0000');
+INSERT INTO `roles_menus` VALUES (151, 1,'0000');
+INSERT INTO `roles_menus` VALUES (152, 1,'0000');
+INSERT INTO `roles_menus` VALUES (153, 1,'0000');
+INSERT INTO `roles_menus` VALUES (154, 1,'0000');
+INSERT INTO `roles_menus` VALUES (155, 1,'0000');
+INSERT INTO `roles_menus` VALUES (156, 1,'0000');
+INSERT INTO `roles_menus` VALUES (157, 1,'0000');
+INSERT INTO `roles_menus` VALUES (158, 1,'0000');
+INSERT INTO `roles_menus` VALUES (159, 1,'0000');
+INSERT INTO `roles_menus` VALUES (160, 1,'0000');
+INSERT INTO `roles_menus` VALUES (161, 1,'0000');
+INSERT INTO `roles_menus` VALUES (162, 1,'0000');
+INSERT INTO `roles_menus` VALUES (163, 1,'0000');
+INSERT INTO `roles_menus` VALUES (164, 1,'0000');
+INSERT INTO `roles_menus` VALUES (165, 1,'0000');
+INSERT INTO `roles_menus` VALUES (166, 1,'0000');
+INSERT INTO `roles_menus` VALUES (167, 1,'0000');
+INSERT INTO `roles_menus` VALUES (168, 1,'0000');
+INSERT INTO `roles_menus` VALUES (169, 1,'0000');
+INSERT INTO `roles_menus` VALUES (170, 1,'0000');
+INSERT INTO `roles_menus` VALUES (171, 1,'0000');
+INSERT INTO `roles_menus` VALUES (172, 1,'0000');
+INSERT INTO `roles_menus` VALUES (173, 1,'0000');
+INSERT INTO `roles_menus` VALUES (174, 1,'0000');
+INSERT INTO `roles_menus` VALUES (175, 1,'0000');
+INSERT INTO `roles_menus` VALUES (176, 1,'0000');
+INSERT INTO `roles_menus` VALUES (177, 1,'0000');
+INSERT INTO `roles_menus` VALUES (178, 1,'0000');
+INSERT INTO `roles_menus` VALUES (179, 1,'0000');
+INSERT INTO `roles_menus` VALUES (180, 1,'0000');
+INSERT INTO `roles_menus` VALUES (181, 1,'0000');
+INSERT INTO `roles_menus` VALUES (182, 1,'0000');
+INSERT INTO `roles_menus` VALUES (183, 1,'0000');
+INSERT INTO `roles_menus` VALUES (184, 1,'0000');
+INSERT INTO `roles_menus` VALUES (185, 1,'0000');
+INSERT INTO `roles_menus` VALUES (186, 1,'0000');
+INSERT INTO `roles_menus` VALUES (187, 1,'0000');
+INSERT INTO `roles_menus` VALUES (188, 1,'0000');
+INSERT INTO `roles_menus` VALUES (189, 1,'0000');
+INSERT INTO `roles_menus` VALUES (190, 1,'0000');
+INSERT INTO `roles_menus` VALUES (191, 1,'0000');
+INSERT INTO `roles_menus` VALUES (192, 1,'0000');
+INSERT INTO `roles_menus` VALUES (193, 1,'0000');
+INSERT INTO `roles_menus` VALUES (194, 1,'0000');
+INSERT INTO `roles_menus` VALUES (195, 1,'0000');
+INSERT INTO `roles_menus` VALUES (196, 1,'0000');
+INSERT INTO `roles_menus` VALUES (197, 1,'0000');
+INSERT INTO `roles_menus` VALUES (198, 1,'0000');
+INSERT INTO `roles_menus` VALUES (199, 1,'0000');
+INSERT INTO `roles_menus` VALUES (200, 1,'0000');
+INSERT INTO `roles_menus` VALUES (201, 1,'0000');
+INSERT INTO `roles_menus` VALUES (202, 1,'0000');
+INSERT INTO `roles_menus` VALUES (203, 1,'0000');
+INSERT INTO `roles_menus` VALUES (204, 1,'0000');
+INSERT INTO `roles_menus` VALUES (205, 1,'0000');
+INSERT INTO `roles_menus` VALUES (206, 1,'0000');
+INSERT INTO `roles_menus` VALUES (208, 1,'0000');
+INSERT INTO `roles_menus` VALUES (209, 1,'0000');
+INSERT INTO `roles_menus` VALUES (210, 1,'0000');
+INSERT INTO `roles_menus` VALUES (211, 1,'0000');
+INSERT INTO `roles_menus` VALUES (212, 1,'0000');
+INSERT INTO `roles_menus` VALUES (213, 1,'0000');
+INSERT INTO `roles_menus` VALUES (214, 1,'0000');
+INSERT INTO `roles_menus` VALUES (215, 1,'0000');
+INSERT INTO `roles_menus` VALUES (216, 1,'0000');
+INSERT INTO `roles_menus` VALUES (217, 1,'0000');
+INSERT INTO `roles_menus` VALUES (218, 1,'0000');
+INSERT INTO `roles_menus` VALUES (219, 1,'0000');
+INSERT INTO `roles_menus` VALUES (220, 1,'0000');
+INSERT INTO `roles_menus` VALUES (221, 1,'0000');
+INSERT INTO `roles_menus` VALUES (222, 1,'0000');
+INSERT INTO `roles_menus` VALUES (223, 1,'0000');
+INSERT INTO `roles_menus` VALUES (224, 1,'0000');
+INSERT INTO `roles_menus` VALUES (225, 1,'0000');
+INSERT INTO `roles_menus` VALUES (226, 1,'0000');
+INSERT INTO `roles_menus` VALUES (227, 1,'0000');
+INSERT INTO `roles_menus` VALUES (228, 1,'0000');
+INSERT INTO `roles_menus` VALUES (229, 1,'0000');
+INSERT INTO `roles_menus` VALUES (230, 1,'0000');
+INSERT INTO `roles_menus` VALUES (231, 1,'0000');
+INSERT INTO `roles_menus` VALUES (232, 1,'0000');
+INSERT INTO `roles_menus` VALUES (233, 1,'0000');
+INSERT INTO `roles_menus` VALUES (234, 1,'0000');
+INSERT INTO `roles_menus` VALUES (235, 1,'0000');
+INSERT INTO `roles_menus` VALUES (236, 1,'0000');
+INSERT INTO `roles_menus` VALUES (237, 1,'0000');
+INSERT INTO `roles_menus` VALUES (238, 1,'0000');
+INSERT INTO `roles_menus` VALUES (240, 1,'0000');
+INSERT INTO `roles_menus` VALUES (241, 1,'0000');
+INSERT INTO `roles_menus` VALUES (242, 1,'0000');
+INSERT INTO `roles_menus` VALUES (243, 1,'0000');
+INSERT INTO `roles_menus` VALUES (244, 1,'0000');
+INSERT INTO `roles_menus` VALUES (245, 1,'0000');
+INSERT INTO `roles_menus` VALUES (246, 1,'0000');
+INSERT INTO `roles_menus` VALUES (247, 1,'0000');
+INSERT INTO `roles_menus` VALUES (248, 1,'0000');
+INSERT INTO `roles_menus` VALUES (249, 1,'0000');
+INSERT INTO `roles_menus` VALUES (250, 1,'0000');
+INSERT INTO `roles_menus` VALUES (251, 1,'0000');
+INSERT INTO `roles_menus` VALUES (252, 1,'0000');
+INSERT INTO `roles_menus` VALUES (253, 1,'0000');
+INSERT INTO `roles_menus` VALUES (256, 1,'0000');
+INSERT INTO `roles_menus` VALUES (257, 1,'0000');
+INSERT INTO `roles_menus` VALUES (258, 1,'0000');
+INSERT INTO `roles_menus` VALUES (264, 1,'0000');
+INSERT INTO `roles_menus` VALUES (265, 1,'0000');
+INSERT INTO `roles_menus` VALUES (269, 1,'0000');
 COMMIT;
 
 -- ----------------------------
@@ -1473,6 +1374,7 @@ CREATE TABLE `sys_oauth_client_details` (
   `refresh_token_validity` int DEFAULT NULL COMMENT '设定终端的refresh_token的有效时间值（秒）',
   `additional_information` varchar(4096) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL COMMENT '附加信息',
   `autoapprove` tinyint DEFAULT NULL COMMENT '是否登录时跳过授权',
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`client_id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC COMMENT='终端配置表';
 
@@ -1480,8 +1382,8 @@ CREATE TABLE `sys_oauth_client_details` (
 -- Records of sys_oauth_client_details
 -- ----------------------------
 BEGIN;
-INSERT INTO `sys_oauth_client_details` VALUES ('web', '', '$2a$10$y2hKeELx.z3Sbz.kjQ4wmuiIsv5ZSbUQ1ov4BwFH6ccirP8Knp1uq', 'server', 'password,refresh_token', '', NULL, 3600, 7200, NULL, NULL);
-INSERT INTO `sys_oauth_client_details` VALUES ('yshop', '', '$2a$10$y2hKeELx.z3Sbz.kjQ4wmuiIsv5ZSbUQ1ov4BwFH6ccirP8Knp1uq', 'server', 'password,client_credentials,refresh_token', '', NULL, 3600, 7200, NULL, NULL);
+INSERT INTO `sys_oauth_client_details` VALUES ('web', '', '$2a$10$y2hKeELx.z3Sbz.kjQ4wmuiIsv5ZSbUQ1ov4BwFH6ccirP8Knp1uq', 'server', 'password,refresh_token', '', NULL, 3600, 7200, NULL, NULL,'0000');
+INSERT INTO `sys_oauth_client_details` VALUES ('yshop', '', '$2a$10$y2hKeELx.z3Sbz.kjQ4wmuiIsv5ZSbUQ1ov4BwFH6ccirP8Knp1uq', 'server', 'password,client_credentials,refresh_token', '', NULL, 3600, 7200, NULL, NULL,'0000');
 COMMIT;
 
 -- ----------------------------
@@ -1566,6 +1468,7 @@ CREATE TABLE `user_avatar` (
   `path` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '路径',
   `size` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '大小',
   `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='系统用户头像';
 
@@ -1573,7 +1476,7 @@ CREATE TABLE `user_avatar` (
 -- Records of user_avatar
 -- ----------------------------
 BEGIN;
-INSERT INTO `user_avatar` VALUES (1, '20200627120555818410.png', 'D:\\yshop\\avatar\\20200627120555818410.png', '12.93KB   ', '2020-06-27 12:05:56');
+INSERT INTO `user_avatar` VALUES (1, '20200627120555818410.png', 'D:\\yshop\\avatar\\20200627120555818410.png', '12.93KB   ', '2020-06-27 12:05:56','0000');
 COMMIT;
 
 -- ----------------------------
@@ -1583,6 +1486,7 @@ DROP TABLE IF EXISTS `users_roles`;
 CREATE TABLE `users_roles` (
   `user_id` bigint NOT NULL COMMENT '用户ID',
   `role_id` bigint NOT NULL COMMENT '角色ID',
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`user_id`,`role_id`) USING BTREE,
   KEY `FKq4eq273l04bpu4efj0jd0jb98` (`role_id`) USING BTREE,
   CONSTRAINT `FKgd3iendaoyh04b95ykqise6qh` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
@@ -1593,16 +1497,16 @@ CREATE TABLE `users_roles` (
 -- Records of users_roles
 -- ----------------------------
 BEGIN;
-INSERT INTO `users_roles` VALUES (1, 1);
-INSERT INTO `users_roles` VALUES (10, 1);
-INSERT INTO `users_roles` VALUES (3, 2);
-INSERT INTO `users_roles` VALUES (4, 2);
-INSERT INTO `users_roles` VALUES (5, 2);
-INSERT INTO `users_roles` VALUES (6, 2);
-INSERT INTO `users_roles` VALUES (8, 2);
-INSERT INTO `users_roles` VALUES (9, 2);
-INSERT INTO `users_roles` VALUES (7, 4);
-INSERT INTO `users_roles` VALUES (14, 12);
+INSERT INTO `users_roles` VALUES (1, 1,'0000');
+INSERT INTO `users_roles` VALUES (10, 1,'0000');
+INSERT INTO `users_roles` VALUES (3, 2,'0000');
+INSERT INTO `users_roles` VALUES (4, 2,'0000');
+INSERT INTO `users_roles` VALUES (5, 2,'0000');
+INSERT INTO `users_roles` VALUES (6, 2,'0000');
+INSERT INTO `users_roles` VALUES (8, 2,'0000');
+INSERT INTO `users_roles` VALUES (9, 2,'0000');
+INSERT INTO `users_roles` VALUES (7, 4,'0000');
+INSERT INTO `users_roles` VALUES (14, 12,'0000');
 COMMIT;
 
 -- ----------------------------
@@ -1617,6 +1521,7 @@ CREATE TABLE `verification_code` (
   `type` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '验证码类型：email或者短信',
   `value` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '接收邮箱或者手机号码',
   `scenes` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '业务名称：如重置邮箱、重置密码等',
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='验证码';
 
@@ -1637,38 +1542,10 @@ CREATE TABLE `visits` (
   `ip_counts` bigint DEFAULT NULL,
   `pv_counts` bigint DEFAULT NULL,
   `week_day` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE KEY `UK_11aksgq87euk9bcyeesfs4vtp` (`date`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=1266934639347150867 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='访客记录';
-
--- ----------------------------
--- Records of visits
--- ----------------------------
-BEGIN;
-INSERT INTO `visits` VALUES (101, '2020-05-19 14:24:37', '2020-05-19', 1, 1, 'Tue');
-INSERT INTO `visits` VALUES (102, '2020-05-21 14:45:07', '2020-05-21', 1, 1, 'Thu');
-INSERT INTO `visits` VALUES (1265104717297319937, '2020-05-26 10:17:24', '2020-05-26', 1, 1, 'Tue');
-INSERT INTO `visits` VALUES (1265104717297319938, '2020-05-27 16:32:32', '2020-05-27', 1, 2, 'Wed');
-INSERT INTO `visits` VALUES (1265104717297319939, '2020-05-29 14:18:55', '2020-05-29', 1, 1, 'Fri');
-INSERT INTO `visits` VALUES (1266934639347150849, '2020-05-31 11:28:51', '2020-05-31', 1, 1, 'Sun');
-INSERT INTO `visits` VALUES (1266934639347150850, '2020-06-01 15:37:07', '2020-06-01', 1, 1, 'Mon');
-INSERT INTO `visits` VALUES (1266934639347150851, '2020-06-09 11:52:36', '2020-06-09', 1, 2, 'Tue');
-INSERT INTO `visits` VALUES (1266934639347150852, '2020-06-12 16:23:50', '2020-06-12', 1, 2, 'Fri');
-INSERT INTO `visits` VALUES (1266934639347150853, '2020-06-13 16:49:12', '2020-06-13', 1, 1, 'Sat');
-INSERT INTO `visits` VALUES (1266934639347150854, '2020-06-25 16:12:58', '2020-06-25', 1, 8, 'Thu');
-INSERT INTO `visits` VALUES (1266934639347150855, '2020-06-26 10:15:43', '2020-06-26', 2, 7, 'Fri');
-INSERT INTO `visits` VALUES (1266934639347150856, '2020-06-27 11:38:14', '2020-06-27', 1, 5, 'Sat');
-INSERT INTO `visits` VALUES (1266934639347150857, '2020-06-28 15:59:08', '2020-06-28', 1, 6, 'Sun');
-INSERT INTO `visits` VALUES (1266934639347150858, '2020-06-29 09:19:53', '2020-06-29', 1, 4, 'Mon');
-INSERT INTO `visits` VALUES (1266934639347150859, '2020-06-30 09:55:25', '2020-06-30', 1, 5, 'Tue');
-INSERT INTO `visits` VALUES (1266934639347150860, '2020-07-01 10:02:51', '2020-07-01', 1, 9, 'Wed');
-INSERT INTO `visits` VALUES (1266934639347150861, '2020-07-02 10:55:09', '2020-07-02', 1, 7, 'Thu');
-INSERT INTO `visits` VALUES (1266934639347150862, '2020-07-03 10:40:46', '2020-07-03', 1, 8, 'Fri');
-INSERT INTO `visits` VALUES (1266934639347150863, '2020-07-04 10:03:30', '2020-07-04', 1, 4, 'Sat');
-INSERT INTO `visits` VALUES (1266934639347150864, '2020-07-05 09:56:06', '2020-07-05', 1, 4, 'Sun');
-INSERT INTO `visits` VALUES (1266934639347150865, '2020-07-06 14:35:25', '2020-07-06', 1, 2, 'Mon');
-INSERT INTO `visits` VALUES (1266934639347150866, '2020-09-01 00:00:00', '2020-09-01', 4, 4, 'Tue');
-COMMIT;
 
 -- ----------------------------
 -- Table structure for yshop_tenant

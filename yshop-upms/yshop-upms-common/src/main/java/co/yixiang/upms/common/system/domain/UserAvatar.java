@@ -47,6 +47,8 @@ public class UserAvatar implements Serializable {
     @TableField(fill= FieldFill.INSERT)
     private Timestamp createTime;
 
+    /** 租户ID */
+    private String tenantId;
 
     public void copy(UserAvatar source){
         BeanUtil.copyProperties(source,this, CopyOptions.create().setIgnoreNullValue(true));

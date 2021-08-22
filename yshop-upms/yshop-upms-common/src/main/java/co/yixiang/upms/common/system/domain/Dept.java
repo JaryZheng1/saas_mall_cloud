@@ -38,6 +38,8 @@ public class Dept extends BaseDomain {
     @NotBlank(message = "部门名称不能为空")
     private String name;
 
+    /** 租户ID */
+    private String tenantId;
 
     /** 上级部门 */
     @NotNull(message = "上级部门不能为空")

@@ -29,6 +29,8 @@ public class RolesDepts implements Serializable {
     /** 部门ID */
     private Long deptId;
 
+    /** 租户ID */
+    private String tenantId;
 
     public void copy(RolesDepts source){
         BeanUtil.copyProperties(source,this, CopyOptions.create().setIgnoreNullValue(true));

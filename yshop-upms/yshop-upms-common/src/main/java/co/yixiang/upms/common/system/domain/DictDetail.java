@@ -47,7 +47,8 @@ public class DictDetail extends BaseDomain {
     @TableField(exist = false)
     private Dict dict;
 
-
+    /** 租户ID */
+    private String tenantId;
 
 
     public void copy(DictDetail source){

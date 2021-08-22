@@ -30,6 +30,9 @@ public class RolesMenus implements Serializable {
     /** 角色ID */
     private Long roleId;
 
+    /** 租户ID */
+    private String tenantId;
+
     public void copy(RolesMenus source){
         BeanUtil.copyProperties(source,this, CopyOptions.create().setIgnoreNullValue(true));
     }

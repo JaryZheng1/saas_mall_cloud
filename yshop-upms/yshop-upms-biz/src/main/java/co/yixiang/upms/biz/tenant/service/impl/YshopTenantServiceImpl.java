@@ -134,6 +134,7 @@ public class YshopTenantServiceImpl extends BaseServiceImpl<YshopTenantMapper, Y
         RolesDepts roleDept=new RolesDepts();
         roleDept.setRoleId(roleId);
         roleDept.setDeptId(initDeptId);
+        roleDept.setTenantId(tenantId);
         rolesDeptsMapper.insert(roleDept);
 
         //角色菜单关联
@@ -141,6 +142,7 @@ public class YshopTenantServiceImpl extends BaseServiceImpl<YshopTenantMapper, Y
             RolesMenus rolesMenus = new RolesMenus();
             rolesMenus.setRoleId(roleId);
             rolesMenus.setMenuId(menuId);
+            rolesMenus.setTenantId(tenantId);
             rolesMenusMapper.insert(rolesMenus);
         });
 
@@ -149,11 +151,17 @@ public class YshopTenantServiceImpl extends BaseServiceImpl<YshopTenantMapper, Y
         if(tenantUserInfo != null){
             throw new EntityExistException(User.class,"username",tenantInfoDto.getUserName());
         }
+        //创建用户
+        User tenantUserInfoEmail = sysUserMapper.findByEmail(tenantInfoDto.getEmail());
+        if(tenantUserInfoEmail != null){
+            throw new BadRequestException("当前用户邮箱已存在，请重新输入");
+        }
         baseMapper.insertTenantUserInfo(tenantInfoDto.getEmail(),tenantInfoDto.getPwd(),tenantInfoDto.getUserName(),initDeptId,jobId,tenantId);
 
         UsersRoles usersRoles = new UsersRoles();
         usersRoles.setUserId(baseMapper.getUserIdByTenant(tenantId));
         usersRoles.setRoleId(roleId);
+        usersRoles.setTenantId(tenantId);
         usersRolesMapper.insert(usersRoles);
 
 

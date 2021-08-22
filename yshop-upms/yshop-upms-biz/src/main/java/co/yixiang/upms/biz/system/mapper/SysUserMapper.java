@@ -51,4 +51,13 @@ public interface SysUserMapper extends CoreMapper<User> {
             " u LEFT JOIN user_avatar ua ON u.avatar_id = ua.id  WHERE u.username = #{username}")
     User findByName(String userName);
 
+    /**
+     * 根据email查询用户信息
+     * @param email 用户名
+     */
+    @SqlParser(filter = true)
+    @Select("SELECT u.id,u.tenant_id,u.nick_name,u.sex,u.dept_id,u.enabled,u.create_time,u.phone,u.email,u.job_id ,u.`password` ,u.username,ua.real_name avatar FROM `user` " +
+            " u LEFT JOIN user_avatar ua ON u.avatar_id = ua.id  WHERE u.email = #{email}")
+    User findByEmail(String email);
+
 }
