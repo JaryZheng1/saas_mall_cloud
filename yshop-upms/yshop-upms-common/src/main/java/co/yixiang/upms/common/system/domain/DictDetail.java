@@ -47,9 +47,6 @@ public class DictDetail extends BaseDomain {
     @TableField(exist = false)
     private Dict dict;
 
-    /** 租户ID */
-    private String tenantId;
-
 
     public void copy(DictDetail source){
         BeanUtil.copyProperties(source,this, CopyOptions.create().setIgnoreNullValue(true));

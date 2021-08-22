@@ -40,9 +40,6 @@ public class Dict extends BaseDomain {
     /** 描述 */
     private String remark;
 
-    /** 租户ID */
-    private String tenantId;
-
 
     public void copy(Dict source){
         BeanUtil.copyProperties(source,this, CopyOptions.create().setIgnoreNullValue(true));
