@@ -448,7 +448,6 @@ CREATE TABLE `dict` (
   `create_time` datetime DEFAULT NULL COMMENT '创建日期',
   `update_time` datetime DEFAULT NULL,
   `is_del` tinyint(1) DEFAULT '0',
-  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='数据字典';
 
@@ -456,10 +455,10 @@ CREATE TABLE `dict` (
 -- Records of dict
 -- ----------------------------
 BEGIN;
-INSERT INTO `dict` VALUES (1, 'user_status', '用户状态', '2019-10-27 20:31:36', NULL, 0,'0000');
-INSERT INTO `dict` VALUES (4, 'dept_status', '部门状态', '2019-10-27 20:31:36', NULL, 0,'0000');
-INSERT INTO `dict` VALUES (5, 'job_status', '岗位状态', '2019-10-27 20:31:36', NULL, 0,'0000');
-INSERT INTO `dict` VALUES (6, '33', '3', '2020-05-18 19:55:49', NULL, 0,'0000');
+INSERT INTO `dict` VALUES (1, 'user_status', '用户状态', '2019-10-27 20:31:36', NULL, 0);
+INSERT INTO `dict` VALUES (4, 'dept_status', '部门状态', '2019-10-27 20:31:36', NULL, 0);
+INSERT INTO `dict` VALUES (5, 'job_status', '岗位状态', '2019-10-27 20:31:36', NULL, 0);
+INSERT INTO `dict` VALUES (6, '33', '3', '2020-05-18 19:55:49', NULL, 0);
 COMMIT;
 
 -- ----------------------------
@@ -475,7 +474,6 @@ CREATE TABLE `dict_detail` (
   `create_time` datetime DEFAULT NULL COMMENT '创建日期',
   `update_time` datetime DEFAULT NULL,
   `is_del` tinyint(1) DEFAULT '0',
-  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
   PRIMARY KEY (`id`) USING BTREE,
   KEY `FK5tpkputc6d9nboxojdbgnpmyb` (`dict_id`) USING BTREE,
   CONSTRAINT `FK5tpkputc6d9nboxojdbgnpmyb` FOREIGN KEY (`dict_id`) REFERENCES `dict` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
@@ -485,17 +483,17 @@ CREATE TABLE `dict_detail` (
 -- Records of dict_detail
 -- ----------------------------
 BEGIN;
-INSERT INTO `dict_detail` VALUES (1, '激活', 'true', '1', 1, '2019-10-27 20:31:36', NULL, 0,'0000');
-INSERT INTO `dict_detail` VALUES (2, '禁用', 'false', '2', 1, NULL, NULL, 0,'0000');
-INSERT INTO `dict_detail` VALUES (3, '启用', 'true', '1', 4, NULL, NULL, 0,'0000');
-INSERT INTO `dict_detail` VALUES (4, '停用', 'false', '2', 4, '2019-10-27 20:31:36', NULL, 0,'0000');
-INSERT INTO `dict_detail` VALUES (5, '启用2', 'true', '1', 5, NULL, NULL, 0,'0000');
-INSERT INTO `dict_detail` VALUES (6, '停用', 'false', '2', 5, '2019-10-27 20:31:36', NULL, 0,'0000');
-INSERT INTO `dict_detail` VALUES (7, '8', '8', '999', NULL, '2020-05-18 19:44:05', NULL, 0,'0000');
-INSERT INTO `dict_detail` VALUES (8, '99', '999', '999', NULL, '2020-05-18 19:44:31', NULL, 0,'0000');
-INSERT INTO `dict_detail` VALUES (9, '1', '1', '999', 6, '2021-04-05 23:46:40', NULL, 0,'0000');
-INSERT INTO `dict_detail` VALUES (10, '2', '2', '999', 6, '2021-04-05 23:46:44', NULL, 0,'0000');
-INSERT INTO `dict_detail` VALUES (11, '3', '3', '999', 6, '2021-04-05 23:46:48', NULL, 0,'0000');
+INSERT INTO `dict_detail` VALUES (1, '激活', 'true', '1', 1, '2019-10-27 20:31:36', NULL, 0);
+INSERT INTO `dict_detail` VALUES (2, '禁用', 'false', '2', 1, NULL, NULL, 0);
+INSERT INTO `dict_detail` VALUES (3, '启用', 'true', '1', 4, NULL, NULL, 0);
+INSERT INTO `dict_detail` VALUES (4, '停用', 'false', '2', 4, '2019-10-27 20:31:36', NULL, 0);
+INSERT INTO `dict_detail` VALUES (5, '启用2', 'true', '1', 5, NULL, NULL, 0);
+INSERT INTO `dict_detail` VALUES (6, '停用', 'false', '2', 5, '2019-10-27 20:31:36', NULL, 0);
+INSERT INTO `dict_detail` VALUES (7, '8', '8', '999', NULL, '2020-05-18 19:44:05', NULL, 0);
+INSERT INTO `dict_detail` VALUES (8, '99', '999', '999', NULL, '2020-05-18 19:44:31', NULL, 0);
+INSERT INTO `dict_detail` VALUES (9, '1', '1', '999', 6, '2021-04-05 23:46:40', NULL, 0);
+INSERT INTO `dict_detail` VALUES (10, '2', '2', '999', 6, '2021-04-05 23:46:44', NULL, 0);
+INSERT INTO `dict_detail` VALUES (11, '3', '3', '999', 6, '2021-04-05 23:46:48', NULL, 0);
 COMMIT;
 
 -- ----------------------------
