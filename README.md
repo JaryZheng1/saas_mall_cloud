@@ -1,7 +1,7 @@
 ## 微服务版本
 ## 系统说明
 
-- 基于 Spring Cloud Alibaba 、Spring Boot 2.4.6、xxl-job、Spring-cloud-stream、SpringSecurity OAuth2 的 RBAC **商城系统**
+- 基于 Spring Cloud Alibaba 、Spring Boot 2.4.6、xxl-job、Spring-cloud-stream、SpringSecurity OAuth2 SaaS多租户 的 RBAC **商城系统**
 - 基于数据驱动视图的理念封装 element-ui，即使没有 vue 的使用经验也能快速上手
 - 提供 lambda 、stream api 、webflux 的生产实践
 
@@ -9,12 +9,13 @@
 
 | 依赖                   | 版本          |
 | ---------------------- | ----------- |
-| Spring Boot            | 2.4.6       |
-| Spring Cloud           | 2020.0.2    |
+| Spring Boot            | 2.4.8       |
+| Spring Cloud           | 2020.0.3    |
 | Spring Cloud Alibaba   | 2021.1      |
-| Spring Security OAuth2 | 2.4.6       |
+| Spring Security OAuth2 | 2.4.8       |
 | Spring-cloud sentinel  | 2021.1      |
 | xxl-job                | 2.3.0       |
+| nacos                  | 2.0.3       |
 | Spring-cloud-stream    | 3.1.2       |
 | Mybatis Plus           | 3.4.2       |
 | Vue                    | 全家桶       |
@@ -42,6 +43,7 @@ yshop
      ├── yshop-common-redis -- redis 扩展封装
      ├── yshop-common-security -- 安全工具类
      ├── yshop-common-swagger -- 接口文档
+     ├── yshop-common-tenant -- SaaS多租户模块封装
      ├── yshop-common-xxljob -- 分布式任务封装
 ├── yshop-gateway -- Spring Cloud Gateway网关[8081]
 ├── yshop-gengerator -- 代码生成器[8010]
@@ -139,6 +141,10 @@ yshop
         npm run dev
         访问 http://localhost:8013
     ``` 
+6. SaaS(多租户开启)
+   如图:
+   ![sentinel](doc/SaaS.png "SaaS.png")
+
 
 ### 本地开发 运行
 
