@@ -249,7 +249,7 @@ public class AuthService {
      * 注册
      * @param param RegDTO
      */
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void register(RegParam param){
 
         String account = param.getAccount();
@@ -265,13 +265,13 @@ public class AuthService {
                 .userType(AppFromEnum.H5.getValue())
                 .build();
 
-        userService.save(user);
+        this.userService.save(user);
 
         //设置推广关系
         if (StrUtil.isNotBlank(param.getInviteCode())) {
             YxSystemAttachment systemAttachment = systemAttachmentService.getByCode(param.getInviteCode());
             if(systemAttachment != null){
-                userService.setSpread(String.valueOf(systemAttachment.getUid()),
+                this.userService.setSpread(String.valueOf(systemAttachment.getUid()),
                         user.getUid());
             }
         }
