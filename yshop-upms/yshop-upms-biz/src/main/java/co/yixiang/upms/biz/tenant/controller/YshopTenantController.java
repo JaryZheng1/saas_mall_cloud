@@ -80,6 +80,7 @@ public class YshopTenantController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
+    @ForbidSubmit
     @Log("删除租户管理")
     @ApiOperation("删除租户管理")
     @PreAuthorize("hasAnyAuthority('admin','yshopTenant:del')")
