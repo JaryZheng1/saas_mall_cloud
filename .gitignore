@@ -30,7 +30,6 @@ server/nacos-server/data/*
 nbproject/private/
 build/*
 nbbuild/
-dist/
 nbdist/
 .nb-gradle/
 
