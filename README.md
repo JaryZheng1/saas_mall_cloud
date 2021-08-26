@@ -1,7 +1,7 @@
 ## 微服务版本
 ## 系统说明
 
-- 基于 Spring Cloud Alibaba 、Spring Boot 2.4.6、xxl-job、Spring-cloud-stream、SpringSecurity OAuth2 SaaS多租户 的 RBAC **商城系统**
+- 基于 Spring Cloud Alibaba 、Spring Boot 2.4.8、xxl-job、Spring-cloud-stream、SpringSecurity OAuth2 SaaS多租户 的 RBAC **商城系统**
 - 基于数据驱动视图的理念封装 element-ui，即使没有 vue 的使用经验也能快速上手
 - 提供 lambda 、stream api 、webflux 的生产实践
 
@@ -72,7 +72,7 @@ yshop
 
 1. 准备环境
     + Java1.8  (v1.8.0_131+)
-    + Nacos服务注册和配置中心(v2.0.0) <a href="https://nacos.io/zh-cn/">阿里巴巴nacos.io</a>
+    + Nacos服务注册和配置中心(v2.0.3) <a href="https://nacos.io/zh-cn/">阿里巴巴nacos.io</a>
     + Redis (v3.2.0+)
     + sentinel-dashboard
     + seata（v1.4.1）
@@ -81,14 +81,14 @@ yshop
     + Maven (v3+)
     + Nodejs (v10+)
    
-2. 执行创建数据库并执行sql脚本
-    + sql/1yshop_schema.sql
+2. 根据版本执行创建数据库并执行sql脚本,顺序如下(sql文件里面的命名代表版本对应的sql文件)
+    + sql/1yshop_cloud_schema.sql
     + sql/yshop_cloud_mall.sql
     + sql/yshop_cloud_upms.sql
     + sql/yshop_cloud_weixin.sql
     + sql/yshop_cloud_nacos.sql
     + sql/yshop_cloud_xxljob.sql
-    + sql/yshop_seata.sql
+    + sql/yshop_cloud_seata.sql
       ...
     
 3.  启动nacos服务发现&配置中心
