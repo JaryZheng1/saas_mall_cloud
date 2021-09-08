@@ -21,10 +21,10 @@ import org.springframework.stereotype.Component;
 @Order(1)
 public class TenantRunner implements ApplicationRunner {
 
-    private final InitTenantMapper testMapper;
+    private final InitTenantMapper initTenantMapper;
     private final TenantConfig tenantConfig;
-    public TenantRunner(InitTenantMapper testMapper,TenantConfig tenantConfig) {
-        this.testMapper = testMapper;
+    public TenantRunner(InitTenantMapper initTenantMapper, TenantConfig tenantConfig) {
+        this.initTenantMapper = initTenantMapper;
         this.tenantConfig=tenantConfig;
     }
 
@@ -35,7 +35,7 @@ public class TenantRunner implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments applicationArguments){
         System.out.println("--------------------注入多租户表---------------------");
-        YshopTenantHandler.TENANT_TABLES.addAll(testMapper.getTenantTable(tenantConfig.getTenantIdColumn()));
+        YshopTenantHandler.TENANT_TABLES.addAll(initTenantMapper.getTenantTable(tenantConfig.getTenantIdColumn()));
         System.out.println("--------------------多租户表注入完成---------------------");
     }
 }

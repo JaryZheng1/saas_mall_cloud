@@ -139,7 +139,7 @@ public class AppAuthController {
         OAuth2AccessToken auth2AccessToken = this.getOauth2AccessToken(yxUserApiResult.getData().getUsername(), password);
         Map<String, Object> map = new LinkedHashMap<>(2);
         //保存在线用户信息
-        remoteMemberUserService.saveLoginOnUser(yxUserApiResult.getData(), auth2AccessToken.getValue());
+        //remoteMemberUserService.saveLoginOnUser(yxUserApiResult.getData(), auth2AccessToken.getValue());
         map.put("token", auth2AccessToken.getValue());
         map.put("expires_time", DateUtil.formatDateTime(auth2AccessToken.getExpiration()));
         return ApiResult.ok(map).setMsg("登陆成功");

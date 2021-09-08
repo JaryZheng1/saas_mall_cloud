@@ -1,6 +1,5 @@
 package co.yixiang.common.tenant.interceptor;
 
-import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.tenant.context.TenantContextHandler;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
@@ -27,6 +26,7 @@ public class TenantContextHandlerInterceptor implements HandlerInterceptor {
     //获取用户信息
     private final static String USER_INFO_URL = "/user/info";
     private final static String DOC_URL = "/v2/api-docs";
+    private final static String FILE_URL = "/file/";
     private final static List<String> WHITELIST_URL= Arrays.asList("/logs/save");
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
@@ -35,7 +35,8 @@ public class TenantContextHandlerInterceptor implements HandlerInterceptor {
         // 获取用户信息请求，不处理
         if (requestUrl.contains(USER_INFO_URL)||
                 WHITELIST_URL.contains(requestUrl)||
-                DOC_URL.contains(requestUrl))
+                DOC_URL.contains(requestUrl)||
+                FILE_URL.contains(requestUrl))
         {
             return true;
         }

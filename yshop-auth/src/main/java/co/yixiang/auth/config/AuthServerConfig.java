@@ -2,6 +2,7 @@ package co.yixiang.auth.config;
 
 import co.yixiang.auth.exception.CustomWebResponseExceptionTranslator;
 import co.yixiang.common.core.constant.CacheConstants;
+import co.yixiang.common.security.config.CustomRedisTokenStore;
 import co.yixiang.common.security.config.CustomTokenEnhancer;
 import co.yixiang.common.security.service.RedisClientDetailsService;
 import co.yixiang.common.security.service.UsernameUserDetailService;
@@ -98,7 +99,7 @@ public class AuthServerConfig extends AuthorizationServerConfigurerAdapter
     @Bean
     public TokenStore tokenStore()
     {
-        RedisTokenStore tokenStore = new RedisTokenStore(redisConnectionFactory);
+        CustomRedisTokenStore tokenStore = new CustomRedisTokenStore(redisConnectionFactory,redisClientDetailsService);
         tokenStore.setPrefix(CacheConstants.OAUTH_ACCESS);
         // 解决每次生成的 token都一样的问题
         tokenStore.setAuthenticationKeyGenerator(oAuth2Authentication -> UUID.randomUUID().toString());

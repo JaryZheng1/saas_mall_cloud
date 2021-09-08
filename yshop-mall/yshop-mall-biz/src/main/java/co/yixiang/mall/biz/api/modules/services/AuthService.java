@@ -45,6 +45,8 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
+import static co.yixiang.common.core.constant.ShopConstants.YSHOP_ONE_NUM;
+
 /**
  * @ClassName 登陆认证服务类
  * @Author hupeng <610796224@qq.com>
@@ -121,7 +123,7 @@ public class AuthService {
                         .nickname(wxMpUser.getNickName())
                         .routineOpenid(wxMpUser.getOpenId())
                         .unionId(wxMpUser.getUnionId())
-                        .sex(Integer.valueOf(wxMpUser.getGender()))
+                        .sex(wxMpUser.getGender() != null ? Integer.valueOf(wxMpUser.getGender()) : YSHOP_ONE_NUM)
                         .language(wxMpUser.getLanguage())
                         .city(wxMpUser.getCity())
                         .province(wxMpUser.getProvince())
