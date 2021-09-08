@@ -80,7 +80,7 @@ public class SystemConfigController {
                     if(SystemConfigConstants.EXP_APPID.equals(key)){
                         redisUtils.del(ShopConstants.YSHOP_EXPRESS_SERVICE);
                     }
-                    redisUtils.set(key,value.toString(),0);
+                    redisUtils.set(yxSystemConfig.getTenantId() + ":" + yxSystemConfig.getMenuName(),value.toString(),0);
                     if(ObjectUtil.isNull(yxSystemConfig)){
                         yxSystemConfigService.save(yxSystemConfigModel);
                     }else{

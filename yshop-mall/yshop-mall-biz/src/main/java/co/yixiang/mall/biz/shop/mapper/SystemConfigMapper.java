@@ -10,7 +10,11 @@ package co.yixiang.mall.biz.shop.mapper;
 
 import co.yixiang.common.mproot.common.mapper.CoreMapper;
 import co.yixiang.mall.common.shop.domain.YxSystemConfig;
+import com.baomidou.mybatisplus.annotation.SqlParser;
+import org.apache.ibatis.annotations.Select;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 /**
 * @author hupeng
@@ -18,5 +22,15 @@ import org.springframework.stereotype.Repository;
 */
 @Repository
 public interface SystemConfigMapper extends CoreMapper<YxSystemConfig> {
+
+
+    /**
+     * 获取所有的配置信息
+     *
+     * @return {@link List}<{@link YxSystemConfig}>
+     */
+    @SqlParser(filter = true)
+    @Select("SELECT id, menu_name, value, sort, status, tenant_id FROM yx_system_config")
+    List<YxSystemConfig> selectSystemConfigList();
 
 }
