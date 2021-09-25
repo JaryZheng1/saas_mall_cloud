@@ -128,11 +128,12 @@ public class WechatController {
      * 微信支付/充值回调
      */
     @AnonymousAccess
-    @PostMapping("/wechat/notify")
+    @PostMapping("/wechat/notify/{tenantId}")
     @ApiOperation(value = "微信支付充值回调",notes = "微信支付充值回调")
 //    @LcnTransaction
     @GlobalTransactional
-    public String renotify(@RequestBody String xmlData) {
+    public String renotify(@RequestBody String xmlData,@PathVariable String tenantId) {
+        TenantContextHandler.setTenant(tenantId);
         try {
             WxPayService wxPayService = WxPayConfiguration.getPayService(PayMethodEnum.WECHAT);
             if(wxPayService == null) {

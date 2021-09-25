@@ -125,7 +125,7 @@ public class WeixinPayService {
         orderRequest.setOutTradeNo(orderId);
         orderRequest.setTotalFee(payPrice);
         orderRequest.setSpbillCreateIp(IpUtil.getLocalIP());
-        orderRequest.setNotifyUrl(this.getApiUrl() + "/weixin/wechat/notify?tenantId="+ TenantContextHandler.getTenantId());
+        orderRequest.setNotifyUrl(this.getApiUrl() + "/weixin/wechat/notify/"+ TenantContextHandler.getTenantId());
         orderRequest.setBody(body);
         orderRequest.setAttach(attach);
 
