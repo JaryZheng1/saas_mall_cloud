@@ -874,7 +874,7 @@ INSERT INTO `menu` VALUES (256, b'0', '商品收藏', 'shop/collect/index', 40, 
 INSERT INTO `menu` VALUES (257, b'0', '用户足迹', 'shop/foot/index', 40, 17, 'list', 'footRelation', b'0', b'0', 'FootRelation', '2020-09-03 16:20:21', 'yxStoreProductRelation:list', 1, '2020-09-03 16:21:16', 0, '0000');
 INSERT INTO `menu` VALUES (258, b'0', '订单详情', 'shop/order/detail', 53, 999, 'sqlMonitor', 'detail/:id', b'0', b'1', 'Detail', '2020-09-10 07:29:34', NULL, 1, '2021-04-10 10:54:04', 0, '0000');
 INSERT INTO `menu` VALUES (264, b'0', '终端装修', NULL, 0, 0, 'theme', 'theme', b'0', b'0', '--', '2021-02-25 19:33:17', '', 1, '2021-02-25 19:33:32', 0, '0000');
-INSERT INTO `menu` VALUES (265, b'1', '商城装修', NULL, 264, 999, 'theme', 'https://cloud.yixiang.co/container', b'0', b'0', '-', '2021-02-25 19:35:13', NULL, 1, NULL, 0, '0000');
+INSERT INTO `menu` VALUES (265, b'1', '商城装修', NULL, 264, 999, 'theme', 'theme/container/index', b'0', b'0', '-', '2021-02-25 19:35:13', NULL, 1, NULL, 0, '0000');
 INSERT INTO `menu` VALUES (266, b'0', '线上预订', NULL, 0, 999, 'goods', 'reservation', b'0', b'0', '-', '2021-03-30 15:06:29', NULL, 1, NULL, 1, '0000');
 INSERT INTO `menu` VALUES (267, b'0', '房务', 'reservation/hotel/index', 266, 999, 'goods', 'hotel', b'0', b'0', 'Hotel', '2021-03-30 15:12:19', NULL, 1, '2021-03-30 15:24:46', 1, '0000');
 INSERT INTO `menu` VALUES (268, b'0', '报表查询', NULL, 53, 999, 'chart', 'report', b'0', b'0', '-', '2021-04-10 10:49:07', NULL, 0, '2021-04-10 10:54:29', 0, '0000');
