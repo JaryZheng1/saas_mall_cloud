@@ -79,6 +79,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -1120,9 +1121,10 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 break;
         }
 
-        Page<YxStoreOrder> pageModel = new Page<>(page, limit);
-        IPage<YxStoreOrder> pageList = yxStoreOrderMapper.selectPage(pageModel,wrapper);
-        List<YxStoreOrderQueryVo> list = generator.convert(pageList.getRecords(),YxStoreOrderQueryVo.class);
+        PageHelper.startPage(page, limit);
+        //Page<YxStoreOrder> pageModel = new Page<>(page, limit);
+        List<YxStoreOrder> pageList = yxStoreOrderMapper.selectList(wrapper);
+        List<YxStoreOrderQueryVo> list = generator.convert(pageList,YxStoreOrderQueryVo.class);
 
         return list.stream()
                 .map(this::handleOrder)
