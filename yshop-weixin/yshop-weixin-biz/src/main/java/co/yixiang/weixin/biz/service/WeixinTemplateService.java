@@ -14,6 +14,7 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.dto.WechatUserDto;
 import co.yixiang.mall.common.feign.RemoteMemberUserService;
@@ -71,7 +72,7 @@ public class WeixinTemplateService {
         map.put("remark", ShopConstants.YSHOP_WECHAT_PUSH_REMARK);
         String tempId = this.getTempId(WechatTempateEnum.RECHARGE_SUCCESS.getValue());
         if(StrUtil.isNotBlank(tempId)) {
-            this.sendWxMpTemplateMessage( openid, tempId, this.getSiteUrl()+"/user/account",map);
+            this.sendWxMpTemplateMessage( openid, tempId, this.getSiteUrl(TenantContextHandler.getTenantId())+"/user/account",map);
         }
     }
 
@@ -98,7 +99,7 @@ public class WeixinTemplateService {
         map.put("remark",ShopConstants.YSHOP_WECHAT_PUSH_REMARK);
         String tempId = this.getTempId(WechatTempateEnum.PAY_SUCCESS.getValue());
         if(StrUtil.isNotBlank(tempId)) {
-            this.sendWxMpTemplateMessage( openid,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
+            this.sendWxMpTemplateMessage( openid,tempId, this.getSiteUrl(TenantContextHandler.getTenantId())+"/order/detail/"+orderId,map);
         }
     }
 
@@ -126,7 +127,7 @@ public class WeixinTemplateService {
         map.put("remark",ShopConstants.YSHOP_WECHAT_PUSH_REMARK);
         String tempId = this.getTempId(WechatTempateEnum.REFUND_SUCCESS.getValue());
         if(StrUtil.isNotBlank(tempId)) {
-            this.sendWxMpTemplateMessage( openid,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
+            this.sendWxMpTemplateMessage( openid,tempId, this.getSiteUrl(TenantContextHandler.getTenantId())+"/order/detail/"+orderId,map);
         }
     }
 
@@ -150,7 +151,7 @@ public class WeixinTemplateService {
         String appId=redisUtils.getY(ShopKeyUtils.getWxAppAppId(tenantId));
         if(StrUtil.isNotBlank(tempId)) {
             if(StrUtil.isBlank(appId)){
-                this.sendWxMpTemplateMessage( openId,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
+                this.sendWxMpTemplateMessage( openId,tempId, this.getSiteUrl(TenantContextHandler.getTenantId())+"/order/detail/"+orderId,map);
             }else{
                 WxMpTemplateMessage.MiniProgram miniProgram = new WxMpTemplateMessage.MiniProgram();
                 miniProgram.setAppid(redisUtils.getY(ShopKeyUtils.getWxAppAppId(tenantId)));
@@ -184,7 +185,7 @@ public class WeixinTemplateService {
         map.put("remark",ShopConstants.YSHOP_WECHAT_PUSH_REMARK);
         String tempId = this.getTempId(WechatTempateEnum.DELIVERY_SUCCESS.getValue());
         if(StrUtil.isNotBlank(tempId)) {
-            this.sendWxMpTemplateMessage( openid,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
+            this.sendWxMpTemplateMessage( openid,tempId, this.getSiteUrl(TenantContextHandler.getTenantId())+"/order/detail/"+orderId,map);
         }
     }
 
@@ -205,7 +206,7 @@ public class WeixinTemplateService {
         String appId=redisUtils.getY(ShopKeyUtils.getWxAppAppId(tenantId));
         if(StrUtil.isNotBlank(tempId)) {
             if(StrUtil.isBlank(appId)){
-                this.sendWxMpTemplateMessage( openId,tempId, this.getSiteUrl()+"/order/detail/"+orderId,map);
+                this.sendWxMpTemplateMessage( openId,tempId, this.getSiteUrl(TenantContextHandler.getTenantId())+"/order/detail/"+orderId,map);
             }else{
                 WxMpTemplateMessage.MiniProgram miniProgram = new WxMpTemplateMessage.MiniProgram();
                 miniProgram.setAppid(redisUtils.getY(ShopKeyUtils.getWxAppAppId(tenantId)));
@@ -288,8 +289,8 @@ public class WeixinTemplateService {
      * 返回H5 url
      * @return url
      */
-    private String getSiteUrl(){
-        String apiUrl = redisUtils.getY(ShopKeyUtils.getSiteUrl());
+    private String getSiteUrl(String tenantId){
+        String apiUrl = redisUtils.getY(ShopKeyUtils.getSiteUrl(tenantId));
         if(StrUtil.isBlank(apiUrl)){
             return "";
         }

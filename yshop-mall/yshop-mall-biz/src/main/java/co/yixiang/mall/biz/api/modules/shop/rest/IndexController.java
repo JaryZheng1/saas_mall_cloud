@@ -18,6 +18,7 @@ import co.yixiang.common.core.enums.ProductEnum;
 import co.yixiang.common.core.utils.FileUtil;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.biz.activity.service.YxStoreCombinationService;
 import co.yixiang.mall.biz.activity.service.YxStoreSeckillService;
 import co.yixiang.mall.biz.api.modules.shop.param.YxSystemStoreQueryParam;
@@ -92,7 +93,7 @@ public class IndexController {
                 .combinationList(storeCombinationService.getList(1,8).getStoreCombinationQueryVos())
                 .firstList(storeProductService.getList(1,6,ProductEnum.TYPE_3.getValue()))
                 .likeInfo(storeProductService.getList(1,8,ProductEnum.TYPE_2.getValue()))
-                .mapKey(redisUtils.getY(ShopKeyUtils.getTengXunMapKey()))
+                .mapKey(redisUtils.getY(ShopKeyUtils.getTengXunMapKey(TenantContextHandler.getTenantId())))
                 .menus(systemGroupDataService.getDatas(ShopConstants.YSHOP_HOME_MENUS))
                 .roll(systemGroupDataService.getDatas(ShopConstants.YSHOP_HOME_ROLL_NEWS))
                 .seckillList(storeSeckillService.getList(1, 4))

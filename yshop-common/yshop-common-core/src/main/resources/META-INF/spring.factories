@@ -1,6 +1,7 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
   co.yixiang.common.core.utils.SpringUtils,\
   co.yixiang.common.core.component.RestTemplateAutoConfiguration,\
-  co.yixiang.common.core.aspect.ForbidSubmitAspect
+  co.yixiang.common.core.aspect.ForbidSubmitAspect,\
+  co.yixiang.common.core.utils.SpringContextHolder
 
 

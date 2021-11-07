@@ -22,25 +22,25 @@ public class ShopKeyUtils {
     /**
      * api_url
      */
-    public static String getApiUrl() {
+    public static String getApiUrl(String tenantId) {
         String apiUrl = SystemConfigConstants.API_URL;
-        return apiUrl;
+        return tenantId + ":" + apiUrl + getExtendValue();
     }
 
     /**
      * site_url
      */
-    public static String getSiteUrl() {
+    public static String getSiteUrl(String tenantId) {
         String siteUrl = SystemConfigConstants.SITE_URL;
-        return siteUrl;
+        return tenantId + ":" + siteUrl + getExtendValue();
     }
 
     /**
      * 腾讯mapkey tengxun_map_key
      */
-    public static String getTengXunMapKey() {
+    public static String getTengXunMapKey(String tenantId) {
         String tengxunMapKey = SystemConfigConstants.TENGXUN_MAP_KEY;
-        return tengxunMapKey;
+        return tenantId + ":" + tengxunMapKey + getExtendValue();
     }
 
     //*********************************begin yx_system_config 业务字段 *****************************************************

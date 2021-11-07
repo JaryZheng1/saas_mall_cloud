@@ -125,7 +125,7 @@ public class WeixinPayService {
         orderRequest.setOutTradeNo(orderId);
         orderRequest.setTotalFee(payPrice);
         orderRequest.setSpbillCreateIp(IpUtil.getLocalIP());
-        orderRequest.setNotifyUrl(this.getApiUrl() + "/weixin/wechat/notify/"+ TenantContextHandler.getTenantId());
+        orderRequest.setNotifyUrl(this.getApiUrl(TenantContextHandler.getTenantId()) + "/weixin/wechat/notify/"+ TenantContextHandler.getTenantId());
         orderRequest.setBody(body);
         orderRequest.setAttach(attach);
 
@@ -181,7 +181,7 @@ public class WeixinPayService {
         wxPayRefundRequest.setOutRefundNo(orderSn);
         //退款金额
         wxPayRefundRequest.setRefundFee(refundFee);
-        wxPayRefundRequest.setNotifyUrl(this.getApiUrl() + "/weixin/notify/refund?tenantId="+TenantContextHandler.getTenantId());
+        wxPayRefundRequest.setNotifyUrl(this.getApiUrl(TenantContextHandler.getTenantId()) + "/weixin/notify/refund?tenantId="+TenantContextHandler.getTenantId());
 
         try {
             wxPayService.refundV2(wxPayRefundRequest);
@@ -297,8 +297,8 @@ public class WeixinPayService {
      * 返回H5 url
      * @return url
      */
-    private String getApiUrl(){
-        String apiUrl = redisUtils.getY(ShopKeyUtils.getApiUrl());
+    private String getApiUrl(String tenantId){
+        String apiUrl = redisUtils.getY(ShopKeyUtils.getApiUrl(tenantId));
         if(StrUtil.isBlank(apiUrl)){
             throw new YshopException("请配置移动端api地址");
         }

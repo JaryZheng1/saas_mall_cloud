@@ -11,6 +11,7 @@ import co.yixiang.common.core.utils.location.GetTencentLocationVO;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreService;
 import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxSystemStore;
@@ -82,7 +83,7 @@ public class SystemStoreController {
     public ResponseEntity<GetTencentLocationVO> create(@Validated @RequestBody String jsonStr) {
         JSONObject jsonObject = JSON.parseObject(jsonStr);
         String addr = jsonObject.getString("addr");
-        String key = redisUtils.getY(ShopKeyUtils.getTengXunMapKey());
+        String key = redisUtils.getY(ShopKeyUtils.getTengXunMapKey(TenantContextHandler.getTenantId()));
         GetTencentLocationVO locationVO = LocationUtils.getLocation(addr,key);
         if(locationVO.getStatus()!=0){
             throw new BadRequestException(locationVO.getMessage());

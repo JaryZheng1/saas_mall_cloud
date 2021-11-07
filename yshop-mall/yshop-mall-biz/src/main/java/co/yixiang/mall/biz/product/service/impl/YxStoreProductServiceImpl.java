@@ -16,6 +16,7 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
+import co.yixiang.common.core.constant.SystemConfigConstants;
 import co.yixiang.common.core.enums.*;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.exception.ErrorRequestException;
@@ -26,6 +27,7 @@ import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.biz.category.service.YxStoreCategoryService;
 import co.yixiang.mall.biz.product.mapper.StoreProductMapper;
 import co.yixiang.mall.biz.product.service.*;
@@ -327,7 +329,8 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
         productVo.setReplyChance(replyPer);
 
         //获取运费模板名称
-        String storeFreePostage = redisUtils.getY("store_free_postage");
+        String tenantId= TenantContextHandler.getTenantId();
+        String storeFreePostage = redisUtils.getY(tenantId + ":" + SystemConfigConstants.STORE_FREE_POSTAGE);
         String tempName = "";
         if (StrUtil.isBlank(storeFreePostage)
                 || !NumberUtil.isNumber(storeFreePostage)
@@ -352,7 +355,7 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
 
         //门店
         productVo.setSystemStore(systemStoreService.getStoreInfo(latitude, longitude));
-        productVo.setMapKey(redisUtils.getY(ShopKeyUtils.getTengXunMapKey()));
+        productVo.setMapKey(redisUtils.getY(ShopKeyUtils.getTengXunMapKey(TenantContextHandler.getTenantId())));
         //添加足迹
         YxStoreProductRelation foot = relationService.getOne(new LambdaQueryWrapper<YxStoreProductRelation>()
                 .eq(YxStoreProductRelation::getUid, uid)

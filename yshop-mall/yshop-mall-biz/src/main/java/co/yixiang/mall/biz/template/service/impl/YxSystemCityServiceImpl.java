@@ -43,6 +43,7 @@ import java.util.Map;
 public class YxSystemCityServiceImpl extends BaseServiceImpl<YxSystemCityMapper, YxSystemCity> implements YxSystemCityService {
 
     private final IGenerator generator;
+    private final YxSystemCityMapper systemCityMapper;
 
     @Override
     //@Cacheable
@@ -80,5 +81,10 @@ public class YxSystemCityServiceImpl extends BaseServiceImpl<YxSystemCityMapper,
             list.add(map);
         }
         FileUtil.downloadExcel(list, response);
+    }
+
+    @Override
+    public List<YxSystemCity> selectSystemCityList() {
+        return null;
     }
 }
