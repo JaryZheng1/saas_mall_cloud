@@ -6260,6 +6260,26 @@ CREATE TABLE `yx_user_sign`  (
 -- ----------------------------
 
 -- ----------------------------
+-- Table structure for yx_app_version
+-- ----------------------------
+DROP TABLE IF EXISTS `yx_app_version`;
+CREATE TABLE `yx_app_version`  (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `version_code` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '版本code',
+  `version_name` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '版本名称',
+  `version_info` varchar(600) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '版本描述',
+  `ios_url` varchar(10000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT 'ios store应用商店链接',
+  `android_url` varchar(10000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '安卓下载链接',
+  `force_update` tinyint(4) NULL DEFAULT NULL COMMENT '是否强制升级',
+  `create_time` datetime(0) NULL DEFAULT NULL,
+  `update_time` datetime(0) NULL DEFAULT NULL,
+  `is_del` tinyint(1) NULL DEFAULT 0,
+  `tenant_id` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL COMMENT '租户ID',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci COMMENT = 'app版本' ROW_FORMAT = DYNAMIC;
+
+
+-- ----------------------------
 -- Table structure for yx_user_task_finish
 -- ----------------------------
 DROP TABLE IF EXISTS `yx_user_task_finish`;

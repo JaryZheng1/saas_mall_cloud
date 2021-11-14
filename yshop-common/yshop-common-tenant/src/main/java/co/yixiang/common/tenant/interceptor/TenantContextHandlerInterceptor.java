@@ -28,6 +28,7 @@ public class TenantContextHandlerInterceptor implements HandlerInterceptor {
     private final static String DOC_URL = "/v2/api-docs";
     private final static String PAY_NOTIFY_URL = "/wechat/notify";
     private final static String FILE_URL = "/file/";
+    private final static String WXMP_URL = "/wxmp/";
     private final static List<String> WHITELIST_URL= Arrays.asList("/logs/save");
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
@@ -38,6 +39,7 @@ public class TenantContextHandlerInterceptor implements HandlerInterceptor {
                 requestUrl.contains(PAY_NOTIFY_URL) ||
                 WHITELIST_URL.contains(requestUrl)||
                 DOC_URL.contains(requestUrl)||
+                WXMP_URL.contains(requestUrl)||
                 FILE_URL.contains(requestUrl))
         {
             return true;

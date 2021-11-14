@@ -42,7 +42,7 @@ import java.util.List;
 @AllArgsConstructor
 @Api(tags = "customer管理")
 @RestController
-@RequestMapping("/api/yxStoreCustomer")
+@RequestMapping("/yxStoreCustomer")
 public class YxStoreCustomerController {
 
     private final YxStoreCustomerService yxStoreCustomerService;

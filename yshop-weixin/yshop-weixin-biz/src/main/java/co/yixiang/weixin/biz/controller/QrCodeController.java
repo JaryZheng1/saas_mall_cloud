@@ -6,6 +6,7 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.utils.RecodeUtil;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.weixin.biz.config.WxMpConfiguration;
 import com.alibaba.fastjson.JSONObject;
 import io.swagger.annotations.Api;
@@ -36,7 +37,7 @@ import java.net.URLEncoder;
 @Slf4j
 @Api(tags = "微信")
 @Controller
-@RequestMapping("/api/wxmp")
+@RequestMapping("/wxmp")
 @AllArgsConstructor
 public class QrCodeController {
 
@@ -51,7 +52,8 @@ public class QrCodeController {
     @AnonymousAccess
     @GetMapping("/qrcode")
     public void qrcode(HttpServletRequest request, HttpServletResponse response, @RequestParam("key") String key) {
-        String adminApiUrl = redisUtils.getY(ShopConstants.ADMIN_API_URL);
+        String tenantId= TenantContextHandler.getTenantId();
+        String adminApiUrl = redisUtils.getY(tenantId + ":" +ShopConstants.ADMIN_API_URL);
         if(StrUtil.isBlank(adminApiUrl)){
            throw new BadRequestException("请配置后台-->商城配置-->商城系统配置-->后台Api地址");
         }
@@ -60,7 +62,7 @@ public class QrCodeController {
             throw new IllegalArgumentException("未找到对应配置的服务，请核实！");
         }
         String state = key;
-        String url = adminApiUrl + "/api/wxmp/userInfo";
+        String url = adminApiUrl + "/mall/wxmp/userInfo";
         String redirectURL = wxService.getOAuth2Service().buildAuthorizationUrl(url, WxConsts.OAuth2Scope.SNSAPI_USERINFO, URLEncoder.encode(state));
         log.info("【微信网页授权】获取code,redirectURL={}", redirectURL);
         //调用工具类，生成二维码
@@ -71,7 +73,8 @@ public class QrCodeController {
     @AnonymousAccess
     @GetMapping("/wechatCode")
     public ResponseEntity wechatCode() {
-        String wechatFollowImg = redisUtils.getY(ShopConstants.WECHAT_FOLLOW_IMG);
+        String tenantId= TenantContextHandler.getTenantId();
+        String wechatFollowImg = redisUtils.getY(tenantId + ":" +ShopConstants.WECHAT_FOLLOW_IMG);
         if(StrUtil.isBlank(wechatFollowImg)){
             throw new BadRequestException("请配置后台-->微信管理-->公众号配置->关注二维码");
         }
@@ -103,8 +106,9 @@ public class QrCodeController {
     @ResponseBody
     @GetMapping("/getOpenId")
     public ResponseEntity userInfo(HttpServletRequest request, @RequestParam("key") String key) {
-        String openId = redisUtils.getY("qrCode:" + key);
-        if (openId != null) {
+        String tenantId= TenantContextHandler.getTenantId();
+        String openId = redisUtils.getY(tenantId + ":" + "qrCode:" + key);
+        if (StrUtil.isNotBlank(openId)) {
             String[] str = openId.split(":");
             JSONObject json = new JSONObject();
             json.put("openId", str[0]);

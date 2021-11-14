@@ -458,7 +458,8 @@ BEGIN;
 INSERT INTO `dict` VALUES (1, 'user_status', '用户状态', '2019-10-27 20:31:36', NULL, 0);
 INSERT INTO `dict` VALUES (4, 'dept_status', '部门状态', '2019-10-27 20:31:36', NULL, 0);
 INSERT INTO `dict` VALUES (5, 'job_status', '岗位状态', '2019-10-27 20:31:36', NULL, 0);
-INSERT INTO `dict` VALUES (6, '33', '3', '2020-05-18 19:55:49', NULL, 0);
+INSERT INTO `dict` VALUES (7, 'force_update', 'app是否强制升级', '2021-11-13 21:45:23', NULL, 0);
+
 COMMIT;
 
 -- ----------------------------
@@ -494,6 +495,8 @@ INSERT INTO `dict_detail` VALUES (8, '99', '999', '999', NULL, '2020-05-18 19:44
 INSERT INTO `dict_detail` VALUES (9, '1', '1', '999', 6, '2021-04-05 23:46:40', NULL, 0);
 INSERT INTO `dict_detail` VALUES (10, '2', '2', '999', 6, '2021-04-05 23:46:44', NULL, 0);
 INSERT INTO `dict_detail` VALUES (11, '3', '3', '999', 6, '2021-04-05 23:46:48', NULL, 0);
+INSERT INTO `dict_detail` VALUES (12, '是', '1', '999', 7, '2021-11-13 21:46:27', NULL, 0);
+INSERT INTO `dict_detail` VALUES (13, '否', '0', '999', 7, '2021-11-13 21:46:48', NULL, 0);
 COMMIT;
 
 -- ----------------------------
