@@ -152,7 +152,7 @@ public class UploadController {
         minioTemplate.putObject(ossProperties.getBucketName(), fileName, file.getInputStream());
         String fileUrl = String.format(ossProperties.getCustomDomain(), fileName);
 
-        if ("".equals(url)) {
+        if ("".equals(url.toString())) {
             url = url.append(fileUrl);
         }else{
             url = url.append(","+fileUrl);
