@@ -13,6 +13,7 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.constant.SystemConfigConstants;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.biz.shop.service.YxSystemConfigService;
 import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxSystemConfig;
@@ -80,7 +81,8 @@ public class SystemConfigController {
                     if(SystemConfigConstants.EXP_APPID.equals(key)){
                         redisUtils.del(ShopConstants.YSHOP_EXPRESS_SERVICE);
                     }
-                    redisUtils.set(yxSystemConfig.getTenantId() + ":" + yxSystemConfig.getMenuName(),value.toString(),0);
+                    String tenantId = TenantContextHandler.getTenantId();
+                    redisUtils.set(tenantId + ":" + key,value.toString(),0);
                     if(ObjectUtil.isNull(yxSystemConfig)){
                         yxSystemConfigService.save(yxSystemConfigModel);
                     }else{
