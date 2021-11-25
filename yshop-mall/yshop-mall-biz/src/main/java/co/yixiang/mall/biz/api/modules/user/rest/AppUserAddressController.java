@@ -60,7 +60,7 @@ public class AppUserAddressController {
     @GetMapping("/city_list")
     @ApiOperation(value = "城市列表",notes = "城市列表")
     public ApiResult<List<CityVo>> getList() {
-        List<YxSystemCity> yxSystemCities = systemCityService.list();
+        List<YxSystemCity> yxSystemCities = systemCityService.selectSystemCityList();
 
         List<CityVo> cityVOS = Lists.newArrayList();
 

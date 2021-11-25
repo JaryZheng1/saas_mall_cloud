@@ -85,6 +85,6 @@ public class YxSystemCityServiceImpl extends BaseServiceImpl<YxSystemCityMapper,
 
     @Override
     public List<YxSystemCity> selectSystemCityList() {
-        return null;
+        return systemCityMapper.selectSystemCityList();
     }
 }
