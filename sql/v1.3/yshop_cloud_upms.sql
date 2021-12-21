@@ -882,7 +882,7 @@ INSERT INTO `menu` VALUES (261, b'0', '添加人员', NULL, 260, 1, NULL, NULL, 
 INSERT INTO `menu` VALUES (262, b'0', '编辑人员', NULL, 260, 2, NULL, NULL, b'0', b'0', NULL, '2020-04-02 14:18:47', 'yxStoreCustomer:edit', 2, NULL, 0, '0000');
 INSERT INTO `menu` VALUES (263, b'0', '删除人员', NULL, 260, 3, NULL, NULL, b'0', b'0', NULL, '2020-04-02 14:19:07', 'yxStoreCustomer:del', 2, NULL, 0, '0000');
 INSERT INTO `menu` VALUES (264, b'0', '终端装修', NULL, 0, 0, 'theme', 'theme', b'0', b'0', '--', '2021-02-25 19:33:17', '', 1, '2021-02-25 19:33:32', 0, '0000');
-INSERT INTO `menu` VALUES (265, b'1', '商城装修', NULL, 264, 999, 'theme', 'theme/container/index', b'0', b'0', '-', '2021-02-25 19:35:13', NULL, 1, NULL, 0, '0000');
+INSERT INTO `menu` VALUES (265, b'0', '商城装修', 'theme/container/index', 264, 999, 'theme', 'container', b'0', b'0', 'Container', '2021-02-25 19:35:13', NULL, 1, NULL, 0, '0000');
 INSERT INTO `menu` VALUES (266, b'0', '线上预订', NULL, 0, 999, 'goods', 'reservation', b'0', b'0', '-', '2021-03-30 15:06:29', NULL, 1, NULL, 1, '0000');
 INSERT INTO `menu` VALUES (267, b'0', '房务', 'reservation/hotel/index', 266, 999, 'goods', 'hotel', b'0', b'0', 'Hotel', '2021-03-30 15:12:19', NULL, 1, '2021-03-30 15:24:46', 1, '0000');
 INSERT INTO `menu` VALUES (268, b'0', '报表查询', NULL, 53, 999, 'chart', 'report', b'0', b'0', '-', '2021-04-10 10:49:07', NULL, 0, '2021-04-10 10:54:29', 0, '0000');
