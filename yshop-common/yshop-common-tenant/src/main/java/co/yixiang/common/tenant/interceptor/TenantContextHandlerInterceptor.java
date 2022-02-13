@@ -29,7 +29,7 @@ public class TenantContextHandlerInterceptor implements HandlerInterceptor {
     private final static String PAY_NOTIFY_URL = "/wechat/notify";
     private final static String FILE_URL = "/file/";
     private final static String WXMP_URL = "/wxmp/";
-    private final static List<String> WHITELIST_URL= Arrays.asList("/logs/save");
+    private final static List<String> WHITELIST_URL= Arrays.asList("/logs/save","/category");
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String requestUrl=request.getRequestURI();

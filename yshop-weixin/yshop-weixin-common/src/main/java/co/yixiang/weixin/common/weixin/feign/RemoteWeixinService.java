@@ -6,7 +6,6 @@ import co.yixiang.common.core.constant.ServiceNameConstants;
 import co.yixiang.weixin.common.dto.WxPayDto;
 import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import me.chanjar.weixin.common.bean.WxOAuth2UserInfo;
-import me.chanjar.weixin.mp.bean.result.WxMpUser;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -72,4 +71,15 @@ public interface RemoteWeixinService {
      @PostMapping("/weixinPay/unifyPay")
      Object unifyPay(@RequestParam("orderId") String orderId, @RequestParam("from") String from,
                             @RequestParam("attach") String attach, @RequestParam("body") String body);
+
+
+     /**
+      * 退款订单
+      *
+      * @param orderId   订单id
+      * @param refundFee 退费
+      * @return {@link Object}
+      */
+     @PostMapping("/weixinPay/refundOrder")
+     void refundOrder(@RequestParam("orderId") String orderId, @RequestParam("refundFee") Integer refundFee);
 }

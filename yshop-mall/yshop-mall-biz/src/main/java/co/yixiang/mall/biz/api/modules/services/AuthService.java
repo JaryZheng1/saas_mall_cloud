@@ -11,7 +11,6 @@ package co.yixiang.mall.biz.api.modules.services;
 import cn.binarywang.wx.miniapp.bean.WxMaUserInfo;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
-import cn.hutool.crypto.SecureUtil;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.enums.AppFromEnum;
@@ -33,7 +32,6 @@ import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.extern.slf4j.Slf4j;
 import me.chanjar.weixin.common.bean.WxOAuth2UserInfo;
-import me.chanjar.weixin.mp.bean.result.WxMpUser;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -54,7 +52,6 @@ import static co.yixiang.common.core.constant.ShopConstants.YSHOP_ONE_NUM;
  **/
 @Slf4j
 @Service
-
 public class AuthService {
 
     private final YxUserService userService;

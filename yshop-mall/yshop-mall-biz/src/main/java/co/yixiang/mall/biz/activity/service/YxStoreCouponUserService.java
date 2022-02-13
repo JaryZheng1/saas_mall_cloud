@@ -94,6 +94,17 @@ public interface YxStoreCouponUserService  extends BaseService<YxStoreCouponUser
     List<YxStoreCouponUser> queryAll(YxStoreCouponUserQueryCriteria criteria);
 
     /**
+     * pc端查询优惠券
+     *
+     * @param uid   用户id
+     * @param page  当前页码
+     * @param limit 一页多少
+     * @param type
+     * @return
+     */
+    Map<String, Object> getUserPCCoupon(Long uid, int page, int limit, Integer type);
+
+    /**
     * 导出数据
     * @param all 待导出的数据
     * @param response /

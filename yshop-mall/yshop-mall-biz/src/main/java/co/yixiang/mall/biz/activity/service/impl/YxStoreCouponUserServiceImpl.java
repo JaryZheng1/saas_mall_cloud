@@ -33,6 +33,7 @@ import co.yixiang.mall.common.cart.vo.YxStoreCartQueryVo;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
@@ -293,6 +294,43 @@ public class YxStoreCouponUserServiceImpl extends BaseServiceImpl<YxStoreCouponU
     public List<YxStoreCouponUser> queryAll(YxStoreCouponUserQueryCriteria criteria){
         return baseMapper.selectList(QueryHelpPlus.getPredicate(YxStoreCouponUser.class, criteria));
     }
+
+    @Override
+    public Map<String, Object> getUserPCCoupon(Long uid, int page, int limit, Integer type) {
+        Page<YxStoreCouponUser> yxStoreCouponUserPage = new Page<>(page, limit);
+        yxStoreCouponUserMapper.selectPage(yxStoreCouponUserPage,Wrappers.<YxStoreCouponUser>lambdaQuery()
+                .eq(YxStoreCouponUser::getUid,uid).eq(YxStoreCouponUser::getStatus,type));
+
+        List<YxStoreCouponUserQueryVo> storeCouponUserQueryVoList = new ArrayList<>();
+        long nowTime = System.currentTimeMillis();
+        for (YxStoreCouponUser couponUser : yxStoreCouponUserPage.getRecords()) {
+            YxStoreCouponUserQueryVo queryVo = generator.convert(couponUser,YxStoreCouponUserQueryVo.class);
+            if(couponUser.getIsFail() == 1){
+                queryVo.set_type(CouponEnum.USE_0.getValue());
+                queryVo.set_msg("已失效");
+            }else if (couponUser.getStatus() == 1){
+                queryVo.set_type(CouponEnum.USE_0.getValue());
+                queryVo.set_msg("已使用");
+            }else if (couponUser.getStatus() == 2){
+                queryVo.set_type(CouponEnum.USE_0.getValue());
+                queryVo.set_msg("已过期");
+            }else if(couponUser.getCreateTime().getTime() > nowTime || couponUser.getEndTime().getTime() < nowTime){
+                queryVo.set_type(CouponEnum.USE_0.getValue());
+                queryVo.set_msg("已过期");
+            }else{
+                queryVo.set_type(CouponEnum.USE_1.getValue());
+                queryVo.set_msg("可使用");
+            }
+
+            storeCouponUserQueryVoList.add(queryVo);
+        }
+        Map<String,Object> map = new HashMap<>();
+        map.put("list",storeCouponUserQueryVoList);
+        map.put("total",yxStoreCouponUserPage.getTotal());
+        map.put("totalPage",yxStoreCouponUserPage.getPages());
+        return map;
+    }
+
     @Override
     public void download(List<YxStoreCouponUserDto> all, HttpServletResponse response) throws IOException {
         List<Map<String, Object>> list = new ArrayList<>();

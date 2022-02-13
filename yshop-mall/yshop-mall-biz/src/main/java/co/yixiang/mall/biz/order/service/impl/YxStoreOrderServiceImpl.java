@@ -18,22 +18,36 @@ import co.yixiang.common.core.api.BusinessException;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.constant.SystemConfigConstants;
-import co.yixiang.common.core.enums.*;
+import co.yixiang.common.core.enums.AppFromEnum;
+import co.yixiang.common.core.enums.BillDetailEnum;
+import co.yixiang.common.core.enums.CouponEnum;
+import co.yixiang.common.core.enums.OrderInfoEnum;
+import co.yixiang.common.core.enums.OrderLogEnum;
+import co.yixiang.common.core.enums.OrderStatusEnum;
+import co.yixiang.common.core.enums.PayTypeEnum;
+import co.yixiang.common.core.enums.ProductTypeEnum;
+import co.yixiang.common.core.enums.ShippingTempEnum;
+import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.core.event.TemplateBean;
 import co.yixiang.common.core.event.TemplateListenEnum;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.exception.EntityExistException;
 import co.yixiang.common.core.exception.ErrorRequestException;
-import co.yixiang.common.tenant.context.TenantContextHandler;
-import co.yixiang.mall.biz.order.service.NoticeMessageService;
 import co.yixiang.common.core.utils.FileUtil;
 import co.yixiang.common.core.utils.OrderUtil;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.common.redis.utils.RedisUtils;
-import co.yixiang.mall.biz.activity.service.*;
+import co.yixiang.common.tenant.context.TenantContextHandler;
+import co.yixiang.mall.biz.activity.service.YxStoreBargainService;
+import co.yixiang.mall.biz.activity.service.YxStoreBargainUserService;
+import co.yixiang.mall.biz.activity.service.YxStoreCombinationService;
+import co.yixiang.mall.biz.activity.service.YxStoreCouponUserService;
+import co.yixiang.mall.biz.activity.service.YxStorePinkService;
+import co.yixiang.mall.biz.activity.service.YxStoreSeckillService;
 import co.yixiang.mall.biz.cart.service.YxStoreCartService;
+import co.yixiang.mall.biz.order.service.NoticeMessageService;
 import co.yixiang.mall.biz.order.service.YxExpressService;
 import co.yixiang.mall.biz.order.service.YxStoreOrderCartInfoService;
 import co.yixiang.mall.biz.order.service.YxStoreOrderService;
@@ -55,28 +69,43 @@ import co.yixiang.mall.common.activity.domain.YxStorePink;
 import co.yixiang.mall.common.activity.vo.StoreCouponUserVo;
 import co.yixiang.mall.common.cart.domain.YxStoreCart;
 import co.yixiang.mall.common.cart.vo.YxStoreCartQueryVo;
+import co.yixiang.mall.common.mall.domain.YxUser;
+import co.yixiang.mall.common.mall.domain.YxUserAddress;
+import co.yixiang.mall.common.mall.dto.YxUserDto;
+import co.yixiang.mall.common.mall.vo.YxUserQueryVo;
 import co.yixiang.mall.common.order.domain.YxExpress;
 import co.yixiang.mall.common.order.domain.YxStoreOrder;
 import co.yixiang.mall.common.order.domain.YxStoreOrderCartInfo;
 import co.yixiang.mall.common.order.domain.YxStoreOrderStatus;
-import co.yixiang.mall.common.order.dto.*;
+import co.yixiang.mall.common.order.dto.CacheDto;
+import co.yixiang.mall.common.order.dto.CountDto;
+import co.yixiang.mall.common.order.dto.OrderCountDto;
+import co.yixiang.mall.common.order.dto.OrderTimeDataDto;
+import co.yixiang.mall.common.order.dto.OtherDto;
+import co.yixiang.mall.common.order.dto.PriceGroupDto;
+import co.yixiang.mall.common.order.dto.StatusDto;
+import co.yixiang.mall.common.order.dto.StoreOrderCartInfoDto;
+import co.yixiang.mall.common.order.dto.TemplateDto;
+import co.yixiang.mall.common.order.dto.YxStoreOrderDto;
+import co.yixiang.mall.common.order.dto.YxStoreOrderQueryCriteria;
+import co.yixiang.mall.common.order.dto.YxStoreOrderStatusDto;
 import co.yixiang.mall.common.order.param.OrderParam;
-import co.yixiang.mall.common.order.vo.*;
+import co.yixiang.mall.common.order.vo.ComputeVo;
+import co.yixiang.mall.common.order.vo.ConfirmOrderVo;
+import co.yixiang.mall.common.order.vo.OrderDataVo;
+import co.yixiang.mall.common.order.vo.ShoperOrderTimeDataVo;
+import co.yixiang.mall.common.order.vo.UserOrderCountVo;
+import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
 import co.yixiang.mall.common.product.domain.YxStoreProductReply;
 import co.yixiang.mall.common.product.vo.YxStoreProductQueryVo;
 import co.yixiang.mall.common.shop.domain.YxSystemStore;
 import co.yixiang.mall.common.template.domain.YxShippingTemplates;
 import co.yixiang.mall.common.template.domain.YxShippingTemplatesFree;
 import co.yixiang.mall.common.template.domain.YxShippingTemplatesRegion;
-import co.yixiang.mall.common.mall.domain.YxUser;
-import co.yixiang.mall.common.mall.domain.YxUserAddress;
-import co.yixiang.mall.common.mall.dto.YxUserDto;
-import co.yixiang.mall.common.mall.vo.YxUserQueryVo;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.pagehelper.PageHelper;
@@ -93,7 +122,14 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -536,7 +572,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
 
 
         //保存购物车商品信息
-        orderCartInfoService.saveCartInfo(storeOrder.getId(),cartInfo);
+        orderCartInfoService.saveCartInfo(storeOrder.getId(), storeOrder.getOrderId(),cartInfo);
 
 
         //购物车状态修改
@@ -2396,8 +2432,11 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 yxStoreOrder.getRefundStatus());
 
         if(yxStoreOrder.getStoreId() > 0) {
-            String storeName = systemStoreService.getById(yxStoreOrder.getStoreId()).getName();
-            yxStoreOrderDto.setStoreName(storeName);
+            YxSystemStore systemStore = systemStoreService.getById(yxStoreOrder.getStoreId());
+            if (Objects.nonNull(systemStore)) {
+                String storeName = systemStore.getName();
+                yxStoreOrderDto.setStoreName(storeName);
+            }
         }
 
         //订单状态
