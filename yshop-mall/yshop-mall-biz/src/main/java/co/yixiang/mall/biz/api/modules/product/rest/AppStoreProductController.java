@@ -111,8 +111,11 @@ public class AppStoreProductController {
     @AnonymousAccess
     @GetMapping("/products")
     @ApiOperation(value = "商品列表",notes = "商品列表")
-    public ApiResult<List<YxStoreProductQueryVo>> goodsList(YxStoreProductQueryParam productQueryParam){
-        return ApiResult.ok(storeProductService.getGoodsList(productQueryParam));
+    public ApiResult<Object> goodsList(YxStoreProductQueryParam productQueryParam){
+        Map<String, Object> map = storeProductService.getGoodsList(productQueryParam);
+        Long total = (Long)map.get("total");
+        Long totalPage = (Long)map.get("totalPage");
+        return ApiResult.resultPage(total.intValue(),totalPage.intValue(),map.get("list"));
     }
 
     /**

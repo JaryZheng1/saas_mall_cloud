@@ -68,7 +68,7 @@ public interface YxStoreProductService  extends BaseService<YxStoreProduct> {
      * @param productQueryParam YxStoreProductQueryParam
      * @return list
      */
-    List<YxStoreProductQueryVo> getGoodsList(YxStoreProductQueryParam productQueryParam);
+    Map<String,Object> getGoodsList(YxStoreProductQueryParam productQueryParam);
 
     /**
      * 商品详情

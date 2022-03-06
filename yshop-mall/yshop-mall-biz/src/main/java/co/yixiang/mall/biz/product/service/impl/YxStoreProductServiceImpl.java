@@ -17,7 +17,12 @@ import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.constant.SystemConfigConstants;
-import co.yixiang.common.core.enums.*;
+import co.yixiang.common.core.enums.CommonEnum;
+import co.yixiang.common.core.enums.ProductEnum;
+import co.yixiang.common.core.enums.ProductTypeEnum;
+import co.yixiang.common.core.enums.ShopCommonEnum;
+import co.yixiang.common.core.enums.SortEnum;
+import co.yixiang.common.core.enums.SpecTypeEnum;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.exception.ErrorRequestException;
 import co.yixiang.common.core.utils.FileUtil;
@@ -30,14 +35,24 @@ import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.biz.category.service.YxStoreCategoryService;
 import co.yixiang.mall.biz.product.mapper.StoreProductMapper;
-import co.yixiang.mall.biz.product.service.*;
+import co.yixiang.mall.biz.product.service.YxStoreProductAttrService;
+import co.yixiang.mall.biz.product.service.YxStoreProductAttrValueService;
+import co.yixiang.mall.biz.product.service.YxStoreProductRelationService;
+import co.yixiang.mall.biz.product.service.YxStoreProductReplyService;
+import co.yixiang.mall.biz.product.service.YxStoreProductService;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreService;
 import co.yixiang.mall.biz.template.service.YxShippingTemplatesService;
 import co.yixiang.mall.biz.user.service.YxUserService;
 import co.yixiang.mall.common.product.domain.YxStoreProduct;
 import co.yixiang.mall.common.product.domain.YxStoreProductAttrValue;
 import co.yixiang.mall.common.product.domain.YxStoreProductRelation;
-import co.yixiang.mall.common.product.dto.*;
+import co.yixiang.mall.common.product.dto.DetailDto;
+import co.yixiang.mall.common.product.dto.FromatDetailDto;
+import co.yixiang.mall.common.product.dto.ProductFormatDto;
+import co.yixiang.mall.common.product.dto.ProductResultDto;
+import co.yixiang.mall.common.product.dto.StoreProductDto;
+import co.yixiang.mall.common.product.dto.YxStoreProductDto;
+import co.yixiang.mall.common.product.dto.YxStoreProductQueryCriteria;
 import co.yixiang.mall.common.product.param.YxStoreProductQueryParam;
 import co.yixiang.mall.common.product.vo.ProductVo;
 import co.yixiang.mall.common.product.vo.YxStoreProductAttrQueryVo;
@@ -50,6 +65,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.mysql.cj.util.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -61,7 +77,15 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 
@@ -211,7 +235,7 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
      * @return list
      */
     @Override
-    public List<YxStoreProductQueryVo> getGoodsList(YxStoreProductQueryParam productQueryParam) {
+    public Map<String, Object> getGoodsList(YxStoreProductQueryParam productQueryParam) {
 
         LambdaQueryWrapper<YxStoreProduct> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(YxStoreProduct::getIsShow, CommonEnum.SHOW_STATUS_1.getValue());
@@ -262,22 +286,33 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
             wrapper.orderByDesc(YxStoreProduct::getId);
             wrapper.orderByDesc(YxStoreProduct::getSort);
         }
+
+        PageHelper.startPage(productQueryParam.getPage(),
+                productQueryParam.getLimit());
+
         Page<YxStoreProduct> pageModel = new Page<>(productQueryParam.getPage(),
                 productQueryParam.getLimit());
 
-        //分页处理
-        wrapper.last("limit "+(productQueryParam.getPage()-1)*productQueryParam.getLimit()+","+productQueryParam.getLimit());
 
         IPage<YxStoreProduct> pageList = storeProductMapper.selectPage(pageModel, wrapper);
+
+        List<YxStoreProduct> pageLists = storeProductMapper.selectPages(wrapper);
 
         //处理虚拟销量
         for (YxStoreProduct vo: pageList.getRecords()) {
             vo.setSales(vo.getSales()+vo.getFicti());
         }
 
-        List<YxStoreProductQueryVo> list = generator.convert(pageList.getRecords(), YxStoreProductQueryVo.class);
+        List<YxStoreProductQueryVo> list = generator.convert(pageLists, YxStoreProductQueryVo.class);
+        PageInfo<YxStoreProductQueryVo> pageInfo = new PageInfo<>(list);
 
-        return list;
+        Map<String,Object> map = new HashMap<>();
+        map.put("list",pageList.getRecords());
+        map.put("total",pageInfo.getTotal());
+        map.put("totalPage",pageModel.getCurrent());
+        return map;
+
+        //return list;
     }
 
     /**

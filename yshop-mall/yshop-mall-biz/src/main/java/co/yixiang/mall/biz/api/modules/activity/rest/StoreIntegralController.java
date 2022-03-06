@@ -3,7 +3,6 @@ package co.yixiang.mall.biz.api.modules.activity.rest;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.mall.biz.product.service.YxStoreProductService;
 import co.yixiang.mall.common.product.param.YxStoreProductQueryParam;
-import co.yixiang.mall.common.product.vo.YxStoreProductQueryVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
@@ -13,7 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
+import java.util.Map;
 
 /**
  * 积分兑换前端控制器
@@ -33,7 +32,10 @@ public class StoreIntegralController {
      */
     @GetMapping("/products/integral")
     @ApiOperation(value = "获取积分产品列表",notes = "获取积分产品列表")
-    public ApiResult<List<YxStoreProductQueryVo>> goodsList(YxStoreProductQueryParam productQueryParam){
-        return ApiResult.ok(storeProductService.getGoodsList(productQueryParam));
+    public ApiResult<Object> goodsList(YxStoreProductQueryParam productQueryParam){
+        Map<String, Object> map = storeProductService.getGoodsList(productQueryParam);
+        Long total = (Long)map.get("total");
+        Long totalPage = (Long)map.get("totalPage");
+        return ApiResult.resultPage(total.intValue(),totalPage.intValue(),map.get("list"));
     }
 }
