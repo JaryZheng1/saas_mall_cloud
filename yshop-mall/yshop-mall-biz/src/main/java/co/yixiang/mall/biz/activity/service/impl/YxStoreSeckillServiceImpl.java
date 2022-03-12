@@ -43,6 +43,7 @@ import co.yixiang.mall.common.product.vo.YxStoreProductAttrQueryVo;
 import co.yixiang.mall.common.template.domain.YxShippingTemplates;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
@@ -53,7 +54,13 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 
 /**
@@ -137,8 +144,9 @@ public class YxStoreSeckillServiceImpl extends BaseServiceImpl<YxStoreSeckillMap
      * @return list
      */
     @Override
-    public List<YxStoreSeckillQueryVo> getList(int page, int limit, int time) {
+    public Map<String, Object> getList(int page, int limit, int time) {
         Date nowTime = new Date();
+        PageHelper.startPage(page, limit);
         Page<YxStoreSeckill> pageModel = new Page<>(page, limit);
         LambdaQueryWrapper<YxStoreSeckill> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(YxStoreSeckill::getStatus, ShopCommonEnum.IS_STATUS_1.getValue())
@@ -154,7 +162,13 @@ public class YxStoreSeckillServiceImpl extends BaseServiceImpl<YxStoreSeckillMap
             item.setPercent(NumberUtil.round(NumberUtil.mul(NumberUtil.div(item.getSales(),sum),
                     100),0).intValue());
         });
-        return yxStoreSeckillQueryVos;
+        Page<YxStoreSeckill> yxStoreSeckillPage = yxStoreSeckillMapper.selectPage(pageModel, wrapper);
+        long total = yxStoreSeckillPage.getRecords().size();
+        Map<String,Object> map = new HashMap<>();
+        map.put("list",yxStoreSeckillQueryVos);
+        map.put("total",total);
+        map.put("totalPage",pageModel.getCurrent());
+        return map;
     }
     /**
      * 秒杀产品列表（首页用）

@@ -35,7 +35,15 @@ public interface YxStoreCombinationService  extends BaseService<YxStoreCombinati
      * @param limit limit
      * @return list
      */
-    CombinationQueryVo getList(int page, int limit);
+    Map<String, Object> getList(int page, int limit);
+
+    /**
+     * 拼团列表(首页用)
+     * @param page page
+     * @param limit limit
+     * @return list
+     */
+    CombinationQueryVo getListIndex(int page, int limit);
 
     /**
      * 获取拼团详情

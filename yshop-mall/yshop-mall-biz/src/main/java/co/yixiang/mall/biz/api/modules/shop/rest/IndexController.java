@@ -90,7 +90,7 @@ public class IndexController {
                 .banner(systemGroupDataService.getDatas(ShopConstants.YSHOP_HOME_BANNER))
                 .bastList(storeProductService.getList(1,6, ProductEnum.TYPE_1.getValue()))
                 .benefit(storeProductService.getList(1,10,ProductEnum.TYPE_4.getValue()))
-                .combinationList(storeCombinationService.getList(1,8).getStoreCombinationQueryVos())
+                .combinationList(storeCombinationService.getListIndex(1,8).getStoreCombinationQueryVos())
                 .firstList(storeProductService.getList(1,6,ProductEnum.TYPE_3.getValue()))
                 .likeInfo(storeProductService.getList(1,8,ProductEnum.TYPE_2.getValue()))
                 .mapKey(redisUtils.getY(ShopKeyUtils.getTengXunMapKey(TenantContextHandler.getTenantId())))

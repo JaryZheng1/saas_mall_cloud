@@ -25,7 +25,6 @@ import co.yixiang.mall.biz.shop.service.YxSystemGroupDataService;
 import co.yixiang.mall.common.activity.dto.SeckillTimeDto;
 import co.yixiang.mall.common.activity.vo.SeckillConfigVo;
 import co.yixiang.mall.common.activity.vo.StoreSeckillVo;
-import co.yixiang.mall.common.activity.vo.YxStoreSeckillQueryVo;
 import co.yixiang.mall.common.shop.domain.YxSystemGroupData;
 import co.yixiang.mall.common.shop.dto.YxSystemGroupDataQueryCriteria;
 import com.alibaba.fastjson.JSON;
@@ -35,12 +34,17 @@ import io.swagger.annotations.ApiOperation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -68,13 +72,17 @@ public class AppStoreSeckillController {
     @AnonymousAccess
     @GetMapping("/seckill/list/{time}")
     @ApiOperation(value = "秒杀产品列表", notes = "秒杀产品列表")
-    public ApiResult<List<YxStoreSeckillQueryVo>> getYxStoreSeckillPageList(@PathVariable String time,
+    public ApiResult<Object> getYxStoreSeckillPageList(@PathVariable String time,
                                                                             @RequestParam(value = "page",defaultValue = "1") int page,
                                                                             @RequestParam(value = "limit",defaultValue = "10") int limit){
         if (StrUtil.isBlank(time) || !NumberUtil.isNumber(time)){
             throw new YshopException("参数错误");
         }
-        return ApiResult.ok(yxStoreSeckillService.getList(page, limit, Integer.valueOf(time)));
+        Map<String, Object> map = yxStoreSeckillService.getList(page, limit,Integer.valueOf(time));
+        Long total = (Long)map.get("total");
+        Long totalPage = (Long)map.get("totalPage");
+        return ApiResult.resultPage(total.intValue(),totalPage.intValue(),map.get("list"));
+        //return ApiResult.ok(yxStoreSeckillService.getList(page, limit, Integer.valueOf(time)));
     }
 
 
