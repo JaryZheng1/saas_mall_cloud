@@ -343,13 +343,15 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
         storeProductQueryVo.setSales(storeProductQueryVo.getSales() + storeProductQueryVo.getFicti());
 
         //设置VIP价格
-        double vipPrice = userService.setLevelPrice(
-                storeProductQueryVo.getPrice().doubleValue(), uid);
-        storeProductQueryVo.setVipPrice(BigDecimal.valueOf(vipPrice));
+        if (uid.longValue() > 0) {
+            double vipPrice = userService.setLevelPrice(
+                    storeProductQueryVo.getPrice().doubleValue(), uid);
+            storeProductQueryVo.setVipPrice(BigDecimal.valueOf(vipPrice));
 
-        //收藏
-        boolean isCollect = relationService.isProductRelation(id, uid);
-        storeProductQueryVo.setUserCollect(isCollect);
+            //收藏
+            boolean isCollect = relationService.isProductRelation(id, uid);
+            storeProductQueryVo.setUserCollect(isCollect);
+        }
 
         //总条数
         int totalCount = replyService.productReplyCount(id);
@@ -392,20 +394,22 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
         productVo.setSystemStore(systemStoreService.getStoreInfo(latitude, longitude));
         productVo.setMapKey(redisUtils.getY(ShopKeyUtils.getTengXunMapKey(TenantContextHandler.getTenantId())));
         //添加足迹
-        YxStoreProductRelation foot = relationService.getOne(new LambdaQueryWrapper<YxStoreProductRelation>()
-                .eq(YxStoreProductRelation::getUid, uid)
-                .eq(YxStoreProductRelation::getProductId, storeProductQueryVo.getId())
-                .eq(YxStoreProductRelation::getType, "foot"));
-        if (ObjectUtil.isNotNull(foot)) {
-            foot.setCreateTime(new Date());
-            relationService.saveOrUpdate(foot);
-        } else {
-            YxStoreProductRelation storeProductRelation = new YxStoreProductRelation();
-            storeProductRelation.setProductId(storeProductQueryVo.getId());
-            storeProductRelation.setUid(uid);
-            storeProductRelation.setCreateTime(new Date());
-            storeProductRelation.setType("foot");
-            relationService.save(storeProductRelation);
+        if (uid.longValue() > 0) {
+            YxStoreProductRelation foot = relationService.getOne(new LambdaQueryWrapper<YxStoreProductRelation>()
+                    .eq(YxStoreProductRelation::getUid, uid)
+                    .eq(YxStoreProductRelation::getProductId, storeProductQueryVo.getId())
+                    .eq(YxStoreProductRelation::getType, "foot"));
+            if (ObjectUtil.isNotNull(foot)) {
+                foot.setCreateTime(new Date());
+                relationService.saveOrUpdate(foot);
+            } else {
+                YxStoreProductRelation storeProductRelation = new YxStoreProductRelation();
+                storeProductRelation.setProductId(storeProductQueryVo.getId());
+                storeProductRelation.setUid(uid);
+                storeProductRelation.setCreateTime(new Date());
+                storeProductRelation.setType("foot");
+                relationService.save(storeProductRelation);
+            }
         }
 
         return productVo;

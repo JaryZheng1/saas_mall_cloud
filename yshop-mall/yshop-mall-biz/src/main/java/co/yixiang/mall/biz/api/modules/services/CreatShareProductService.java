@@ -22,6 +22,7 @@ import co.yixiang.common.core.enums.AppFromEnum;
 import co.yixiang.common.core.enums.OrderInfoEnum;
 import co.yixiang.common.core.utils.OrderUtil;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.biz.activity.service.YxStoreBargainService;
 import co.yixiang.mall.biz.activity.service.YxStoreBargainUserService;
 import co.yixiang.mall.biz.activity.service.YxStoreCombinationService;
@@ -76,7 +77,8 @@ public class CreatShareProductService {
     public YxStoreOrderQueryVo handleQrcode(YxStoreOrderQueryVo storeOrder, String path){
         //门店
         if(OrderInfoEnum.SHIPPIING_TYPE_2.getValue().equals(storeOrder.getShippingType())){
-            String mapKey = redisService.getY(SystemConfigConstants.TENGXUN_MAP_KEY);
+            String tenantId = TenantContextHandler.getTenantId();
+            String mapKey = redisService.getY(tenantId + ":" + SystemConfigConstants.TENGXUN_MAP_KEY);
             if(StrUtil.isBlank(mapKey)) {
                 throw new YshopException("请配置腾讯地图key");
             }

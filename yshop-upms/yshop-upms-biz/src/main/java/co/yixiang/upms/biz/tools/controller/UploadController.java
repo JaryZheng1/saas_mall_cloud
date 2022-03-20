@@ -14,6 +14,7 @@ import co.yixiang.common.oss.OssProperties;
 import co.yixiang.common.oss.service.OssTemplate;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.common.core.annotation.ForbidSubmit;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.upms.biz.tools.service.LocalStorageService;
 import co.yixiang.upms.common.tools.dto.LocalStorageDto;
 import io.swagger.annotations.Api;
@@ -113,12 +114,12 @@ public class UploadController {
     public ResponseEntity<Object> create(@RequestParam(defaultValue = "") String name,
                                          @RequestParam(defaultValue = "") String type,
                                          @RequestParam("file") MultipartFile file) {
-
-        String localUrl = redisUtils.getY("admin_api_url")+ "/system";
+        String tenantId= TenantContextHandler.getTenantId();
+        String localUrl = redisUtils.getY(tenantId + ":" +"admin_api_url")+ "/system";
         if(StrUtil.isBlank(type)){
-            localUrl = redisUtils.getY("api_url") + "/system";
+            localUrl = redisUtils.getY(tenantId + ":" +"api_url") + "/system";
         }
-        String mode = redisUtils.getY("file_store_mode");
+        String mode = redisUtils.getY(tenantId + ":" +"file_store_mode");
         StringBuilder url = new StringBuilder();
         try {
             //存在走本地

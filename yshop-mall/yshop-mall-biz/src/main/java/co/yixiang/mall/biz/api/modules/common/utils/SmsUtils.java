@@ -10,6 +10,7 @@ package co.yixiang.mall.biz.api.modules.common.utils;
 
 
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import com.aliyuncs.CommonRequest;
 import com.aliyuncs.CommonResponse;
 import com.aliyuncs.DefaultAcsClient;
@@ -42,11 +43,12 @@ public class SmsUtils {
      * @param templateParam 短信模板变量对应的实际值，JSON格式
      */
     public static void sendSms(String phoneNumbers, String templateParam) throws ClientException {
-        String regionId = redisUtils.getY("sms_region");
-        String accessKeyId = redisUtils.getY("sms_access_key");
-        String accessKeySecret = redisUtils.getY("sms_access_secret");
-        String sign = redisUtils.getY("sms_sign");
-        String templateId = redisUtils.getY("sms_templateId");
+        String tenantId = TenantContextHandler.getTenantId();
+        String regionId = redisUtils.getY(tenantId + ":" +"sms_region");
+        String accessKeyId = redisUtils.getY(tenantId + ":" + "sms_access_key");
+        String accessKeySecret = redisUtils.getY(tenantId + ":" +"sms_access_secret");
+        String sign = redisUtils.getY(tenantId + ":" +"sms_sign");
+        String templateId = redisUtils.getY(tenantId + ":"+ "sms_templateId");
         DefaultProfile profile = DefaultProfile.getProfile(
                 regionId,
                 accessKeyId,

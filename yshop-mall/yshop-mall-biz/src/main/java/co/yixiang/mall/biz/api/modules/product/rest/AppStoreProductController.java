@@ -199,6 +199,7 @@ public class AppStoreProductController {
     /**
      * 普通商品详情
      */
+    @AnonymousAccess
     @AppLog(value = "普通商品详情", type = 1)
     @GetMapping("/product/detail/{id}")
     @ApiImplicitParams({
@@ -212,7 +213,7 @@ public class AppStoreProductController {
                                        @RequestParam(value = "",required=false) String latitude,
                                        @RequestParam(value = "",required=false) String longitude,
                                        @RequestParam(value = "",required=false) String from)  {
-        Long uid = SecurityUtils.getLoginUser().getId();
+        Long uid = SecurityUtils.getUid();
         storeProductService.incBrowseNum(id);
         ProductVo productDTO = storeProductService.goodsDetail(id,uid,latitude,longitude);
         return ApiResult.ok(productDTO);

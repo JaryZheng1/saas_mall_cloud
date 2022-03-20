@@ -10,7 +10,6 @@ package co.yixiang.mall.biz.api.modules.auth.rest;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.RandomUtil;
-import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
@@ -18,7 +17,7 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.core.enums.SmsTypeEnum;
 import co.yixiang.common.redis.utils.RedisUtils;
-import co.yixiang.common.security.utils.SecurityUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.biz.api.modules.common.utils.SmsUtils;
 import co.yixiang.mall.biz.api.modules.services.AuthService;
 import co.yixiang.mall.biz.user.service.YxUserService;
@@ -36,7 +35,13 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -199,9 +204,10 @@ public class AuthController {
         String code = RandomUtil.randomNumbers(ShopConstants.YSHOP_SMS_SIZE);
 
         //redis存储
-        redisUtil.set(codeKey, code, ShopConstants.YSHOP_SMS_REDIS_TIME);
+        String tenantId = TenantContextHandler.getTenantId();
+        redisUtil.set(tenantId + ":" + codeKey, code, ShopConstants.YSHOP_SMS_REDIS_TIME);
 
-        String enable = redisUtil.getY("sms_enable");
+        String enable = redisUtil.getY(tenantId + ":" +"sms_enable");
         if (ShopCommonEnum.ENABLE_2.getValue().toString().equals(enable)) {
             return ApiResult.fail("测试阶段验证码:" + code);
         }
