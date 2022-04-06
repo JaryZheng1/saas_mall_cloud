@@ -110,5 +110,5 @@ else
 fi
 
 
-echo '创建docker网络';
-docker network create yshop
+#echo '创建docker网络';
+#docker network create yshop
