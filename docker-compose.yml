@@ -1,0 +1,130 @@
+# 使用说明 V1.0.0
+# 如果系统未安装docker-compose,请先执行:/doc/docker-compose/bin/yshopInit.sh 脚本来安装docker-compose
+# 1. 使用docker-compose
+# 2. 无需修改源码，根目录  docker-compose up 即可,停止服务请使用 docker-compose down
+# 3. 静静等待服务启动
+
+version: '3'
+services:
+  yshop-mysql:
+    build:
+      context: ./sql/v1.4
+    environment:
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_ROOT_PASSWORD: 123456..
+    restart: always
+    container_name: yshop-mysql
+    image: yshop-mysql
+    ports:
+      - 3306:3306
+    volumes:
+      - ./yshop-mysql:/var/lib/mysql
+    command: --lower_case_table_names=1
+
+  yshop-redis:
+    container_name: yshop-redis
+    image: redis:6.2.6
+    restart: always
+    ports:
+      - 6379:6379
+
+  seata-server:
+    image: seataio/seata-server:1.4.1
+    hostname: seata-server
+    ports:
+      - "8091:8091"
+    environment:
+      # 指定seata服务启动端口
+      - SEATA_PORT=8091
+      # 注册到nacos上的ip。客户端将通过该ip访问seata服务。
+      # 注意公网ip和内网ip的差异。
+      - SEATA_IP=127.0.0.1
+      - SEATA_CONFIG_NAME=file:/root/seata-config/registry
+    volumes:
+      # 因为registry.conf中是nacos配置中心，只需要把registry.conf放到./seata-server/config文件夹中
+      - "./seata-server/config:/root/seata-config"
+
+  yshop-nacos:
+    image: nacos/nacos-server:2.0.3
+    container_name: nacos
+    env_file:
+      - ./nacos/nacos-config.env
+    volumes:
+      - ../log/nacos/:/home/nacos/logs
+      - ./nacos/custom.properties:/home/nacos/init.d/custom.properties
+    ports:
+      - "8848:8848"
+    restart: always
+
+  yshop-gateway:
+    build:
+      context: ./yshop-gateway
+    restart: always
+    container_name: yshop-gateway
+    image: yshop-gateway
+    ports:
+      - 8081:8081
+
+  yshop-auth:
+    build:
+      context: ./yshop-auth
+    restart: always
+    container_name: yshop-auth
+    image: yshop-auth
+
+  yshop-upms:
+    build:
+      context: ./yshop-upms/yshop-upms-biz
+    restart: always
+    container_name: yshop-upms
+    image: yshop-upms
+
+  yshop-mall:
+    build:
+      context: ./yshop-mall/yshop-mall-biz
+    restart: always
+    container_name: yshop-mall
+    image: yshop-mall
+
+  yshop-weixin:
+    build:
+      context: ./yshop-weixin/yshop-weixin-biz
+    restart: always
+    container_name: yshop-weixin
+    image: yshop-weixin
+
+  yshop-monitor:
+    build:
+      context: ./yshop-visual/yshop-monitor
+    restart: always
+    image: yshop-monitor
+    container_name: yshop-monitor
+    ports:
+      - 8088:8088
+
+  yshop-generator:
+    build:
+      context: ./yshop-generator
+    restart: always
+    image: yshop-generator
+    container_name: yshop-generator
+    ports:
+      - 8010:8010
+
+  yshop-job:
+    build:
+      context: ./yshop-visual/yshop-xxl-job-admin
+    restart: always
+    container_name: yshop-job
+    image: yshop-job
+    ports:
+      - 9080:9080
+
+  yshop-sentinel:
+    build:
+      context: ./server/sentinel
+    restart: always
+    image: yshop-sentinel
+    container_name: yshop-sentinel
+    ports:
+      - 8718:8718

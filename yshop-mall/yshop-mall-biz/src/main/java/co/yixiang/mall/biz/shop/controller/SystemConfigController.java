@@ -71,17 +71,17 @@ public class SystemConfigController {
                     YxSystemConfig yxSystemConfigModel = new YxSystemConfig();
                     yxSystemConfigModel.setMenuName(key);
                     yxSystemConfigModel.setValue(value.toString());
-//                    //重新配置微信相关
+                    //重新配置微信相关
                     if(SystemConfigConstants.WECHAT_APPID.equals(key)){
                         weixinService.refreshAllWxConfig();
                     }
                     if(SystemConfigConstants.WXPAY_MCHID.equals(key) || SystemConfigConstants.WXAPP_APPID.equals(key)){
                         weixinService.refreshWxPayConfig();
                     }
-                    if(SystemConfigConstants.EXP_APPID.equals(key)){
-                        redisUtils.del(ShopConstants.YSHOP_EXPRESS_SERVICE);
-                    }
                     String tenantId = TenantContextHandler.getTenantId();
+                    if(SystemConfigConstants.EXP_APPID.equals(key)){
+                        redisUtils.del(tenantId + ":" +ShopConstants.YSHOP_EXPRESS_SERVICE);
+                    }
                     redisUtils.set(tenantId + ":" + key,value.toString(),0);
                     if(ObjectUtil.isNull(yxSystemConfig)){
                         yxSystemConfigService.save(yxSystemConfigModel);

@@ -1,7 +1,5 @@
 package co.yixiang.common.xxljob;
 
-import java.util.stream.Collectors;
-
 import co.yixiang.common.xxljob.properties.XxlJobProperties;
 import com.xxl.job.core.executor.impl.XxlJobSpringExecutor;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
@@ -10,6 +8,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.util.StringUtils;
+
+import java.util.stream.Collectors;
 
 /**
  * xxl-job自动装配
@@ -45,7 +45,7 @@ public class XxlJobAutoConfiguration {
 		xxlJobSpringExecutor.setLogPath(xxlJobProperties.getExecutor().getLogPath());
 		xxlJobSpringExecutor.setLogRetentionDays(xxlJobProperties.getExecutor().getLogRetentionDays());
 
-		// 如果配置为空则获取注册中心的服务列表 "http://pigx-xxl:9080/xxl-job-admin"
+		// 如果配置为空则获取注册中心的服务列表 "http://127.0.0.1:9080/xxl-job-admin"
 		if (!StringUtils.hasText(xxlJobProperties.getAdmin().getAddresses())) {
 			String serverList = discoveryClient.getServices().stream().filter(s -> s.contains(XXL_JOB_ADMIN))
 					.flatMap(s -> discoveryClient.getInstances(s).stream()).map(instance -> String

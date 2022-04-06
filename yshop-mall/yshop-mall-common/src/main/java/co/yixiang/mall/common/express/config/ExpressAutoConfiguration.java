@@ -11,6 +11,7 @@ package co.yixiang.mall.common.express.config;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.common.express.ExpressService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
@@ -32,10 +33,12 @@ public class ExpressAutoConfiguration {
             return expressService;
         }
 
+        String tenantId = TenantContextHandler.getTenantId();
+
         ExpressProperties properties = new ExpressProperties();
-        String enable = redisUtil.getY("exp_enable");
-        String appId = redisUtil.getY("exp_appId");
-        String appKey = redisUtil.getY("exp_appKey");
+        String enable = redisUtil.getY(tenantId + ":" + "exp_enable");
+        String appId = redisUtil.getY(tenantId + ":" + "exp_appId");
+        String appKey = redisUtil.getY(tenantId + ":" + "exp_appKey");
         properties.setAppId(appId);
         properties.setAppKey(appKey);
 
