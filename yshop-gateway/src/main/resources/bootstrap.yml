@@ -45,4 +45,4 @@ security:
   # 防止XSS攻击
   xss:
     enabled: true
-    excludeUrls:
+    excludeUrls: /mall/yxStoreProduct/addOrSave
