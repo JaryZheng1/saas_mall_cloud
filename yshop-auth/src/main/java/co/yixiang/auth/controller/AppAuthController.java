@@ -1,35 +1,45 @@
 package co.yixiang.auth.controller;
 
 import cn.hutool.core.date.DateUtil;
-import cn.hutool.core.util.ObjectUtil;
-import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.SecurityConstants;
 import co.yixiang.common.core.constant.ShopConstants;
-import co.yixiang.common.core.enums.ShopCommonEnum;
-import co.yixiang.common.core.enums.SmsTypeEnum;
 import co.yixiang.common.core.utils.ServletUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.common.security.service.RedisClientDetailsService;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.param.HLoginParam;
-import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import co.yixiang.mall.common.mall.param.RegParam;
 import co.yixiang.mall.common.mall.param.VerityParam;
+import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import io.seata.spring.annotation.GlobalTransactional;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.authentication.*;
+import org.springframework.security.authentication.AbstractAuthenticationToken;
+import org.springframework.security.authentication.AccountStatusException;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.common.OAuth2AccessToken;
 import org.springframework.security.oauth2.common.exceptions.InvalidGrantException;
-import org.springframework.security.oauth2.provider.*;
+import org.springframework.security.oauth2.provider.ClientDetails;
+import org.springframework.security.oauth2.provider.OAuth2Authentication;
+import org.springframework.security.oauth2.provider.OAuth2Request;
+import org.springframework.security.oauth2.provider.OAuth2RequestFactory;
+import org.springframework.security.oauth2.provider.TokenRequest;
 import org.springframework.security.oauth2.provider.token.AuthorizationServerTokenServices;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;
@@ -106,7 +116,8 @@ public class AppAuthController {
     @AnonymousAccess
     @PostMapping("/register")
     public ApiResult<String> register(@Validated @RequestBody RegParam param) {
-        Object codeObj = redisUtil.get("code_" + param.getAccount());
+        String tenantId = TenantContextHandler.getTenantId();
+        Object codeObj = redisUtil.get(tenantId + ":" + "code_" + param.getAccount());
         if(codeObj == null){
             return ApiResult.fail("请先获取验证码");
         }
