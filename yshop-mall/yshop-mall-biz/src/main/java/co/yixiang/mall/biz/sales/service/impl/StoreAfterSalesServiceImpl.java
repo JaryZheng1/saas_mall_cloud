@@ -10,6 +10,7 @@ import co.yixiang.common.core.utils.FileUtil;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
+import co.yixiang.common.security.utils.SecurityUtils;
 import co.yixiang.mall.biz.order.mapper.StoreOrderCartInfoMapper;
 import co.yixiang.mall.biz.order.mapper.StoreOrderMapper;
 import co.yixiang.mall.biz.sales.service.StoreAfterSalesService;
@@ -47,12 +48,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -254,7 +250,8 @@ public class StoreAfterSalesServiceImpl extends BaseServiceImpl<StoreAfterSalesM
         storeAfterSales.setSalesState(1);
 
         YxStoreOrder yxStoreOrder = storeOrderMapper.selectOne(Wrappers.<YxStoreOrder>lambdaQuery().eq(YxStoreOrder::getOrderId, key));
-        yxStoreOrder.setStatus(-2);
+        yxStoreOrder.setStatus(OrderInfoEnum.STATUS_0.getValue());
+        yxStoreOrder.setRefundStatus(OrderInfoEnum.STATUS_0.getValue());
         storeOrderMapper.updateById(yxStoreOrder);
 
         List<YxStoreOrderCartInfo> yxStoreOrderCartInfos = storeOrderCartInfoMapper.selectList(Wrappers.<YxStoreOrderCartInfo>lambdaQuery().eq(YxStoreOrderCartInfo::getOid, yxStoreOrder.getId()));
@@ -316,6 +313,8 @@ public class StoreAfterSalesServiceImpl extends BaseServiceImpl<StoreAfterSalesM
                 storeAfterSales.setConsignee(consignee);
                 storeAfterSales.setPhoneNumber(phoneNumber);
                 storeAfterSales.setAddress(address);
+            } else {
+                this.makeMoney(storeAfterSales.getId(),storeAfterSales.getOrderCode());
             }
             //操作记录
             StoreAfterSalesStatus storeAfterSalesStatus = new StoreAfterSalesStatus();
@@ -323,8 +322,9 @@ public class StoreAfterSalesServiceImpl extends BaseServiceImpl<StoreAfterSalesM
             storeAfterSalesStatus.setChangeType(1);
             storeAfterSalesStatus.setChangeMessage("平台审核成功");
             storeAfterSalesStatus.setChangeTime(Timestamp.valueOf(LocalDateTime.now()));
-            storeAfterSalesStatus.setOperator("admin");
+            storeAfterSalesStatus.setOperator(SecurityUtils.getUsername());
             storeAfterSalesStatusMapper.insert(storeAfterSalesStatus);
+
         } else {
             storeAfterSales.setState(AfterSalesStatusEnum.STATUS_1.getValue());
             storeAfterSales.setSalesState(2);
@@ -334,10 +334,8 @@ public class StoreAfterSalesServiceImpl extends BaseServiceImpl<StoreAfterSalesM
             storeAfterSalesStatus.setChangeType(4);
             storeAfterSalesStatus.setChangeMessage("平台审核失败");
             storeAfterSalesStatus.setChangeTime(Timestamp.valueOf(LocalDateTime.now()));
-            storeAfterSalesStatus.setOperator("admin");
+            storeAfterSalesStatus.setOperator(SecurityUtils.getUsername());
             storeAfterSalesStatusMapper.insert(storeAfterSalesStatus);
-
-            this.makeMoney(storeAfterSales.getId(),storeAfterSales.getOrderCode());
         }
         return baseMapper.updateById(storeAfterSales) > 0;
     }
@@ -353,7 +351,7 @@ public class StoreAfterSalesServiceImpl extends BaseServiceImpl<StoreAfterSalesM
         storeAfterSalesStatus.setChangeType(3);
         storeAfterSalesStatus.setChangeMessage("平台打款成功");
         storeAfterSalesStatus.setChangeTime(Timestamp.valueOf(LocalDateTime.now()));
-        storeAfterSalesStatus.setOperator("admin");
+        storeAfterSalesStatus.setOperator(SecurityUtils.getUsername());
         storeAfterSalesStatusMapper.insert(storeAfterSalesStatus);
 
         YxStoreOrder yxStoreOrder = storeOrderMapper.selectOne(Wrappers.<YxStoreOrder>lambdaQuery().eq(YxStoreOrder::getOrderId, storeAfterSales.getOrderCode()));
