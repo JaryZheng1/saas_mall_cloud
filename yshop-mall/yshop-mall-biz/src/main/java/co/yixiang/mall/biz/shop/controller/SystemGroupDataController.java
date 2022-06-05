@@ -31,6 +31,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import static co.yixiang.common.core.constant.ShopConstants.YSHOP_SECKILL_TIME;
 
@@ -130,7 +131,7 @@ public class SystemGroupDataController {
     private void getGroupDataList(JSONObject jsonObject, YxSystemGroupData yxSystemGroupData) {
         List<YxSystemGroupData> systemGroupDataList = yxSystemGroupDataService.list(Wrappers.<YxSystemGroupData>lambdaQuery()
                 .eq(YxSystemGroupData::getGroupName, YSHOP_SECKILL_TIME));
-        if (yxSystemGroupData.getStatus() == 1 && ObjectUtil.isNotEmpty(jsonObject.getInteger("time"))) {
+        if (yxSystemGroupData.getStatus() == 1 && Objects.nonNull(jsonObject.getInteger("time"))) {
             systemGroupDataList.forEach(item -> {
                 Map map = JSONUtil.toBean(item.getValue(), Map.class);
                 if (jsonObject.getInteger("time").equals(map.get("time"))) {
