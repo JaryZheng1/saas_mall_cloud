@@ -138,7 +138,7 @@ public class YshopTenantServiceImpl extends BaseServiceImpl<YshopTenantMapper, Y
         rolesDeptsMapper.insert(roleDept);
 
         //角色菜单关联
-        menuIdList.stream().forEach(menuId -> {
+        menuIdList.forEach(menuId -> {
             RolesMenus rolesMenus = new RolesMenus();
             rolesMenus.setRoleId(roleId);
             rolesMenus.setMenuId(menuId);
@@ -189,10 +189,7 @@ public class YshopTenantServiceImpl extends BaseServiceImpl<YshopTenantMapper, Y
 
    void buildMenuTree(MenuDto menu,List<MenuDto> menuList){
         List<MenuDto> childrenList = menuList.stream().filter(menuDto->Objects.equals(menu.getId(),menuDto.getPid()))
-                .map(menuDto -> {
-                    buildMenuTree(menuDto,menuList);
-                    return menuDto;
-                }).collect(Collectors.toList());
+                .peek(menuDto -> buildMenuTree(menuDto,menuList)).collect(Collectors.toList());
         menu.setChildren(childrenList);
     }
 }

@@ -61,9 +61,9 @@ public class UploadController {
                                          @RequestParam(defaultValue = "") String type,
                                          @RequestParam("file") MultipartFile[] files) {
 
-        String localUrl = redisUtils.getY("admin_api_url")+ "/system";
+        String localUrl = redisUtils.getY("admin_api_url")+ "/mall";
         if(StrUtil.isBlank(type)){
-            localUrl = redisUtils.getY("api_url") + "/system";
+            localUrl = redisUtils.getY("api_url") + "/mall";
         }
         String mode = redisUtils.getY("file_store_mode");
         StringBuilder url = new StringBuilder();
@@ -115,9 +115,9 @@ public class UploadController {
                                          @RequestParam(defaultValue = "") String type,
                                          @RequestParam("file") MultipartFile file) {
         String tenantId= TenantContextHandler.getTenantId();
-        String localUrl = redisUtils.getY(tenantId + ":" +"admin_api_url")+ "/system";
+        String localUrl = redisUtils.getY(tenantId + ":" +"admin_api_url")+ "/mall";
         if(StrUtil.isBlank(type)){
-            localUrl = redisUtils.getY(tenantId + ":" +"api_url") + "/system";
+            localUrl = redisUtils.getY(tenantId + ":" +"api_url") + "/mall";
         }
         String mode = redisUtils.getY(tenantId + ":" +"file_store_mode");
         StringBuilder url = new StringBuilder();

@@ -1,5 +1,6 @@
 package co.yixiang.common.tenant.interceptor;
 
+import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.tenant.context.TenantContextHandler;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
@@ -28,8 +29,9 @@ public class TenantContextHandlerInterceptor implements HandlerInterceptor {
     private final static String DOC_URL = "/v2/api-docs";
     private final static String PAY_NOTIFY_URL = "/wechat/notify";
     private final static String FILE_URL = "/file/";
+    private final static String ERROR_URL = "/error";
     private final static String WXMP_URL = "/wxmp/";
-    private final static List<String> WHITELIST_URL= Arrays.asList("/logs/save","/category");
+    private final static List<String> WHITELIST_URL= Arrays.asList("/logs/save");
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String requestUrl=request.getRequestURI();
@@ -40,7 +42,7 @@ public class TenantContextHandlerInterceptor implements HandlerInterceptor {
                 WHITELIST_URL.contains(requestUrl)||
                 DOC_URL.contains(requestUrl)||
                 WXMP_URL.contains(requestUrl)||
-                FILE_URL.contains(requestUrl))
+                StrUtil.contains(requestUrl,FILE_URL))
         {
             return true;
         }
@@ -53,7 +55,9 @@ public class TenantContextHandlerInterceptor implements HandlerInterceptor {
         if (StringUtils.isBlank(tenantId)) {
             tenantId = request.getParameter("tenantId");
         }
-        if (StringUtils.isBlank(tenantId)) {
+        if (StringUtils.isBlank(tenantId) &&
+                !StrUtil.contains(requestUrl,FILE_URL) &&
+                !StrUtil.contains(requestUrl,ERROR_URL)) {
             throw new BadRequestException("租户信息不存在");
         }
         TenantContextHandler.setTenant(tenantId);

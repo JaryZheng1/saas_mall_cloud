@@ -478,4 +478,40 @@ public class CustomRedisTokenStore implements TokenStore {
         return Collections.unmodifiableCollection(accessTokens);
     }
 
+    /**
+     * Runs a maintenance of the RedisTokenStore.
+     * <p>
+     * SortedSets UNAME_TO_ACCESS and CLIENT_ID_TO_ACCESS contains access tokens that can
+     * expire. This expiration is set as a score of the Redis SortedSet data structure.
+     * Redis does not support expiration of items in a container data structure. It
+     * supports only expiration of whole key. In case there is still new access tokens
+     * being stored into the RedisTokenStore before whole key gets expired, the expiration
+     * is prolonged and the key is not effectively deleted. To do "garbage collection"
+     * this method should be called once upon a time.
+     * @return how many items were removed
+     */
+    public long doMaintenance() {
+        long removed = 0;
+        try (RedisConnection conn = getConnection()) {
+            // client_id_to_acccess maintenance
+            Cursor<byte[]> clientToAccessKeys = conn.scan(ScanOptions.scanOptions()
+                    .match(prefix + CLIENT_ID_TO_ACCESS + "*").build());
+            while (clientToAccessKeys.hasNext()) {
+                byte[] clientIdToAccessKey = clientToAccessKeys.next();
+
+                removed += conn.zRemRangeByScore(clientIdToAccessKey, 0, System.currentTimeMillis());
+            }
+
+            // uname_to_access maintenance
+            Cursor<byte[]> unameToAccessKeys = conn.scan(ScanOptions.scanOptions()
+                    .match(prefix + UNAME_TO_ACCESS + "*").build());
+            while (unameToAccessKeys.hasNext()) {
+                byte[] unameToAccessKey = unameToAccessKeys.next();
+
+                removed += conn.zRemRangeByScore(unameToAccessKey, 0, System.currentTimeMillis());
+            }
+        }
+        return removed;
+    }
+
 }

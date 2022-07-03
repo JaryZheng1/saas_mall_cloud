@@ -131,7 +131,7 @@ public class SystemGroupDataController {
     private void getGroupDataList(JSONObject jsonObject, YxSystemGroupData yxSystemGroupData) {
         List<YxSystemGroupData> systemGroupDataList = yxSystemGroupDataService.list(Wrappers.<YxSystemGroupData>lambdaQuery()
                 .eq(YxSystemGroupData::getGroupName, YSHOP_SECKILL_TIME));
-        if (yxSystemGroupData.getStatus() == 1 && Objects.nonNull(jsonObject.getInteger("time"))) {
+        if (Objects.equals(yxSystemGroupData.getStatus(),1) && Objects.nonNull(jsonObject.getInteger("time"))) {
             systemGroupDataList.forEach(item -> {
                 Map map = JSONUtil.toBean(item.getValue(), Map.class);
                 if (jsonObject.getInteger("time").equals(map.get("time"))) {
