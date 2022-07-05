@@ -75,6 +75,8 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter
                 = http.authorizeRequests();
         authIgnoreConfig.getUrls().forEach(url -> registry.antMatchers(url).permitAll());
         anonymousUrls.forEach(url -> registry.antMatchers(url).permitAll());
+
+        registry.antMatchers("/yxStoreCustomer/getCustomers").permitAll();
         registry.anyRequest().authenticated();
     }
 
