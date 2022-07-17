@@ -7,22 +7,22 @@
 
 ### 核心依赖
 
-| 依赖                   | 版本          |
-| ---------------------- | ----------- |
-| Spring Boot            | 2.4.8       |
-| Spring Cloud           | 2020.0.3    |
-| Spring Cloud Alibaba   | 2021.1      |
-| Spring Security OAuth2 | 2.4.8       |
-| Spring-cloud sentinel  | 2021.1      |
-| xxl-job                | 2.3.0       |
-| nacos                  | 2.0.3       |
-| Spring-cloud-stream    | 3.1.2       |
-| Mybatis Plus           | 3.4.2       |
-| Vue                    | 全家桶       |
-| Element                |             |
-| uniapp                 |             |
-| hutool                 | 5.3.5       |
-| wxjava                 | 4.0.7.B     |
+| 依赖                     | 版本         |
+|------------------------|------------|
+| Spring Boot            | 2.6.7      |
+| Spring Cloud           | 2021.0.3   |
+| Spring Cloud Alibaba   | 2021.0.1.0 |
+| Spring Security OAuth2 | 2.6.7      |
+| Spring-cloud sentinel  | 2021.1     |
+| xxl-job                | 2.3.0      |
+| nacos                  | 2.1.0      |
+| Spring-cloud-stream    | 3.1.2      |
+| Mybatis Plus           | 3.4.2      |
+| Vue                    | 全家桶        |
+| Element                |            |
+| uniapp                 |            |
+| hutool                 | 5.3.5      |
+| wxjava                 | 4.3.0      |
 ### 模块说明
 
 ```lua
