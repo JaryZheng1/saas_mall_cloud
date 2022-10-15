@@ -8,6 +8,7 @@
  */
 package co.yixiang.weixin.biz.service;
 
+import cn.hutool.core.lang.UUID;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
@@ -129,15 +130,18 @@ public class WeixinPayService {
         orderRequest.setBody(body);
         orderRequest.setAttach(attach);
 
-        if(AppFromEnum.WEIXIN_H5.getValue().equals(from)){
+        if (AppFromEnum.WEIXIN_H5.getValue().equals(from)) {
             orderRequest.setTradeType("MWEB");
-        }else if(AppFromEnum.APP.getValue().equals(from)){
+        } else if (AppFromEnum.APP.getValue().equals(from)) {
             orderRequest.setTradeType("APP");
-        } else{
+        } else if (AppFromEnum.PC.getValue().equals(from)) {
+            orderRequest.setTradeType("NATIVE");
+            orderRequest.setProductId(UUID.fastUUID().toString());
+        } else {
             orderRequest.setTradeType("JSAPI");
-            if(AppFromEnum.ROUNTINE.getValue().equals(from)){
+            if (AppFromEnum.ROUNTINE.getValue().equals(from)) {
                 orderRequest.setOpenid(wechatUserDto.getRoutineOpenid());
-            }else {
+            } else {
                 orderRequest.setOpenid(wechatUserDto.getOpenid());
             }
         }
@@ -288,6 +292,8 @@ public class WeixinPayService {
                 storeOrderService.integralPay(orderId,uid);
                 map.put("payMsg","积分兑换成功");
                 return map;
+            default:
+
         }
 
         map.put("payMsg","订单生成失败");

@@ -18,6 +18,7 @@ import co.yixiang.common.core.api.BusinessException;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.constant.SystemConfigConstants;
+import co.yixiang.common.core.enums.AfterSalesStatusEnum;
 import co.yixiang.common.core.enums.AppFromEnum;
 import co.yixiang.common.core.enums.BillDetailEnum;
 import co.yixiang.common.core.enums.CouponEnum;
@@ -54,6 +55,7 @@ import co.yixiang.mall.biz.order.service.YxStoreOrderService;
 import co.yixiang.mall.biz.order.service.YxStoreOrderStatusService;
 import co.yixiang.mall.biz.product.service.YxStoreProductReplyService;
 import co.yixiang.mall.biz.product.service.YxStoreProductService;
+import co.yixiang.mall.biz.sales.service.StoreAfterSalesService;
 import co.yixiang.mall.biz.shop.service.YxSystemConfigService;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreService;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreStaffService;
@@ -98,6 +100,7 @@ import co.yixiang.mall.common.order.vo.UserOrderCountVo;
 import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
 import co.yixiang.mall.common.product.domain.YxStoreProductReply;
 import co.yixiang.mall.common.product.vo.YxStoreProductQueryVo;
+import co.yixiang.mall.common.sales.domain.StoreAfterSales;
 import co.yixiang.mall.common.shop.domain.YxSystemStore;
 import co.yixiang.mall.common.template.domain.YxShippingTemplates;
 import co.yixiang.mall.common.template.domain.YxShippingTemplatesFree;
@@ -218,6 +221,9 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
 
     @Autowired
     private NoticeMessageService noticeMessageService;
+
+    @Autowired
+    private StoreAfterSalesService storeAfterSalesService;
 
 
 
@@ -696,6 +702,15 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         if(ShopCommonEnum.AGREE_2.getValue().equals(type)){
             storeOrder.setRefundStatus(OrderInfoEnum.REFUND_STATUS_0.getValue());
             yxStoreOrderMapper.updateById(storeOrder);
+            StoreAfterSales storeAfterSales = storeAfterSalesService.lambdaQuery()
+                    .eq(StoreAfterSales::getUserId, orderQueryVo.getUid())
+                    .eq(StoreAfterSales::getOrderCode, orderQueryVo.getOrderId()).one();
+            if (ObjectUtil.isNotNull(storeAfterSales)) {
+                storeAfterSalesService.lambdaUpdate()
+                        .eq(StoreAfterSales::getId, storeAfterSales.getId())
+                        .set(StoreAfterSales::getSalesState, ShopCommonEnum.AGREE_2.getValue())
+                        .update();
+            }
             return;
         }
 
@@ -714,6 +729,15 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                     NumberUtil.add(price,userQueryVo.getNowMoney()).doubleValue(),
                     "订单退款到余额"+price+"元",orderQueryVo.getId().toString());
             this.retrunStock(orderQueryVo.getOrderId());
+            StoreAfterSales storeAfterSales = storeAfterSalesService.lambdaQuery()
+                    .eq(StoreAfterSales::getUserId, orderQueryVo.getUid())
+                    .eq(StoreAfterSales::getOrderCode, orderQueryVo.getOrderId()).one();
+            if (ObjectUtil.isNotNull(storeAfterSales)) {
+                storeAfterSalesService.lambdaUpdate()
+                        .eq(StoreAfterSales::getId, storeAfterSales.getId())
+                        .set(StoreAfterSales::getState, AfterSalesStatusEnum.STATUS_3.getValue())
+                        .update();
+            }
         }else if(PayTypeEnum.INTEGRAL.getValue().equals(orderQueryVo.getPayType())){
             storeOrder.setRefundStatus(OrderInfoEnum.REFUND_STATUS_2.getValue());
             storeOrder.setRefundPrice(price);

@@ -8,7 +8,7 @@
  */
 package co.yixiang.mall.biz.api.modules.services;
 
-import cn.binarywang.wx.miniapp.bean.WxMaUserInfo;
+import cn.binarywang.wx.miniapp.bean.WxMaJscode2SessionResult;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.YshopException;
@@ -89,12 +89,12 @@ public class AuthService {
             if (StrUtil.isBlank(appId) || StrUtil.isBlank(secret)) {
                 throw new YshopException("请先配置小程序");
             }
-            WxMaUserInfo wxMpUser = weixinService.wxMaOauth(loginParam);
-            String openid = wxMpUser.getOpenId();
+            WxMaJscode2SessionResult sessionResult = weixinService.wxMaOauth(loginParam);
+            String openid = sessionResult.getOpenid();
             YxUser returnUser = null;
             //如果开启了UnionId
-            if (StrUtil.isNotBlank(wxMpUser.getUnionId())) {
-                openid = wxMpUser.getUnionId();
+            if (StrUtil.isNotBlank(sessionResult.getUnionid())) {
+                openid = sessionResult.getOpenid();
             }
 
             YxUser yxUser = userService.getOne(Wrappers.<YxUser>lambdaQuery()
@@ -107,8 +107,8 @@ public class AuthService {
                 String ip = IpUtil.getRequestIp();
                 YxUser user = YxUser.builder()
                         .username(openid)
-                        .nickname(wxMpUser.getNickName())
-                        .avatar(wxMpUser.getAvatarUrl())
+                        // .nickname(sessionResult.getNickName())
+                        // .avatar(sessionResult.getAvatarUrl())
                         .addIp(ip)
                         .lastIp(ip)
                         .password(passwordEncoder.encode(ShopConstants.YSHOP_DEFAULT_PWD))
@@ -117,15 +117,15 @@ public class AuthService {
 
                 //构建微信用户
                 WechatUserDto wechatUserDTO = WechatUserDto.builder()
-                        .nickname(wxMpUser.getNickName())
-                        .routineOpenid(wxMpUser.getOpenId())
-                        .unionId(wxMpUser.getUnionId())
-                        .sex(wxMpUser.getGender() != null ? Integer.valueOf(wxMpUser.getGender()) : YSHOP_ONE_NUM)
-                        .language(wxMpUser.getLanguage())
-                        .city(wxMpUser.getCity())
-                        .province(wxMpUser.getProvince())
-                        .country(wxMpUser.getCountry())
-                        .headimgurl(wxMpUser.getAvatarUrl())
+                        // .nickname(sessionResult.getNickName())
+                        .routineOpenid(sessionResult.getOpenid())
+                        .unionId(sessionResult.getUnionid())
+                        .sex(YSHOP_ONE_NUM)
+                        .language("")
+                        .city("")
+                        .province("")
+                        .country("")
+                        .headimgurl("")
                         .build();
 
                 user.setWxProfile(wechatUserDTO);
@@ -137,10 +137,10 @@ public class AuthService {
             } else {
                 returnUser = yxUser;
                 WechatUserDto wechatUser =yxUser.getWxProfile();
-                if ((StrUtil.isBlank(wechatUser.getRoutineOpenid()) && StrUtil.isNotBlank(wxMpUser.getOpenId()))
-                        || (StrUtil.isBlank(wechatUser.getUnionId()) && StrUtil.isNotBlank(wxMpUser.getUnionId()))) {
-                    wechatUser.setRoutineOpenid(wxMpUser.getOpenId());
-                    wechatUser.setUnionId(wxMpUser.getUnionId());
+                if ((StrUtil.isBlank(wechatUser.getRoutineOpenid()) && StrUtil.isNotBlank(sessionResult.getOpenid()))
+                        || (StrUtil.isBlank(wechatUser.getUnionId()) && StrUtil.isNotBlank(sessionResult.getUnionid()))) {
+                    wechatUser.setRoutineOpenid(sessionResult.getOpenid());
+                    wechatUser.setUnionId(sessionResult.getUnionid());
 
                     yxUser.setWxProfile(wechatUser);
 

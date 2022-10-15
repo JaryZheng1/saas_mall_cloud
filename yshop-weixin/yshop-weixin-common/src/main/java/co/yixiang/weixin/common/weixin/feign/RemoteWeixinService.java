@@ -1,6 +1,7 @@
 package co.yixiang.weixin.common.weixin.feign;
 
 
+import cn.binarywang.wx.miniapp.bean.WxMaJscode2SessionResult;
 import cn.binarywang.wx.miniapp.bean.WxMaUserInfo;
 import co.yixiang.common.core.constant.ServiceNameConstants;
 import co.yixiang.weixin.common.dto.WxPayDto;
@@ -50,7 +51,7 @@ public interface RemoteWeixinService {
       * @return
       */
      @PostMapping("/weixinOauth/wxMaOauth")
-     WxMaUserInfo wxMaOauth(@RequestBody LoginParam loginParam);
+     WxMaJscode2SessionResult wxMaOauth(@RequestBody LoginParam loginParam);
 
      /**
       * 微信公众号授权登录
