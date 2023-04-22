@@ -1003,4 +1003,12 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
         baseMapper.deleteForwardImg(id, "_product_detail_wap");
     }
 
+    @Override
+    public Integer getNewProductByDate(String date) {
+        LambdaQueryWrapper<YxStoreProduct> wrapper = Wrappers.lambdaQuery();
+        wrapper.select(YxStoreProduct::getId)
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        return baseMapper.selectCount(wrapper);
+    }
+
 }

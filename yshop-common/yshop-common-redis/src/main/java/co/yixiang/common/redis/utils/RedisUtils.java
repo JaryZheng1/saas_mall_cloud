@@ -623,6 +623,30 @@ public class RedisUtils {
     }
 
     /**
+     * 删除对应的value
+     * @param key string key
+     */
+    public void delete(String key) {
+        if (exists(key)) {
+            redisTemplate.delete(key);
+        }
+    }
+
+    /**
+     * 判断key是否存在
+     * @param key 键
+     * @return true 存在 false 不存在
+     */
+    public boolean exists(String key){
+        try {
+            return redisTemplate.hasKey(key);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    /**
      * 移除N个值为value
      * @param key   键
      * @param count 移除多少个

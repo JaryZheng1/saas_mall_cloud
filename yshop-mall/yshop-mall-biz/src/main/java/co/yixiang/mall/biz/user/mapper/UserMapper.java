@@ -11,6 +11,7 @@ package co.yixiang.mall.biz.user.mapper;
 import co.yixiang.common.mproot.common.mapper.CoreMapper;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.dto.PromUserDto;
+import co.yixiang.mall.common.mall.dto.YxUserDto;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
@@ -76,5 +77,24 @@ public interface UserMapper extends CoreMapper<YxUser> {
 
     @Update("update yx_user set brokerage_price = brokerage_price+ ${price} where uid = #{id}")
     void incBrokeragePrice(@Param("price") BigDecimal price,@Param("id") Long id);
+
+
+    @Select("SELECT count(uid) sexCount, " +
+            "CASE  WHEN JSON_EXTRACT(wx_profile, '$.sex') = 0 THEN 0 " +
+            "       WHEN JSON_EXTRACT(wx_profile, '$.sex') = 1 THEN 1 " +
+            "       WHEN JSON_EXTRACT(wx_profile, '$.sex') = 2 THEN 2 " +
+            "       WHEN JSON_EXTRACT(wx_profile, '$.sex') IS NULL AND JSON_CONTAINS(wx_profile, '$.sex') = 1 THEN NULL " +
+            "       ELSE 3 " +
+            "END AS sex " +
+            "FROM yx_user " +
+            "WHERE 1=1 " +
+            "GROUP BY " +
+            "CASE  WHEN JSON_EXTRACT(wx_profile, '$.sex') = 0 THEN 0 " +
+            "       WHEN JSON_EXTRACT(wx_profile, '$.sex') = 1 THEN 1 " +
+            "       WHEN JSON_EXTRACT(wx_profile, '$.sex') = 2 THEN 2 " +
+            "       WHEN JSON_EXTRACT(wx_profile, '$.sex') IS NULL AND JSON_CONTAINS(wx_profile, '$.sex') = 1 THEN NULL " +
+            "       ELSE 3 " +
+            "END")
+    List<YxUserDto> getSexData();
 
 }

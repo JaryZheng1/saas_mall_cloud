@@ -22,6 +22,7 @@ import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -77,6 +78,11 @@ public interface UserBillMapper extends CoreMapper<YxUserBill> {
             "where status=1 and type='brokerage' and pm=1 and category='now_money' " +
             "and uid=#{uid} and TO_DAYS(NOW()) - TO_DAYS(create_time) <= 1")
     double sumYesterdayPrice(@Param("uid") Long uid);
+
+    @Select("select IFNULL(sum(number),0) from yx_user_bill " +
+            "where status=1 and type='brokerage' and pm=1 and category='now_money' " +
+            "and create_time=STR_TO_DATE(#{date},'%Y-%m-%d')")
+    BigDecimal getBrokerageAmountByDate(@Param("date") String date);
 
     @Select("<script> select b.title,b.pm,b.category,b.type,b.number,b.create_time ,u.nickname " +
             "from yx_user_bill b left join yx_user u on u.uid=b.uid  where 1=1  "  +

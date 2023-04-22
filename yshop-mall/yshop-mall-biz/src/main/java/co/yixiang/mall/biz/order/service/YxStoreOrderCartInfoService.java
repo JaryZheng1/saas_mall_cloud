@@ -14,6 +14,7 @@ import org.springframework.data.domain.Pageable;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -56,4 +57,20 @@ public interface YxStoreOrderCartInfoService  extends BaseService<YxStoreOrderCa
     * @throws IOException /
     */
     void download(List<YxStoreOrderCartInfoDto> all, HttpServletResponse response) throws IOException;
+
+    /**
+     * 根据时间、商品id获取销售件数
+     * @param date 时间，格式'yyyy-MM-dd'
+     * @param productId 商品id
+     */
+    Integer getSalesNumByDateAndProductId(String date,Long productId);
+
+    /**
+     * 根据时间、商品id获取销售额
+     *
+     * @param date      时间，格式'yyyy-MM-dd'
+     * @param productId 商品id
+     */
+    BigDecimal getSalesByDateAndProductId(String date, Long productId);
+
 }

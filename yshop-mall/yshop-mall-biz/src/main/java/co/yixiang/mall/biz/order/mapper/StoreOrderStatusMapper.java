@@ -11,7 +11,11 @@ package co.yixiang.mall.biz.order.mapper;
 
 import co.yixiang.common.mproot.common.mapper.CoreMapper;
 import co.yixiang.mall.common.order.domain.YxStoreOrderStatus;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 import org.springframework.stereotype.Repository;
+
+import java.math.BigDecimal;
 
 /**
 * @author hupeng
@@ -20,4 +24,10 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface StoreOrderStatusMapper extends CoreMapper<YxStoreOrderStatus> {
 
+
+    @Select(" SELECT IFNULL(sum(o.refund_price),0) FROM `yx_store_order_status` os\n" +
+            " LEFT JOIN yx_store_order o on os.oid = o.id\n" +
+            " WHERE date_format(os.change_time, '%Y-%m-%d') = #{date}\n" +
+            " AND os.change_type = 'refund_price'")
+    BigDecimal getRefundOrderAmountByDate( @Param("date") String date);
 }

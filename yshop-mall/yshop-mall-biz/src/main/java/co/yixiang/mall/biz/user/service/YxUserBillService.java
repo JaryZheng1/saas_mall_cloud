@@ -18,6 +18,7 @@ import org.springframework.data.domain.Pageable;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -82,6 +83,13 @@ public interface YxUserBillService  extends BaseService<YxUserBill> {
      * @return double
      */
     double yesterdayCommissionSum(Long uid);
+
+    /**
+     * 根据日期获取支付佣金金额（确认到账佣金）
+     * @param date 日期，yyyy-MM-dd格式
+     * @return BigDecimal
+     */
+    BigDecimal getBrokerageAmountByDate(String date);
 
     /**
      * 根据类别获取账单记录

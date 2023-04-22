@@ -8,6 +8,7 @@
  */
 package co.yixiang.mall.biz.user.service.impl;
 
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.NumberUtil;
@@ -32,6 +33,8 @@ import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.domain.YxUserRecharge;
 import co.yixiang.mall.common.mall.dto.YxUserRechargeDto;
 import co.yixiang.mall.common.mall.dto.YxUserRechargeQueryCriteria;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -183,5 +186,58 @@ public class YxUserRechargeServiceImpl extends BaseServiceImpl<UserRechargeMappe
             list.add(map);
         }
         FileUtil.downloadExcel(list, response);
+    }
+
+    @Override
+    public Integer getRechargeOrderNumByDate(String date) {
+        LambdaQueryWrapper<YxUserRecharge> wrapper = Wrappers.lambdaQuery();
+        wrapper.select(YxUserRecharge::getUid)
+                .eq(YxUserRecharge::getPaid,OrderInfoEnum.PAY_STATUS_1.getValue())
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        return baseMapper.selectCount(wrapper);
+    }
+
+    @Override
+    public BigDecimal getRechargeOrderAmountByDate(String date) {
+        QueryWrapper<YxUserRecharge> wrapper = Wrappers.query();
+        wrapper.select("IFNULL(sum(price), 0) as price")
+                .eq("paid", OrderInfoEnum.PAY_STATUS_1.getValue())
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        return baseMapper.selectOne(wrapper).getPrice();
+    }
+
+    @Override
+    public Integer getRechargeUserNumByDate(String date) {
+        QueryWrapper<YxUserRecharge> wrapper = Wrappers.query();
+        wrapper.select("id")
+                .eq("paid", OrderInfoEnum.PAY_STATUS_1.getValue())
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date)
+                .groupBy("uid");
+        List<YxUserRecharge> list = baseMapper.selectList(wrapper);
+        if (CollUtil.isNotEmpty(list)) {
+            return list.size();
+        }
+        return 0;
+    }
+
+    @Override
+    public Integer getTotalPeople() {
+        QueryWrapper<YxUserRecharge> wrapper = Wrappers.query();
+        wrapper.select("id")
+                .eq("paid", OrderInfoEnum.PAY_STATUS_1.getValue())
+                .groupBy("uid");
+        List<YxUserRecharge> list = baseMapper.selectList(wrapper);
+        if (CollUtil.isNotEmpty(list)) {
+            return list.size();
+        }
+        return 0;
+    }
+
+    @Override
+    public BigDecimal getTotalPrice() {
+        QueryWrapper<YxUserRecharge> wrapper = Wrappers.query();
+        wrapper.select("IFNULL(sum(price), 0) as price")
+                .eq("paid", OrderInfoEnum.PAY_STATUS_1.getValue());
+        return baseMapper.selectOne(wrapper).getPrice();
     }
 }

@@ -301,4 +301,82 @@ public interface YxStoreOrderService  extends BaseService<YxStoreOrder> {
     void retrunStock(String orderId);
 
     YxStoreOrder getOneByWrapper(Wrapper<YxStoreOrder> wrapper);
+
+    /**
+     * 根据用户uid列表获取成交用户数量
+     * @param uidList 用户列表
+     * @return Integer
+     */
+    Integer getOrderPayUserNumByUidList(List<Long> uidList);
+
+
+    /**
+     * 根据用户uid列表获取支付金额
+     * @param uidList 用户列表
+     * @return BigDecimal
+     */
+    BigDecimal getPayOrderAmountByUidList(List<Long> uidList);
+
+    /**
+     * 通过日期获取订单数量
+     * @param date 日期，yyyy-MM-dd格式
+     * @return Integer
+     */
+    Integer getOrderNumByDate(String date);
+
+    /**
+     * 通过日期获取支付订单数量
+     * @param date 日期，yyyy-MM-dd格式
+     * @return Integer
+     */
+    Integer getPayOrderNumByDate(String date);
+
+    /**
+     * 通过日期获取支付订单金额
+     * @param date 日期，yyyy-MM-dd格式
+     * @return BigDecimal
+     */
+    BigDecimal getPayOrderAmountByDate(String date);
+
+
+    /**
+     * 通过日期获取余额支付订单支付金额
+     * @param date 日期，yyyy-MM-dd格式
+     * @return BigDecimal
+     */
+    BigDecimal getYuePayOrderAmountByDate(String date);
+
+    /**
+     * 通过日期获取商品交易件数
+     * @param date 日期，yyyy-MM-dd格式
+     * @return Integer
+     */
+    Integer getOrderProductNumByDate(String date);
+
+    /**
+     * 通过日期获取商品交易成功件数
+     * @param date 日期，yyyy-MM-dd格式
+     * @return Integer
+     */
+    Integer getOrderSuccessProductNumByDate(String date);
+
+    /**
+     * 根据日期获取下单用户数量
+     * @param date 日期
+     * @return Integer
+     */
+    Integer getOrderUserNumByDate(String date);
+
+    /**
+     * 根据日期获取成交用户数量
+     * @param date 日期
+     * @return Integer
+     */
+    Integer getOrderPayUserNumByDate(String date);
+
+    /**
+     * 获取累计消费金额
+     * @return BigDecimal
+     */
+    BigDecimal getOrderTotalPrice();
 }

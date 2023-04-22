@@ -27,6 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -109,5 +110,15 @@ public class YxStoreOrderCartInfoServiceImpl extends BaseServiceImpl<StoreOrderC
             list.add(map);
         }
         FileUtil.downloadExcel(list, response);
+    }
+
+    @Override
+    public Integer getSalesNumByDateAndProductId(String date, Long productId) {
+        return this.baseMapper.getSalesNumByDateAndProductId(date,productId);
+    }
+
+    @Override
+    public BigDecimal getSalesByDateAndProductId(String date, Long productId) {
+        return this.baseMapper.getSalesByDateAndProductId(date,productId);
     }
 }

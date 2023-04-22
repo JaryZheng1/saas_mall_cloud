@@ -76,4 +76,12 @@ public interface StoreOrderMapper extends CoreMapper<YxStoreOrder> {
             " GROUP BY DATE_FORMAT(create_time,'%Y-%m-%d') " +
             " ORDER BY create_time ASC")
     List<ChartDataDto> chartListT(@Param("time") Date time);
+
+    @Select("SELECT count(id) as num," +
+            "DATE_FORMAT(create_time, '%m-%d') as time " +
+            " FROM yx_store_order where refund_status=0 and is_del=0 and paid=1 and pay_time >= #{time}" +
+            " GROUP BY DATE_FORMAT(create_time,'%Y-%m-%d') " +
+            " ORDER BY create_time ASC")
+    List<ChartDataDto> chartListTs(@Param("time") Date time);
+
 }

@@ -4,6 +4,7 @@ import co.yixiang.common.core.utils.SpringContextHolder;
 import co.yixiang.common.security.annotation.EnableYshopFeignClients;
 import co.yixiang.common.security.annotation.EnableCustomConfig;
 import co.yixiang.common.security.annotation.EnableYxResourceServer;
+import co.yixiang.common.xxljob.annotation.EnableXxlJob;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
@@ -19,6 +20,7 @@ import org.springframework.context.annotation.Bean;
 @EnableYshopFeignClients
 @EnableDiscoveryClient
 @SpringBootApplication
+@EnableXxlJob
 public class YshopMallApplication
 {
     public static void main(String[] args)

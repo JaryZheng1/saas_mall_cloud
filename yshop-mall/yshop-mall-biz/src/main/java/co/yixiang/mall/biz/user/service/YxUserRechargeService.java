@@ -17,6 +17,7 @@ import org.springframework.data.domain.Pageable;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -61,4 +62,38 @@ public interface YxUserRechargeService  extends BaseService<YxUserRecharge> {
     * @throws IOException /
     */
     void download(List<YxUserRechargeDto> all, HttpServletResponse response) throws IOException;
+
+
+    /**
+     * 根据日期获取充值订单数量
+     * @param date 日期，yyyy-MM-dd格式
+     * @return Integer
+     */
+    Integer getRechargeOrderNumByDate(String date);
+
+    /**
+     * 根据日期获取充值订单金额
+     * @param date 日期，yyyy-MM-dd格式
+     * @return BigDecimal
+     */
+    BigDecimal getRechargeOrderAmountByDate(String date);
+
+    /**
+     * 根据时间获取充值用户数量
+     * @param date 日期
+     * @return Integer
+     */
+    Integer getRechargeUserNumByDate(String date);
+
+    /**
+     * 获取充值并支付总人数
+     * @return Integer
+     */
+    Integer getTotalPeople();
+
+    /**
+     * 获取充值并支付总金额
+     * @return BigDecimal
+     */
+    BigDecimal getTotalPrice();
 }

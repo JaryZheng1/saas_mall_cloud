@@ -16,6 +16,7 @@ import org.springframework.data.domain.Pageable;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -55,4 +56,18 @@ public interface YxStoreOrderStatusService  extends BaseService<YxStoreOrderStat
     * @throws IOException /
     */
     void download(List<YxStoreOrderStatusDto> all, HttpServletResponse response) throws IOException;
+
+    /**
+     * 通过日期获取订单退款数量
+     * @param date 日期，yyyy-MM-dd格式
+     * @return Integer
+     */
+    Integer getRefundOrderNumByDate(String date);
+
+    /**
+     * 通过日期获取订单退款金额
+     * @param date 日期，yyyy-MM-dd格式
+     * @return BigDecimal
+     */
+    BigDecimal getRefundOrderAmountByDate(String date);
 }

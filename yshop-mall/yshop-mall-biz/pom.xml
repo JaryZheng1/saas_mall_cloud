@@ -4,7 +4,7 @@
     <parent>
         <artifactId>yshop-mall</artifactId>
         <groupId>co.yixiang</groupId>
-        <version>1.4.0</version>
+        <version>1.4.1</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -115,6 +115,13 @@
             <groupId>co.yixiang</groupId>
             <artifactId>yshop-common-tenant</artifactId>
         </dependency>
+
+        <!-- gsa common xxljob-->
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-common-xxljob</artifactId>
+        </dependency>
+
     </dependencies>
 
     <build>

@@ -14,6 +14,7 @@ import co.yixiang.mall.biz.order.service.YxStoreOrderStatusService;
 import co.yixiang.mall.common.order.domain.YxStoreOrderStatus;
 import co.yixiang.mall.common.order.dto.YxStoreOrderStatusDto;
 import co.yixiang.mall.common.order.dto.YxStoreOrderStatusQueryCriteria;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.github.pagehelper.PageInfo;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Pageable;
@@ -23,6 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -40,6 +42,7 @@ import java.util.Map;
 public class YxStoreOrderStatusServiceImpl extends BaseServiceImpl<StoreOrderStatusMapper, YxStoreOrderStatus> implements YxStoreOrderStatusService {
 
     private final IGenerator generator;
+    private final StoreOrderStatusMapper storeOrderStatusMapper;
 
 
     /**
@@ -90,5 +93,19 @@ public class YxStoreOrderStatusServiceImpl extends BaseServiceImpl<StoreOrderSta
             list.add(map);
         }
         FileUtil.downloadExcel(list, response);
+    }
+
+    @Override
+    public Integer getRefundOrderNumByDate(String date) {
+        QueryWrapper<YxStoreOrderStatus> wrapper = new QueryWrapper<>();
+        wrapper.select("oid")
+                .eq("change_type", "refund_price")
+                .apply("date_format(change_time, '%Y-%m-%d') = {0}", date);
+        return baseMapper.selectCount(wrapper);
+    }
+
+    @Override
+    public BigDecimal getRefundOrderAmountByDate(String date) {
+        return storeOrderStatusMapper.getRefundOrderAmountByDate(date);
     }
 }

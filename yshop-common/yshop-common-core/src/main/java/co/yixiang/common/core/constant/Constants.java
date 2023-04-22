@@ -2,7 +2,7 @@ package co.yixiang.common.core.constant;
 
 /**
  * 通用常量信息
- * 
+ *
  * @author yshop
  */
 public class Constants
@@ -101,4 +101,24 @@ public class Constants
      * 资源映射路径 前缀
      */
     public static final String RESOURCE_PREFIX = "/profile";
+    //今天
+    public static final String SEARCH_DATE_DAY = "today";
+    //昨天
+    public static final String SEARCH_DATE_YESTERDAY = "yesterday";
+    //最近7天
+    public static final String SEARCH_DATE_LATELY_7 = "lately7";
+    //最近30天
+    public static final String SEARCH_DATE_LATELY_30 = "lately30";
+    //本周
+    public static final String SEARCH_DATE_WEEK = "week";
+    //上周
+    public static final String SEARCH_DATE_PRE_WEEK = "preWeek";
+    //本月
+    public static final String SEARCH_DATE_MONTH = "month";
+    //上月
+    public static final String SEARCH_DATE_PRE_MONTH = "preMonth";
+    //年
+    public static final String SEARCH_DATE_YEAR = "year";
+    //上一年
+    public static final String SEARCH_DATE_PRE_YEAR = "preYear";
 }

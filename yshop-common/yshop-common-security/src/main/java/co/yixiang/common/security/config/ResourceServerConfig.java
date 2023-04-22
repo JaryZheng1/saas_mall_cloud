@@ -65,7 +65,9 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter
             HandlerMethod handlerMethod = infoEntry.getValue();
             AnonymousAccess anonymousAccess = handlerMethod.getMethodAnnotation(AnonymousAccess.class);
             if (anonymousAccess != null) {
-                anonymousUrls.addAll(infoEntry.getKey().getPatternsCondition().getPatterns());
+                if (null != infoEntry.getKey().getPatternsCondition()) {
+                    anonymousUrls.addAll(infoEntry.getKey().getPatternsCondition().getPatterns());
+                }
             }
         }
         anonymousUrls.forEach(s -> log.warn("可以匿名访问的url：{}", s));

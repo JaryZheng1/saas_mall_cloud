@@ -22,6 +22,7 @@ import co.yixiang.mall.common.product.domain.YxStoreProductRelation;
 import co.yixiang.mall.common.product.dto.YxStoreProductRelationDto;
 import co.yixiang.mall.common.product.dto.YxStoreProductRelationQueryCriteria;
 import co.yixiang.mall.common.product.vo.YxStoreProductRelationQueryVo;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.pagehelper.PageInfo;
@@ -170,5 +171,24 @@ public class YxStoreProductRelationServiceImpl extends BaseServiceImpl<YxStorePr
             list.add(map);
         }
         FileUtil.downloadExcel(list, response);
+    }
+
+    @Override
+    public Integer getCountByDate(String date) {
+        LambdaQueryWrapper<YxStoreProductRelation> wrapper = Wrappers.lambdaQuery();
+        wrapper.select(YxStoreProductRelation::getId)
+                .eq(YxStoreProductRelation::getType, "collect")
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        return baseMapper.selectCount(wrapper);
+    }
+
+    @Override
+    public Integer getCountByDateAndProId(String date, Long productId) {
+        LambdaQueryWrapper<YxStoreProductRelation> wrapper = Wrappers.lambdaQuery();
+        wrapper.select(YxStoreProductRelation::getId)
+                .eq(YxStoreProductRelation::getType, "collect")
+                .eq(YxStoreProductRelation::getProductId, productId)
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        return baseMapper.selectCount(wrapper);
     }
 }

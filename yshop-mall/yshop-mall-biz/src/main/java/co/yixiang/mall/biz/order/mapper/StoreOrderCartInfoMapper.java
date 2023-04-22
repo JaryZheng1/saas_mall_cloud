@@ -11,7 +11,11 @@ package co.yixiang.mall.biz.order.mapper;
 
 import co.yixiang.common.mproot.common.mapper.CoreMapper;
 import co.yixiang.mall.common.order.domain.YxStoreOrderCartInfo;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 import org.springframework.stereotype.Repository;
+
+import java.math.BigDecimal;
 
 /**
 * @author hupeng
@@ -20,4 +24,14 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface StoreOrderCartInfoMapper extends CoreMapper<YxStoreOrderCartInfo> {
 
+
+    @Select(" SELECT IFNULL(sum(total_num), 0) as pay_num from yx_store_order_cart_info\n" +
+            " WHERE order_id in (SELECT id FROM `yx_store_order` where paid = 1 and date_format(create_time, '%Y-%m-%d') = #{date})\n" +
+            " AND product_id = #{productId}\n")
+    Integer getSalesNumByDateAndProductId(@Param("date") String date, @Param("productId") Long productId);
+
+    @Select(" SELECT IFNULL(sum(vip_price), 0) as price from yx_store_order_cart_info\n" +
+            " WHERE order_id in (SELECT id FROM `yx_store_order` where paid = 1 and date_format(create_time, '%Y-%m-%d') = #{date})\n" +
+            " AND product_id = #{productId}\n")
+    BigDecimal getSalesByDateAndProductId(@Param("date") String date, @Param("productId") Long productId);
 }

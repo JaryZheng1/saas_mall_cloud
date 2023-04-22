@@ -231,6 +231,11 @@ public class YxUserBillServiceImpl extends BaseServiceImpl<UserBillMapper, YxUse
         return yxUserBillMapper.sumYesterdayPrice(uid);
     }
 
+    @Override
+    public BigDecimal getBrokerageAmountByDate(String date) {
+        return yxUserBillMapper.getBrokerageAmountByDate(date);
+    }
+
     /**
      * 根据类别获取账单记录
      * @param uid uid

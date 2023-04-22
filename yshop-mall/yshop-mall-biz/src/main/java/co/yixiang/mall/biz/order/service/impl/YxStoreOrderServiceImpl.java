@@ -9,6 +9,7 @@
 package co.yixiang.mall.biz.order.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.NumberUtil;
@@ -109,6 +110,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.pagehelper.PageHelper;
@@ -2559,6 +2561,124 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
     @Override
     public YxStoreOrder getOneByWrapper(Wrapper<YxStoreOrder> wrapper){
         return baseMapper.getOneByWrapper(wrapper);
+    }
+
+    @Override
+    public Integer getOrderPayUserNumByUidList(List<Long> uidList) {
+        LambdaQueryWrapper<YxStoreOrder> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(YxStoreOrder::getId).in(YxStoreOrder::getUid,uidList)
+                .eq(YxStoreOrder::getPaid,OrderInfoEnum.PAY_STATUS_1.getValue())
+                .groupBy(YxStoreOrder::getUid);
+        List<YxStoreOrder> orderList = baseMapper.selectList(wrapper);
+        if (CollUtil.isEmpty(orderList)) {
+            return 0;
+        }
+        return orderList.size();
+    }
+
+    @Override
+    public BigDecimal getPayOrderAmountByUidList(List<Long> uidList) {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("IFNULL(sum(pay_price), 0.00) as pay_price")
+                .eq("paid", OrderInfoEnum.PAY_STATUS_1.getValue())
+                .in("uid", uidList);
+        List<YxStoreOrder> orderList = baseMapper.selectList(wrapper);
+        if (CollUtil.isEmpty(orderList)) {
+            return BigDecimal.ZERO;
+        }
+        return orderList.stream().map(YxStoreOrder::getPayPrice).reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    @Override
+    public Integer getOrderNumByDate(String date) {
+        LambdaQueryWrapper<YxStoreOrder> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(YxStoreOrder::getId).eq(YxStoreOrder::getPaid,OrderInfoEnum.PAY_STATUS_1.getValue())
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        return baseMapper.selectCount(wrapper);
+    }
+
+    @Override
+    public Integer getPayOrderNumByDate(String date) {
+        LambdaQueryWrapper<YxStoreOrder> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(YxStoreOrder::getId).eq(YxStoreOrder::getPaid,OrderInfoEnum.PAY_STATUS_1.getValue())
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        return baseMapper.selectCount(wrapper);
+    }
+
+    @Override
+    public BigDecimal getPayOrderAmountByDate(String date) {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("IFNULL(sum(pay_price), 0) as pay_price")
+                .eq("paid", OrderInfoEnum.PAY_STATUS_1.getValue())
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        YxStoreOrder storeOrder = baseMapper.selectOne(wrapper);
+        return storeOrder.getPayPrice();
+    }
+
+    @Override
+    public BigDecimal getYuePayOrderAmountByDate(String date) {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("IFNULL(sum(pay_price), 0) as pay_price")
+                .eq("paid", OrderInfoEnum.PAY_STATUS_1.getValue())
+                .eq("pay_type", "yue")
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        YxStoreOrder storeOrder = baseMapper.selectOne(wrapper);
+        return storeOrder.getPayPrice();
+    }
+
+    @Override
+    public Integer getOrderProductNumByDate(String date) {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("IFNULL(sum(total_num), 0) as total_num")
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        YxStoreOrder storeOrder = baseMapper.selectOne(wrapper);
+        return storeOrder.getTotalNum();
+    }
+
+    @Override
+    public Integer getOrderSuccessProductNumByDate(String date) {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("IFNULL(sum(total_num), 0) as total_num")
+                .eq("paid", OrderInfoEnum.PAY_STATUS_1.getValue())
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        YxStoreOrder storeOrder = baseMapper.selectOne(wrapper);
+        return storeOrder.getTotalNum();
+    }
+
+    @Override
+    public Integer getOrderUserNumByDate(String date) {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("id")
+                .apply("date_format(ANY_VALUE(create_time), '%Y-%m-%d') = {0}", date)
+                .groupBy("uid");
+        List<YxStoreOrder> orderList = baseMapper.selectList(wrapper);
+        if (CollUtil.isNotEmpty(orderList)) {
+            return orderList.size();
+        }
+        return 0;
+    }
+
+    @Override
+    public Integer getOrderPayUserNumByDate(String date) {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("id")
+                .eq("paid", OrderInfoEnum.PAY_STATUS_1.getValue())
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date)
+                .groupBy("uid");
+        List<YxStoreOrder> orderList = baseMapper.selectList(wrapper);
+        if (CollUtil.isNotEmpty(orderList)) {
+            return orderList.size();
+        }
+        return 0;
+    }
+
+    @Override
+    public BigDecimal getOrderTotalPrice() {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("IFNULL(sum(pay_price), 0) as pay_price")
+                .eq("paid",OrderInfoEnum.PAY_STATUS_1.getValue());
+        YxStoreOrder storeOrder = baseMapper.selectOne(wrapper);
+        return storeOrder.getPayPrice();
     }
 
 }
