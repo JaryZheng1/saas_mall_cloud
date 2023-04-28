@@ -8,6 +8,7 @@
  */
 package co.yixiang.common.redis.utils;
 
+import co.yixiang.common.core.api.YshopException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.connection.RedisConnection;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
@@ -630,6 +631,32 @@ public class RedisUtils {
         if (exists(key)) {
             redisTemplate.delete(key);
         }
+    }
+
+    /**
+     * 递增
+     * @param key 键
+     * @return long
+     */
+    public long incrAndCreate(String key){
+        if (!exists(key)) {
+            set(key, 1);
+            return 1;
+        }
+        return incr(key, 1L);
+    }
+
+    /**
+     * redis增加
+     * @param key 键
+     * @param delta 要增加几(大于0)
+     * @return long
+     */
+    public long incr(String key, long delta){
+        if (delta < 0) {
+            throw new YshopException("递增因子必须大于0");
+        }
+        return redisTemplate.opsForValue().increment(key, delta);
     }
 
     /**

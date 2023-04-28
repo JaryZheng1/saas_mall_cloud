@@ -25,12 +25,12 @@ import java.math.BigDecimal;
 public interface StoreOrderCartInfoMapper extends CoreMapper<YxStoreOrderCartInfo> {
 
 
-    @Select(" SELECT IFNULL(sum(total_num), 0) as pay_num from yx_store_order_cart_info\n" +
+    @Select(" SELECT IFNULL(SUM(JSON_EXTRACT(cart_info, '$.cartNum')), 0) as pay_num from yx_store_order_cart_info\n" +
             " WHERE order_id in (SELECT id FROM `yx_store_order` where paid = 1 and date_format(create_time, '%Y-%m-%d') = #{date})\n" +
             " AND product_id = #{productId}\n")
     Integer getSalesNumByDateAndProductId(@Param("date") String date, @Param("productId") Long productId);
 
-    @Select(" SELECT IFNULL(sum(vip_price), 0) as price from yx_store_order_cart_info\n" +
+    @Select(" SELECT IFNULL(SUM(JSON_EXTRACT(cart_info, '$.truePrice')), 0) as price from yx_store_order_cart_info\n" +
             " WHERE order_id in (SELECT id FROM `yx_store_order` where paid = 1 and date_format(create_time, '%Y-%m-%d') = #{date})\n" +
             " AND product_id = #{productId}\n")
     BigDecimal getSalesByDateAndProductId(@Param("date") String date, @Param("productId") Long productId);

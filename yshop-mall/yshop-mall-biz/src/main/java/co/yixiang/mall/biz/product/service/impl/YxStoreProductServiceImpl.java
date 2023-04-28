@@ -10,11 +10,13 @@ package co.yixiang.mall.biz.product.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.ListUtil;
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.core.util.NumberUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.YshopException;
+import co.yixiang.common.core.constant.CacheConstants;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.constant.SystemConfigConstants;
 import co.yixiang.common.core.enums.CommonEnum;
@@ -25,6 +27,7 @@ import co.yixiang.common.core.enums.SortEnum;
 import co.yixiang.common.core.enums.SpecTypeEnum;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.exception.ErrorRequestException;
+import co.yixiang.common.core.utils.DateUtils;
 import co.yixiang.common.core.utils.FileUtil;
 import co.yixiang.common.core.utils.RegexUtil;
 import co.yixiang.common.core.utils.ShopKeyUtils;
@@ -393,8 +396,15 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
         //门店
         productVo.setSystemStore(systemStoreService.getStoreInfo(latitude, longitude));
         productVo.setMapKey(redisUtils.getY(ShopKeyUtils.getTengXunMapKey(TenantContextHandler.getTenantId())));
+
+        // 商品浏览量统计(每日/商城)
+        String yesterdayStr = DateUtil.date().toString(DateUtils.YYYY_MM_DD);
+        redisUtils.incrAndCreate(CacheConstants.PRO_PAGE_VIEW_KEY + yesterdayStr);
+        // 商品浏览量统计(每日/个体)
+        redisUtils.incrAndCreate(StrUtil.format(CacheConstants.PRO_PRO_PAGE_VIEW_KEY, yesterdayStr, id));
+
         //添加足迹
-        if (uid.longValue() > 0) {
+        if (uid > 0) {
             YxStoreProductRelation foot = relationService.getOne(new LambdaQueryWrapper<YxStoreProductRelation>()
                     .eq(YxStoreProductRelation::getUid, uid)
                     .eq(YxStoreProductRelation::getProductId, storeProductQueryVo.getId())
