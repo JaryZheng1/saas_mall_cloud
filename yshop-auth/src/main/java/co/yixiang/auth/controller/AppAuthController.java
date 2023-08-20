@@ -113,6 +113,20 @@ public class AppAuthController {
         return getMapApiResult(yxUserApiResult,ShopConstants.YSHOP_DEFAULT_PWD);
 
     }
+
+    @PostMapping(value = "/loginAuth")
+    public ApiResult<Map<String, Object>> loginAuth(@Validated @RequestBody LoginParam loginParam, HttpServletRequest request) {
+
+        //去请求原有的逻辑获取用户信息
+        ApiResult<YxUser> yxUserApiResult = remoteMemberUserService.loginAuth(loginParam);
+
+        Map<String, Object> map = new LinkedHashMap<>(2);
+        //保存在线用户信息
+        //remoteMemberUserService.saveLoginOnUser(yxUserApiResult.getData(), auth2AccessToken.getValue());
+        map.put("user", yxUserApiResult.getData());
+        return ApiResult.ok(map).setMsg("登陆成功");
+
+    }
     @AnonymousAccess
     @PostMapping("/register")
     public ApiResult<String> register(@Validated @RequestBody RegParam param) {

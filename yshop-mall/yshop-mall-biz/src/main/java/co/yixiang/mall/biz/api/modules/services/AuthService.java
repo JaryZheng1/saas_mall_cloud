@@ -29,6 +29,7 @@ import co.yixiang.mall.common.mall.vo.OnlineUser;
 import co.yixiang.mall.common.shop.domain.YxSystemAttachment;
 import co.yixiang.weixin.common.weixin.feign.RemoteWeixinService;
 import co.yixiang.weixin.common.weixin.vo.LoginParam;
+import co.yixiang.weixin.common.weixin.vo.OauthPhone;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import lombok.extern.slf4j.Slf4j;
 import me.chanjar.weixin.common.bean.WxOAuth2UserInfo;
@@ -89,58 +90,52 @@ public class AuthService {
             if (StrUtil.isBlank(appId) || StrUtil.isBlank(secret)) {
                 throw new YshopException("请先配置小程序");
             }
-            WxMaJscode2SessionResult sessionResult = weixinService.wxMaOauth(loginParam);
-            String openid = sessionResult.getOpenid();
-            YxUser returnUser = null;
-            //如果开启了UnionId
-            if (StrUtil.isNotBlank(sessionResult.getUnionid())) {
-                openid = sessionResult.getOpenid();
-            }
+
+            OauthPhone sessionResult = weixinService.wxMaOauth(loginParam);
 
             YxUser yxUser = userService.getOne(Wrappers.<YxUser>lambdaQuery()
-                    .eq(YxUser::getUsername, openid),false);
+                    .eq(YxUser::getPhone, sessionResult.getPhone()),false);
 
             if (ObjectUtil.isNull(yxUser)) {
 
+                //兼容旧系统
+                yxUser = this.userService.getOne(Wrappers.<YxUser>lambdaQuery()
+                        .eq(YxUser::getUsername, sessionResult.getOpenId()), false);
 
-                //过滤掉表情
-                String ip = IpUtil.getRequestIp();
-                YxUser user = YxUser.builder()
-                        .username(openid)
-                        // .nickname(sessionResult.getNickName())
-                        // .avatar(sessionResult.getAvatarUrl())
-                        .addIp(ip)
-                        .lastIp(ip)
-                        .password(passwordEncoder.encode(ShopConstants.YSHOP_DEFAULT_PWD))
-                        .userType(AppFromEnum.ROUNTINE.getValue())
-                        .build();
+                if (ObjectUtil.isNull(yxUser)) {
+                    //过滤掉表情
+                    String ip = IpUtil.getRequestIp();
+                    yxUser = YxUser.builder()
+                            .username(sessionResult.getPhone())
+                            .phone(sessionResult.getPhone())
+                            .addIp(ip)
+                            .lastIp(ip)
+                            .password(passwordEncoder.encode(ShopConstants.YSHOP_DEFAULT_PWD))
+                            .userType(AppFromEnum.ROUNTINE.getValue())
+                            .build();
 
-                //构建微信用户
-                WechatUserDto wechatUserDTO = WechatUserDto.builder()
-                        // .nickname(sessionResult.getNickName())
-                        .routineOpenid(sessionResult.getOpenid())
-                        .unionId(sessionResult.getUnionid())
-                        .sex(YSHOP_ONE_NUM)
-                        .language("")
-                        .city("")
-                        .province("")
-                        .country("")
-                        .headimgurl("")
-                        .build();
+                    //构建微信用户
+                    WechatUserDto wechatUserDTO = WechatUserDto.builder()
+                            // .nickname(sessionResult.getNickName())
+                            .routineOpenid(sessionResult.getOpenId())
+                            .unionId(sessionResult.getUnionId())
+                            .sex(YSHOP_ONE_NUM)
+                            .build();
 
-                user.setWxProfile(wechatUserDTO);
+                    yxUser.setWxProfile(wechatUserDTO);
 
-                userService.save(user);
-
-                returnUser = user;
-
+                    this.userService.save(yxUser);
+                } else {
+                    yxUser.setUsername(sessionResult.getPhone());
+                    yxUser.setPhone(sessionResult.getPhone());
+                    this.userService.updateById(yxUser);
+                }
             } else {
-                returnUser = yxUser;
                 WechatUserDto wechatUser =yxUser.getWxProfile();
-                if ((StrUtil.isBlank(wechatUser.getRoutineOpenid()) && StrUtil.isNotBlank(sessionResult.getOpenid()))
-                        || (StrUtil.isBlank(wechatUser.getUnionId()) && StrUtil.isNotBlank(sessionResult.getUnionid()))) {
-                    wechatUser.setRoutineOpenid(sessionResult.getOpenid());
-                    wechatUser.setUnionId(sessionResult.getUnionid());
+                if ((StrUtil.isBlank(wechatUser.getRoutineOpenid()) && StrUtil.isNotBlank(sessionResult.getOpenId()))
+                        || (StrUtil.isBlank(wechatUser.getUnionId()) && StrUtil.isNotBlank(sessionResult.getUnionId()))) {
+                    wechatUser.setRoutineOpenid(sessionResult.getUnionId());
+                    wechatUser.setUnionId(sessionResult.getUnionId());
 
                     yxUser.setWxProfile(wechatUser);
 
@@ -148,8 +143,9 @@ public class AuthService {
                 yxUser.setUserType(AppFromEnum.ROUNTINE.getValue());
                 userService.updateById(yxUser);
             }
-            userService.setSpread(spread, returnUser.getUid());
-            return returnUser;
+            userService.setSpread(spread, yxUser.getUid());
+            redisUtils.set(ShopConstants.YSHOP_MINI_SESSION_KET + sessionResult.getPhone(), sessionResult.getSessionKey());
+            return yxUser;
         } catch (Exception e) {
             e.printStackTrace();
             log.error(e.getMessage());
@@ -157,6 +153,51 @@ public class AuthService {
         }
 
 
+    }
+
+    /**
+     * 小程序登陆
+     *
+     * @param loginParam loginParam
+     * @param uid
+     * @param sessionKey
+     * @return long
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public YxUser loginAuth(LoginParam loginParam,Long uid,String sessionKey) {
+        String tenantId= TenantContextHandler.getTenantId();
+        String spread = loginParam.getSpread();
+        //读取redis配置
+        String appId = redisUtils.getY(ShopKeyUtils.getWxAppAppId(tenantId));
+        String secret = redisUtils.getY(ShopKeyUtils.getWxAppSecret(tenantId));
+        if (StrUtil.isBlank(appId) || StrUtil.isBlank(secret)) {
+            throw new YshopException("请先配置小程序");
+        }
+        OauthPhone sessionResult = weixinService.wxMaOauth(loginParam);
+        //WxMaJscode2SessionResult session = wxMaService.getUserService().getSessionInfo(code);
+
+        String openid = sessionResult.getOpenId();
+        //如果开启了UnionId
+        if (StrUtil.isNotBlank(sessionResult.getUnionId())) {
+            openid = sessionResult.getOpenId();
+        }
+
+        YxUser yxUser = userService.getById(uid);
+        //过滤掉表情
+        String ip = IpUtil.getRequestIp();
+        if(StringUtils.isNotBlank(sessionResult.getNickName())){
+            yxUser.setNickname(sessionResult.getNickName());
+            yxUser.setAvatar(sessionResult.getAvatarUrl());
+        }
+        yxUser.setLastIp(ip);
+        //构建微信用户
+        WechatUserDto wechatUserDTO = yxUser.getWxProfile();
+        wechatUserDTO.setOpenid(openid);
+        wechatUserDTO.setRoutineOpenid(openid);
+        yxUser.setWxProfile(wechatUserDTO);
+        userService.updateById(yxUser);
+        userService.setSpread(spread, yxUser.getUid());
+        return yxUser;
     }
 
     /**

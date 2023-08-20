@@ -174,6 +174,9 @@ public class WeixinPayService {
             orderId=orderInfo.getExtendOrderId();
         }
         WxPayService wxPayService = WxPayConfiguration.getPayService(PayMethodEnum.WECHAT);
+        if (StrUtil.isEmpty(wxPayService.getConfig().getAppId())) {
+            wxPayService = WxPayConfiguration.getPayService(PayMethodEnum.WXAPP);
+        }
         WxPayRefundRequest wxPayRefundRequest = new WxPayRefundRequest();
         BigDecimal bigDecimal = new BigDecimal("100");
         int totalFee = bigDecimal.multiply(orderInfo.getPayPrice()).intValue();

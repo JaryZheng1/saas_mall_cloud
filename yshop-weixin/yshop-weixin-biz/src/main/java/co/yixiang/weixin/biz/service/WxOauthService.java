@@ -2,9 +2,11 @@ package co.yixiang.weixin.biz.service;
 
 import cn.binarywang.wx.miniapp.api.WxMaService;
 import cn.binarywang.wx.miniapp.bean.WxMaJscode2SessionResult;
+import cn.binarywang.wx.miniapp.bean.WxMaPhoneNumberInfo;
 import cn.binarywang.wx.miniapp.bean.WxMaUserInfo;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.mall.common.oauth.vo.OauthPhone;
 import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import co.yixiang.weixin.biz.config.WxMaConfiguration;
 import co.yixiang.weixin.biz.config.WxMpConfiguration;
@@ -26,7 +28,7 @@ public class WxOauthService {
      * @param loginParam
      * @return
      */
-    public WxMaJscode2SessionResult wxMaOauthService(LoginParam loginParam){
+    public OauthPhone wxMaOauthService(LoginParam loginParam){
         String code = loginParam.getCode();
         String encryptedData = loginParam.getEncryptedData();
         String iv = loginParam.getIv();
@@ -40,10 +42,20 @@ public class WxOauthService {
         }
         WxMaUserInfo wxMpUser = wxMaService.getUserService()
                 .getUserInfo(session.getSessionKey(), encryptedData, iv);
+
+        WxMaPhoneNumberInfo phoneNoInfo = wxMaService.getUserService()
+                .getPhoneNoInfo(session.getSessionKey(), encryptedData, iv);
         // wxMpUser.setOpenId(session.getOpenid());
         wxMpUser.setUnionId(session.getUnionid());
-        redisUtils.set(ShopConstants.YSHOP_MINI_SESSION_KET + session.getOpenid(), session.getSessionKey());
-        return session;
+        OauthPhone oauthPhone = new OauthPhone();
+        oauthPhone.setPhone(phoneNoInfo.getPhoneNumber());
+        oauthPhone.setUnionId(session.getUnionid());
+        oauthPhone.setOpenId(session.getUnionid());
+        oauthPhone.setSessionKey(session.getSessionKey());
+        oauthPhone.setNickName(wxMpUser.getNickName());
+        oauthPhone.setAvatarUrl(wxMpUser.getAvatarUrl());
+        redisUtils.set(ShopConstants.YSHOP_MINI_SESSION_KET + phoneNoInfo.getPhoneNumber(), session.getSessionKey());
+        return oauthPhone;
     }
 
     /**

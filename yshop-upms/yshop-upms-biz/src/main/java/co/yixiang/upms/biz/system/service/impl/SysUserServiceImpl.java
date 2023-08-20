@@ -223,14 +223,16 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, User> imp
         resources.setDeptId(resources.getDept().getId());
         resources.setJobId(resources.getJob().getId());
         boolean result = this.save(resources);
-        UsersRoles usersRoles = new UsersRoles();
-        usersRoles.setUserId(resources.getId());
+        List<UsersRoles> usersRolesList = new ArrayList<>();
         Set<Role> set = resources.getRoles();
-        for (Role roleIds : set ) {
+        for (Role roleIds : set) {
+            UsersRoles usersRoles = new UsersRoles();
+            usersRoles.setUserId(resources.getId());
             usersRoles.setRoleId(roleIds.getId());
+            usersRolesList.add(usersRoles);
         }
         if (result) {
-            usersRolesService.save(usersRoles);
+            usersRolesService.saveBatch(usersRolesList);
         }
         return result;
     }
@@ -269,14 +271,16 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, User> imp
         user.setSex(resources.getSex());
         boolean result = this.saveOrUpdate(user);
         usersRolesService.lambdaUpdate().eq(UsersRoles ::getUserId,resources.getId()).remove();
-        UsersRoles usersRoles = new UsersRoles();
-        usersRoles.setUserId(resources.getId());
+        List<UsersRoles> usersRolesList = new ArrayList<>();
         Set<Role> set = resources.getRoles();
-        for (Role roleIds : set ) {
+        for (Role roleIds : set) {
+            UsersRoles usersRoles = new UsersRoles();
+            usersRoles.setUserId(resources.getId());
             usersRoles.setRoleId(roleIds.getId());
+            usersRolesList.add(usersRoles);
         }
         if (result) {
-            usersRolesService.save(usersRoles);
+            usersRolesService.saveBatch(usersRolesList);
         }
 
         // 如果用户的角色改变了，需要手动清理下缓存

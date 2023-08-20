@@ -80,13 +80,15 @@ public interface StoreAfterSalesService extends BaseService<StoreAfterSales> {
 
     /**
      * 添加快递信息
-     * @param code 物流公司编码
-     * @param name 物流公司名称
+     *
+     * @param code       物流公司编码
+     * @param name       物流公司名称
      * @param postalCode
      * @param orderCode
+     * @param id
      * @return
      */
-    Boolean addLogisticsInformation(String code, String name, String postalCode ,String orderCode);
+    Boolean addLogisticsInformation(String code, String name, String postalCode ,String orderCode, Long id);
 
     /**
      * 删除售后订单

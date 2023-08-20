@@ -2,10 +2,12 @@ package co.yixiang.weixin.common.weixin.feign;
 
 
 import cn.binarywang.wx.miniapp.bean.WxMaJscode2SessionResult;
+import cn.binarywang.wx.miniapp.bean.WxMaPhoneNumberInfo;
 import cn.binarywang.wx.miniapp.bean.WxMaUserInfo;
 import co.yixiang.common.core.constant.ServiceNameConstants;
 import co.yixiang.weixin.common.dto.WxPayDto;
 import co.yixiang.weixin.common.weixin.vo.LoginParam;
+import co.yixiang.weixin.common.weixin.vo.OauthPhone;
 import me.chanjar.weixin.common.bean.WxOAuth2UserInfo;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -51,7 +53,15 @@ public interface RemoteWeixinService {
       * @return
       */
      @PostMapping("/weixinOauth/wxMaOauth")
-     WxMaJscode2SessionResult wxMaOauth(@RequestBody LoginParam loginParam);
+     OauthPhone wxMaOauth(@RequestBody LoginParam loginParam);
+
+     /**
+      * 小程序登录获取手机号码
+      * @param loginParam
+      * @return
+      */
+     @PostMapping("/weixinOauth/wxMaOauthPhone")
+     WxMaPhoneNumberInfo wxMaOauthPhone(@RequestBody LoginParam loginParam);
 
      /**
       * 微信公众号授权登录

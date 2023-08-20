@@ -26,6 +26,7 @@ import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.express.ExpressService;
 import co.yixiang.mall.common.express.config.ExpressAutoConfiguration;
 import co.yixiang.mall.common.express.dao.ExpressInfo;
+import co.yixiang.mall.common.express.dao.Traces;
 import co.yixiang.mall.common.order.domain.YxStoreOrder;
 import co.yixiang.mall.common.order.domain.YxStoreOrderStatus;
 import co.yixiang.mall.common.order.dto.OrderCountDto;
@@ -255,7 +256,7 @@ public class StoreOrderController {
     @PreAuthorize("hasAnyAuthority('admin','YXSTOREORDER_ALL','YXSTOREORDER_EDIT')")
     public ResponseEntity refund(@Validated @RequestBody YxStoreOrder resources) {
         yxStoreOrderService.orderRefund(resources.getOrderId(),resources.getPayPrice(),
-                ShopCommonEnum.AGREE_1.getValue());
+                ShopCommonEnum.AGREE_1.getValue(), null);
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
@@ -332,6 +333,9 @@ public class StoreOrderController {
         ExpressService expressService = ExpressAutoConfiguration.expressService();
         ExpressInfo expressInfo = expressService.getExpressInfo(expressInfoDo.getOrderCode(),
                 expressInfoDo.getShipperCode(), expressInfoDo.getLogisticCode(),lastFourNumber);
+        List<Traces> expressInfoTraces = expressInfo.getTraces();
+        // 根据时间倒序
+        expressInfoTraces.sort((o1, o2) -> o2.getAcceptTime().compareTo(o1.getAcceptTime()));
         if(!expressInfo.isSuccess()) {
             throw new BadRequestException(expressInfo.getReason());
         }

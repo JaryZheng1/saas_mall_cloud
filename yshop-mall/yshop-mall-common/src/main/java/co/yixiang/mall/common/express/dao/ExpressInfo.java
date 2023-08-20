@@ -2,7 +2,7 @@
  * Copyright 2018 bejson.com
  */
 /**
- * Copyright (C) 2018-2021
+ * Copyright (C) 2018-2022
  * All rights reserved, Designed By www.yixiang.co
 
  */
@@ -40,6 +40,12 @@ public class ExpressInfo {
     @JsonProperty("State")
     @ApiModelProperty(value = "物流状态：2-在途中,3-签收,4-问题件")
     private String State;
+
+    @JsonProperty("StateEx")
+    private String StateEx;
+
+    @JsonProperty("Location")
+    private String Location;
 
     @JsonProperty("EBusinessID")
     @ApiModelProperty(value = "用户ID")

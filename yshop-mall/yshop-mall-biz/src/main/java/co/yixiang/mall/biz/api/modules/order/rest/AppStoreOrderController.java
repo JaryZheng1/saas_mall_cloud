@@ -433,7 +433,7 @@ public class AppStoreOrderController {
      */
     @GetMapping("/order/retrunStock")
     void retrunStock(@RequestParam(value = "orderId")String orderId){
-        storeOrderService.retrunStock(orderId);
+        storeOrderService.returnStock(orderId);
     }
 
 

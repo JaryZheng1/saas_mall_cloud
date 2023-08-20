@@ -50,6 +50,15 @@ public interface RemoteMemberUserService {
     @PostMapping(value = "/api/auth/wxapp/auth")
     ApiResult<YxUser> wxappLogin(@RequestBody LoginParam loginParam);
 
+    /**
+     * 微信小程序授权登录
+     *
+     * @param loginParam LoginParam
+     * @return 结果
+     */
+    @PostMapping(value = "/api/auth/wxapp/loginAuth")
+    ApiResult<YxUser> loginAuth(@RequestBody LoginParam loginParam);
+
 
     /**
      * 微信公众号授权

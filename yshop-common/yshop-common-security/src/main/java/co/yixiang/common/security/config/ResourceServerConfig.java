@@ -65,9 +65,8 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter
             HandlerMethod handlerMethod = infoEntry.getValue();
             AnonymousAccess anonymousAccess = handlerMethod.getMethodAnnotation(AnonymousAccess.class);
             if (anonymousAccess != null) {
-                if (null != infoEntry.getKey().getPatternsCondition()) {
-                    anonymousUrls.addAll(infoEntry.getKey().getPatternsCondition().getPatterns());
-                }
+                infoEntry.getKey().getPathPatternsCondition().getPatterns().forEach(s -> anonymousUrls.add(String.valueOf(s)));
+                // anonymousUrls.addAll();
             }
         }
         anonymousUrls.forEach(s -> log.warn("可以匿名访问的url：{}", s));
@@ -79,6 +78,7 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter
         anonymousUrls.forEach(url -> registry.antMatchers(url).permitAll());
 
         registry.antMatchers("/yxStoreCustomer/getCustomers").permitAll();
+        // registry.antMatchers("/wxapp/auth]").permitAll();
         registry.anyRequest().authenticated();
     }
 

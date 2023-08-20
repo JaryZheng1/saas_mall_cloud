@@ -17,6 +17,7 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.core.enums.SmsTypeEnum;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.security.utils.SecurityUtils;
 import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.biz.api.modules.common.utils.SmsUtils;
 import co.yixiang.mall.biz.api.modules.services.AuthService;
@@ -89,6 +90,17 @@ public class AuthController {
 
 
             return ApiResult.ok(yxUser).setMsg("登陆成功");
+
+    }
+
+    @PostMapping("/wxapp/loginAuth")
+    @ApiOperation(value = "小程序获取用户信息", notes = "小程序获取用户信息")
+    public ApiResult<YxUser> loginAuth(@Validated @RequestBody LoginParam loginParam) {
+        Long uid = SecurityUtils.getLoginUser().getId();
+        YxUser user = userService.getById(uid);
+        String sessionKey = redisUtil.get(ShopConstants.YSHOP_MINI_SESSION_KET+ user.getUsername()).toString();
+        YxUser yxUser = authService.loginAuth(loginParam, uid, sessionKey);
+        return ApiResult.ok(yxUser).setMsg("获取成功");
 
     }
 

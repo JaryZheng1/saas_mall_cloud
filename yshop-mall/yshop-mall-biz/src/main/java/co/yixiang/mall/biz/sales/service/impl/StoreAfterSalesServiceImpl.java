@@ -2,6 +2,7 @@ package co.yixiang.mall.biz.sales.service.impl;
 
 import cn.hutool.core.util.NumberUtil;
 import co.yixiang.common.core.api.YshopException;
+import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.enums.AfterSalesStatusEnum;
 import co.yixiang.common.core.enums.OrderInfoEnum;
 import co.yixiang.common.core.enums.ShopCommonEnum;
@@ -10,7 +11,9 @@ import co.yixiang.common.core.utils.FileUtil;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
+import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.common.security.utils.SecurityUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.biz.order.mapper.StoreOrderCartInfoMapper;
 import co.yixiang.mall.biz.order.mapper.StoreOrderMapper;
 import co.yixiang.mall.biz.sales.service.StoreAfterSalesService;
@@ -67,11 +70,15 @@ public class StoreAfterSalesServiceImpl extends BaseServiceImpl<StoreAfterSalesM
     private final StoreAfterSalesItemMapper storeAfterSalesItemMapper;
     private final StoreAfterSalesStatusMapper storeAfterSalesStatusMapper;
     private final IGenerator generator;
+    private final RedisUtils redisUtils;
 
     @Override
     public void applyForAfterSales(Long userId, String nickname, StoreAfterSalesParam storeAfterSalesParam) {
 
         YxStoreOrder yxStoreOrder = storeOrderMapper.selectOne(Wrappers.<YxStoreOrder>lambdaQuery().eq(YxStoreOrder::getOrderId, storeAfterSalesParam.getOrderCode()).eq(YxStoreOrder::getUid, userId));
+        String tenantId = TenantContextHandler.getTenantId();
+        redisUtils.set(tenantId + ":" + ShopConstants.YSHOP_ORDER_SALE_STATUS_KEY + userId + storeAfterSalesParam.getOrderCode(),
+                yxStoreOrder.getStatus());
         checkOrder(yxStoreOrder);
         //商品除去优惠后的总价格
         BigDecimal totalPrice = BigDecimal.ZERO;
@@ -84,10 +91,20 @@ public class StoreAfterSalesServiceImpl extends BaseServiceImpl<StoreAfterSalesM
                 //商品优惠前总金额
                 BigDecimal totalAmountOfGoods = NumberUtil.mul(cartInfo.getTruePrice(), cartInfo.getCartNum());
                 //商品优惠总金额
-                BigDecimal commodityDiscountAmount = NumberUtil.mul(NumberUtil.div(totalAmountOfGoods, NumberUtil.sub(yxStoreOrder.getTotalPrice(), yxStoreOrder.getPayPostage())), yxStoreOrder.getCouponPrice());
+                // BigDecimal commodityDiscountAmount = NumberUtil.mul(NumberUtil.div(totalAmountOfGoods, NumberUtil.sub(yxStoreOrder.getTotalPrice(), yxStoreOrder.getPayPostage())), yxStoreOrder.getCouponPrice());
+                BigDecimal totalPriceMinusPostage = NumberUtil.sub(yxStoreOrder.getTotalPrice(), yxStoreOrder.getPayPostage());
+                BigDecimal commodityDiscountAmount;
+
+                if (totalPriceMinusPostage.compareTo(BigDecimal.ZERO) != 0) {
+                    commodityDiscountAmount = NumberUtil.mul(NumberUtil.div(totalAmountOfGoods, totalPriceMinusPostage), yxStoreOrder.getCouponPrice());
+                } else {
+                    // 处理除数为零的情况，返回默认值
+                    commodityDiscountAmount = BigDecimal.ZERO;
+                }
                 //商品优惠后总金额
                 totalPrice = NumberUtil.add(totalPrice, NumberUtil.sub(totalAmountOfGoods, commodityDiscountAmount));
-
+                // todo 根据自己的业务逻辑修改，是否退运费，默认退运费
+                totalPrice = NumberUtil.add(totalPrice, yxStoreOrder.getPayPostage());
                 yxStoreOrderCartInfo.setIsAfterSales(0);
                 storeOrderCartInfoMapper.updateById(yxStoreOrderCartInfo);
 
@@ -250,7 +267,9 @@ public class StoreAfterSalesServiceImpl extends BaseServiceImpl<StoreAfterSalesM
         storeAfterSales.setSalesState(1);
 
         YxStoreOrder yxStoreOrder = storeOrderMapper.selectOne(Wrappers.<YxStoreOrder>lambdaQuery().eq(YxStoreOrder::getOrderId, key));
-        yxStoreOrder.setStatus(OrderInfoEnum.STATUS_0.getValue());
+        String tenantId = TenantContextHandler.getTenantId();
+        Object o = redisUtils.get(tenantId + ":" + ShopConstants.YSHOP_ORDER_SALE_STATUS_KEY + uid + key);
+        yxStoreOrder.setStatus(o == null ? 0 : Integer.parseInt(o.toString()));
         yxStoreOrder.setRefundStatus(OrderInfoEnum.STATUS_0.getValue());
         storeOrderMapper.updateById(yxStoreOrder);
 
@@ -264,17 +283,21 @@ public class StoreAfterSalesServiceImpl extends BaseServiceImpl<StoreAfterSalesM
         StoreAfterSalesStatus storeAfterSalesStatus = new StoreAfterSalesStatus();
         storeAfterSalesStatus.setStoreAfterSalesId(storeAfterSales.getId());
         storeAfterSalesStatus.setChangeType(5);
-        storeAfterSalesStatus.setChangeMessage("售后订单生成");
+        storeAfterSalesStatus.setChangeMessage("售后订单撤回");
         storeAfterSalesStatus.setChangeTime(Timestamp.valueOf(LocalDateTime.now()));
         storeAfterSalesStatus.setOperator("用户操作");
         storeAfterSalesStatusMapper.insert(storeAfterSalesStatus);
 
+        redisUtils.del(tenantId + ":" +ShopConstants.YSHOP_ORDER_SALE_STATUS_KEY + uid + key);
         return baseMapper.updateById(storeAfterSales) > 0;
     }
 
     @Override
-    public Boolean addLogisticsInformation(String code, String name, String postalCode, String orderCode) {
-        StoreAfterSales storeAfterSales = baseMapper.selectOne(Wrappers.<StoreAfterSales>lambdaQuery().eq(StoreAfterSales::getOrderCode, orderCode));
+    public Boolean addLogisticsInformation(String code, String name, String postalCode, String orderCode, Long id) {
+        StoreAfterSales storeAfterSales = baseMapper.selectOne(Wrappers.<StoreAfterSales>lambdaQuery()
+                .eq(StoreAfterSales::getId, id)
+                .eq(StoreAfterSales::getOrderCode, orderCode)
+        );
         if (!storeAfterSales.getState().equals(AfterSalesStatusEnum.STATUS_1.getValue())) {
             throw new YshopException("当前状态不能添加物流信息!");
         }
@@ -336,6 +359,15 @@ public class StoreAfterSalesServiceImpl extends BaseServiceImpl<StoreAfterSalesM
             storeAfterSalesStatus.setChangeTime(Timestamp.valueOf(LocalDateTime.now()));
             storeAfterSalesStatus.setOperator(SecurityUtils.getUsername());
             storeAfterSalesStatusMapper.insert(storeAfterSalesStatus);
+
+            YxStoreOrder yxStoreOrder = storeOrderMapper.selectOne(Wrappers.<YxStoreOrder>lambdaQuery().eq(YxStoreOrder::getOrderId, storeAfterSales.getOrderCode()));
+            String tenantId = TenantContextHandler.getTenantId();
+            Object o = redisUtils.get(tenantId + ":" + ShopConstants.YSHOP_ORDER_SALE_STATUS_KEY + storeAfterSales.getUserId() + storeAfterSales.getOrderCode());
+            yxStoreOrder.setStatus(o == null ? 0 : Integer.parseInt(o.toString()));
+            yxStoreOrder.setRefundStatus(OrderInfoEnum.STATUS_0.getValue());
+            storeOrderMapper.updateById(yxStoreOrder);
+
+            redisUtils.del(tenantId + ":" + ShopConstants.YSHOP_ORDER_SALE_STATUS_KEY + storeAfterSales.getUserId() + storeAfterSales.getOrderCode());
         }
         return baseMapper.updateById(storeAfterSales) > 0;
     }

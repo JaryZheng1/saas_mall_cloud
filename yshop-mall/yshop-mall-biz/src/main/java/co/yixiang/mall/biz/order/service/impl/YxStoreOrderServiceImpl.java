@@ -673,12 +673,14 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
 
     /**
      * 确认订单退款
+     *
      * @param orderId 单号
-     * @param price 金额
-     * @param type ShopCommonEnum
+     * @param price   金额
+     * @param type    ShopCommonEnum
+     * @param salesId 售后单id
      */
     @Override
-    public void orderRefund(String orderId,BigDecimal price,Integer type) {
+    public void orderRefund(String orderId, BigDecimal price, Integer type, Long salesId) {
 
         YxStoreOrderQueryVo orderQueryVo = getOrderInfo(orderId,null);
         if(ObjectUtil.isNull(orderQueryVo)) {
@@ -704,14 +706,18 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         if(ShopCommonEnum.AGREE_2.getValue().equals(type)){
             storeOrder.setRefundStatus(OrderInfoEnum.REFUND_STATUS_0.getValue());
             yxStoreOrderMapper.updateById(storeOrder);
-            StoreAfterSales storeAfterSales = storeAfterSalesService.lambdaQuery()
-                    .eq(StoreAfterSales::getUserId, orderQueryVo.getUid())
-                    .eq(StoreAfterSales::getOrderCode, orderQueryVo.getOrderId()).one();
-            if (ObjectUtil.isNotNull(storeAfterSales)) {
-                storeAfterSalesService.lambdaUpdate()
-                        .eq(StoreAfterSales::getId, storeAfterSales.getId())
-                        .set(StoreAfterSales::getSalesState, ShopCommonEnum.AGREE_2.getValue())
-                        .update();
+            if (null != salesId) {
+                StoreAfterSales storeAfterSales = storeAfterSalesService.lambdaQuery()
+                        .eq(StoreAfterSales::getUserId, orderQueryVo.getUid())
+                        .eq(StoreAfterSales::getOrderCode, orderQueryVo.getOrderId())
+                        .eq(StoreAfterSales::getId, salesId)
+                        .one();
+                if (ObjectUtil.isNotNull(storeAfterSales)) {
+                    storeAfterSalesService.lambdaUpdate()
+                            .eq(StoreAfterSales::getId, storeAfterSales.getId())
+                            .set(StoreAfterSales::getSalesState, ShopCommonEnum.AGREE_2.getValue())
+                            .update();
+                }
             }
             return;
         }
@@ -730,15 +736,20 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                     price.doubleValue(),
                     NumberUtil.add(price,userQueryVo.getNowMoney()).doubleValue(),
                     "订单退款到余额"+price+"元",orderQueryVo.getId().toString());
-            this.retrunStock(orderQueryVo.getOrderId());
-            StoreAfterSales storeAfterSales = storeAfterSalesService.lambdaQuery()
-                    .eq(StoreAfterSales::getUserId, orderQueryVo.getUid())
-                    .eq(StoreAfterSales::getOrderCode, orderQueryVo.getOrderId()).one();
-            if (ObjectUtil.isNotNull(storeAfterSales)) {
-                storeAfterSalesService.lambdaUpdate()
-                        .eq(StoreAfterSales::getId, storeAfterSales.getId())
-                        .set(StoreAfterSales::getState, AfterSalesStatusEnum.STATUS_3.getValue())
-                        .update();
+            this.returnStock(orderQueryVo.getOrderId());
+
+            if (null != salesId) {
+                StoreAfterSales storeAfterSales = storeAfterSalesService.lambdaQuery()
+                        .eq(StoreAfterSales::getUserId, orderQueryVo.getUid())
+                        .eq(StoreAfterSales::getOrderCode, orderQueryVo.getOrderId())
+                        .eq(StoreAfterSales::getId, salesId)
+                        .one();
+                if (ObjectUtil.isNotNull(storeAfterSales)) {
+                    storeAfterSalesService.lambdaUpdate()
+                            .eq(StoreAfterSales::getId, storeAfterSales.getId())
+                            .set(StoreAfterSales::getState, AfterSalesStatusEnum.STATUS_3.getValue())
+                            .update();
+                }
             }
         }else if(PayTypeEnum.INTEGRAL.getValue().equals(orderQueryVo.getPayType())){
             storeOrder.setRefundStatus(OrderInfoEnum.REFUND_STATUS_2.getValue());
@@ -746,7 +757,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
             yxStoreOrderMapper.updateById(storeOrder);
 
             orderStatusService.create(orderQueryVo.getId(),"order_edit","退款给用户："+orderQueryVo.getPayIntegral() +"分");
-            this.retrunStock(orderQueryVo.getOrderId());
+            this.returnStock(orderQueryVo.getOrderId());
         }
 
         orderStatusService.create(orderQueryVo.getId(),OrderLogEnum.REFUND_ORDER_SUCCESS.getValue(),"退款给用户："+price +"元");
@@ -1395,7 +1406,10 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         wrapperSeven.eq(YxStoreOrder::getPaid, OrderInfoEnum.PAY_STATUS_1.getValue())
                 .in(YxStoreOrder::getRefundStatus,Arrays.asList(strArr));
         Integer refundCount = yxStoreOrderMapper.selectCount(wrapperSeven);
-
+        //售后退款
+        Long salesCount = Long.valueOf(storeAfterSalesService.lambdaQuery()
+                .eq(Objects.nonNull(uid), StoreAfterSales::getUserId, uid)
+                .count());
 
         return UserOrderCountVo.builder()
                 .orderCount(orderCount)
@@ -1405,7 +1419,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .receivedCount(receivedCount)
                 .evaluatedCount(evaluatedCount)
                 .completeCount(completeCount)
-                .refundCount(refundCount)
+                .refundCount(Math.toIntExact(salesCount))
                 .build();
     }
 
@@ -2245,7 +2259,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
     }
 
     @Override
-    public void retrunStock(String orderId) {
+    public void returnStock(String orderId) {
         YxStoreOrderQueryVo order = this.getOrderInfo(orderId,null);
         this.regressionIntegral(order,1);
         this.regressionStock(order,1);

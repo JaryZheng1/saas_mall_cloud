@@ -153,7 +153,7 @@ public class ShoperController {
     @PostMapping("/admin/order/refund")
     @ApiOperation(value = "订单退款",notes = "订单退款")
     public ApiResult<Boolean> orderRefund(@Validated @RequestBody OrderRefundParam param){
-        storeOrderService.orderRefund(param.getOrderId(),new BigDecimal(param.getPrice()),param.getType());
+        storeOrderService.orderRefund(param.getOrderId(),new BigDecimal(param.getPrice()),param.getType(), null);
         return ApiResult.ok();
     }
 
