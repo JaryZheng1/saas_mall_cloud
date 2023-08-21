@@ -94,6 +94,38 @@ public class AppAuthController {
         return getMapApiResult(yxUserApiResult,loginParam.getPassword());
 
     }
+    /**
+     * H5验证码登录
+     *
+     * @param regParam
+     * @return
+     */
+    @AnonymousAccess
+    @PostMapping(value = "/login/mobile")
+    public ApiResult loginMobile(@RequestBody RegParam regParam) {
+        String tenantId = TenantContextHandler.getTenantId();
+        Object codeObj = redisUtil.get(tenantId + ":" + "code_" + regParam.getAccount());
+        if(codeObj == null){
+            return ApiResult.fail("请先获取验证码");
+        }
+        String code = codeObj.toString();
+        if (!StrUtil.equals(code, regParam.getCaptcha())) {
+            return ApiResult.fail("验证码错误");
+        }
+
+        HLoginParam loginParam=new HLoginParam();
+        loginParam.setUsername(regParam.getAccount());
+        //去请求原有的逻辑获取用户信息
+        ApiResult<YxUser> yxUserApiResult = remoteMemberUserService.HLogin(loginParam);
+
+        if (yxUserApiResult.getStatus() != 200) {
+            throw new YshopException(yxUserApiResult.getMsg());
+        }
+
+        //然后根据移动端用户信息账号密码去手动发起oauth2
+        return getMapApiResult(yxUserApiResult,ShopConstants.YSHOP_DEFAULT_PWD);
+
+    }
 
     /**
      * 小程序授权登录
