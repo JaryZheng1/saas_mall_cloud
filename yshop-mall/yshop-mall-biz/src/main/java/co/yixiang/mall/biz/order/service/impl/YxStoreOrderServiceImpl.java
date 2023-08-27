@@ -523,7 +523,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         storeOrder.setTotalNum(totalNum);
         storeOrder.setTotalPrice(computeVo.getTotalPrice());
         storeOrder.setTotalPostage(computeVo.getPayPostage());
-        storeOrder.setCouponId(Integer.valueOf(param.getCouponId()));
+        storeOrder.setCouponId(param.getCouponId() == null ? null : Integer.valueOf(param.getCouponId()));
         storeOrder.setCouponPrice(computeVo.getCouponPrice());
         storeOrder.setPayPrice(computeVo.getPayPrice());
         storeOrder.setBackIntegral(BigDecimal.ZERO);
