@@ -50,7 +50,7 @@ public class WxOauthService {
         OauthPhone oauthPhone = new OauthPhone();
         oauthPhone.setPhone(phoneNoInfo.getPhoneNumber());
         oauthPhone.setUnionId(session.getUnionid());
-        oauthPhone.setOpenId(session.getUnionid());
+        oauthPhone.setOpenId(session.getOpenid());
         oauthPhone.setSessionKey(session.getSessionKey());
         oauthPhone.setNickName(wxMpUser.getNickName());
         oauthPhone.setAvatarUrl(wxMpUser.getAvatarUrl());
