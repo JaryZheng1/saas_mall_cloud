@@ -1639,7 +1639,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         userService.decPrice(uid,orderInfo.getPayPrice());
 
         //支付成功后处理
-        this.paySuccess(orderInfo.getOrderId(),PayTypeEnum.INTEGRAL.getValue());
+        this.paySuccess(orderInfo.getOrderId(),PayTypeEnum.YUE.getValue());
     }
 
 
