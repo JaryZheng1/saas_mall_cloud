@@ -202,12 +202,13 @@ public class WechatController {
             if(OrderInfoEnum.REFUND_STATUS_2.getValue().equals(orderInfo.getRefundStatus())){
                 return WxPayNotifyResponse.success("处理成功!");
             }
-            YxStoreOrder storeOrder = new YxStoreOrder();
-            //修改状态
-            storeOrder.setId(orderInfo.getId());
-            storeOrder.setRefundStatus(OrderInfoEnum.REFUND_STATUS_2.getValue());
-            storeOrder.setRefundPrice(refundFee);
-            orderService.updateById(storeOrder);
+//            YxStoreOrder storeOrder = new YxStoreOrder();
+//            //修改状态
+//            storeOrder.setId(orderInfo.getId());
+//            storeOrder.setRefundStatus(OrderInfoEnum.REFUND_STATUS_2.getValue());
+//            storeOrder.setRefundPrice(refundFee);
+//            orderService.updateById(storeOrder);
+            orderService.refundSucceed(orderInfo.getId(),OrderInfoEnum.REFUND_STATUS_2.getValue(),refundFee);
             orderService.retrunStock(orderId);
             return WxPayNotifyResponse.success("处理成功!");
         } catch (WxPayException | IllegalAccessException e) {

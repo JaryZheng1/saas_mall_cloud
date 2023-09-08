@@ -8,6 +8,8 @@ import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
+
 /**
  * 订单服务
  */
@@ -84,5 +86,7 @@ public interface RemoteOrderService {
     @GetMapping("/order/retrunStock")
     void integralPay(@RequestParam(value = "orderId")String orderId,@RequestParam(value = "uid") Long uid);
 
+    @GetMapping(value = "/order/refundSucceed")
+    void refundSucceed(@RequestParam(value = "id")Long id,@RequestParam(value = "refundStatus") Integer refundStatus,@RequestParam(value = "refundPrice") BigDecimal refundPrice);
 
 }

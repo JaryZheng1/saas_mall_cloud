@@ -97,7 +97,7 @@ public class StoreAfterSalesController {
                 checkOrderInfo(orderInfo);
                 weixinPayService.refundOrder(salesCheckDto.getOrderCode(), payPrice);
                 // 回滚库存、退积分、退优惠券
-                storeOrderService.returnStock(salesCheckDto.getOrderCode());
+                // storeOrderService.returnStock(salesCheckDto.getOrderCode());
             } else {
                 storeOrderService.orderRefund(salesCheckDto.getOrderCode(), storeAfterSales.getRefundAmount(), 1, storeAfterSales.getId());
             }
@@ -138,7 +138,7 @@ public class StoreAfterSalesController {
             checkOrderInfo(orderInfo);
             weixinPayService.refundOrder(orderCode, payPrice);
             // 回滚库存、退积分、退优惠券
-            storeOrderService.returnStock(sales.getOrderCode());
+            // storeOrderService.returnStock(sales.getOrderCode());
         } else {
             storeOrderService.orderRefund(orderCode, sales.getRefundAmount(), 1, salesId);
         }

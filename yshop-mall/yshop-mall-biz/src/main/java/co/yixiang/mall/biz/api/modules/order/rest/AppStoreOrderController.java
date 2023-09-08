@@ -436,7 +436,16 @@ public class AppStoreOrderController {
         storeOrderService.returnStock(orderId);
     }
 
-
+    @AnonymousAccess
+    @GetMapping(value = "/order/refundSucceed")
+    public void refundSucceed(@RequestParam(value = "id")Long id,@RequestParam(value = "refundStatus") Integer refundStatus,@RequestParam(value = "refundPrice") BigDecimal refundPrice){
+        YxStoreOrder storeOrder = new YxStoreOrder();
+        //修改状态
+        storeOrder.setId(id);
+        storeOrder.setRefundStatus(refundStatus);
+        storeOrder.setRefundPrice(refundPrice);
+        storeOrderService.updateById(storeOrder);
+    }
 
 }
 
