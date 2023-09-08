@@ -59,7 +59,7 @@ public interface UserMapper extends CoreMapper<YxUser> {
 
     @Update("update yx_user set now_money=now_money+#{price}" +
             " where uid=#{uid}")
-    int incMoney(@Param("uid") Long uid,BigDecimal price);
+    int incMoney(@Param("uid") Long uid,@Param("price")BigDecimal price);
 
     @Update("update yx_user set integral=integral-#{integral}" +
             " where uid=#{uid}")
