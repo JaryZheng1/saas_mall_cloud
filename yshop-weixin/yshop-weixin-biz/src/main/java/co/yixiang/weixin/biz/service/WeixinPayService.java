@@ -188,7 +188,7 @@ public class WeixinPayService {
         wxPayRefundRequest.setOutRefundNo(orderSn);
         //退款金额
         wxPayRefundRequest.setRefundFee(refundFee);
-        wxPayRefundRequest.setNotifyUrl(this.getApiUrl(TenantContextHandler.getTenantId()) + "/weixin/notify/refund?tenantId="+TenantContextHandler.getTenantId());
+        wxPayRefundRequest.setNotifyUrl(this.getApiUrl(TenantContextHandler.getTenantId()) + "/weixin/notify/refund/"+TenantContextHandler.getTenantId());
 
         try {
             wxPayService.refundV2(wxPayRefundRequest);

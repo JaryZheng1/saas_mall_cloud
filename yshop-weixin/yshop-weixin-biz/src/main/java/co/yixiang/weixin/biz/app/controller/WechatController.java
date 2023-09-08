@@ -181,10 +181,11 @@ public class WechatController {
      */
     @AnonymousAccess
     @ApiOperation(value = "退款回调通知处理",notes = "退款回调通知处理")
-    @PostMapping("/notify/refund")
+    @PostMapping("/notify/refund/{tenantId}")
 //    @LcnTransaction
     @GlobalTransactional
-    public String parseRefundNotifyResult(@RequestBody String xmlData) {
+    public String parseRefundNotifyResult(@RequestBody String xmlData,@PathVariable String tenantId) {
+        TenantContextHandler.setTenant(tenantId);
         try {
             WxPayService wxPayService = WxPayConfiguration.getPayService(PayMethodEnum.WECHAT);
             if(wxPayService == null) {
