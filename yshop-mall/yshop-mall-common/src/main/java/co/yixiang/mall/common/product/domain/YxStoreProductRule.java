@@ -17,6 +17,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.extension.handlers.FastjsonTypeHandler;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
@@ -25,6 +26,7 @@ import javax.validation.constraints.NotNull;
 * @author hupeng
 * @date 2020-06-28
 */
+@EqualsAndHashCode(callSuper = true)
 @Data
 @TableName(value = "yx_store_product_rule",autoResultMap = true)
 public class YxStoreProductRule extends BaseDomain {

@@ -10,8 +10,8 @@ package co.yixiang.mall.biz.redis.config;
 
 
 import cn.hutool.core.util.StrUtil;
-import co.yixiang.mall.biz.activity.service.YxStorePinkService;
-import co.yixiang.mall.biz.order.service.YxStoreOrderService;
+import co.yixiang.mall.biz.service.admin.activity.service.YxStorePinkService;
+import co.yixiang.mall.biz.service.admin.order.service.YxStoreOrderService;
 import co.yixiang.mall.biz.redis.listener.RedisKeyExpirationListener;
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Bean;

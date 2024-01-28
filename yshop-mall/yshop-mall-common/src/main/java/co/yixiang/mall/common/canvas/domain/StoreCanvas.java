@@ -14,6 +14,7 @@ import co.yixiang.common.mproot.domain.BaseDomain;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
@@ -22,6 +23,7 @@ import javax.validation.constraints.NotNull;
 * @author yshop
 * @date 2021-02-01
 */
+@EqualsAndHashCode(callSuper = true)
 @Data
 @TableName("yx_store_canvas")
 public class StoreCanvas extends BaseDomain {

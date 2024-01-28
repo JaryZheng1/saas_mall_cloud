@@ -1,6 +1,6 @@
 package co.yixiang.mall.biz.schedule;
 
-import co.yixiang.mall.biz.dashboard.service.DashboardService;
+import co.yixiang.mall.biz.service.admin.dashboard.service.DashboardService;
 import com.xxl.job.core.biz.model.ReturnT;
 import com.xxl.job.core.context.XxlJobHelper;
 import com.xxl.job.core.handler.annotation.XxlJob;
