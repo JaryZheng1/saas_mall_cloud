@@ -52,6 +52,12 @@ public class SecurityConstants
      */
     public static final String PASSWORD = "password";
 
+
+    /**
+     * 验证码code模式
+     * */
+    public static final String CODE = "code";
+
     /**
      * 登录类型
      */
