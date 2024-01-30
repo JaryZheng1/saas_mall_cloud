@@ -68,7 +68,7 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter
                 if (null != infoEntry.getKey().getPatternsCondition()) {
                     anonymousUrls.addAll(infoEntry.getKey().getPatternsCondition().getPatterns());
                 }
-//                infoEntry.getKey().getPathPatternsCondition().getPatterns().forEach(s -> anonymousUrls.add(String.valueOf(s)));
+               infoEntry.getKey().getPathPatternsCondition().getPatterns().forEach(s -> anonymousUrls.add(String.valueOf(s)));
 //                // anonymousUrls.addAll();
             }
         }

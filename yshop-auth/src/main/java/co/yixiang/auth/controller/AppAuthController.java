@@ -10,6 +10,7 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.utils.ServletUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.common.security.service.RedisClientDetailsService;
+import co.yixiang.common.security.token.PhoneAuthenticationToken;
 import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.mall.common.mall.domain.YxUser;
@@ -104,17 +105,19 @@ public class AppAuthController {
     @PostMapping(value = "/login/mobile")
     public ApiResult loginMobile(@RequestBody RegParam regParam) {
         String tenantId = TenantContextHandler.getTenantId();
-        Object codeObj = redisUtil.get(tenantId + ":" + "code_" + regParam.getAccount());
+        String account = regParam.getAccount();
+        String captcha = regParam.getCaptcha();
+        Object codeObj = redisUtil.get(tenantId + ":" + "code_" + account);
         if(codeObj == null){
             return ApiResult.fail("请先获取验证码");
         }
         String code = codeObj.toString();
-        if (!StrUtil.equals(code, regParam.getCaptcha())) {
+        if (!StrUtil.equals(code, captcha)) {
             return ApiResult.fail("验证码错误");
         }
 
         HLoginParam loginParam=new HLoginParam();
-        loginParam.setUsername(regParam.getAccount());
+        loginParam.setUsername(account);
         //去请求原有的逻辑获取用户信息
         ApiResult<YxUser> yxUserApiResult = remoteMemberUserService.HLogin(loginParam);
 
@@ -122,8 +125,8 @@ public class AppAuthController {
             throw new YshopException(yxUserApiResult.getMsg());
         }
 
-        //然后根据移动端用户信息账号密码去手动发起oauth2
-        return getMapApiResult(yxUserApiResult,ShopConstants.YSHOP_DEFAULT_PWD);
+        //然后根据移动端用户信息账号和验证码
+        return getMapApiCodeResult(yxUserApiResult, account, captcha);
 
     }
 
@@ -202,6 +205,20 @@ public class AppAuthController {
         return ApiResult.ok(map).setMsg("登陆成功");
     }
 
+    @GlobalTransactional
+    private ApiResult<Map<String, Object>> getMapApiCodeResult(ApiResult<YxUser> yxUserApiResult,String phone,String code) {
+        if (yxUserApiResult.getStatus() != 200) {
+            throw new YshopException(yxUserApiResult.getMsg());
+        }
+        OAuth2AccessToken auth2AccessToken = this.getOauth2AccessCodeToken(phone, code);
+        Map<String, Object> map = new LinkedHashMap<>(2);
+        //保存在线用户信息
+        //remoteMemberUserService.saveLoginOnUser(yxUserApiResult.getData(), auth2AccessToken.getValue());
+        map.put("token", auth2AccessToken.getValue());
+        map.put("expires_time", DateUtil.formatDateTime(auth2AccessToken.getExpiration()));
+        return ApiResult.ok(map).setMsg("登陆成功");
+    }
+
 
     /**
      * 公众号授权登录
@@ -253,6 +270,54 @@ public class AppAuthController {
 
 
         Authentication userAuth = new UsernamePasswordAuthenticationToken(username, password);
+        ((AbstractAuthenticationToken) userAuth).setDetails(requestParameters);
+        try {
+            userAuth = authenticationManager.authenticate(userAuth);
+        } catch (AccountStatusException ase) {
+            //covers expired, locked, disabled cases (mentioned in section 5.2, draft 31)
+            throw new InvalidGrantException(ase.getMessage());
+        } catch (BadCredentialsException e) {
+            // If the username/password are wrong the spec says we should send 400/invalid grant
+            throw new InvalidGrantException(e.getMessage());
+        }
+        if (userAuth == null || !userAuth.isAuthenticated()) {
+            throw new InvalidGrantException("Could not authenticate user: " + username);
+        }
+        TokenRequest tokenRequest = new TokenRequest(requestParameters, clientDetails.getClientId(),
+                clientDetails.getScope(),
+                grantTypes);
+        OAuth2Request storedOAuth2Request = oAuth2RequestFactory.createOAuth2Request(clientDetails, tokenRequest);
+        return tokenServices.createAccessToken(new OAuth2Authentication(storedOAuth2Request, userAuth));
+    }
+
+    /**
+     * 根据用户名验证码获取token
+     *
+     * @param username         用户名
+     * @param verificationCode 验证码
+     * @return {@link OAuth2AccessToken}
+     */
+    private OAuth2AccessToken getOauth2AccessCodeToken(String username, String verificationCode) {
+        final HttpServletRequest httpServletRequest = ServletUtils.getRequest();
+        httpServletRequest.setAttribute(SecurityConstants.LOGIN_TYPE, SecurityConstants.APP_LOGIN);
+        String loginClientId = "yshop";
+        ClientDetails clientDetails = null;
+        try {
+            clientDetails = redisClientDetailsService.loadClientByClientId(loginClientId);
+        } catch (Exception e) {
+            throw new YshopException("获取移动端登录可用的Client失败");
+        }
+        if (clientDetails == null) {
+            throw new YshopException("未找到移动端登录可用的Client");
+        }
+        Map<String, String> requestParameters = new HashMap<>(5);
+        requestParameters.put(SecurityConstants.GRANT_TYPE, SecurityConstants.CODE);
+
+        requestParameters.put("verificationCode", verificationCode);
+
+        String grantTypes = String.join(",", clientDetails.getAuthorizedGrantTypes());
+
+        Authentication userAuth = new PhoneAuthenticationToken(username, verificationCode);
         ((AbstractAuthenticationToken) userAuth).setDetails(requestParameters);
         try {
             userAuth = authenticationManager.authenticate(userAuth);
