@@ -16,7 +16,7 @@ import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.BusinessException;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.enums.*;
-import co.yixiang.common.core.utils.IpUtil;
+import co.yixiang.common.core.utils.RequestHolder;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.common.tenant.context.TenantContextHandler;
@@ -125,7 +125,7 @@ public class WeixinPayService {
         WxPayUnifiedOrderRequest orderRequest = new WxPayUnifiedOrderRequest();
         orderRequest.setOutTradeNo(orderId);
         orderRequest.setTotalFee(payPrice);
-        orderRequest.setSpbillCreateIp(IpUtil.getLocalIP());
+        orderRequest.setSpbillCreateIp(RequestHolder.getClientIP());
         orderRequest.setNotifyUrl(this.getApiUrl(TenantContextHandler.getTenantId()) + "/weixin/wechat/notify/"+ TenantContextHandler.getTenantId());
         orderRequest.setBody(body);
         orderRequest.setAttach(attach);
@@ -216,7 +216,7 @@ public class WeixinPayService {
         entPayRequest.setReUserName(userName);
         entPayRequest.setAmount(amount);
         entPayRequest.setDescription("提现");
-        entPayRequest.setSpbillCreateIp(IpUtil.getLocalIP());
+        entPayRequest.setSpbillCreateIp(RequestHolder.getClientIP());
         wxPayService.getEntPayService().entPay(entPayRequest);
 
     }
