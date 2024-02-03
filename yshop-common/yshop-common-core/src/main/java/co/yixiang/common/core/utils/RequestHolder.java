@@ -5,6 +5,7 @@
  */
 package co.yixiang.common.core.utils;
 
+import cn.hutool.extra.servlet.ServletUtil;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
@@ -20,5 +21,10 @@ public class RequestHolder {
 
     public static HttpServletRequest getHttpServletRequest() {
         return ((ServletRequestAttributes) Objects.requireNonNull(RequestContextHolder.getRequestAttributes())).getRequest();
+    }
+
+    public static String getClientIP() {
+        HttpServletRequest request = getHttpServletRequest();
+        return ServletUtil.getClientIP(request);
     }
 }

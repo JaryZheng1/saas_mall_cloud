@@ -14,7 +14,7 @@ import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.enums.AppFromEnum;
 import co.yixiang.common.core.utils.EncryptUtils;
-import co.yixiang.common.core.utils.IpUtil;
+import co.yixiang.common.core.utils.RequestHolder;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.core.utils.StringUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
@@ -103,7 +103,7 @@ public class AuthService {
 
                 if (ObjectUtil.isNull(yxUser)) {
                     //过滤掉表情
-                    String ip = IpUtil.getRequestIp();
+                    String ip = RequestHolder.getClientIP();
                     yxUser = YxUser.builder()
                             .username(sessionResult.getPhone())
                             .phone(sessionResult.getPhone())
@@ -183,7 +183,7 @@ public class AuthService {
 
         YxUser yxUser = userService.getById(uid);
         //过滤掉表情
-        String ip = IpUtil.getRequestIp();
+        String ip = RequestHolder.getClientIP();
         if(StringUtils.isNotBlank(sessionResult.getNickName())){
             yxUser.setNickname(sessionResult.getNickName());
             yxUser.setAvatar(sessionResult.getAvatarUrl());
@@ -227,7 +227,7 @@ public class AuthService {
                 String nickname = wxMpUser.getNickname();
                 log.info("昵称：{}", nickname);
                 //用户保存
-                String ip = IpUtil.getRequestIp();
+                String ip = RequestHolder.getClientIP();
                 YxUser user = YxUser.builder()
                         .username(openid)
                         .nickname(nickname)
@@ -292,7 +292,7 @@ public class AuthService {
     public void register(RegParam param){
 
         String account = param.getAccount();
-        String ip = IpUtil.getRequestIp();
+        String ip = RequestHolder.getClientIP();
         YxUser user = YxUser.builder()
                 .username(account)
                 .nickname(account)
