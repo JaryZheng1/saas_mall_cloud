@@ -116,6 +116,9 @@ public class WechatController {
                                                      @RequestParam(value = "timestamp") String timestamp,
                                                      @RequestParam(value = "nonce") String nonce,
                                @RequestParam(name = "echostr", required = false) String echostr) throws WxErrorException {
+
+        TenantContextHandler.setTenant(TenantContextHandler.getTenantId());
+
         WxMaService wxService = WxMaConfiguration.getWxMaService();
 
         if( wxService.checkSignature(timestamp,nonce,signature)){
@@ -227,6 +230,8 @@ public class WechatController {
                           @RequestParam(name = "nonce", required = false) String nonce,
                           @RequestParam(name = "echostr", required = false) String echostr){
 
+        TenantContextHandler.setTenant(TenantContextHandler.getTenantId());
+
         final WxMpService wxService = WxMpConfiguration.getWxMpService();
         if (wxService == null) {
             throw new IllegalArgumentException("未找到对应配置的服务，请核实！");
@@ -254,6 +259,8 @@ public class WechatController {
                        @RequestParam(name = "msg_signature", required = false) String msgSignature,
                        HttpServletRequest request,
                        HttpServletResponse response) throws IOException {
+
+        TenantContextHandler.setTenant(TenantContextHandler.getTenantId());
 
         WxMpService wxService = WxMpConfiguration.getWxMpService();
 
