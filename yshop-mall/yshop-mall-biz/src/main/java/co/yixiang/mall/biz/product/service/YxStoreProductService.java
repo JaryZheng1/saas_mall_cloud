@@ -68,7 +68,7 @@ public interface YxStoreProductService  extends BaseService<YxStoreProduct> {
      * @param productQueryParam YxStoreProductQueryParam
      * @return list
      */
-    List<YxStoreProductQueryVo> getGoodsList(YxStoreProductQueryParam productQueryParam);
+    Map<String,Object> getGoodsList(YxStoreProductQueryParam productQueryParam);
 
     /**
      * 商品详情
@@ -149,4 +149,11 @@ public interface YxStoreProductService  extends BaseService<YxStoreProduct> {
      * @param id
      */
     void deleteForwardImg(Long id);
+
+    /**
+     * 根据日期获取新增商品数量
+     * @param date 日期，yyyy-MM-dd格式
+     * @return Integer
+     */
+    Integer getNewProductByDate(String date);
 }

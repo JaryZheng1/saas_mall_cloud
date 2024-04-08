@@ -1,6 +1,9 @@
 package co.yixiang.weixin.biz.controller;
 
+import cn.binarywang.wx.miniapp.bean.WxMaJscode2SessionResult;
+import cn.binarywang.wx.miniapp.bean.WxMaPhoneNumberInfo;
 import cn.binarywang.wx.miniapp.bean.WxMaUserInfo;
+import co.yixiang.mall.common.oauth.vo.OauthPhone;
 import co.yixiang.weixin.common.weixin.vo.LoginParam;
 import co.yixiang.weixin.biz.service.WxOauthService;
 import me.chanjar.weixin.common.bean.WxOAuth2UserInfo;
@@ -21,7 +24,7 @@ public class WeixinOauthController {
      * @return
      */
     @PostMapping("/wxMaOauth")
-    public WxMaUserInfo wxMaOauth(@RequestBody LoginParam loginParam){
+    public OauthPhone wxMaOauth(@RequestBody LoginParam loginParam){
         return wxOauthService.wxMaOauthService(loginParam);
     }
 

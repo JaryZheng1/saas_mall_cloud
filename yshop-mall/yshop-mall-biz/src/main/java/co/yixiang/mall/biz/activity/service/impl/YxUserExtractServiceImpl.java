@@ -9,6 +9,7 @@
 package co.yixiang.mall.biz.activity.service.impl;
 
 import cn.hutool.core.util.NumberUtil;
+import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.enums.BillDetailEnum;
@@ -16,6 +17,7 @@ import co.yixiang.common.core.enums.PayTypeEnum;
 import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.utils.FileUtil;
+import co.yixiang.common.core.utils.StringUtils;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
@@ -28,6 +30,8 @@ import co.yixiang.mall.common.activity.dto.YxUserExtractDto;
 import co.yixiang.mall.common.activity.dto.YxUserExtractQueryCriteria;
 import co.yixiang.mall.common.activity.param.UserExtParam;
 import co.yixiang.mall.common.mall.domain.YxUser;
+import co.yixiang.mall.common.mall.dto.YxWechatUserDto;
+import com.github.binarywang.wxpay.exception.WxPayException;
 import com.github.pagehelper.PageInfo;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Pageable;
@@ -228,9 +232,19 @@ public class YxUserExtractServiceImpl extends BaseServiceImpl<YxUserExtractMappe
          YxWechatUserDto wechatUser =  generator.convert(wechatUserService.getOne(new LambdaQueryWrapper<YxWechatUser>().eq("uid",resources.getUid())),YxWechatUserDto.class);
          if(ObjectUtil.isNotNull(wechatUser)){
          try {
-         payService.entPay(wechatUser.getOpenid(),resources.getId().toString(),
-         resources.getRealName(),
-         resources.getExtractPrice().multiply(new BigDecimal(100)).intValue());
+             //判断用户是小程序还是公众号openid
+             if(StringUtils.isNotEmpty(wechatUser.getRoutineOpenid())){
+                 payService.entPay(wechatUser.getRoutineOpenid(),resources.getId().toString(),
+                         resources.getRealName(),
+                         resources.getExtractPrice().multiply(new BigDecimal(100)).intValue());
+             }else if(StringUtils.isNotEmpty(wechatUser.getOpenid())){
+                 payService.entPay(wechatUser.getOpenid(),resources.getId().toString(),
+                         resources.getRealName(),
+                         resources.getExtractPrice().multiply(new BigDecimal(100)).intValue());
+             }else{
+         throw new BadRequestException("不是微信用户无法退款");
+         }
+
          } catch (WxPayException e) {
          throw new BadRequestException(e.getMessage());
          }

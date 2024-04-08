@@ -115,8 +115,15 @@ public class AppUserRechargeController {
                     .unifyPay(orderSn,param.getFrom(), BillDetailEnum.TYPE_1.getValue(),"H5充值");
             map.put("data",result.getMwebUrl());
         }else if(AppFromEnum.ROUNTINE.getValue().equals(param.getFrom())){
-            WxPayMpOrderResult wxPayMpOrderResult = (WxPayMpOrderResult)weixinPayService
-                    .unifyPay(orderSn,param.getFrom(), BillDetailEnum.TYPE_1.getValue(),"小程序充值");
+            WxPayMpOrderResult wxPayMpOrderResult;
+            Object unifyPay = weixinPayService
+                    .unifyPay(orderSn, param.getFrom(), BillDetailEnum.TYPE_1.getValue(), "小程序充值");
+            if (unifyPay instanceof WxPayMpOrderResult) {
+                wxPayMpOrderResult = (WxPayMpOrderResult) unifyPay;
+            } else {
+                // 如果不是 WxPayMpOrderResult 类型，则记录错误或抛出异常
+                throw new YshopException(unifyPay.toString());
+            }
             Map<String,String> jsConfig = new HashMap<>();
             jsConfig.put("timeStamp",wxPayMpOrderResult.getTimeStamp());
             jsConfig.put("appId",wxPayMpOrderResult.getAppId());

@@ -7,6 +7,12 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
+/**
+ * weixin支付控制器
+ *
+ * @author yshop
+ * @date 2022/01/02
+ */
 @RestController
 @RequestMapping("/weixinPay")
 public class WeixinPayController {
@@ -22,5 +28,15 @@ public class WeixinPayController {
     public Object unifyPay(@RequestParam String orderId, @RequestParam String from,
                                         @RequestParam String attach, @RequestParam String body){
         return weixinPayService.unifyPay(orderId,from,attach,body);
+    }
+
+    /**
+     * 退款订单
+     *  @param orderId   订单id
+     * @param refundFee 退款金额
+     */
+    @PostMapping("/refundOrder")
+    public void refundOrder(@RequestParam String orderId,@RequestParam Integer refundFee){
+        weixinPayService.refundOrder(orderId, refundFee);
     }
 }

@@ -111,8 +111,11 @@ public class AppStoreProductController {
     @AnonymousAccess
     @GetMapping("/products")
     @ApiOperation(value = "商品列表",notes = "商品列表")
-    public ApiResult<List<YxStoreProductQueryVo>> goodsList(YxStoreProductQueryParam productQueryParam){
-        return ApiResult.ok(storeProductService.getGoodsList(productQueryParam));
+    public ApiResult<Object> goodsList(YxStoreProductQueryParam productQueryParam){
+        Map<String, Object> map = storeProductService.getGoodsList(productQueryParam);
+        Long total = (Long)map.get("total");
+        Long totalPage = (Long)map.get("totalPage");
+        return ApiResult.resultPage(total.intValue(),totalPage.intValue(),map.get("list"));
     }
 
     /**
@@ -196,6 +199,7 @@ public class AppStoreProductController {
     /**
      * 普通商品详情
      */
+    @AnonymousAccess
     @AppLog(value = "普通商品详情", type = 1)
     @GetMapping("/product/detail/{id}")
     @ApiImplicitParams({
@@ -209,7 +213,7 @@ public class AppStoreProductController {
                                        @RequestParam(value = "",required=false) String latitude,
                                        @RequestParam(value = "",required=false) String longitude,
                                        @RequestParam(value = "",required=false) String from)  {
-        Long uid = SecurityUtils.getLoginUser().getId();
+        Long uid = SecurityUtils.getUid();
         storeProductService.incBrowseNum(id);
         ProductVo productDTO = storeProductService.goodsDetail(id,uid,latitude,longitude);
         return ApiResult.ok(productDTO);

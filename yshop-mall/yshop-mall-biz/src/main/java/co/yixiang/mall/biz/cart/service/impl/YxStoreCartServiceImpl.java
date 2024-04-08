@@ -8,17 +8,21 @@
  */
 package co.yixiang.mall.biz.cart.service.impl;
 
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.YshopException;
+import co.yixiang.common.core.constant.CacheConstants;
 import co.yixiang.common.core.enums.CartTypeEnum;
 import co.yixiang.common.core.enums.OrderInfoEnum;
 import co.yixiang.common.core.enums.ProductTypeEnum;
 import co.yixiang.common.core.enums.ShopCommonEnum;
+import co.yixiang.common.core.utils.DateUtils;
 import co.yixiang.common.core.utils.FileUtil;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
+import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.mall.biz.activity.mapper.YxStoreBargainMapper;
 import co.yixiang.mall.biz.activity.mapper.YxStoreCombinationMapper;
 import co.yixiang.mall.biz.activity.mapper.YxStoreSeckillMapper;
@@ -80,6 +84,8 @@ public class YxStoreCartServiceImpl extends BaseServiceImpl<StoreCartMapper, YxS
     private YxStoreBargainService storeBargainService;
     @Autowired
     private YxUserService userService;
+    @Autowired
+    private RedisUtils redisUtils;
 
 
     /**
@@ -301,6 +307,12 @@ public class YxStoreCartServiceImpl extends BaseServiceImpl<StoreCartMapper, YxS
         } else {
             yxStoreCartMapper.insert(storeCart);
         }
+
+        // 商品加购量统计(每日/商城)
+        String todayStr = DateUtil.date().toString(DateUtils.YYYY_MM_DD);
+        redisUtils.incrAndCreate(CacheConstants.PRO_ADD_CART_KEY + todayStr);
+        // 商品加购量统计(每日/个体)
+        redisUtils.incrAndCreate(StrUtil.format(CacheConstants.PRO_PRO_ADD_CART_KEY, todayStr, productId));
 
         return storeCart.getId();
     }

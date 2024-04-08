@@ -56,4 +56,12 @@ public interface YxSystemConfigService  extends BaseService<YxSystemConfig> {
     void download(List<YxSystemConfigDto> all, HttpServletResponse response) throws IOException;
 
     YxSystemConfig findByKey(String store_brokerage_statu);
+
+    /**
+     *
+     * 查询所有配置信息
+     *
+     * @return List<YxSystemConfigDto>
+     */
+    List<YxSystemConfig> selectSystemConfigList();
 }

@@ -104,6 +104,9 @@ public class YxStorePink extends BaseDomain {
     @ApiModelProperty(value = "库存唯一值")
     private String uniqueId;
 
+
+    private String tenantId;
+
     public void copy(YxStorePink source){
         BeanUtil.copyProperties(source,this, CopyOptions.create().setIgnoreNullValue(true));
     }

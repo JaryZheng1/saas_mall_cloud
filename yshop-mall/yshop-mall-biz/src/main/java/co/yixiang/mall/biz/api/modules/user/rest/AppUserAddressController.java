@@ -59,8 +59,8 @@ public class AppUserAddressController {
     @Cacheable(cacheNames = ShopConstants.YSHOP_REDIS_CITY_KEY)
     @GetMapping("/city_list")
     @ApiOperation(value = "城市列表",notes = "城市列表")
-    public ApiResult<List<CityVo>> getTest() {
-        List<YxSystemCity> yxSystemCities = systemCityService.list();
+    public ApiResult<List<CityVo>> getList() {
+        List<YxSystemCity> yxSystemCities = systemCityService.selectSystemCityList();
 
         List<CityVo> cityVOS = Lists.newArrayList();
 

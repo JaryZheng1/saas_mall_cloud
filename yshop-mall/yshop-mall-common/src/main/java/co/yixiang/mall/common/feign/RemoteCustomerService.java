@@ -12,6 +12,6 @@ import java.util.List;
 @FeignClient(contextId = "remoteMemberUserService", value = ServiceNameConstants.MALL_SERVICE)
 public interface RemoteCustomerService {
 
-    @GetMapping(value = "/api/yxStoreCustomer/getCustomers")
+    @GetMapping(value = "/mall/yxStoreCustomer/getCustomers")
     ApiResult<List<YxStoreCustomer>> getCustomers();
 }

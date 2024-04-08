@@ -30,6 +30,11 @@ public class YxStoreOrderCartInfo implements Serializable {
     /** 订单id */
     private Long oid;
 
+    /**
+     * 订单号
+     */
+    private String orderId;
+
 
     /** 购物车id */
     private Long cartId;
@@ -46,6 +51,9 @@ public class YxStoreOrderCartInfo implements Serializable {
     /** 唯一id */
     @TableField(value = "`unique`")
     private String unique;
+
+    /** 是否能售后0不能1能 */
+    private Integer isAfterSales;
 
 
     public void copy(YxStoreOrderCartInfo source){

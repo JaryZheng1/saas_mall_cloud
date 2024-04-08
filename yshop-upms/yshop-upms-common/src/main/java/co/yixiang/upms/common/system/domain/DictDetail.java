@@ -48,8 +48,6 @@ public class DictDetail extends BaseDomain {
     private Dict dict;
 
 
-
-
     public void copy(DictDetail source){
         BeanUtil.copyProperties(source,this, CopyOptions.create().setIgnoreNullValue(true));
     }

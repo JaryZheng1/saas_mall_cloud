@@ -10,15 +10,24 @@ package co.yixiang.mall.biz.product.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.ListUtil;
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.core.util.NumberUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.api.YshopException;
+import co.yixiang.common.core.constant.CacheConstants;
 import co.yixiang.common.core.constant.ShopConstants;
-import co.yixiang.common.core.enums.*;
+import co.yixiang.common.core.constant.SystemConfigConstants;
+import co.yixiang.common.core.enums.CommonEnum;
+import co.yixiang.common.core.enums.ProductEnum;
+import co.yixiang.common.core.enums.ProductTypeEnum;
+import co.yixiang.common.core.enums.ShopCommonEnum;
+import co.yixiang.common.core.enums.SortEnum;
+import co.yixiang.common.core.enums.SpecTypeEnum;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.exception.ErrorRequestException;
+import co.yixiang.common.core.utils.DateUtils;
 import co.yixiang.common.core.utils.FileUtil;
 import co.yixiang.common.core.utils.RegexUtil;
 import co.yixiang.common.core.utils.ShopKeyUtils;
@@ -26,16 +35,27 @@ import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.biz.category.service.YxStoreCategoryService;
 import co.yixiang.mall.biz.product.mapper.StoreProductMapper;
-import co.yixiang.mall.biz.product.service.*;
+import co.yixiang.mall.biz.product.service.YxStoreProductAttrService;
+import co.yixiang.mall.biz.product.service.YxStoreProductAttrValueService;
+import co.yixiang.mall.biz.product.service.YxStoreProductRelationService;
+import co.yixiang.mall.biz.product.service.YxStoreProductReplyService;
+import co.yixiang.mall.biz.product.service.YxStoreProductService;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreService;
 import co.yixiang.mall.biz.template.service.YxShippingTemplatesService;
 import co.yixiang.mall.biz.user.service.YxUserService;
 import co.yixiang.mall.common.product.domain.YxStoreProduct;
 import co.yixiang.mall.common.product.domain.YxStoreProductAttrValue;
 import co.yixiang.mall.common.product.domain.YxStoreProductRelation;
-import co.yixiang.mall.common.product.dto.*;
+import co.yixiang.mall.common.product.dto.DetailDto;
+import co.yixiang.mall.common.product.dto.FromatDetailDto;
+import co.yixiang.mall.common.product.dto.ProductFormatDto;
+import co.yixiang.mall.common.product.dto.ProductResultDto;
+import co.yixiang.mall.common.product.dto.StoreProductDto;
+import co.yixiang.mall.common.product.dto.YxStoreProductDto;
+import co.yixiang.mall.common.product.dto.YxStoreProductQueryCriteria;
 import co.yixiang.mall.common.product.param.YxStoreProductQueryParam;
 import co.yixiang.mall.common.product.vo.ProductVo;
 import co.yixiang.mall.common.product.vo.YxStoreProductAttrQueryVo;
@@ -48,6 +68,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.mysql.cj.util.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,7 +80,15 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 
@@ -209,7 +238,7 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
      * @return list
      */
     @Override
-    public List<YxStoreProductQueryVo> getGoodsList(YxStoreProductQueryParam productQueryParam) {
+    public Map<String, Object> getGoodsList(YxStoreProductQueryParam productQueryParam) {
 
         LambdaQueryWrapper<YxStoreProduct> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(YxStoreProduct::getIsShow, CommonEnum.SHOW_STATUS_1.getValue());
@@ -260,22 +289,33 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
             wrapper.orderByDesc(YxStoreProduct::getId);
             wrapper.orderByDesc(YxStoreProduct::getSort);
         }
+
+        PageHelper.startPage(productQueryParam.getPage(),
+                productQueryParam.getLimit());
+
         Page<YxStoreProduct> pageModel = new Page<>(productQueryParam.getPage(),
                 productQueryParam.getLimit());
 
-        //分页处理
-        wrapper.last("limit "+(productQueryParam.getPage()-1)*productQueryParam.getLimit()+","+productQueryParam.getLimit());
 
         IPage<YxStoreProduct> pageList = storeProductMapper.selectPage(pageModel, wrapper);
+
+        List<YxStoreProduct> pageLists = storeProductMapper.selectPages(wrapper);
 
         //处理虚拟销量
         for (YxStoreProduct vo: pageList.getRecords()) {
             vo.setSales(vo.getSales()+vo.getFicti());
         }
 
-        List<YxStoreProductQueryVo> list = generator.convert(pageList.getRecords(), YxStoreProductQueryVo.class);
+        List<YxStoreProductQueryVo> list = generator.convert(pageLists, YxStoreProductQueryVo.class);
+        PageInfo<YxStoreProductQueryVo> pageInfo = new PageInfo<>(list);
 
-        return list;
+        Map<String,Object> map = new HashMap<>();
+        map.put("list",pageList.getRecords());
+        map.put("total",pageInfo.getTotal());
+        map.put("totalPage",pageModel.getCurrent());
+        return map;
+
+        //return list;
     }
 
     /**
@@ -306,13 +346,15 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
         storeProductQueryVo.setSales(storeProductQueryVo.getSales() + storeProductQueryVo.getFicti());
 
         //设置VIP价格
-        double vipPrice = userService.setLevelPrice(
-                storeProductQueryVo.getPrice().doubleValue(), uid);
-        storeProductQueryVo.setVipPrice(BigDecimal.valueOf(vipPrice));
+        if (uid.longValue() > 0) {
+            double vipPrice = userService.setLevelPrice(
+                    storeProductQueryVo.getPrice().doubleValue(), uid);
+            storeProductQueryVo.setVipPrice(BigDecimal.valueOf(vipPrice));
 
-        //收藏
-        boolean isCollect = relationService.isProductRelation(id, uid);
-        storeProductQueryVo.setUserCollect(isCollect);
+            //收藏
+            boolean isCollect = relationService.isProductRelation(id, uid);
+            storeProductQueryVo.setUserCollect(isCollect);
+        }
 
         //总条数
         int totalCount = replyService.productReplyCount(id);
@@ -327,7 +369,8 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
         productVo.setReplyChance(replyPer);
 
         //获取运费模板名称
-        String storeFreePostage = redisUtils.getY("store_free_postage");
+        String tenantId= TenantContextHandler.getTenantId();
+        String storeFreePostage = redisUtils.getY(tenantId + ":" + SystemConfigConstants.STORE_FREE_POSTAGE);
         String tempName = "";
         if (StrUtil.isBlank(storeFreePostage)
                 || !NumberUtil.isNumber(storeFreePostage)
@@ -352,22 +395,31 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
 
         //门店
         productVo.setSystemStore(systemStoreService.getStoreInfo(latitude, longitude));
-        productVo.setMapKey(redisUtils.getY(ShopKeyUtils.getTengXunMapKey()));
+        productVo.setMapKey(redisUtils.getY(ShopKeyUtils.getTengXunMapKey(TenantContextHandler.getTenantId())));
+
+        // 商品浏览量统计(每日/商城)
+        String yesterdayStr = DateUtil.date().toString(DateUtils.YYYY_MM_DD);
+        redisUtils.incrAndCreate(CacheConstants.PRO_PAGE_VIEW_KEY + yesterdayStr);
+        // 商品浏览量统计(每日/个体)
+        redisUtils.incrAndCreate(StrUtil.format(CacheConstants.PRO_PRO_PAGE_VIEW_KEY, yesterdayStr, id));
+
         //添加足迹
-        YxStoreProductRelation foot = relationService.getOne(new LambdaQueryWrapper<YxStoreProductRelation>()
-                .eq(YxStoreProductRelation::getUid, uid)
-                .eq(YxStoreProductRelation::getProductId, storeProductQueryVo.getId())
-                .eq(YxStoreProductRelation::getType, "foot"));
-        if (ObjectUtil.isNotNull(foot)) {
-            foot.setCreateTime(new Date());
-            relationService.saveOrUpdate(foot);
-        } else {
-            YxStoreProductRelation storeProductRelation = new YxStoreProductRelation();
-            storeProductRelation.setProductId(storeProductQueryVo.getId());
-            storeProductRelation.setUid(uid);
-            storeProductRelation.setCreateTime(new Date());
-            storeProductRelation.setType("foot");
-            relationService.save(storeProductRelation);
+        if (uid > 0) {
+            YxStoreProductRelation foot = relationService.getOne(new LambdaQueryWrapper<YxStoreProductRelation>()
+                    .eq(YxStoreProductRelation::getUid, uid)
+                    .eq(YxStoreProductRelation::getProductId, storeProductQueryVo.getId())
+                    .eq(YxStoreProductRelation::getType, "foot"));
+            if (ObjectUtil.isNotNull(foot)) {
+                foot.setCreateTime(new Date());
+                relationService.saveOrUpdate(foot);
+            } else {
+                YxStoreProductRelation storeProductRelation = new YxStoreProductRelation();
+                storeProductRelation.setProductId(storeProductQueryVo.getId());
+                storeProductRelation.setUid(uid);
+                storeProductRelation.setCreateTime(new Date());
+                storeProductRelation.setType("foot");
+                relationService.save(storeProductRelation);
+            }
         }
 
         return productVo;
@@ -959,6 +1011,14 @@ public class YxStoreProductServiceImpl extends BaseServiceImpl<StoreProductMappe
     @Override
     public void deleteForwardImg(Long id) {
         baseMapper.deleteForwardImg(id, "_product_detail_wap");
+    }
+
+    @Override
+    public Integer getNewProductByDate(String date) {
+        LambdaQueryWrapper<YxStoreProduct> wrapper = Wrappers.lambdaQuery();
+        wrapper.select(YxStoreProduct::getId)
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        return baseMapper.selectCount(wrapper);
     }
 
 }

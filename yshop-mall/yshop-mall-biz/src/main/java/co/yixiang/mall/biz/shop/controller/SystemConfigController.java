@@ -13,6 +13,7 @@ import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.constant.SystemConfigConstants;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.biz.shop.service.YxSystemConfigService;
 import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.mall.common.shop.domain.YxSystemConfig;
@@ -70,17 +71,18 @@ public class SystemConfigController {
                     YxSystemConfig yxSystemConfigModel = new YxSystemConfig();
                     yxSystemConfigModel.setMenuName(key);
                     yxSystemConfigModel.setValue(value.toString());
-//                    //重新配置微信相关
+                    //重新配置微信相关
                     if(SystemConfigConstants.WECHAT_APPID.equals(key)){
                         weixinService.refreshAllWxConfig();
                     }
                     if(SystemConfigConstants.WXPAY_MCHID.equals(key) || SystemConfigConstants.WXAPP_APPID.equals(key)){
                         weixinService.refreshWxPayConfig();
                     }
+                    String tenantId = TenantContextHandler.getTenantId();
                     if(SystemConfigConstants.EXP_APPID.equals(key)){
-                        redisUtils.del(ShopConstants.YSHOP_EXPRESS_SERVICE);
+                        redisUtils.del(tenantId + ":" +ShopConstants.YSHOP_EXPRESS_SERVICE);
                     }
-                    redisUtils.set(key,value.toString(),0);
+                    redisUtils.set(tenantId + ":" + key,value.toString(),0);
                     if(ObjectUtil.isNull(yxSystemConfig)){
                         yxSystemConfigService.save(yxSystemConfigModel);
                     }else{

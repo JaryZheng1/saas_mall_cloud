@@ -5,6 +5,7 @@ import co.yixiang.common.security.filter.PhoneLoginAuthenticationFilter;
 import co.yixiang.common.security.provider.PhoneAuthenticationProvider;
 import co.yixiang.common.security.service.PhoneUserDetailService;
 import co.yixiang.common.security.service.UsernameUserDetailService;
+import feign.RequestInterceptor;
 import lombok.SneakyThrows;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -22,6 +23,11 @@ import org.springframework.security.config.core.GrantedAuthorityDefaults;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
+
+import javax.servlet.http.HttpServletRequest;
+import java.util.Enumeration;
 
 /**
  * Security 安全认证相关配置
@@ -81,6 +87,29 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter
                     ).permitAll()
                 .antMatchers(HttpMethod.OPTIONS, "/**").permitAll()
         .anyRequest().authenticated();
+    }
+
+    /**
+     * 请求头拦截器
+     *
+     * @return {@link RequestInterceptor}
+     */
+    @Bean
+    public RequestInterceptor headerInterceptor() {
+        return template -> {
+            ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+            if (null != attributes) {
+                HttpServletRequest request = attributes.getRequest();
+                Enumeration<String> headerNames = request.getHeaderNames();
+                if (headerNames != null) {
+                    while (headerNames.hasMoreElements()) {
+                        String name = headerNames.nextElement();
+                        String values = request.getHeader(name);
+                        template.header(name, values);
+                    }
+                }
+            }
+        };
     }
 
     /**

@@ -11,6 +11,11 @@ package co.yixiang.mall.biz.activity.mapper;
 import co.yixiang.common.mproot.common.mapper.CoreMapper;
 import co.yixiang.mall.common.activity.domain.YxStorePink;
 import co.yixiang.mall.common.activity.dto.PinkDto;
+import co.yixiang.mall.common.order.domain.YxStoreOrder;
+import com.baomidou.mybatisplus.annotation.SqlParser;
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
+import com.baomidou.mybatisplus.core.toolkit.Constants;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 import org.springframework.stereotype.Repository;
 
@@ -49,4 +54,8 @@ public interface YxStorePinkMapper extends CoreMapper<YxStorePink> {
     @Select("select IFNULL(sum(total_num),0) from yx_store_pink " +
             "where status=2 and is_refund=0")
     int sumNum();
+
+    @SqlParser(filter = true)
+    @Select("SELECT *  FROM yx_store_pink ${ew.customSqlSegment}")
+    YxStorePink getOneByWrapper(Wrapper<YxStorePink> wrapper);
 }

@@ -236,6 +236,8 @@ public class YxStoreOrder extends BaseDomain {
     @ApiModelProperty(value = "实际支付积分")
     private BigDecimal payIntegral;
 
+    private String tenantId;
+
 
     public void copy(YxStoreOrder source){
         BeanUtil.copyProperties(source,this, CopyOptions.create().setIgnoreNullValue(true));

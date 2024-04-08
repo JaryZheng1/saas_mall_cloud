@@ -3,6 +3,7 @@ package co.yixiang.common.security.config;
 import cn.hutool.core.map.MapUtil;
 import co.yixiang.common.core.constant.SecurityConstants;
 import co.yixiang.common.security.domain.JwtUser;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
@@ -21,6 +22,7 @@ import java.util.stream.Collectors;
  *
  * @author lengleng
  */
+@Slf4j
 public class CommonUserConverter implements UserAuthenticationConverter {
     private static final String N_A = "N/A";
 
@@ -56,9 +58,11 @@ public class CommonUserConverter implements UserAuthenticationConverter {
             Collection<SimpleGrantedAuthority> simpleGrantedAuthorities = authorities.stream()
                     .map(a->( new SimpleGrantedAuthority(a.getAuthority()))).collect(Collectors.toList());
             Map<String, ?> userInfo = MapUtil.get(responseMap, SecurityConstants.DETAILS_USER, Map.class);
+            log.info("userInfo:{}",userInfo);
             String username = MapUtil.getStr(userInfo, SecurityConstants.DETAILS_USERNAME);
             Long userId = MapUtil.getLong(userInfo, SecurityConstants.DETAILS_USER_ID);
-            JwtUser user = new JwtUser(userId, username, "", "","","","","","","", simpleGrantedAuthorities,
+            String tenantId = MapUtil.getStr(userInfo, SecurityConstants.DETAILS_TENANT_ID);
+            JwtUser user = new JwtUser(userId,tenantId, username, "", "","","","","","","", simpleGrantedAuthorities,
                     true, null, null);
             return new UsernamePasswordAuthenticationToken(user, N_A, authorities);
         }

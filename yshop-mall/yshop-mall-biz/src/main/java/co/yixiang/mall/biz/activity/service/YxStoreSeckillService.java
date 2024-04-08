@@ -41,7 +41,7 @@ public interface YxStoreSeckillService  extends BaseService<YxStoreSeckill> {
      * @param limit limit
      * @return list
      */
-    List<YxStoreSeckillQueryVo> getList(int page, int limit, int time);
+    Map<String, Object> getList(int page, int limit, int time);
 
     /**
      * 秒杀产品列表(首页用)

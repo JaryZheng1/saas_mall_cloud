@@ -6,47 +6,48 @@
 
     <groupId>co.yixiang</groupId>
     <artifactId>yshop</artifactId>
-    <version>1.2.0</version>
+    <version>1.4.1</version>
     <name>${project.artifactId}</name>
     <url>https://www.yixiang.co</url>
     <description>yshop微服务系统</description>
     <packaging>pom</packaging>
 
     <properties>
-        <yshop.version>1.2.0</yshop.version>
-        <log4j2.version>2.17.1</log4j2.version>
+        <yshop.version>1.4.1</yshop.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
-        <spring-boot.version>2.4.8</spring-boot.version>
-        <spring-cloud.version>2020.0.3</spring-cloud.version>
-        <spring-cloud-alibaba.version>2021.1</spring-cloud-alibaba.version>
-        <spring-cloud-alibaba-seata.version>2021.1</spring-cloud-alibaba-seata.version>
-        <spring-cloud-stream.version>3.1.2</spring-cloud-stream.version>
-		<spring-boot-admin.version>2.3.1</spring-boot-admin.version>
-        <nacos.version>2.0.2</nacos.version>
+        <spring-boot.version>2.6.15</spring-boot.version>
+        <spring-cloud.version>2021.0.8</spring-cloud.version>
+        <spring-cloud-alibaba.version>2021.0.4.0</spring-cloud-alibaba.version>
+        <spring-cloud-alibaba-seata.version>2021.0.4.0</spring-cloud-alibaba-seata.version>
+        <spring-cloud-stream.version>3.2.7</spring-cloud-stream.version>
+		<spring-boot-admin.version>2.6.10</spring-boot-admin.version>
+        <nacos.version>2.1.0</nacos.version>
         <seata.version>1.4.1</seata.version>
-        <swagger.fox.version>2.9.2</swagger.fox.version>
+        <swagger.fox.version>3.0.0</swagger.fox.version>
         <swagger.core.version>1.5.24</swagger.core.version>
-        <swagger.version>2.9.2</swagger.version>
+        <swagger.version>3.0.0</swagger.version>
         <kaptcha.version>2.3.2</kaptcha.version>
-        <pagehelper.boot.version>1.3.0</pagehelper.boot.version>
+        <pagehelper.boot.version>1.4.2</pagehelper.boot.version>
         <commons.io.version>2.5</commons.io.version>
-        <commons.fileupload.version>1.3.3</commons.fileupload.version>
+        <commons.fileupload.version>1.4</commons.fileupload.version>
         <velocity.version>1.7</velocity.version>
         <fastjson.version>1.2.83</fastjson.version>
-		<poi.version>3.17</poi.version>
+		<poi.version>4.1.2</poi.version>
         <common-pool.version>2.6.2</common-pool.version>
-        <hutool.version>5.3.5</hutool.version>
+        <hutool.version>5.8.18</hutool.version>
         <mybatis-plus.version>3.4.2</mybatis-plus.version>
         <mybatis-plus-boot-starter.version>3.2.0</mybatis-plus-boot-starter.version>
-        <weixin-java.version>4.0.7.B</weixin-java.version>
-        <druid.version>1.1.10</druid.version>
+        <weixin-java.version>4.4.0</weixin-java.version>
+        <druid.version>1.2.16</druid.version>
         <jedis.version>2.9.1</jedis.version>
         <xxl.job.version>2.3.0</xxl.job.version>
         <aws.version>1.11.543</aws.version>
         <aliyun.java.sdk.core.version>4.0.3</aliyun.java.sdk.core.version>
+        <kryo.version>4.0.2</kryo.version>
+        <javakaffee.version>0.42</javakaffee.version>
     </properties>
 
     <!-- 依赖声明 -->
@@ -191,11 +192,11 @@
             </dependency>
 
             <!-- 公共资源池 -->
-            <dependency>
-                <groupId>org.apache.commons</groupId>
-                <artifactId>commons-pool2</artifactId>
-                <version>${common-pool.version}</version>
-            </dependency>
+            <!-- <dependency> -->
+            <!--     <groupId>org.apache.commons</groupId> -->
+            <!--     <artifactId>commons-pool2</artifactId> -->
+            <!--     <version>${common-pool.version}</version> -->
+            <!-- </dependency> -->
 
             <!-- weixin-java相关sdk -->
             <dependency>
@@ -330,6 +331,11 @@
                 <version>${yshop.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>co.yixiang</groupId>
+                <artifactId>yshop-common-tenant</artifactId>
+                <version>1.4.1</version>
+            </dependency>
             <!-- https://mvnrepository.com/artifact/com.github.jsqlparser/jsqlparser -->
             <dependency>
                 <groupId>com.github.jsqlparser</groupId>
@@ -343,16 +349,15 @@
                 <version>${aws.version}</version>
             </dependency>
 
-            <!--  指定 log4j 版本-->
             <dependency>
-                <groupId>org.apache.logging.log4j</groupId>
-                <artifactId>log4j-to-slf4j</artifactId>
-                <version>${log4j2.version}</version>
+                <groupId>com.esotericsoftware</groupId>
+                <artifactId>kryo</artifactId>
+                <version>${kryo.version}</version>
             </dependency>
             <dependency>
-                <groupId>org.apache.logging.log4j</groupId>
-                <artifactId>log4j-api</artifactId>
-                <version>${log4j2.version}</version>
+                <groupId>de.javakaffee</groupId>
+                <artifactId>kryo-serializers</artifactId>
+                <version>${javakaffee.version}</version>
             </dependency>
 
         </dependencies>

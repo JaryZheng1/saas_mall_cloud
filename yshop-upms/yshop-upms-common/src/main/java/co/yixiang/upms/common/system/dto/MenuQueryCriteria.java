@@ -8,7 +8,11 @@
 */
 package co.yixiang.upms.common.system.dto;
 
+import co.yixiang.common.mproot.annotation.Query;
 import lombok.Data;
+
+import java.sql.Timestamp;
+import java.util.List;
 
 /**
 * @author hupeng
@@ -16,4 +20,10 @@ import lombok.Data;
 */
 @Data
 public class MenuQueryCriteria{
+
+    @Query(blurry = "name")
+    private String blurry;
+
+    @Query(type = Query.Type.BETWEEN)
+    private List<Timestamp> createTime;
 }

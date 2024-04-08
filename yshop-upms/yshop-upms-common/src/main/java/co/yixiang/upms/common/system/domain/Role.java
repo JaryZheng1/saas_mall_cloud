@@ -60,6 +60,8 @@ public class Role extends BaseDomain {
     /** 功能权限 */
     private String permission;
 
+    /** 租户ID */
+    private String tenantId;
 
     public void copy(Role source){
         BeanUtil.copyProperties(source,this, CopyOptions.create().setIgnoreNullValue(true));

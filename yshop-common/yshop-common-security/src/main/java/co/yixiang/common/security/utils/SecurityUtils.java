@@ -61,6 +61,20 @@ public class SecurityUtils
     }
 
     /**
+     * 获取用户uid
+     *
+     * @return {@link Long}
+     */
+    public static Long getUid()
+    {
+        JwtUser loginUser = getLoginUser();
+        if (loginUser == null) {
+            return 0L;
+        }
+        return loginUser.getId();
+    }
+
+    /**
      * 获取用户
      */
     public static JwtUser getLoginUser()

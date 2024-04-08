@@ -9,8 +9,13 @@
 package co.yixiang.mall.biz.template.mapper;
 
 import co.yixiang.common.mproot.common.mapper.CoreMapper;
+import co.yixiang.mall.common.shop.domain.YxSystemConfig;
 import co.yixiang.mall.common.template.domain.YxSystemCity;
+import com.baomidou.mybatisplus.annotation.SqlParser;
+import org.apache.ibatis.annotations.Select;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 /**
 * @author hupeng
@@ -18,5 +23,15 @@ import org.springframework.stereotype.Repository;
 */
 @Repository
 public interface YxSystemCityMapper extends CoreMapper<YxSystemCity> {
+
+
+    /**
+     * 获取所有城市信息
+     *
+     * @return {@link List}<{@link YxSystemCity}>
+     */
+    @SqlParser(filter = true)
+    @Select("SELECT id, city_id, `level`, parent_id, area_code, name, merger_name, lng, lat, is_show, tenant_id FROM yx_system_city")
+    List<YxSystemCity> selectSystemCityList();
 
 }

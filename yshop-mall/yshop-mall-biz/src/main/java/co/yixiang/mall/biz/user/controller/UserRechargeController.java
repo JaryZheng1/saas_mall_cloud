@@ -5,6 +5,7 @@
  */
 package co.yixiang.mall.biz.user.controller;
 
+import co.yixiang.common.core.annotation.AnonymousAccess;
 import co.yixiang.common.core.annotation.ForbidSubmit;
 import co.yixiang.common.log.annotation.Log;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
@@ -69,6 +70,7 @@ public class UserRechargeController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
+    @AnonymousAccess
     @GetMapping("/getOneByOrderId")
     public YxUserRecharge getOneByOrderId(@RequestParam String orderId){
         YxUserRecharge userRecharge = yxUserRechargeService.getOne(Wrappers.<YxUserRecharge>lambdaQuery()

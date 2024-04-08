@@ -12,6 +12,7 @@ package co.yixiang.mall.biz.redis.listener;
 import cn.hutool.core.util.StrUtil;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.enums.OrderInfoEnum;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.biz.activity.service.YxStorePinkService;
 import co.yixiang.mall.biz.order.service.YxStoreOrderService;
 import co.yixiang.mall.biz.redis.config.RedisConfigProperties;
@@ -61,9 +62,11 @@ public class RedisKeyExpirationListener implements MessageListener {
 				body = body.replace(ShopConstants.REDIS_ORDER_OUTTIME_UNPAY, "");
 				log.info("body:{}",body);
 				String orderId = body;
-				YxStoreOrder order = storeOrderService.getOne(new LambdaQueryWrapper<YxStoreOrder>()
+
+				YxStoreOrder order = storeOrderService.getOneByWrapper(new LambdaQueryWrapper<YxStoreOrder>()
 						.eq(YxStoreOrder::getId, orderId)
-                        .eq(YxStoreOrder::getPaid, OrderInfoEnum.PAY_STATUS_0.getValue()));
+						.eq(YxStoreOrder::getPaid, OrderInfoEnum.PAY_STATUS_0.getValue()));
+				TenantContextHandler.setTenant(order.getTenantId());
 				//只有待支付的订单能取消
 				if(order != null){
 					storeOrderService.cancelOrder(order.getOrderId(),null);
@@ -75,11 +78,12 @@ public class RedisKeyExpirationListener implements MessageListener {
 				body = body.replace(ShopConstants.REDIS_ORDER_OUTTIME_UNCONFIRM, "");
 				log.info("body:{}",body);
 				String orderId = body;
-				YxStoreOrder order = storeOrderService.getOne(new LambdaQueryWrapper<YxStoreOrder>()
+				YxStoreOrder order = storeOrderService.getOneByWrapper(new LambdaQueryWrapper<YxStoreOrder>()
                         .eq(YxStoreOrder::getId, orderId)
 						.eq(YxStoreOrder::getPaid,OrderInfoEnum.PAY_STATUS_1.getValue())
                         .eq(YxStoreOrder::getStatus,OrderInfoEnum.STATUS_1.getValue()));
 
+				TenantContextHandler.setTenant(order.getTenantId());
 				//只有待收货的订单能收货
 				if(order != null){
 					storeOrderService.takeOrder(order.getOrderId(),null);
@@ -92,11 +96,12 @@ public class RedisKeyExpirationListener implements MessageListener {
 				body = body.replace(ShopConstants.REDIS_PINK_CANCEL_KEY, "");
 				log.info("body:{}",body);
 				String pinkId = body;
-				YxStorePink storePink = storePinkService.getOne(Wrappers.<YxStorePink>lambdaQuery()
+				YxStorePink storePink = storePinkService.getOneByWrapper(Wrappers.<YxStorePink>lambdaQuery()
 						.eq(YxStorePink::getId,pinkId)
 						.eq(YxStorePink::getStatus,OrderInfoEnum.PINK_STATUS_1.getValue())
                         .eq(YxStorePink::getIsRefund,OrderInfoEnum.PINK_REFUND_STATUS_0.getValue()));
 
+				TenantContextHandler.setTenant(storePink.getTenantId());
 				//取消拼团
 				if(storePink != null){
 					storePinkService.removePink(storePink.getUid(),storePink.getCid(),storePink.getId());

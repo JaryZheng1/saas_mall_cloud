@@ -17,6 +17,7 @@ import co.yixiang.common.core.enums.OrderInfoEnum;
 import co.yixiang.common.core.enums.PayMethodEnum;
 import co.yixiang.common.core.enums.PayTypeEnum;
 import co.yixiang.common.core.utils.BigNum;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.common.feign.RemoteOrderService;
 import co.yixiang.mall.common.mall.domain.YxUserRecharge;
 import co.yixiang.mall.common.order.domain.YxStoreOrder;
@@ -87,6 +88,7 @@ public class WechatController {
     @GetMapping("/wechat/config")
     @ApiOperation(value = "jssdk配置",notes = "jssdk配置")
     public ApiResult<Map<String,Object>> jsConfig(HttpServletRequest request) throws WxErrorException {
+
         WxMpService wxService = WxMpConfiguration.getWxMpService();
         String url = request.getParameter("url");
         log.info("url:"+url);
@@ -114,6 +116,9 @@ public class WechatController {
                                                      @RequestParam(value = "timestamp") String timestamp,
                                                      @RequestParam(value = "nonce") String nonce,
                                @RequestParam(name = "echostr", required = false) String echostr) throws WxErrorException {
+
+        TenantContextHandler.setTenant(TenantContextHandler.getTenantId());
+
         WxMaService wxService = WxMaConfiguration.getWxMaService();
 
         if( wxService.checkSignature(timestamp,nonce,signature)){
@@ -126,11 +131,12 @@ public class WechatController {
      * 微信支付/充值回调
      */
     @AnonymousAccess
-    @PostMapping("/wechat/notify")
+    @PostMapping("/wechat/notify/{tenantId}")
     @ApiOperation(value = "微信支付充值回调",notes = "微信支付充值回调")
 //    @LcnTransaction
     @GlobalTransactional
-    public String renotify(@RequestBody String xmlData) {
+    public String renotify(@RequestBody String xmlData,@PathVariable String tenantId) {
+        TenantContextHandler.setTenant(tenantId);
         try {
             WxPayService wxPayService = WxPayConfiguration.getPayService(PayMethodEnum.WECHAT);
             if(wxPayService == null) {
@@ -178,10 +184,11 @@ public class WechatController {
      */
     @AnonymousAccess
     @ApiOperation(value = "退款回调通知处理",notes = "退款回调通知处理")
-    @PostMapping("/notify/refund")
+    @PostMapping("/notify/refund/{tenantId}")
 //    @LcnTransaction
     @GlobalTransactional
-    public String parseRefundNotifyResult(@RequestBody String xmlData) {
+    public String parseRefundNotifyResult(@RequestBody String xmlData,@PathVariable String tenantId) {
+        TenantContextHandler.setTenant(tenantId);
         try {
             WxPayService wxPayService = WxPayConfiguration.getPayService(PayMethodEnum.WECHAT);
             if(wxPayService == null) {
@@ -198,12 +205,13 @@ public class WechatController {
             if(OrderInfoEnum.REFUND_STATUS_2.getValue().equals(orderInfo.getRefundStatus())){
                 return WxPayNotifyResponse.success("处理成功!");
             }
-            YxStoreOrder storeOrder = new YxStoreOrder();
-            //修改状态
-            storeOrder.setId(orderInfo.getId());
-            storeOrder.setRefundStatus(OrderInfoEnum.REFUND_STATUS_2.getValue());
-            storeOrder.setRefundPrice(refundFee);
-            orderService.updateById(storeOrder);
+//            YxStoreOrder storeOrder = new YxStoreOrder();
+//            //修改状态
+//            storeOrder.setId(orderInfo.getId());
+//            storeOrder.setRefundStatus(OrderInfoEnum.REFUND_STATUS_2.getValue());
+//            storeOrder.setRefundPrice(refundFee);
+//            orderService.updateById(storeOrder);
+            orderService.refundSucceed(orderInfo.getId(),OrderInfoEnum.REFUND_STATUS_2.getValue(),refundFee);
             orderService.retrunStock(orderId);
             return WxPayNotifyResponse.success("处理成功!");
         } catch (WxPayException | IllegalAccessException e) {
@@ -221,6 +229,8 @@ public class WechatController {
                           @RequestParam(name = "timestamp", required = false) String timestamp,
                           @RequestParam(name = "nonce", required = false) String nonce,
                           @RequestParam(name = "echostr", required = false) String echostr){
+
+        TenantContextHandler.setTenant(TenantContextHandler.getTenantId());
 
         final WxMpService wxService = WxMpConfiguration.getWxMpService();
         if (wxService == null) {
@@ -249,6 +259,8 @@ public class WechatController {
                        @RequestParam(name = "msg_signature", required = false) String msgSignature,
                        HttpServletRequest request,
                        HttpServletResponse response) throws IOException {
+
+        TenantContextHandler.setTenant(TenantContextHandler.getTenantId());
 
         WxMpService wxService = WxMpConfiguration.getWxMpService();
 

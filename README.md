@@ -1,27 +1,28 @@
 ## 微服务版本
 ## 系统说明
 
-- 基于 Spring Cloud Alibaba 、Spring Boot 2.4.8、xxl-job、Spring-cloud-stream、SpringSecurity OAuth2 的 RBAC **商城系统**
+- 基于 Spring Cloud Alibaba 、Spring Boot 2.4.8、xxl-job、Spring-cloud-stream、SpringSecurity OAuth2 SaaS多租户 的 RBAC **商城系统**
 - 基于数据驱动视图的理念封装 element-ui，即使没有 vue 的使用经验也能快速上手
 - 提供 lambda 、stream api 、webflux 的生产实践
 
 ### 核心依赖
 
-| 依赖                   | 版本          |
-| ---------------------- | ----------- |
-| Spring Boot            | 2.4.8       |
-| Spring Cloud           | 2020.0.3    |
-| Spring Cloud Alibaba   | 2021.1      |
-| Spring Security OAuth2 | 2.4.8       |
-| Spring-cloud sentinel  | 2021.1      |
-| xxl-job                | 2.3.0       |
-| Spring-cloud-stream    | 3.1.2       |
-| Mybatis Plus           | 3.4.2       |
-| Vue                    | 全家桶       |
-| Element                |             |
-| uniapp                 |             |
-| hutool                 | 5.3.5       |
-| wxjava                 | 4.0.7.B     |
+| 依赖                     | 版本         |
+|------------------------|------------|
+| Spring Boot            | 2.6.7      |
+| Spring Cloud           | 2021.0.3   |
+| Spring Cloud Alibaba   | 2021.0.1.0 |
+| Spring Security OAuth2 | 2.6.7      |
+| Spring-cloud sentinel  | 2021.1     |
+| xxl-job                | 2.3.0      |
+| nacos                  | 2.1.0      |
+| Spring-cloud-stream    | 3.1.2      |
+| Mybatis Plus           | 3.4.2      |
+| Vue                    | 全家桶        |
+| Element                |            |
+| uniapp                 |            |
+| hutool                 | 5.3.5      |
+| wxjava                 | 4.3.0      |
 ### 模块说明
 
 ```lua
@@ -42,12 +43,13 @@ yshop
      ├── yshop-common-redis -- redis 扩展封装
      ├── yshop-common-security -- 安全工具类
      ├── yshop-common-swagger -- 接口文档
+     ├── yshop-common-tenant -- SaaS多租户模块封装
      ├── yshop-common-xxljob -- 分布式任务封装
 ├── yshop-gateway -- Spring Cloud Gateway网关[8081]
 ├── yshop-gengerator -- 代码生成器[8010]
 └── yshop-mall -- 商城业务模块
-     └── yshop-upms-biz -- 商城业务处理模块[9202]
-     └── yshop-upms-common -- 通用商城业务公共common模块
+     └── yshop-mall-biz -- 商城业务处理模块[9202]
+     └── yshop-mall-common -- 通用商城业务公共common模块
 └── yshop-upms -- 通用用户权限管理模块
      └── yshop-upms-biz -- 通用用户权限管理系统业务处理模块[9201]
      └── yshop-upms-common -- 通用用户权限管理系统公共common模块
@@ -70,7 +72,7 @@ yshop
 
 1. 准备环境
     + Java1.8  (v1.8.0_131+)
-    + Nacos服务注册和配置中心(v2.0.2) <a href="https://nacos.io/zh-cn/">阿里巴巴nacos.io</a>
+    + Nacos服务注册和配置中心(v2.0.3) <a href="https://nacos.io/zh-cn/">阿里巴巴nacos.io</a>
     + Redis (v3.2.0+)
     + sentinel-dashboard
     + seata（v1.4.1）
@@ -79,14 +81,14 @@ yshop
     + Maven (v3+)
     + Nodejs (v10+)
    
-2. 执行创建数据库并执行sql脚本
-    + sql/1yshop_schema.sql
+2. 根据版本执行创建数据库并执行sql脚本,顺序如下(sql文件里面的命名代表版本对应的sql文件)
+    + sql/1yshop_cloud_schema.sql
     + sql/yshop_cloud_mall.sql
     + sql/yshop_cloud_upms.sql
     + sql/yshop_cloud_weixin.sql
     + sql/yshop_cloud_nacos.sql
     + sql/yshop_cloud_xxljob.sql
-    + sql/yshop_seata.sql
+    + sql/yshop_cloud_seata.sql
       ...
     
 3.  启动nacos服务发现&配置中心
@@ -139,6 +141,10 @@ yshop
         npm run dev
         访问 http://localhost:8013
     ``` 
+6. SaaS(多租户开启)
+   如图:
+   ![sentinel](doc/SaaS.png "SaaS.png")
+
 
 ### 本地开发 运行
 

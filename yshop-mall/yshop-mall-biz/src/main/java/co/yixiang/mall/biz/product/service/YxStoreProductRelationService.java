@@ -88,4 +88,18 @@ public interface YxStoreProductRelationService extends BaseService<YxStoreProduc
     void download(List<YxStoreProductRelationDto> all, HttpServletResponse response) throws IOException;
 
 
+    /**
+     * 根据日期获取收藏量
+     * @param date 日期，yyyy-MM-dd格式
+     * @return Integer
+     */
+    Integer getCountByDate(String date);
+
+    /**
+     * 根据日期获取收藏量
+     * @param date 日期，yyyy-MM-dd格式
+     * @param productId 商品id
+     * @return Integer
+     */
+    Integer getCountByDateAndProId(String date, Long productId);
 }

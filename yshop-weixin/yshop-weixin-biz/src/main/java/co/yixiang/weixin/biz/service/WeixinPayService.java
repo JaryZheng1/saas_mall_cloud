@@ -8,6 +8,7 @@
  */
 package co.yixiang.weixin.biz.service;
 
+import cn.hutool.core.lang.UUID;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
@@ -15,9 +16,10 @@ import co.yixiang.common.core.api.ApiResult;
 import co.yixiang.common.core.api.BusinessException;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.enums.*;
-import co.yixiang.common.core.utils.IpUtil;
+import co.yixiang.common.core.utils.RequestHolder;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.mall.common.feign.RemoteMemberUserService;
 import co.yixiang.mall.common.feign.RemoteOrderService;
 import co.yixiang.mall.common.mall.domain.YxUser;
@@ -123,20 +125,23 @@ public class WeixinPayService {
         WxPayUnifiedOrderRequest orderRequest = new WxPayUnifiedOrderRequest();
         orderRequest.setOutTradeNo(orderId);
         orderRequest.setTotalFee(payPrice);
-        orderRequest.setSpbillCreateIp(IpUtil.getLocalIP());
-        orderRequest.setNotifyUrl(this.getApiUrl() + "/weixin/wechat/notify");
+        orderRequest.setSpbillCreateIp(RequestHolder.getClientIP());
+        orderRequest.setNotifyUrl(this.getApiUrl(TenantContextHandler.getTenantId()) + "/weixin/wechat/notify/"+ TenantContextHandler.getTenantId());
         orderRequest.setBody(body);
         orderRequest.setAttach(attach);
 
-        if(AppFromEnum.WEIXIN_H5.getValue().equals(from)){
+        if (AppFromEnum.WEIXIN_H5.getValue().equals(from)) {
             orderRequest.setTradeType("MWEB");
-        }else if(AppFromEnum.APP.getValue().equals(from)){
+        } else if (AppFromEnum.APP.getValue().equals(from)) {
             orderRequest.setTradeType("APP");
-        } else{
+        } else if (AppFromEnum.PC.getValue().equals(from)) {
+            orderRequest.setTradeType("NATIVE");
+            orderRequest.setProductId(UUID.fastUUID().toString());
+        } else {
             orderRequest.setTradeType("JSAPI");
-            if(AppFromEnum.ROUNTINE.getValue().equals(from)){
+            if (AppFromEnum.ROUNTINE.getValue().equals(from)) {
                 orderRequest.setOpenid(wechatUserDto.getRoutineOpenid());
-            }else {
+            } else {
                 orderRequest.setOpenid(wechatUserDto.getOpenid());
             }
         }
@@ -169,6 +174,9 @@ public class WeixinPayService {
             orderId=orderInfo.getExtendOrderId();
         }
         WxPayService wxPayService = WxPayConfiguration.getPayService(PayMethodEnum.WECHAT);
+        if (StrUtil.isEmpty(wxPayService.getConfig().getAppId())) {
+            wxPayService = WxPayConfiguration.getPayService(PayMethodEnum.WXAPP);
+        }
         WxPayRefundRequest wxPayRefundRequest = new WxPayRefundRequest();
         BigDecimal bigDecimal = new BigDecimal("100");
         int totalFee = bigDecimal.multiply(orderInfo.getPayPrice()).intValue();
@@ -180,7 +188,7 @@ public class WeixinPayService {
         wxPayRefundRequest.setOutRefundNo(orderSn);
         //退款金额
         wxPayRefundRequest.setRefundFee(refundFee);
-        wxPayRefundRequest.setNotifyUrl(this.getApiUrl() + "/weixin/notify/refund");
+        wxPayRefundRequest.setNotifyUrl(this.getApiUrl(TenantContextHandler.getTenantId()) + "/weixin/notify/refund/"+TenantContextHandler.getTenantId());
 
         try {
             wxPayService.refundV2(wxPayRefundRequest);
@@ -208,7 +216,7 @@ public class WeixinPayService {
         entPayRequest.setReUserName(userName);
         entPayRequest.setAmount(amount);
         entPayRequest.setDescription("提现");
-        entPayRequest.setSpbillCreateIp(IpUtil.getLocalIP());
+        entPayRequest.setSpbillCreateIp(RequestHolder.getClientIP());
         wxPayService.getEntPayService().entPay(entPayRequest);
 
     }
@@ -287,6 +295,8 @@ public class WeixinPayService {
                 storeOrderService.integralPay(orderId,uid);
                 map.put("payMsg","积分兑换成功");
                 return map;
+            default:
+
         }
 
         map.put("payMsg","订单生成失败");
@@ -296,8 +306,8 @@ public class WeixinPayService {
      * 返回H5 url
      * @return url
      */
-    private String getApiUrl(){
-        String apiUrl = redisUtils.getY(ShopKeyUtils.getApiUrl());
+    private String getApiUrl(String tenantId){
+        String apiUrl = redisUtils.getY(ShopKeyUtils.getApiUrl(tenantId));
         if(StrUtil.isBlank(apiUrl)){
             throw new YshopException("请配置移动端api地址");
         }

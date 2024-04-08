@@ -30,7 +30,6 @@ server/nacos-server/data/*
 nbproject/private/
 build/*
 nbbuild/
-dist/
 nbdist/
 .nb-gradle/
 
@@ -38,6 +37,7 @@ nbdist/
 # Others
 *.log
 *.xml.versionsBackup
+*.fastRequest
 
 !*/build/*.java
 !*/build/*.html

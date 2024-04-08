@@ -50,7 +50,8 @@ public class Job extends BaseDomain {
     /** 部门ID */
     private Long deptId;
 
-
+    /** 租户ID */
+    private String tenantId;
 
 
     public void copy(Job source){

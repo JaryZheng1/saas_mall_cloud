@@ -4,7 +4,7 @@
     <parent>
         <groupId>co.yixiang</groupId>
         <artifactId>yshop-common</artifactId>
-        <version>1.2.0</version>
+        <version>1.4.1</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -34,6 +34,10 @@
         <dependency>
             <groupId>co.yixiang</groupId>
             <artifactId>yshop-mall-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-common-tenant</artifactId>
         </dependency>
     </dependencies>
 

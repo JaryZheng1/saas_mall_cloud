@@ -11,6 +11,7 @@ package co.yixiang.common.core.api;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -51,6 +52,18 @@ public class ApiResult<T> implements Serializable {
      * 响应消息
      */
     private String msg;
+
+    /**
+     * 总页数
+     */
+    @ApiModelProperty(value = "总页数")
+    private Integer totalPage;
+
+    /**
+     * 总条数
+     */
+    @ApiModelProperty(value = "总条数")
+    private Integer total;
 
     /**
      * 响应数据
@@ -116,6 +129,18 @@ public class ApiResult<T> implements Serializable {
         Map<String,Object> map = new HashMap<>(1);
         map.put(key,value);
         return ok(map);
+    }
+
+    public static <T> ApiResult<T> resultPage(Integer total, Integer totalPage, T data){
+        return (ApiResult<T>) ApiResult.builder()
+                .total(total)
+                .totalPage(totalPage)
+                .status(ApiCode.SUCCESS.getCode())
+                .msg(ApiCode.SUCCESS.getMessage())
+                .data(data)
+                .success(true)
+                .time(new Date())
+                .build();
     }
 
     public static ApiResult<Boolean> fail(ApiCode apiCode){

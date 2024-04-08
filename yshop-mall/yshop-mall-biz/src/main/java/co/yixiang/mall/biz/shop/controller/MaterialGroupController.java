@@ -52,6 +52,7 @@ public class MaterialGroupController {
         return new ResponseEntity<>(yxMaterialGroupService.queryAll(criteria),HttpStatus.OK);
     }
 
+    @ForbidSubmit
     @PostMapping
     @Log("新增素材分组")
     @ApiOperation("新增素材分组")
@@ -59,7 +60,7 @@ public class MaterialGroupController {
         return new ResponseEntity<>(yxMaterialGroupService.save(resources),HttpStatus.CREATED);
     }
 
-
+    @ForbidSubmit
     @PutMapping
     @Log("修改素材分组")
     @ApiOperation("修改素材分组")

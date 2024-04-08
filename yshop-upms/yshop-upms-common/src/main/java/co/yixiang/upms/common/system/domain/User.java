@@ -35,7 +35,8 @@ public class User extends BaseDomain {
     /** 系统用户ID */
     @TableId
     private Long id;
-
+    /** 租户 */
+    private String tenantId;
 
     /** 头像 */
     private Long avatarId;

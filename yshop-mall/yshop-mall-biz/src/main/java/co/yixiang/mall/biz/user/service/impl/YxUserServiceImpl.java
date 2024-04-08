@@ -47,6 +47,7 @@ import co.yixiang.mall.common.mall.dto.YxUserQueryCriteria;
 import co.yixiang.mall.common.mall.vo.YxUserQueryVo;
 import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.pagehelper.PageInfo;
@@ -682,5 +683,38 @@ public class YxUserServiceImpl extends BaseServiceImpl<UserMapper, YxUser> imple
     @Override
     public void incBrokeragePrice(BigDecimal price, Long uid) {
         yxUserMapper.incBrokeragePrice(price,uid);
+    }
+
+    @Override
+    public List<YxUserDto> getSexData() {
+        return yxUserMapper.getSexData();
+    }
+
+    @Override
+    public List<YxUser> findIdAndAddresList() {
+        LambdaQueryWrapper<YxUser> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(YxUser::getUid, YxUser::getAddres);
+        return yxUserMapper.selectList(wrapper);
+    }
+
+    @Override
+    public List<YxUser> getChannelData() {
+        QueryWrapper<YxUser> wrapper = Wrappers.query();
+        wrapper.select("user_type", "count(uid) as pay_count")
+                .groupBy("user_type");
+        return baseMapper.selectList(wrapper);
+    }
+
+    @Override
+    public Integer getRegisterNumByDate(String date) {
+        QueryWrapper<YxUser> wrapper = Wrappers.query();
+        wrapper.select("uid")
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        return baseMapper.selectCount(wrapper);
+    }
+
+    @Override
+    public Integer getTotalNum() {
+        return this.lambdaQuery().select(YxUser::getUid).count();
     }
 }

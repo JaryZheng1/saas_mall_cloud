@@ -108,4 +108,10 @@ public class YxUserDto implements Serializable {
 
     /** 用户登陆类型，h5,wechat,routine */
     private String loginType;
+
+    /** 用户性别  */
+    private Integer sex;
+
+    /** 性别数据 */
+    private Integer sexCount;
 }

@@ -8,6 +8,7 @@ import cn.binarywang.wx.miniapp.message.WxMaMessageRouter;
 import co.yixiang.common.core.constant.SystemConfigConstants;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import com.google.common.collect.Maps;
 import me.chanjar.weixin.common.api.WxConsts;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,21 +35,22 @@ public class WxMaConfiguration {
     }
 
     public static WxMaService getWxMaService() {
-        WxMaService wxMaService = maServices.get(ShopKeyUtils.getYshopWeiXinMaSevice());
+        String tenantId= TenantContextHandler.getTenantId();
+        WxMaService wxMaService = maServices.get(ShopKeyUtils.getYshopWeiXinMaSevice(tenantId));
         //增加一个redis标识
-        if(wxMaService == null || redisUtils.get(ShopKeyUtils.getYshopWeiXinMaSevice()) == null){
+        if(wxMaService == null || redisUtils.get(ShopKeyUtils.getYshopWeiXinMaSevice(tenantId)) == null){
             WxMaDefaultConfigImpl config = new WxMaDefaultConfigImpl();
             config.setMsgDataFormat("JSON");
-            config.setAppid(redisUtils.getY(ShopKeyUtils.getWxAppAppId()));
-            config.setSecret(redisUtils.getY(ShopKeyUtils.getWxAppSecret()));
-            config.setToken(redisUtils.getY(ShopKeyUtils.getWechatMaToken()));
-            config.setAesKey(redisUtils.getY(ShopKeyUtils.getWechatMaEncodingAESKey()));
+            config.setAppid(redisUtils.getY(ShopKeyUtils.getWxAppAppId(tenantId)));
+            config.setSecret(redisUtils.getY(ShopKeyUtils.getWxAppSecret(tenantId)));
+            config.setToken(redisUtils.getY(ShopKeyUtils.getWechatMaToken(tenantId)));
+            config.setAesKey(redisUtils.getY(ShopKeyUtils.getWechatMaEncodingAESKey(tenantId)));
             wxMaService = new WxMaServiceImpl();
             wxMaService.setWxMaConfig(config);
-            maServices.put(ShopKeyUtils.getYshopWeiXinMaSevice(), wxMaService);
-            routers.put(ShopKeyUtils.getYshopWeiXinMaSevice(), newRouter(wxMaService));
+            maServices.put(ShopKeyUtils.getYshopWeiXinMaSevice(tenantId), wxMaService);
+            routers.put(ShopKeyUtils.getYshopWeiXinMaSevice(tenantId), newRouter(wxMaService));
             //增加标识
-            redisUtils.set(ShopKeyUtils.getYshopWeiXinMaSevice(),"yshop");
+            redisUtils.set(ShopKeyUtils.getYshopWeiXinMaSevice(tenantId),"yshop");
 
         }
         return wxMaService;
@@ -57,9 +59,10 @@ public class WxMaConfiguration {
      * 移除WxMpService
      */
     public static void removeWxMaService(){
-        redisUtils.del(ShopKeyUtils.getYshopWeiXinMaSevice());
-        maServices.remove(ShopKeyUtils.getYshopWeiXinMaSevice());
-        routers.remove(ShopKeyUtils.getYshopWeiXinMaSevice());
+        String tenantId= TenantContextHandler.getTenantId();
+        redisUtils.del(ShopKeyUtils.getYshopWeiXinMaSevice(tenantId));
+        maServices.remove(ShopKeyUtils.getYshopWeiXinMaSevice(tenantId));
+        routers.remove(ShopKeyUtils.getYshopWeiXinMaSevice(tenantId));
     }
     private static WxMaMessageRouter newRouter(WxMaService service) {
         final WxMaMessageRouter router = new WxMaMessageRouter(service);

@@ -51,6 +51,7 @@ import co.yixiang.mall.common.template.domain.YxShippingTemplates;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -62,7 +63,13 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 
@@ -173,8 +180,32 @@ public class YxStoreCombinationServiceImpl extends BaseServiceImpl<YxStoreCombin
      * @return list
      */
     @Override
-    public CombinationQueryVo getList(int page, int limit) {
+    public Map<String, Object> getList(int page, int limit) {
+        Date nowTime = new Date();
+        PageHelper.startPage(page, limit);
+        Page<YxStoreCombination> pageModel = new Page<>(page, limit);
+        LambdaQueryWrapper<YxStoreCombination> wrapper = new LambdaQueryWrapper<>();
+        wrapper
+                .eq(YxStoreCombination::getIsShow,1)
+                .le(YxStoreCombination::getStartTime,nowTime)
+                .ge(YxStoreCombination::getStopTime,nowTime)
+                .orderByDesc(YxStoreCombination::getSort);
+        List<YxStoreCombinationQueryVo> yxStoreCombinationQueryVoList = generator.convert
+                (yxStoreCombinationMapper.selectPage(pageModel,wrapper).getRecords(),
+                        YxStoreCombinationQueryVo.class);
+        Page<YxStoreCombination> yxStoreCombinationPage = yxStoreCombinationMapper.selectPage(pageModel, wrapper);
+        long total = yxStoreCombinationPage.getRecords().size();
+        Map<String,Object> map = new HashMap<>();
+        map.put("list", yxStoreCombinationQueryVoList);
+        map.put("total",total);
+        map.put("totalPage",pageModel.getCurrent());
+        return map;
+    }
+
+    @Override
+    public CombinationQueryVo getListIndex(int page, int limit) {
         CombinationQueryVo combinationQueryVo = new CombinationQueryVo();
+        PageHelper.startPage(page, limit);
         Date nowTime = new Date();
         Page<YxStoreCombination> pageModel = new Page<>(page, limit);
         LambdaQueryWrapper<YxStoreCombination> wrapper = new LambdaQueryWrapper<>();

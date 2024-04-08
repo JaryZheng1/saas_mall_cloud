@@ -103,6 +103,8 @@ public interface ShopConstants {
 	 * 热门搜索
 	 */
 	String YSHOP_HOT_SEARCH = "yshop_hot_search";
+
+	String YSHOP_ORDER_SALE_STATUS_KEY = "yshop:order:sale:status";
 	/**
 	 * 个人中心菜单
 	 */
@@ -241,4 +243,10 @@ public interface ShopConstants {
 	 * AES 加密
 	 */
 	String AES = "aes";
+
+
+	/**
+	 * 默认租户ID
+	 */
+	String DEFAULT_TENANT_ID = "0000";
 }

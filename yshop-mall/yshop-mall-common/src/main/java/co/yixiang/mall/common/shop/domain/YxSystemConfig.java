@@ -42,6 +42,7 @@ public class YxSystemConfig implements Serializable {
     /** 是否隐藏 */
     private Integer status;
 
+    private String tenantId;
 
     public void copy(YxSystemConfig source){
         BeanUtil.copyProperties(source,this, CopyOptions.create().setIgnoreNullValue(true));

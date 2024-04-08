@@ -9,6 +9,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Date;
+
 /**
  * 表的数据信息
  * @author Zheng Jie
@@ -23,7 +25,7 @@ public class TableInfo {
     private Object tableName;
 
     /** 创建日期 */
-    private Object createTime;
+    private Date createTime;
 
     /** 数据库引擎 */
     private Object engine;

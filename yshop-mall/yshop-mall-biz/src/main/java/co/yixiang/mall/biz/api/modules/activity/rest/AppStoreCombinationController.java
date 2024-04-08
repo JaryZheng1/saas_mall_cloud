@@ -24,7 +24,6 @@ import co.yixiang.mall.biz.api.modules.services.CreatShareProductService;
 import co.yixiang.mall.biz.product.service.YxStoreProductRelationService;
 import co.yixiang.mall.biz.shop.service.YxSystemConfigService;
 import co.yixiang.mall.biz.user.service.YxUserService;
-import co.yixiang.mall.common.activity.vo.CombinationQueryVo;
 import co.yixiang.mall.common.activity.vo.PinkInfoVo;
 import co.yixiang.mall.common.activity.vo.StoreCombinationVo;
 import co.yixiang.mall.common.mall.domain.YxUser;
@@ -38,7 +37,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.io.FileNotFoundException;
 import java.util.Map;
@@ -78,9 +82,12 @@ public class AppStoreCombinationController {
             @ApiImplicitParam(name = "limit", value = "页大小,默认为10", paramType = "query", dataType = "int")
     })
     @ApiOperation(value = "拼团产品列表",notes = "拼团产品列表")
-    public ApiResult<CombinationQueryVo> getList(@RequestParam(value = "page",defaultValue = "1") int page,
+    public ApiResult<Object> getList(@RequestParam(value = "page",defaultValue = "1") int page,
                                                  @RequestParam(value = "limit",defaultValue = "10") int limit){
-        return ApiResult.ok(storeCombinationService.getList(page, limit));
+        Map<String, Object> map = storeCombinationService.getList(page, limit);
+        Long total = (Long)map.get("total");
+        Long totalPage = (Long)map.get("totalPage");
+        return ApiResult.resultPage(total.intValue(),totalPage.intValue(),map.get("list"));
     }
 
     /**

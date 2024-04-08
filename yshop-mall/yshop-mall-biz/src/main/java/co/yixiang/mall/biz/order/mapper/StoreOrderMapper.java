@@ -12,6 +12,7 @@ import co.yixiang.common.mproot.common.mapper.CoreMapper;
 import co.yixiang.mall.common.order.domain.YxStoreOrder;
 import co.yixiang.mall.common.order.dto.ChartDataDto;
 import co.yixiang.mall.common.order.vo.OrderDataVo;
+import com.baomidou.mybatisplus.annotation.SqlParser;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.toolkit.Constants;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -43,6 +44,10 @@ public interface StoreOrderMapper extends CoreMapper<YxStoreOrder> {
     Double todayPrice(@Param(Constants.WRAPPER) Wrapper<YxStoreOrder> wrapper);
 
 
+    @SqlParser(filter = true)
+    @Select("SELECT *  FROM yx_store_order ${ew.customSqlSegment}")
+    YxStoreOrder getOneByWrapper(@Param(Constants.WRAPPER) Wrapper<YxStoreOrder> wrapper);
+
 
     @Select("select IFNULL(sum(pay_price),0) from yx_store_order " +
             "where paid=1 and is_del=0 and refund_status=0 and uid=#{uid}")
@@ -71,4 +76,12 @@ public interface StoreOrderMapper extends CoreMapper<YxStoreOrder> {
             " GROUP BY DATE_FORMAT(create_time,'%Y-%m-%d') " +
             " ORDER BY create_time ASC")
     List<ChartDataDto> chartListT(@Param("time") Date time);
+
+    @Select("SELECT count(id) as num," +
+            "DATE_FORMAT(create_time, '%m-%d') as time " +
+            " FROM yx_store_order where refund_status=0 and is_del=0 and paid=1 and pay_time >= #{time}" +
+            " GROUP BY DATE_FORMAT(create_time,'%Y-%m-%d') " +
+            " ORDER BY create_time ASC")
+    List<ChartDataDto> chartListTs(@Param("time") Date time);
+
 }

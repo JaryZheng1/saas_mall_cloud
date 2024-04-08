@@ -5,7 +5,7 @@
     <parent>
         <artifactId>yshop-weixin</artifactId>
         <groupId>co.yixiang</groupId>
-        <version>1.2.0</version>
+        <version>1.4.1</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
     <artifactId>yshop-weixin-biz</artifactId>
@@ -50,8 +50,8 @@
 
         <!-- Mysql Connector -->
         <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
         </dependency>
 
         <dependency>
@@ -89,6 +89,10 @@
             <artifactId>yshop-common-redis</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>co.yixiang</groupId>
+            <artifactId>yshop-common-tenant</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>com.alibaba.cloud</groupId>

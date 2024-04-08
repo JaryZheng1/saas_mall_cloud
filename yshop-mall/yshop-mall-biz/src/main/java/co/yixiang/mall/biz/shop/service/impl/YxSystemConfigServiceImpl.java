@@ -46,6 +46,7 @@ public class YxSystemConfigServiceImpl extends BaseServiceImpl<SystemConfigMappe
 
     private final IGenerator generator;
     private final RedisUtils redisUtils;
+    private final SystemConfigMapper systemConfigMapper;
 
     /**
      * 获取配置值
@@ -105,5 +106,10 @@ public class YxSystemConfigServiceImpl extends BaseServiceImpl<SystemConfigMappe
     public YxSystemConfig findByKey(String key) {
         return this.getOne(new LambdaQueryWrapper<YxSystemConfig>()
                 .eq(YxSystemConfig::getMenuName,key));
+    }
+
+    @Override
+    public List<YxSystemConfig> selectSystemConfigList() {
+        return systemConfigMapper.selectSystemConfigList();
     }
 }

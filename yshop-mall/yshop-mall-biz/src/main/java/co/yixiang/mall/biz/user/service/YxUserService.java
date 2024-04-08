@@ -189,4 +189,35 @@ public interface YxUserService  extends BaseService<YxUser> {
     void incBrokeragePrice(BigDecimal price, Long uid);
 
 
+    /**
+     * 获取用户性别数据
+     *
+     * @return List
+     */
+    List<YxUserDto> getSexData();
+
+    /**
+     * 获取所有用户的id跟地址
+     * @return List
+     */
+    List<YxUser> findIdAndAddresList();
+
+
+    /**
+     * 获取用户渠道数据
+     * @return List
+     */
+    List<YxUser> getChannelData();
+
+    /**
+     * 根据日期获取注册用户数量
+     * @param date 日期
+     * @return Integer
+     */
+    Integer getRegisterNumByDate(String date);
+
+    /**
+     * 获取用户总人数
+     */
+    Integer getTotalNum();
 }

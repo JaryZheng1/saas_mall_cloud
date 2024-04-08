@@ -9,6 +9,7 @@
 package co.yixiang.mall.biz.order.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.NumberUtil;
@@ -18,27 +19,44 @@ import co.yixiang.common.core.api.BusinessException;
 import co.yixiang.common.core.api.YshopException;
 import co.yixiang.common.core.constant.ShopConstants;
 import co.yixiang.common.core.constant.SystemConfigConstants;
-import co.yixiang.common.core.enums.*;
+import co.yixiang.common.core.enums.AfterSalesStatusEnum;
+import co.yixiang.common.core.enums.AppFromEnum;
+import co.yixiang.common.core.enums.BillDetailEnum;
+import co.yixiang.common.core.enums.CouponEnum;
+import co.yixiang.common.core.enums.OrderInfoEnum;
+import co.yixiang.common.core.enums.OrderLogEnum;
+import co.yixiang.common.core.enums.OrderStatusEnum;
+import co.yixiang.common.core.enums.PayTypeEnum;
+import co.yixiang.common.core.enums.ProductTypeEnum;
+import co.yixiang.common.core.enums.ShippingTempEnum;
+import co.yixiang.common.core.enums.ShopCommonEnum;
 import co.yixiang.common.core.event.TemplateBean;
 import co.yixiang.common.core.event.TemplateListenEnum;
 import co.yixiang.common.core.exception.BadRequestException;
 import co.yixiang.common.core.exception.EntityExistException;
 import co.yixiang.common.core.exception.ErrorRequestException;
-import co.yixiang.mall.biz.order.service.NoticeMessageService;
 import co.yixiang.common.core.utils.FileUtil;
 import co.yixiang.common.core.utils.OrderUtil;
 import co.yixiang.common.mproot.common.service.impl.BaseServiceImpl;
 import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.common.redis.utils.RedisUtils;
-import co.yixiang.mall.biz.activity.service.*;
+import co.yixiang.common.tenant.context.TenantContextHandler;
+import co.yixiang.mall.biz.activity.service.YxStoreBargainService;
+import co.yixiang.mall.biz.activity.service.YxStoreBargainUserService;
+import co.yixiang.mall.biz.activity.service.YxStoreCombinationService;
+import co.yixiang.mall.biz.activity.service.YxStoreCouponUserService;
+import co.yixiang.mall.biz.activity.service.YxStorePinkService;
+import co.yixiang.mall.biz.activity.service.YxStoreSeckillService;
 import co.yixiang.mall.biz.cart.service.YxStoreCartService;
+import co.yixiang.mall.biz.order.service.NoticeMessageService;
 import co.yixiang.mall.biz.order.service.YxExpressService;
 import co.yixiang.mall.biz.order.service.YxStoreOrderCartInfoService;
 import co.yixiang.mall.biz.order.service.YxStoreOrderService;
 import co.yixiang.mall.biz.order.service.YxStoreOrderStatusService;
 import co.yixiang.mall.biz.product.service.YxStoreProductReplyService;
 import co.yixiang.mall.biz.product.service.YxStoreProductService;
+import co.yixiang.mall.biz.sales.service.StoreAfterSalesService;
 import co.yixiang.mall.biz.shop.service.YxSystemConfigService;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreService;
 import co.yixiang.mall.biz.shop.service.YxSystemStoreStaffService;
@@ -54,29 +72,48 @@ import co.yixiang.mall.common.activity.domain.YxStorePink;
 import co.yixiang.mall.common.activity.vo.StoreCouponUserVo;
 import co.yixiang.mall.common.cart.domain.YxStoreCart;
 import co.yixiang.mall.common.cart.vo.YxStoreCartQueryVo;
-import co.yixiang.mall.common.order.domain.YxExpress;
-import co.yixiang.mall.common.order.domain.YxStoreOrder;
-import co.yixiang.mall.common.order.domain.YxStoreOrderCartInfo;
-import co.yixiang.mall.common.order.domain.YxStoreOrderStatus;
-import co.yixiang.mall.common.order.dto.*;
-import co.yixiang.mall.common.order.param.OrderParam;
-import co.yixiang.mall.common.order.vo.*;
-import co.yixiang.mall.common.product.domain.YxStoreProductReply;
-import co.yixiang.mall.common.product.vo.YxStoreProductQueryVo;
-import co.yixiang.mall.common.shop.domain.YxSystemStore;
-import co.yixiang.mall.common.template.domain.YxShippingTemplates;
-import co.yixiang.mall.common.template.domain.YxShippingTemplatesFree;
-import co.yixiang.mall.common.template.domain.YxShippingTemplatesRegion;
 import co.yixiang.mall.common.mall.domain.YxUser;
 import co.yixiang.mall.common.mall.domain.YxUserAddress;
 import co.yixiang.mall.common.mall.dto.YxUserDto;
 import co.yixiang.mall.common.mall.vo.YxUserQueryVo;
+import co.yixiang.mall.common.order.domain.YxExpress;
+import co.yixiang.mall.common.order.domain.YxStoreOrder;
+import co.yixiang.mall.common.order.domain.YxStoreOrderCartInfo;
+import co.yixiang.mall.common.order.domain.YxStoreOrderStatus;
+import co.yixiang.mall.common.order.dto.CacheDto;
+import co.yixiang.mall.common.order.dto.CountDto;
+import co.yixiang.mall.common.order.dto.OrderCountDto;
+import co.yixiang.mall.common.order.dto.OrderTimeDataDto;
+import co.yixiang.mall.common.order.dto.OtherDto;
+import co.yixiang.mall.common.order.dto.PriceGroupDto;
+import co.yixiang.mall.common.order.dto.StatusDto;
+import co.yixiang.mall.common.order.dto.StoreOrderCartInfoDto;
+import co.yixiang.mall.common.order.dto.TemplateDto;
+import co.yixiang.mall.common.order.dto.YxStoreOrderDto;
+import co.yixiang.mall.common.order.dto.YxStoreOrderQueryCriteria;
+import co.yixiang.mall.common.order.dto.YxStoreOrderStatusDto;
+import co.yixiang.mall.common.order.param.OrderParam;
+import co.yixiang.mall.common.order.vo.ComputeVo;
+import co.yixiang.mall.common.order.vo.ConfirmOrderVo;
+import co.yixiang.mall.common.order.vo.OrderDataVo;
+import co.yixiang.mall.common.order.vo.ShoperOrderTimeDataVo;
+import co.yixiang.mall.common.order.vo.UserOrderCountVo;
+import co.yixiang.mall.common.order.vo.YxStoreOrderQueryVo;
+import co.yixiang.mall.common.product.domain.YxStoreProductReply;
+import co.yixiang.mall.common.product.vo.YxStoreProductQueryVo;
+import co.yixiang.mall.common.sales.domain.StoreAfterSales;
+import co.yixiang.mall.common.shop.domain.YxSystemStore;
+import co.yixiang.mall.common.template.domain.YxShippingTemplates;
+import co.yixiang.mall.common.template.domain.YxShippingTemplatesFree;
+import co.yixiang.mall.common.template.domain.YxShippingTemplatesRegion;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -90,7 +127,14 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -179,6 +223,9 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
 
     @Autowired
     private NoticeMessageService noticeMessageService;
+
+    @Autowired
+    private StoreAfterSalesService storeAfterSalesService;
 
 
 
@@ -476,7 +523,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         storeOrder.setTotalNum(totalNum);
         storeOrder.setTotalPrice(computeVo.getTotalPrice());
         storeOrder.setTotalPostage(computeVo.getPayPostage());
-        storeOrder.setCouponId(Integer.valueOf(param.getCouponId()));
+        storeOrder.setCouponId(param.getCouponId() == null ? null : Integer.valueOf(param.getCouponId()));
         storeOrder.setCouponPrice(computeVo.getCouponPrice());
         storeOrder.setPayPrice(computeVo.getPayPrice());
         storeOrder.setBackIntegral(BigDecimal.ZERO);
@@ -533,7 +580,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
 
 
         //保存购物车商品信息
-        orderCartInfoService.saveCartInfo(storeOrder.getId(),cartInfo);
+        orderCartInfoService.saveCartInfo(storeOrder.getId(), storeOrder.getOrderId(),cartInfo);
 
 
         //购物车状态修改
@@ -626,12 +673,14 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
 
     /**
      * 确认订单退款
+     *
      * @param orderId 单号
-     * @param price 金额
-     * @param type ShopCommonEnum
+     * @param price   金额
+     * @param type    ShopCommonEnum
+     * @param salesId 售后单id
      */
     @Override
-    public void orderRefund(String orderId,BigDecimal price,Integer type) {
+    public void orderRefund(String orderId, BigDecimal price, Integer type, Long salesId) {
 
         YxStoreOrderQueryVo orderQueryVo = getOrderInfo(orderId,null);
         if(ObjectUtil.isNull(orderQueryVo)) {
@@ -657,6 +706,19 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         if(ShopCommonEnum.AGREE_2.getValue().equals(type)){
             storeOrder.setRefundStatus(OrderInfoEnum.REFUND_STATUS_0.getValue());
             yxStoreOrderMapper.updateById(storeOrder);
+            if (null != salesId) {
+                StoreAfterSales storeAfterSales = storeAfterSalesService.lambdaQuery()
+                        .eq(StoreAfterSales::getUserId, orderQueryVo.getUid())
+                        .eq(StoreAfterSales::getOrderCode, orderQueryVo.getOrderId())
+                        .eq(StoreAfterSales::getId, salesId)
+                        .one();
+                if (ObjectUtil.isNotNull(storeAfterSales)) {
+                    storeAfterSalesService.lambdaUpdate()
+                            .eq(StoreAfterSales::getId, storeAfterSales.getId())
+                            .set(StoreAfterSales::getSalesState, ShopCommonEnum.AGREE_2.getValue())
+                            .update();
+                }
+            }
             return;
         }
 
@@ -674,14 +736,28 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                     price.doubleValue(),
                     NumberUtil.add(price,userQueryVo.getNowMoney()).doubleValue(),
                     "订单退款到余额"+price+"元",orderQueryVo.getId().toString());
-            this.retrunStock(orderQueryVo.getOrderId());
+            this.returnStock(orderQueryVo.getOrderId());
+
+            if (null != salesId) {
+                StoreAfterSales storeAfterSales = storeAfterSalesService.lambdaQuery()
+                        .eq(StoreAfterSales::getUserId, orderQueryVo.getUid())
+                        .eq(StoreAfterSales::getOrderCode, orderQueryVo.getOrderId())
+                        .eq(StoreAfterSales::getId, salesId)
+                        .one();
+                if (ObjectUtil.isNotNull(storeAfterSales)) {
+                    storeAfterSalesService.lambdaUpdate()
+                            .eq(StoreAfterSales::getId, storeAfterSales.getId())
+                            .set(StoreAfterSales::getState, AfterSalesStatusEnum.STATUS_3.getValue())
+                            .update();
+                }
+            }
         }else if(PayTypeEnum.INTEGRAL.getValue().equals(orderQueryVo.getPayType())){
             storeOrder.setRefundStatus(OrderInfoEnum.REFUND_STATUS_2.getValue());
             storeOrder.setRefundPrice(price);
             yxStoreOrderMapper.updateById(storeOrder);
 
             orderStatusService.create(orderQueryVo.getId(),"order_edit","退款给用户："+orderQueryVo.getPayIntegral() +"分");
-            this.retrunStock(orderQueryVo.getOrderId());
+            this.returnStock(orderQueryVo.getOrderId());
         }
 
         orderStatusService.create(orderQueryVo.getId(),OrderLogEnum.REFUND_ORDER_SUCCESS.getValue(),"退款给用户："+price +"元");
@@ -693,6 +769,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .templateType(TemplateListenEnum.TYPE_2.getValue())
                 .time(DateUtil.formatTime(new Date()))
                 .payType(orderQueryVo.getPayType())
+                .tenantId(TenantContextHandler.getTenantId())
                 .build();
         noticeMessageService.orderNoticeSend("weixinNotice-in-0",templateBean);
     }
@@ -752,6 +829,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .deliveryName(expressQueryVo.getName())
                 .uid(orderQueryVo.getUid())
                 .templateType(TemplateListenEnum.TYPE_3.getValue())
+                .tenantId(TenantContextHandler.getTenantId())
                 .build();
         noticeMessageService.orderNoticeSend("weixinNotice-in-0",templateBean);
 
@@ -1053,6 +1131,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .uid(order.getUid())
                 .templateType(TemplateListenEnum.TYPE_9.getValue())
                 .time(DateUtil.formatTime(new Date()))
+                .tenantId(TenantContextHandler.getTenantId())
                 .build();
         noticeMessageService.orderNoticeSend("weixinNotice-in-0",templateBean);
 
@@ -1115,9 +1194,10 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 break;
         }
 
-        Page<YxStoreOrder> pageModel = new Page<>(page, limit);
-        IPage<YxStoreOrder> pageList = yxStoreOrderMapper.selectPage(pageModel,wrapper);
-        List<YxStoreOrderQueryVo> list = generator.convert(pageList.getRecords(),YxStoreOrderQueryVo.class);
+        PageHelper.startPage(page, limit);
+        //Page<YxStoreOrder> pageModel = new Page<>(page, limit);
+        List<YxStoreOrder> pageList = yxStoreOrderMapper.selectList(wrapper);
+        List<YxStoreOrderQueryVo> list = generator.convert(pageList,YxStoreOrderQueryVo.class);
 
         return list.stream()
                 .map(this::handleOrder)
@@ -1326,7 +1406,10 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         wrapperSeven.eq(YxStoreOrder::getPaid, OrderInfoEnum.PAY_STATUS_1.getValue())
                 .in(YxStoreOrder::getRefundStatus,Arrays.asList(strArr));
         Integer refundCount = yxStoreOrderMapper.selectCount(wrapperSeven);
-
+        //售后退款
+        Long salesCount = Long.valueOf(storeAfterSalesService.lambdaQuery()
+                .eq(Objects.nonNull(uid), StoreAfterSales::getUserId, uid)
+                .count());
 
         return UserOrderCountVo.builder()
                 .orderCount(orderCount)
@@ -1336,7 +1419,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .receivedCount(receivedCount)
                 .evaluatedCount(evaluatedCount)
                 .completeCount(completeCount)
-                .refundCount(refundCount)
+                .refundCount(Math.toIntExact(salesCount))
                 .build();
     }
 
@@ -1492,6 +1575,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 .price(orderInfo.getPayPrice().toString())
                 .uid(orderInfo.getUid())
                 .templateType(TemplateListenEnum.TYPE_1.getValue())
+                .tenantId(TenantContextHandler.getTenantId())
                 .build();
         noticeMessageService.orderNoticeSend("weixinNotice-in-0",templateBean);
 
@@ -1555,7 +1639,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         userService.decPrice(uid,orderInfo.getPayPrice());
 
         //支付成功后处理
-        this.paySuccess(orderInfo.getOrderId(),PayTypeEnum.INTEGRAL.getValue());
+        this.paySuccess(orderInfo.getOrderId(),PayTypeEnum.YUE.getValue());
     }
 
 
@@ -2175,7 +2259,7 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
     }
 
     @Override
-    public void retrunStock(String orderId) {
+    public void returnStock(String orderId) {
         YxStoreOrderQueryVo order = this.getOrderInfo(orderId,null);
         this.regressionIntegral(order,1);
         this.regressionStock(order,1);
@@ -2388,8 +2472,11 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
                 yxStoreOrder.getRefundStatus());
 
         if(yxStoreOrder.getStoreId() > 0) {
-            String storeName = systemStoreService.getById(yxStoreOrder.getStoreId()).getName();
-            yxStoreOrderDto.setStoreName(storeName);
+            YxSystemStore systemStore = systemStoreService.getById(yxStoreOrder.getStoreId());
+            if (Objects.nonNull(systemStore)) {
+                String storeName = systemStore.getName();
+                yxStoreOrderDto.setStoreName(storeName);
+            }
         }
 
         //订单状态
@@ -2485,6 +2572,127 @@ public class YxStoreOrderServiceImpl extends BaseServiceImpl<co.yixiang.mall.biz
         return str;
     }
 
+    @Override
+    public YxStoreOrder getOneByWrapper(Wrapper<YxStoreOrder> wrapper){
+        return baseMapper.getOneByWrapper(wrapper);
+    }
 
+    @Override
+    public Integer getOrderPayUserNumByUidList(List<Long> uidList) {
+        LambdaQueryWrapper<YxStoreOrder> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(YxStoreOrder::getId).in(YxStoreOrder::getUid,uidList)
+                .eq(YxStoreOrder::getPaid,OrderInfoEnum.PAY_STATUS_1.getValue())
+                .groupBy(YxStoreOrder::getUid);
+        List<YxStoreOrder> orderList = baseMapper.selectList(wrapper);
+        if (CollUtil.isEmpty(orderList)) {
+            return 0;
+        }
+        return orderList.size();
+    }
+
+    @Override
+    public BigDecimal getPayOrderAmountByUidList(List<Long> uidList) {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("IFNULL(sum(pay_price), 0.00) as pay_price")
+                .eq("paid", OrderInfoEnum.PAY_STATUS_1.getValue())
+                .in("uid", uidList);
+        List<YxStoreOrder> orderList = baseMapper.selectList(wrapper);
+        if (CollUtil.isEmpty(orderList)) {
+            return BigDecimal.ZERO;
+        }
+        return orderList.stream().map(YxStoreOrder::getPayPrice).reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    @Override
+    public Integer getOrderNumByDate(String date) {
+        LambdaQueryWrapper<YxStoreOrder> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(YxStoreOrder::getId).eq(YxStoreOrder::getPaid,OrderInfoEnum.PAY_STATUS_1.getValue())
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        return baseMapper.selectCount(wrapper);
+    }
+
+    @Override
+    public Integer getPayOrderNumByDate(String date) {
+        LambdaQueryWrapper<YxStoreOrder> wrapper = new LambdaQueryWrapper<>();
+        wrapper.select(YxStoreOrder::getId).eq(YxStoreOrder::getPaid,OrderInfoEnum.PAY_STATUS_1.getValue())
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        return baseMapper.selectCount(wrapper);
+    }
+
+    @Override
+    public BigDecimal getPayOrderAmountByDate(String date) {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("IFNULL(sum(pay_price), 0) as pay_price")
+                .eq("paid", OrderInfoEnum.PAY_STATUS_1.getValue())
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        YxStoreOrder storeOrder = baseMapper.selectOne(wrapper);
+        return storeOrder.getPayPrice();
+    }
+
+    @Override
+    public BigDecimal getYuePayOrderAmountByDate(String date) {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("IFNULL(sum(pay_price), 0) as pay_price")
+                .eq("paid", OrderInfoEnum.PAY_STATUS_1.getValue())
+                .eq("pay_type", "yue")
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        YxStoreOrder storeOrder = baseMapper.selectOne(wrapper);
+        return storeOrder.getPayPrice();
+    }
+
+    @Override
+    public Integer getOrderProductNumByDate(String date) {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("IFNULL(sum(total_num), 0) as total_num")
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        YxStoreOrder storeOrder = baseMapper.selectOne(wrapper);
+        return storeOrder.getTotalNum();
+    }
+
+    @Override
+    public Integer getOrderSuccessProductNumByDate(String date) {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("IFNULL(sum(total_num), 0) as total_num")
+                .eq("paid", OrderInfoEnum.PAY_STATUS_1.getValue())
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date);
+        YxStoreOrder storeOrder = baseMapper.selectOne(wrapper);
+        return storeOrder.getTotalNum();
+    }
+
+    @Override
+    public Integer getOrderUserNumByDate(String date) {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("id")
+                .apply("date_format(ANY_VALUE(create_time), '%Y-%m-%d') = {0}", date)
+                .groupBy("uid");
+        List<YxStoreOrder> orderList = baseMapper.selectList(wrapper);
+        if (CollUtil.isNotEmpty(orderList)) {
+            return orderList.size();
+        }
+        return 0;
+    }
+
+    @Override
+    public Integer getOrderPayUserNumByDate(String date) {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("id")
+                .eq("paid", OrderInfoEnum.PAY_STATUS_1.getValue())
+                .apply("date_format(create_time, '%Y-%m-%d') = {0}", date)
+                .groupBy("uid");
+        List<YxStoreOrder> orderList = baseMapper.selectList(wrapper);
+        if (CollUtil.isNotEmpty(orderList)) {
+            return orderList.size();
+        }
+        return 0;
+    }
+
+    @Override
+    public BigDecimal getOrderTotalPrice() {
+        QueryWrapper<YxStoreOrder> wrapper = new QueryWrapper<>();
+        wrapper.select("IFNULL(sum(pay_price), 0) as pay_price")
+                .eq("paid",OrderInfoEnum.PAY_STATUS_1.getValue());
+        YxStoreOrder storeOrder = baseMapper.selectOne(wrapper);
+        return storeOrder.getPayPrice();
+    }
 
 }

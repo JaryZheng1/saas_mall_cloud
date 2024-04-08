@@ -36,7 +36,10 @@ public class SecurityConstants
      * 用户名字段
      */
     public static final String DETAILS_USERNAME = "username";
-
+    /**
+     * 租户
+     */
+    public static final String DETAILS_TENANT_ID= "tenantId";
     /**
      * 认证类型参数 key
      */
@@ -48,6 +51,12 @@ public class SecurityConstants
      * 密码模式
      */
     public static final String PASSWORD = "password";
+
+
+    /**
+     * 验证码code模式
+     * */
+    public static final String CODE = "code";
 
     /**
      * 登录类型

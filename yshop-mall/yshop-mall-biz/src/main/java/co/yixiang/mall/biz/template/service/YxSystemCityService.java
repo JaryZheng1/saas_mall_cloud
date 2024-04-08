@@ -9,6 +9,7 @@
 package co.yixiang.mall.biz.template.service;
 
 import co.yixiang.common.mproot.common.service.BaseService;
+import co.yixiang.mall.common.shop.domain.YxSystemConfig;
 import co.yixiang.mall.common.template.domain.YxSystemCity;
 import co.yixiang.mall.common.template.dto.YxSystemCityDto;
 import co.yixiang.mall.common.template.dto.YxSystemCityQueryCriteria;
@@ -47,4 +48,12 @@ public interface YxSystemCityService  extends BaseService<YxSystemCity> {
     * @throws IOException /
     */
     void download(List<YxSystemCityDto> all, HttpServletResponse response) throws IOException;
+
+    /**
+     *
+     * 获取所有城市信息
+     *
+     * @return List<YxSystemCity>
+     */
+    List<YxSystemCity> selectSystemCityList();
 }

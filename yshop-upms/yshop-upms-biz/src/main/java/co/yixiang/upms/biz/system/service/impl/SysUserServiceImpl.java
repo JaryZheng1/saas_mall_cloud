@@ -19,6 +19,7 @@ import co.yixiang.common.mproot.common.utils.QueryHelpPlus;
 import co.yixiang.common.mproot.dozer.service.IGenerator;
 import co.yixiang.common.redis.utils.RedisUtils;
 import co.yixiang.common.security.utils.SecurityUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import co.yixiang.upms.biz.system.mapper.RoleMapper;
 import co.yixiang.upms.biz.system.mapper.SysUserMapper;
 import co.yixiang.upms.biz.system.service.*;
@@ -138,6 +139,7 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, User> imp
         if(user == null) {
             throw new YshopException("当前用户不存在");
         }
+        TenantContextHandler.setTenant(user.getTenantId());
         //用户所属岗位
         user.setJob(jobService.getById(user.getJobId()));
         //用户所属部门
@@ -221,14 +223,16 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, User> imp
         resources.setDeptId(resources.getDept().getId());
         resources.setJobId(resources.getJob().getId());
         boolean result = this.save(resources);
-        UsersRoles usersRoles = new UsersRoles();
-        usersRoles.setUserId(resources.getId());
+        List<UsersRoles> usersRolesList = new ArrayList<>();
         Set<Role> set = resources.getRoles();
-        for (Role roleIds : set ) {
+        for (Role roleIds : set) {
+            UsersRoles usersRoles = new UsersRoles();
+            usersRoles.setUserId(resources.getId());
             usersRoles.setRoleId(roleIds.getId());
+            usersRolesList.add(usersRoles);
         }
         if (result) {
-            usersRolesService.save(usersRoles);
+            usersRolesService.saveBatch(usersRolesList);
         }
         return result;
     }
@@ -267,14 +271,16 @@ public class SysUserServiceImpl extends BaseServiceImpl<SysUserMapper, User> imp
         user.setSex(resources.getSex());
         boolean result = this.saveOrUpdate(user);
         usersRolesService.lambdaUpdate().eq(UsersRoles ::getUserId,resources.getId()).remove();
-        UsersRoles usersRoles = new UsersRoles();
-        usersRoles.setUserId(resources.getId());
+        List<UsersRoles> usersRolesList = new ArrayList<>();
         Set<Role> set = resources.getRoles();
-        for (Role roleIds : set ) {
+        for (Role roleIds : set) {
+            UsersRoles usersRoles = new UsersRoles();
+            usersRoles.setUserId(resources.getId());
             usersRoles.setRoleId(roleIds.getId());
+            usersRolesList.add(usersRoles);
         }
         if (result) {
-            usersRolesService.save(usersRoles);
+            usersRolesService.saveBatch(usersRolesList);
         }
 
         // 如果用户的角色改变了，需要手动清理下缓存

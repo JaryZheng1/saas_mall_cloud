@@ -8,6 +8,7 @@ package co.yixiang.weixin.biz.config;
 import co.yixiang.common.core.enums.PayMethodEnum;
 import co.yixiang.common.core.utils.ShopKeyUtils;
 import co.yixiang.common.redis.utils.RedisUtils;
+import co.yixiang.common.tenant.context.TenantContextHandler;
 import com.github.binarywang.wxpay.config.WxPayConfig;
 import com.github.binarywang.wxpay.service.WxPayService;
 import com.github.binarywang.wxpay.service.impl.WxPayServiceImpl;
@@ -41,32 +42,33 @@ public class WxPayConfiguration {
 	 * @return
 	 */
 	public static WxPayService getPayService(PayMethodEnum payMethodEnum) {
-		WxPayService wxPayService = payServices.get(ShopKeyUtils.getYshopWeiXinPayService()+payMethodEnum.getValue());
-		if(wxPayService == null || redisUtils.get(ShopKeyUtils.getYshopWeiXinPayService()) == null) {
+		String tenantId= TenantContextHandler.getTenantId();
+		WxPayService wxPayService = payServices.get(ShopKeyUtils.getYshopWeiXinPayService(tenantId)+payMethodEnum.getValue());
+		if(wxPayService == null || redisUtils.get(ShopKeyUtils.getYshopWeiXinPayService(tenantId)) == null) {
 			WxPayConfig payConfig = new WxPayConfig();
 			switch (payMethodEnum){
 				case WECHAT:
-					payConfig.setAppId(redisUtils.getY(ShopKeyUtils.getWechatAppId()));
+					payConfig.setAppId(redisUtils.getY(ShopKeyUtils.getWechatAppId(tenantId)));
 					break;
 				case WXAPP:
-					payConfig.setAppId(redisUtils.getY(ShopKeyUtils.getWxAppAppId()));
+					payConfig.setAppId(redisUtils.getY(ShopKeyUtils.getWxAppAppId(tenantId)));
 					break;
 				case APP:
-					payConfig.setAppId(redisUtils.getY(ShopKeyUtils.getWxNativeAppAppId()));
+					payConfig.setAppId(redisUtils.getY(ShopKeyUtils.getWxNativeAppAppId(tenantId)));
 					break;
 			}
 
-			payConfig.setMchId(redisUtils.getY(ShopKeyUtils.getWxPayMchId()));
-			payConfig.setMchKey(redisUtils.getY(ShopKeyUtils.getWxPayMchKey()));
-			payConfig.setKeyPath(redisUtils.getY(ShopKeyUtils.getWxPayKeyPath()));
+			payConfig.setMchId(redisUtils.getY(ShopKeyUtils.getWxPayMchId(tenantId)));
+			payConfig.setMchKey(redisUtils.getY(ShopKeyUtils.getWxPayMchKey(tenantId)));
+			payConfig.setKeyPath(redisUtils.getY(ShopKeyUtils.getWxPayKeyPath(tenantId)));
 			// 可以指定是否使用沙箱环境
 			payConfig.setUseSandboxEnv(false);
 			wxPayService = new WxPayServiceImpl();
 			wxPayService.setConfig(payConfig);
-			payServices.put(ShopKeyUtils.getYshopWeiXinPayService()+payMethodEnum.getValue(), wxPayService);
+			payServices.put(ShopKeyUtils.getYshopWeiXinPayService(tenantId)+payMethodEnum.getValue(), wxPayService);
 
 			//增加标识
-			redisUtils.set(ShopKeyUtils.getYshopWeiXinPayService(),"yshop");
+			redisUtils.set(ShopKeyUtils.getYshopWeiXinPayService(tenantId),"yshop");
 		}
 		return wxPayService;
     }
@@ -123,8 +125,9 @@ public class WxPayConfiguration {
 	 * 移除WxPayService
 	 */
 	public static void removeWxPayService(){
-		redisUtils.del(ShopKeyUtils.getYshopWeiXinPayService());
-		payServices.remove(ShopKeyUtils.getYshopWeiXinPayService());
+		String tenantId= TenantContextHandler.getTenantId();
+		redisUtils.del(ShopKeyUtils.getYshopWeiXinPayService(tenantId));
+		payServices.remove(ShopKeyUtils.getYshopWeiXinPayService(tenantId));
 		//payServices.remove(ShopKeyUtils.getYshopWeiXinMiniPayService());
 		//payServices.remove(ShopKeyUtils.getYshopWeiXinAppPayService());
 	}

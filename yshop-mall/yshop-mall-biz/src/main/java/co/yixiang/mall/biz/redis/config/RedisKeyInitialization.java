@@ -40,9 +40,9 @@ public class RedisKeyInitialization  implements CommandLineRunner {
      */
     private void redisKeyInitialization(){
         try {
-            List<YxSystemConfig> systemConfigs = systemConfigService.list();
+            List<YxSystemConfig> systemConfigs = systemConfigService.selectSystemConfigList();
             for (YxSystemConfig systemConfig : systemConfigs) {
-                redisUtils.set(systemConfig.getMenuName(),systemConfig.getValue());
+                redisUtils.set(systemConfig.getTenantId()+":"+systemConfig.getMenuName(),systemConfig.getValue());
             }
 
             log.info("---------------redisKey初始化成功---------------");
