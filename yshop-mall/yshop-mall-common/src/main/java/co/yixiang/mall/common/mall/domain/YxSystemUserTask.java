@@ -11,12 +11,14 @@ import co.yixiang.common.mproot.domain.BaseDomain;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
 * @author hupeng
 * @date 2020-05-12
 */
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 @TableName("yx_system_user_task")
 public class YxSystemUserTask extends BaseDomain {

@@ -37,7 +37,7 @@
         <fastjson.version>1.2.83</fastjson.version>
 		<poi.version>4.1.2</poi.version>
         <common-pool.version>2.6.2</common-pool.version>
-        <hutool.version>5.8.18</hutool.version>
+        <hutool.version>5.8.25</hutool.version>
         <mybatis-plus.version>3.4.2</mybatis-plus.version>
         <mybatis-plus-boot-starter.version>3.2.0</mybatis-plus-boot-starter.version>
         <weixin-java.version>4.4.0</weixin-java.version>

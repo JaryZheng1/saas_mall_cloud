@@ -9,7 +9,7 @@
 package co.yixiang.mall.biz.redis.config;
 
 import co.yixiang.common.redis.utils.RedisUtils;
-import co.yixiang.mall.biz.shop.service.YxSystemConfigService;
+import co.yixiang.mall.biz.service.admin.mall.service.YxSystemConfigService;
 import co.yixiang.mall.common.shop.domain.YxSystemConfig;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

@@ -14,6 +14,7 @@ import co.yixiang.common.mproot.domain.BaseDomain;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import javax.validation.constraints.NotBlank;
 
@@ -21,6 +22,7 @@ import javax.validation.constraints.NotBlank;
 * @author Bug
 * @date 2020-12-10
 */
+@EqualsAndHashCode(callSuper = true)
 @Data
 @TableName("yx_store_customer")
 public class YxStoreCustomer extends BaseDomain {

@@ -14,11 +14,13 @@ import co.yixiang.common.mproot.domain.BaseDomain;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
 * @author lioncity
 * @date 2020-12-09
 */
+@EqualsAndHashCode(callSuper = true)
 @Data
 @TableName("yx_app_version")
 public class YxAppVersion extends BaseDomain {

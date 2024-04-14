@@ -149,7 +149,7 @@ public class WeixinPayService {
             return wxPayService.createOrder(orderRequest);
         }catch (WxPayException e) {
             log.info("支付错误信息：{}",e.getMessage());
-            throw new BusinessException(e.getMessage());
+            throw new YshopException(e.getMessage());
         }
 
 
