@@ -17,7 +17,6 @@ import lombok.EqualsAndHashCode;
 * @author hupeng
 * @date 2020-05-12
 */
-
 @EqualsAndHashCode(callSuper = true)
 @Data
 @TableName("yx_system_user_task")

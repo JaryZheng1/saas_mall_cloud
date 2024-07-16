@@ -466,9 +466,9 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils
      * 根据ip获取详细地址
      */
     public static String getCityInfo(String ip) {
-        // String api = String.format(YshopConstant.Url.IP_URL,ip);
-        // JSONObject object = JSONUtil.parseObj(HttpUtil.get(api));
-        return "未知";
+        String api = String.format(YshopConstant.Url.IP_URL,ip);
+        JSONObject object = JSONUtil.parseObj(HttpUtil.get(api));
+        return object.get("addr", String.class);
     }
 
     public static String getBrowser(HttpServletRequest request){
