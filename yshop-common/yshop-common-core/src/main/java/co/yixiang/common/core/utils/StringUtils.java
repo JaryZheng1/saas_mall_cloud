@@ -467,7 +467,7 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils
      */
     public static String getCityInfo(String ip) {
         String api = String.format(YshopConstant.Url.IP_URL,ip);
-        JSONObject object = JSONUtil.parseObj(HttpUtil.get(api));
+        JSONObject object = JSONUtil.parseObj(HttpUtil.get(api,500));
         return object.get("addr", String.class);
     }
 
