@@ -56,7 +56,7 @@ store {
     ## mysql/oracle/postgresql/h2/oceanbase etc.
     dbType = "mysql"
     driverClassName = "com.mysql.jdbc.Driver"
-    url = "jdbc:mysql://127.0.0.1:3306/seata"
+    url = "jdbc:mysql://47.87.15.147:3306/seata"
     user = "mysql"
     password = "mysql"
     minConn = 5

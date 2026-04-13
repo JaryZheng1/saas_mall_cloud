@@ -34,11 +34,11 @@ spring:
           environment:
             spring:
               rabbitmq:
-                host: 127.0.0.1
+                host: 47.87.15.147
                 port: 5672
-                username: admin
-                password: admin@123456
-                virtual-host: /
+                username: tepitouat
+                password: skdjaifughwdsyuakgv5161
+                virtual-host: mall-uat
     function:
       definition: weixinNotice
   main:
