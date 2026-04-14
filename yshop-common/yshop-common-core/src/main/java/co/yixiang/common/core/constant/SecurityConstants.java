@@ -93,4 +93,13 @@ public class SecurityConstants
      */
     public static final String ACTIVE = "active";
 
+    /**
+     * 国际化语言请求头
+     */
+    public static final String ACCEPT_LANGUAGE = "Accept-Language";
+
+    /**
+     * 租户默认语言设置
+     */
+    public static final String TENANT_DEFAULT_LANGUAGE = "zh-CN";
 }
